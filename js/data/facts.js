@@ -118,5 +118,15 @@ export const CURIOSITY_FACTS = [
     body: 'Lebih dari 1.000 tahun lalu, ilmuwan Muslim Ibn Al-Haytham (Alhazen) menulis Kitab al-Manazir dan mempelopori pengujian hipotesis secara berulang dengan kontrol variabel ketat — cikal bakal prinsip Thinking & Working Scientifically yang kita pelajari hari ini.',
     stat: 'Abad ke-11 · Bapak Metode Ilmiah',
     figure: 'Ibn Al-Haytham (965–1040)'
+  },
+  {
+    id: 'f13',
+    unitId: 'measurement',
+    category: 'Pengukuran',
+    number: 'No. 13',
+    title: '“Le Grand K” — Kilogram Kini Didefinisikan dari Konstanta Kuantum!',
+    body: 'Selama 130 tahun, seluruh timbangan di dunia mengacu pada satu silinder logam platinum-iridium bernama Le Grand K di Prancis. Karena massanya perlahan berubah puluhan mikrogram, sejak 20 Mei 2019 ilmuwan menetapkan 1 kilogram secara abadi menggunakan Konstanta Planck (h) melalui timbangan elektromagnetik Kibble Balance!',
+    stat: '2019 · Definisi SI Berbasis Konstanta Alam',
+    figure: 'BIPM · Metrologi Modern'
   }
 ];

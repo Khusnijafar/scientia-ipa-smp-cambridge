@@ -42,15 +42,32 @@ export const FORMULA_SHEET = [
     equation: 'Mean = Σx / n'
   },
   {
+    title: 'Massa Jenis — Contoh Besaran Turunan',
+    unit: 'Unit 01 · Besaran & Satuan',
+    desc: 'ρ = massa jenis (kg/m³), m = massa (kg), V = volume (m³)',
+    equation: 'ρ = m / V'
+  },
+  {
+    title: 'Konversi Suhu & Kelajuan ke SI',
+    unit: 'Unit 01 · Besaran & Satuan',
+    desc: 'Suhu SI memakai Kelvin; kelajuan SI memakai m/s (bagi 3,6 dari km/jam)',
+    equation: 'T(K) = t(°C) + 273 | v(m/s) = km/jam ÷ 3,6'
+  },
+  {
     title: 'Konversi Metrik Utama (SI)',
-    unit: 'Unit 01 · Scientific Enquiry',
-    desc: 'Hubungan satuan panjang dan massa yang paling sering dipakai',
-    equation: '1 km = 1000 m | 1 kg = 1000 g'
+    unit: 'Unit 01 · Besaran & Satuan',
+    desc: 'Hubungan satuan panjang, massa, dan volume SI',
+    equation: '1 km = 1000 m | 1 m³ = 10⁶ cm³'
   }
 ];
 
 export const BILINGUAL_GLOSSARY = [
   { en: 'Accuracy', id: 'Akurasi / Ketepatan', def: 'Seberapa dekat hasil pengukuran dengan nilai sebenarnya (true value).' },
+  { en: 'Base Quantity', id: 'Besaran Pokok', def: '7 besaran fisika fundamental (Panjang, Massa, Waktu, Suhu, Arus Listrik, Intensitas Cahaya, Jumlah Zat) yang satuannya ditetapkan secara internasional (SI).' },
+  { en: 'Derived Quantity', id: 'Besaran Turunan', def: 'Besaran fisika yang diturunkan dari perkalian/pembagian besaran pokok, seperti Luas (m²), Volume (m³), Kelajuan (m/s), Massa Jenis (kg/m³), dan Gaya (N).' },
+  { en: 'Metric Prefix', id: 'Awalan Metrik SI', def: 'Awalan kelipatan pangkat 10 pada satuan SI, misalnya kilo (10³), senti (10⁻²), mili (10⁻³), mikro (10⁻⁶), dan nano (10⁻⁹).' },
+  { en: 'SI Units', id: 'Satuan Internasional', def: 'Sistem satuan baku universal (Système International d’Unités) yang digunakan ilmuwan di seluruh dunia agar hasil ukur seragam.' },
+  { en: 'Standard Unit', id: 'Satuan Baku', def: 'Satuan pengukuran yang diakui secara internasional, bernilai tetap, dan menghasilkan hasil sama siapa pun pengukurnya (misal meter, kg, sekon).' },
   { en: 'Air Resistance', id: 'Hambatan Udara', def: 'Gaya gesek yang diberikan partikel udara melawan arah gerak benda yang jatuh atau melaju.' },
   { en: 'Ammeter', id: 'Ammeter / Amperemeter', def: 'Alat ukur besar arus listrik (Ampere) yang dipasang secara seri dalam rangkaian.' },
   { en: 'Amplitude', id: 'Amplitudo', def: 'Simpangan maksimum gelombang dari garis setimbang; menentukan kenyaringan bunyi (loudness).' },

@@ -24,23 +24,161 @@ export function mountLab(labId, container) {
 }
 
 /* ==========================================================================
-   LAB 1: VIRTUAL PARALLAX & PRECISION MEASUREMENT BENCH
+   LAB 1: SI UNIT CONVERTER + VIRTUAL PARALLAX & PRECISION MEASUREMENT BENCH
    ========================================================================== */
 function mountMeasurementLab(container) {
+  let activeMode = 'converter';
   let trueLength = 5.4;
   let eyeAngle = 0; // degrees (-35 to +35)
   let zeroError = 0; // 0 or +0.4 cm
+
+  const categories = {
+    length: {
+      name: 'Panjang (Length)',
+      kind: 'Besaran Pokok',
+      siUnit: 'm',
+      baseNote: 'Satuan SI dasar: meter (m)',
+      units: [
+        { id: 'km', label: 'kilometer (km)', toBase: (v) => v * 1000, fromBase: (v) => v / 1000 },
+        { id: 'm', label: 'meter (m) — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'cm', label: 'sentimeter (cm)', toBase: (v) => v / 100, fromBase: (v) => v * 100 },
+        { id: 'mm', label: 'milimeter (mm)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 }
+      ],
+      defaultVal: 2.5,
+      defaultFrom: 'km',
+      defaultTo: 'm'
+    },
+    mass: {
+      name: 'Massa (Mass)',
+      kind: 'Besaran Pokok',
+      siUnit: 'kg',
+      baseNote: 'Satuan SI dasar: kilogram (kg)',
+      units: [
+        { id: 'ton', label: 'ton (t)', toBase: (v) => v * 1000, fromBase: (v) => v / 1000 },
+        { id: 'kg', label: 'kilogram (kg) — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'g', label: 'gram (g)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 },
+        { id: 'mg', label: 'miligram (mg)', toBase: (v) => v / 1e6, fromBase: (v) => v * 1e6 }
+      ],
+      defaultVal: 450,
+      defaultFrom: 'g',
+      defaultTo: 'kg'
+    },
+    temp: {
+      name: 'Suhu (Temperature)',
+      kind: 'Besaran Pokok',
+      siUnit: 'K',
+      baseNote: 'Satuan SI dasar: kelvin (K) · T(K) = t(°C) + 273',
+      units: [
+        { id: 'C', label: 'Celsius (°C)', toBase: (v) => v + 273, fromBase: (v) => v - 273 },
+        { id: 'K', label: 'Kelvin (K) — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'F', label: 'Fahrenheit (°F)', toBase: (v) => ((v - 32) * 5) / 9 + 273, fromBase: (v) => ((v - 273) * 9) / 5 + 32 }
+      ],
+      defaultVal: 27,
+      defaultFrom: 'C',
+      defaultTo: 'K'
+    },
+    speed: {
+      name: 'Kelajuan (Speed)',
+      kind: 'Besaran Turunan (Panjang / Waktu)',
+      siUnit: 'm/s',
+      baseNote: 'Satuan SI turunan: m/s (1 m/s = 3,6 km/jam)',
+      units: [
+        { id: 'kmh', label: 'km/jam', toBase: (v) => v / 3.6, fromBase: (v) => v * 3.6 },
+        { id: 'ms', label: 'm/s — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'cms', label: 'cm/s', toBase: (v) => v / 100, fromBase: (v) => v * 100 }
+      ],
+      defaultVal: 72,
+      defaultFrom: 'kmh',
+      defaultTo: 'ms'
+    },
+    volume: {
+      name: 'Volume (Volume)',
+      kind: 'Besaran Turunan (Panjang³)',
+      siUnit: 'm³',
+      baseNote: 'Satuan SI turunan: m³ (1 m³ = 1.000 L = 1.000.000 cm³)',
+      units: [
+        { id: 'm3', label: 'm³ — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'L', label: 'liter (L / dm³)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 },
+        { id: 'cm3', label: 'cm³ (mL)', toBase: (v) => v / 1e6, fromBase: (v) => v * 1e6 }
+      ],
+      defaultVal: 500,
+      defaultFrom: 'cm3',
+      defaultTo: 'm3'
+    }
+  };
+
+  let convCat = 'speed';
 
   container.innerHTML = `
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 01 · SCIENTIFIC ENQUIRY</span>
-          <h4>Simulator Kesalahan Paralaks &amp; Zero Error</h4>
+          <span class="lab-badge">LABORATORIUM VIRTUAL 01 · BESARAN, SATUAN &amp; PENGUKURAN</span>
+          <h4 id="mLabTitle">Konverter Satuan SI &amp; Simulator Paralaks</h4>
         </div>
-        <span class="mono-tag">INTERACTIVE BENCH</span>
+        <div class="lab-subtabs">
+          <button type="button" class="lab-subtab active" data-mode="converter">Konverter Satuan SI</button>
+          <button type="button" class="lab-subtab" data-mode="parallax">Simulator Paralaks</button>
+        </div>
       </div>
-      <div class="lab-body">
+
+      <!-- MODE A: SI UNIT CONVERTER -->
+      <div class="lab-body" id="mModeConverter">
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Pilih Besaran Fisika</span>
+              <span class="control-value" id="cKindBadge">Besaran Turunan</span>
+            </div>
+            <div class="lab-btn-row">
+              <button type="button" class="lab-chip" data-cat="length">Panjang</button>
+              <button type="button" class="lab-chip" data-cat="mass">Massa</button>
+              <button type="button" class="lab-chip" data-cat="temp">Suhu</button>
+              <button type="button" class="lab-chip active" data-cat="speed">Kelajuan</button>
+              <button type="button" class="lab-chip" data-cat="volume">Volume</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Masukkan Nilai &amp; Pilih Satuan</span>
+            </div>
+            <div class="converter-inputs">
+              <input type="number" id="cInputVal" class="editorial-input" value="72" step="any" aria-label="Nilai yang akan dikonversi" />
+              <select id="cFromUnit" class="editorial-select" aria-label="Satuan asal"></select>
+              <span class="conv-arrow">→</span>
+              <select id="cToUnit" class="editorial-select" aria-label="Satuan tujuan"></select>
+            </div>
+          </div>
+
+          <div class="lab-insight" id="cInsight"></div>
+        </div>
+
+        <div class="lab-visual">
+          <div class="converter-result-plaque">
+            <span class="plaque-kicker" id="cCatTitle">KELAJUAN (SPEED) · BESARAN TURUNAN</span>
+            <div class="converter-big-eq" id="cBigResult">72 km/jam = 20 m/s</div>
+            <div class="converter-step-line" id="cStepLine">Nilai dalam satuan SI: 20 m/s</div>
+          </div>
+          <div class="lab-readouts">
+            <div class="readout-box">
+              <span>Klasifikasi</span>
+              <strong id="cReadKind" style="font-size:0.86rem">Turunan</strong>
+            </div>
+            <div class="readout-box">
+              <span>Satuan SI Baku</span>
+              <strong id="cReadSI">m/s</strong>
+            </div>
+            <div class="readout-box">
+              <span>Nilai dalam SI</span>
+              <strong id="cReadSIVal">20 m/s</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: PARALLAX SIMULATOR -->
+      <div class="lab-body" id="mModeParallax" hidden>
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
@@ -95,6 +233,75 @@ function mountMeasurementLab(container) {
       </div>
     </div>
   `;
+
+  // Sub-tab switching
+  const modeConv = container.querySelector('#mModeConverter');
+  const modePar = container.querySelector('#mModeParallax');
+  container.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeMode = btn.dataset.mode;
+      container.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      modeConv.hidden = activeMode !== 'converter';
+      modePar.hidden = activeMode !== 'parallax';
+    });
+  });
+
+  // Converter Logic
+  const cInput = container.querySelector('#cInputVal');
+  const cFrom = container.querySelector('#cFromUnit');
+  const cTo = container.querySelector('#cToUnit');
+
+  function formatNum(n) {
+    if (!Number.isFinite(n)) return '—';
+    if (Math.abs(n) !== 0 && (Math.abs(n) < 0.0001 || Math.abs(n) >= 1e7)) {
+      return n.toExponential(3).replace('e+', ' × 10^').replace('e', ' × 10^');
+    }
+    return Number(n.toFixed(6)).toString();
+  }
+
+  function populateConverterCategory(catKey) {
+    convCat = catKey;
+    const cat = categories[catKey];
+    cFrom.innerHTML = cat.units.map((u) => `<option value="${u.id}">${u.label}</option>`).join('');
+    cTo.innerHTML = cat.units.map((u) => `<option value="${u.id}">${u.label}</option>`).join('');
+    cInput.value = cat.defaultVal;
+    cFrom.value = cat.defaultFrom;
+    cTo.value = cat.defaultTo;
+    renderConverter();
+  }
+
+  function renderConverter() {
+    const cat = categories[convCat];
+    const val = parseFloat(cInput.value);
+    const fromU = cat.units.find((u) => u.id === cFrom.value) || cat.units[0];
+    const toU = cat.units.find((u) => u.id === cTo.value) || cat.units[0];
+
+    const siVal = Number.isNaN(val) ? 0 : fromU.toBase(val);
+    const outVal = Number.isNaN(val) ? 0 : toU.fromBase(siVal);
+
+    container.querySelector('#cKindBadge').textContent = cat.kind;
+    container.querySelector('#cCatTitle').textContent = `${cat.name.toUpperCase()} · ${cat.kind.toUpperCase()}`;
+    container.querySelector('#cBigResult').textContent = `${Number.isNaN(val) ? 0 : val} ${fromU.id} = ${formatNum(outVal)} ${toU.id}`;
+    container.querySelector('#cStepLine').textContent = `Ekuivalen SI: ${formatNum(siVal)} ${cat.siUnit}`;
+    container.querySelector('#cReadKind').textContent = cat.kind.startsWith('Besaran Pokok') ? 'Besaran Pokok' : 'Besaran Turunan';
+    container.querySelector('#cReadSI').textContent = cat.siUnit;
+    container.querySelector('#cReadSIVal').textContent = `${formatNum(siVal)} ${cat.siUnit}`;
+    container.querySelector('#cInsight').innerHTML = `<strong>Catatan SI:</strong> ${cat.baseNote}.`;
+  }
+
+  container.querySelectorAll('[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('[data-cat]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      populateConverterCategory(btn.dataset.cat);
+    });
+  });
+
+  cInput.addEventListener('input', renderConverter);
+  cFrom.addEventListener('change', renderConverter);
+  cTo.addEventListener('change', renderConverter);
+  populateConverterCategory(convCat);
 
   const svg = container.querySelector('#mSvg');
   const trueSlider = container.querySelector('#mTrueSlider');

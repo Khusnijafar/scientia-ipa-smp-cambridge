@@ -2,36 +2,62 @@ export const CURRICULUM_UNITS = [
   {
     id: 'measurement',
     number: 'Unit 01',
-    shortTitle: 'Pengukuran & Metode Ilmiah',
-    title: 'Pengukuran & Metode Ilmiah',
-    enTitle: 'Scientific Enquiry & Precision Measurement',
+    shortTitle: 'Besaran, Satuan & Pengukuran',
+    title: 'Besaran Pokok, Besaran Turunan, Satuan & Pengukuran',
+    enTitle: 'Physical Quantities, SI Units & Scientific Enquiry',
     syllabusCode: '7TW.01 – 7TW.05',
     strand: 'Thinking & Working Scientifically',
     image: 'assets/images/unit-measurement.jpg',
     plateCaption: 'Instrumen ukur klasik: jangka sorong kuningan, anak timbangan standar, dan kronometer presisi.',
-    summary: 'Fondasi eksperimen ilmiah Cambridge: satuan SI internasional, membaca skala alat ukur bebas kesalahan paralaks, serta merancang percobaan yang adil (fair test).',
-    overview: 'Sebelum menyelidiki gravitasi, energi, maupun listrik, seorang fisikawan harus mampu mengamati dengan objektif dan mengukur secara presisi. Dalam kurikulum Cambridge Stage 7, keterampilan Thinking & Working Scientifically (TWS) menjadi tulang punggung setiap penyelidikan di laboratorium.',
+    summary: 'Menguasai 7 Besaran Pokok SI, Besaran Turunan, sistem satuan baku & awalan metrik, membaca alat ukur bebas kesalahan paralaks, serta merancang percobaan adil (fair test).',
+    overview: 'Sebelum menyelidiki gravitasi, energi, maupun listrik, seorang fisikawan harus memahami bahasa universal pengukuran: Besaran Pokok (Base Quantities), Besaran Turunan (Derived Quantities), dan Satuan Internasional (SI Units). Bersama keterampilan Thinking & Working Scientifically (TWS), bab ini menjadi fondasi seluruh penyelidikan Fisika Kelas VII.',
     objectives: [
-      'Mengidentifikasi besaran pokok beserta satuan Sistem Internasional (SI) dan awalan metriknya (milli-, centi-, kilo-).',
-      'Membedakan ketepatan (accuracy) dan ketelitian/konsistensi (precision) dalam hasil pengukuran berulang.',
-      'Menghindari kesalahan paralaks (parallax error) dan kesalahan nol (zero error) saat membaca alat ukur.',
-      'Menentukan variabel bebas (independent), variabel terikat (dependent), dan variabel kontrol (control) pada suatu fair test.'
+      'Menyebutkan 7 Besaran Pokok (SI Base Quantities) beserta simbol, satuan internasional, dan alat ukurnya.',
+      'Membedakan Besaran Pokok dengan Besaran Turunan (Derived Quantities) serta menuliskan penurunan satuannya.',
+      'Mengonversi satuan SI menggunakan awalan metrik (kilo-, centi-, milli-, micro-) dan satuan baku vs tak baku.',
+      'Membedakan ketepatan (accuracy) dan ketelitian (precision) serta menghindari kesalahan paralaks (parallax error).',
+      'Menentukan variabel bebas (independent), terikat (dependent), dan kontrol (control) pada suatu fair test.'
     ],
     concepts: [
       {
         index: 'Konsep 1.1',
-        title: 'Satuan SI & Awalan Metrik',
-        body: 'Ilmuwan di seluruh dunia menggunakan Système International d’Unités (SI) agar hasil eksperimen dapat dibandingkan secara universal tanpa kerancuan.',
+        title: '7 Besaran Pokok & Satuan SI (Base Quantities)',
+        body: 'Besaran Pokok adalah besaran fundamental yang satuannya telah ditetapkan terlebih dahulu melalui kesepakatan internasional (Système International d’Unités / SI) dan tidak diturunkan dari besaran lain.',
         bullets: [
-          '<strong>Panjang (Length):</strong> meter (m) — 1 km = 1.000 m; 1 m = 100 cm = 1.000 mm.',
-          '<strong>Massa (Mass):</strong> kilogram (kg) — 1 kg = 1.000 g.',
-          '<strong>Waktu (Time):</strong> sekon/detik (s) — diukur dengan stopwatch digital/analog.',
-          '<strong>Suhu (Temperature):</strong> kelvin (K) atau derajat Celsius (°C) di laboratorium sekolah.',
-          '<strong>Arus Listrik (Electric Current):</strong> ampere (A).'
+          '<strong>Panjang (Length, l):</strong> meter (m) — mistar, jangka sorong, mikrometer.',
+          '<strong>Massa (Mass, m):</strong> kilogram (kg) — neraca lengan / neraca digital.',
+          '<strong>Waktu (Time, t):</strong> sekon (s) — stopwatch.',
+          '<strong>Suhu (Temperature, T):</strong> kelvin (K) — termometer.',
+          '<strong>Kuat Arus Listrik (Electric Current, I):</strong> ampere (A) — ammeter.',
+          '<strong>Intensitas Cahaya (Luminous Intensity):</strong> candela (cd) — luxmeter.',
+          '<strong>Jumlah Zat (Amount of Substance, n):</strong> mole (mol) — digunakan dalam kimia & fisika atom.'
         ]
       },
       {
         index: 'Konsep 1.2',
+        title: 'Besaran Turunan (Derived Quantities)',
+        body: 'Besaran Turunan adalah besaran fisika yang satuannya disusun (diturunkan) dari perkalian atau pembagian dua atau lebih Besaran Pokok.',
+        bullets: [
+          '<strong>Luas (Area):</strong> panjang × lebar → satuan SI <strong>m²</strong>.',
+          '<strong>Volume (Volume):</strong> panjang × lebar × tinggi → satuan SI <strong>m³</strong> (1 L = 1 dm³ = 1.000 cm³).',
+          '<strong>Kelajuan (Speed):</strong> jarak / waktu → satuan SI <strong>m/s</strong>.',
+          '<strong>Massa Jenis (Density, ρ):</strong> massa / volume → satuan SI <strong>kg/m³</strong>.',
+          '<strong>Gaya & Berat (Force/Weight):</strong> massa × percepatan → <strong>newton (N = kg·m/s²)</strong>.',
+          '<strong>Energi (Energy) & Daya (Power):</strong> <strong>joule (J)</strong> dan <strong>watt (W = J/s)</strong>.'
+        ]
+      },
+      {
+        index: 'Konsep 1.3',
+        title: 'Satuan Baku, Tak Baku & Awalan Metrik',
+        body: 'Satuan yang baik harus bersifat tetap, mudah ditiru, dan berlaku internasional (satuan baku). Satuan tak baku seperti jengkal, hasta, atau langkah berbeda-beda pada setiap orang sehingga tidak sahih dalam sains.',
+        bullets: [
+          '<strong>Awalan Besar:</strong> kilo (k = 10³ = 1.000), Mega (M = 10⁶), Giga (G = 10⁹).',
+          '<strong>Awalan Kecil:</strong> desi (d = 10⁻¹), senti (c = 10⁻²), mili (m = 10⁻³), mikro (μ = 10⁻⁶), nano (n = 10⁻⁹).',
+          '<strong>Tips Konversi Cepat:</strong> 1 km = 1.000 m; 1 m = 100 cm = 1.000 mm; 36 km/jam = 10 m/s; T(K) = t(°C) + 273.'
+        ]
+      },
+      {
+        index: 'Konsep 1.4',
         title: 'Kesalahan Paralaks & Ketelitian Alat',
         body: 'Kesalahan membaca skala paling sering terjadi bukan karena alatnya rusak, melainkan karena posisi mata pengamat yang miring.',
         bullets: [
@@ -41,7 +67,7 @@ export const CURRICULUM_UNITS = [
         ]
       },
       {
-        index: 'Konsep 1.3',
+        index: 'Konsep 1.5',
         title: 'Merancang Percobaan Adil (Fair Test)',
         body: 'Dalam pendekatan inkuiri Cambridge, setiap eksperimen hanya boleh mengubah satu faktor agar hubungan sebab-akibat dapat dibuktikan secara sahih.',
         bullets: [
@@ -51,7 +77,7 @@ export const CURRICULUM_UNITS = [
         ]
       },
       {
-        index: 'Konsep 1.4',
+        index: 'Konsep 1.6',
         title: 'Akurasi vs Presisi',
         body: 'Keduanya sering dianggap sama dalam bahasa sehari-hari, namun dalam Fisika maknanya berbeda tegas.',
         bullets: [
@@ -60,15 +86,66 @@ export const CURRICULUM_UNITS = [
         ]
       }
     ],
+    referenceTables: [
+      {
+        id: 'base-quantities',
+        label: '7 Besaran Pokok (SI)',
+        title: 'Tabel 1.1 — Tujuh Besaran Pokok Sistem Internasional (SI Base Quantities)',
+        note: 'Jembatan keledai klasik: “JIWA SMP” — Jumlah zat, Intensitas cahaya, Waktu, Arus listrik, Suhu, Massa, Panjang.',
+        columns: ['No', 'Besaran Pokok (ID / EN)', 'Simbol', 'Satuan SI', 'Alat Ukur Utama'],
+        rows: [
+          ['1', 'Panjang (Length)', 'l', 'meter (m)', 'Mistar, Jangka Sorong, Mikrometer'],
+          ['2', 'Massa (Mass)', 'm', 'kilogram (kg)', 'Neraca Ohaus / Neraca Digital'],
+          ['3', 'Waktu (Time)', 't', 'sekon (s)', 'Stopwatch / Jam Atom'],
+          ['4', 'Suhu (Temperature)', 'T', 'kelvin (K)', 'Termometer'],
+          ['5', 'Kuat Arus Listrik (Electric Current)', 'I', 'ampere (A)', 'Ammeter (Amperemeter)'],
+          ['6', 'Intensitas Cahaya (Luminous Intensity)', 'Iᵥ', 'candela (cd)', 'Luxmeter / Fotometer'],
+          ['7', 'Jumlah Zat (Amount of Substance)', 'n', 'mole (mol)', 'Perhitungan Massa Molar']
+        ]
+      },
+      {
+        id: 'derived-quantities',
+        label: 'Besaran Turunan',
+        title: 'Tabel 1.2 — Besaran Turunan Utama SMP Kelas VII (Derived Quantities)',
+        note: 'Setiap besaran turunan selalu dapat diuraikan kembali menjadi kombinasi satuan dari 7 besaran pokok SI.',
+        columns: ['Besaran Turunan (ID / EN)', 'Hubungan / Rumus', 'Penurunan Satuan SI', 'Nama Khusus SI'],
+        rows: [
+          ['Luas (Area, A)', 'panjang × lebar', 'm × m = m²', 'meter persegi (m²)'],
+          ['Volume (Volume, V)', 'panjang × lebar × tinggi', 'm × m × m = m³', 'meter kubik (m³)'],
+          ['Kelajuan (Speed, v)', 'jarak / waktu', 'm / s', 'meter per sekon (m/s)'],
+          ['Massa Jenis (Density, ρ)', 'massa / volume', 'kg / m³', 'kilogram per m³ (kg/m³)'],
+          ['Gaya / Berat (Force, F / W)', 'massa × percepatan', 'kg · m / s²', 'newton (N)'],
+          ['Energi / Usaha (Energy, E)', 'gaya × jarak', 'kg · m² / s²', 'joule (J)'],
+          ['Daya (Power, P)', 'energi / waktu', 'J / s = kg · m² / s³', 'watt (W)'],
+          ['Tekanan (Pressure, p)', 'gaya / luas', 'N / m² = kg / (m·s²)', 'pascal (Pa)']
+        ]
+      },
+      {
+        id: 'metric-prefixes',
+        label: 'Awalan Satuan SI',
+        title: 'Tabel 1.3 — Awalan Metrik Sistem Internasional (Metric Prefixes)',
+        note: 'Awalan metrik memudahkan penulisan angka sangat besar (seperti jarak planet) maupun sangat kecil (seperti ukuran sel dan atom).',
+        columns: ['Awalan (Prefix)', 'Simbol', 'Faktor Pengali', 'Bentuk Desimal', 'Contoh Fisika'],
+        rows: [
+          ['Giga', 'G', '10⁹', '1.000.000.000', '1 GHz (frekuensi prosesor)'],
+          ['Mega', 'M', '10⁶', '1.000.000', '1 MJ (energi makanan/bahan bakar)'],
+          ['kilo', 'k', '10³', '1.000', '1 km = 1.000 m; 1 kg = 1.000 g'],
+          ['senti (centi)', 'c', '10⁻²', '0,01', '1 cm = 0,01 m (1 m = 100 cm)'],
+          ['mili (milli)', 'm', '10⁻³', '0,001', '1 mm = 0,001 m; 1 mA = 0,001 A'],
+          ['mikro (micro)', 'μ', '10⁻⁶', '0,000001', '1 μm (ukuran bakteri)'],
+          ['nano', 'n', '10⁻⁹', '0,000000001', '1 nm (ukuran molekul/DNA)']
+        ]
+      }
+    ],
     formula: {
-      title: 'Nilai Rata-Rata (Mean) & Konversi Skala',
-      equation: 'Mean = (x₁ + x₂ + x₃) / n',
+      title: 'Konversi Satuan & Massa Jenis (Contoh Turunan)',
+      equation: 'ρ = m / V   |   1 km/jam = 1/3,6 m/s',
       variables: [
-        { symbol: 'x₁, x₂, x₃', desc: 'Hasil pengukuran berulang yang valid (tanpa data anomali)' },
-        { symbol: 'n', desc: 'Jumlah pengukuran valid yang dihitung' },
-        { symbol: '1 km', desc: '10³ m = 1.000 m  |  1 mm = 10⁻³ m = 0,001 m' }
+        { symbol: 'ρ (rho)', desc: 'Massa jenis (kg/m³) — turunan dari massa (kg) & volume (m³)' },
+        { symbol: 'T (K)', desc: 'Konversi suhu ke SI Kelvin: T(K) = t(°C) + 273' },
+        { symbol: '1 m³', desc: '1.000 dm³ (liter) = 1.000.000 cm³ (10⁶ cm³)' }
       ],
-      example: 'Contoh: Waktu ayun bandul terukur 1,42 s; 1,44 s; 2,80 s (anomali!); dan 1,43 s. Singkirkan 2,80 s, maka Mean = (1,42 + 1,44 + 1,43) / 3 = 1,43 s.'
+      example: 'Contoh: Sebuah mobil melaju 72 km/jam. Dalam satuan SI: v = 72 × 1.000 m / 3.600 s = 20 m/s. Untuk suhu ruang 27 °C → T = 27 + 273 = 300 K.'
     },
     diagramTitle: 'Fig. 1.1 — Menghindari Kesalahan Paralaks',
     diagramSvg: `
@@ -119,11 +196,12 @@ export const CURRICULUM_UNITS = [
       body: 'Dahulu, 1 meter didefinisikan dari sebatang logam platinum-iridium yang disimpan di lemari besi dekat Paris. Sejak 1983, ilmuwan mendefinisikan 1 meter sebagai jarak yang ditempuh cahaya di ruang hampa selama tepat 1/299.792.458 detik — standar abadi yang tidak pernah memuai atau berkarat!'
     },
     vocab: [
-      { en: 'Independent Variable', id: 'Variabel Bebas' },
+      { en: 'Base Quantity', id: 'Besaran Pokok' },
+      { en: 'Derived Quantity', id: 'Besaran Turunan' },
+      { en: 'SI Units', id: 'Satuan Internasional' },
+      { en: 'Metric Prefix', id: 'Awalan Metrik' },
       { en: 'Parallax Error', id: 'Kesalahan Paralaks' },
-      { en: 'Anomalous Result', id: 'Data Menyimpang' },
-      { en: 'Fair Test', id: 'Percobaan Adil' },
-      { en: 'SI Units', id: 'Satuan Internasional' }
+      { en: 'Fair Test', id: 'Percobaan Adil' }
     ],
     labId: 'measurement'
   },

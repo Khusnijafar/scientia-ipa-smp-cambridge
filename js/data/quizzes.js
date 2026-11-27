@@ -117,6 +117,124 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Teknik "measure many and divide" juga berlaku untuk mengukur periode 1 ayunan bandul (ukur waktu 10 ayunan lalu bagi 10).'
   },
 
+  {
+    id: 'q1-c3',
+    unitId: 'measurement',
+    unitLabel: 'Unit 01 · Besaran & Satuan',
+    tier: 'core',
+    syllabusRef: '7TW.02',
+    marks: '1 mark',
+    question: 'Manakah kelompok di bawah ini yang SELURUHNYA merupakan Besaran Pokok (SI Base Quantities)?',
+    options: [
+      'Panjang, Massa, Waktu, Suhu, dan Kuat Arus Listrik',
+      'Panjang, Luas, Volume, Massa, dan Waktu',
+      'Massa, Berat, Gaya, Energi, dan Suhu',
+      'Kelajuan, Percepatan, Massa Jenis, dan Tekanan'
+    ],
+    answer: 0,
+    hint: 'Ingat jembatan keledai 7 Besaran Pokok “JIWA SMP” — besaran yang tidak diturunkan dari besaran lain.',
+    explanation: 'Tujuh Besaran Pokok SI adalah Panjang (m), Massa (kg), Waktu (s), Suhu (K), Kuat Arus Listrik (A), Intensitas Cahaya (cd), dan Jumlah Zat (mol). Luas, Volume, Berat, Gaya, Kelajuan, dan Massa Jenis adalah Besaran Turunan.',
+    examinerTip: 'Hati-hati pada pasangan Massa vs Berat: Massa (kg) adalah Besaran Pokok, sedangkan Berat (N) adalah Besaran Turunan!'
+  },
+  {
+    id: 'q1-c4',
+    unitId: 'measurement',
+    unitLabel: 'Unit 01 · Besaran & Satuan',
+    tier: 'core',
+    syllabusRef: '7TW.02',
+    marks: '1 mark',
+    question: 'Satuan Sistem Internasional (SI) resmi untuk besaran pokok Suhu (Temperature) dan Kuat Arus Listrik (Electric Current) secara berturut-turut adalah...',
+    options: [
+      'derajat Celsius (°C) dan volt (V)',
+      'kelvin (K) dan ampere (A)',
+      'fahrenheit (°F) dan watt (W)',
+      'kelvin (K) dan ohm (Ω)'
+    ],
+    answer: 1,
+    hint: 'Di lab sekolah kita sering memakai °C, tetapi satuan SI resminya dimulai dari nol mutlak (Kelvin).',
+    explanation: 'Satuan SI untuk Suhu adalah kelvin (K), sedangkan satuan SI untuk Kuat Arus Listrik adalah ampere (A).',
+    examinerTip: 'Perhatikan penulisannya: satuan kelvin ditulis “K” tanpa tanda derajat (°).'
+  },
+  {
+    id: 'q1-e3',
+    unitId: 'measurement',
+    unitLabel: 'Unit 01 · Besaran & Satuan',
+    tier: 'extended',
+    syllabusRef: '7TW.03',
+    marks: '2 marks',
+    question: 'Sebuah kereta cepat melaju dengan kelajuan 108 km/jam. Berapakah kelajuan kereta tersebut jika dinyatakan dalam satuan SI (m/s)?',
+    context: '1 km = 1.000 m  |  1 jam = 3.600 s',
+    options: [
+      '10,8 m/s',
+      '30 m/s',
+      '36 m/s',
+      '388,8 m/s'
+    ],
+    answer: 1,
+    hint: 'Ubah km menjadi meter (× 1.000) dan jam menjadi detik (÷ 3.600), atau langsung bagi angka km/jam dengan 3,6.',
+    explanation: '108 km/jam = (108 × 1.000 m) / 3.600 s = 108.000 / 3.600 = 30 m/s. Cara cepat: 108 ÷ 3,6 = 30 m/s.',
+    examinerTip: 'Kelajuan (Speed) adalah Besaran Turunan dari Panjang (m) dibagi Waktu (s).'
+  },
+  {
+    id: 'q1-e4',
+    unitId: 'measurement',
+    unitLabel: 'Unit 01 · Besaran & Satuan',
+    tier: 'extended',
+    syllabusRef: '7TW.03',
+    marks: '2 marks',
+    question: 'Massa jenis (Density) didefinisikan sebagai massa dibagi volume (ρ = m / V). Besaran pokok apa saja yang menurunkan besaran Massa Jenis, dan apakah satuan SI-nya?',
+    options: [
+      'Massa dan Panjang → satuan SI kg/m³',
+      'Massa dan Waktu → satuan SI kg/s',
+      'Berat dan Luas → satuan SI N/m²',
+      'Panjang dan Suhu → satuan SI m/K'
+    ],
+    answer: 0,
+    hint: 'Volume berasal dari panjang × lebar × tinggi (m × m × m = m³).',
+    explanation: 'Karena volume diturunkan dari besaran pokok panjang (m³), maka Massa Jenis (ρ = m / V) diturunkan dari besaran pokok Massa (kg) dan Panjang (m), dengan satuan SI kg/m³.',
+    examinerTip: 'Di laboratorium sering dipakai g/cm³, namun jika soal meminta satuan SI baku, wajib gunakan kg/m³ (1 g/cm³ = 1.000 kg/m³).'
+  },
+  {
+    id: 'q1-ch3',
+    unitId: 'measurement',
+    unitLabel: 'Unit 01 · Besaran & Satuan',
+    tier: 'challenge',
+    syllabusRef: '7TW.04',
+    marks: '3 marks',
+    question: 'Sebuah akuarium kubus memiliki panjang sisi 50 cm. Jika dinyatakan dalam satuan SI volume (m³), berapakah volume akuarium tersebut?',
+    context: 'Rumus volume kubus: V = s × s × s  |  1 m = 100 cm',
+    options: [
+      '125.000 m³',
+      '1.250 m³',
+      '0,125 m³',
+      '12,5 m³'
+    ],
+    answer: 2,
+    hint: 'Ubah dulu panjang sisi 50 cm ke meter (0,5 m) SEBELUM dipangkatkan tiga, agar tidak terjebak pembagian 100!',
+    explanation: 'Mengubah ke SI terlebih dahulu sangat mencegah kesalahan: s = 50 cm = 0,5 m. Maka V = 0,5 m × 0,5 m × 0,5 m = 0,125 m³. (Setara 125.000 cm³ ÷ 1.000.000 = 0,125 m³).',
+    examinerTip: 'Jebakan terkenal! 1 m = 100 cm, tetapi 1 m² = 10.000 cm² dan 1 m³ = 1.000.000 cm³. Selalu ubah panjang ke meter dulu sebelum menghitung luas/volume!'
+  },
+  {
+    id: 'q1-ch4',
+    unitId: 'measurement',
+    unitLabel: 'Unit 01 · Besaran & Satuan',
+    tier: 'challenge',
+    syllabusRef: '7TW.05',
+    marks: '3 marks',
+    question: 'Dalam Fisika, satuan Gaya adalah newton (N), yang jika diuraikan ke dalam satuan Besaran Pokok SI bernilai kg·m/s². Jika Usaha/Energi (Joule) = Gaya × Jarak, manakah uraian satuan SI dasar untuk 1 Joule (J)?',
+    context: '1 N = 1 kg·m/s²  |  Energi (J) = Gaya (N) × Jarak (m)',
+    options: [
+      'kg·m/s',
+      'kg·m²/s²',
+      'kg·m²/s³',
+      'kg/m·s²'
+    ],
+    answer: 1,
+    hint: 'Kalikan satuan Gaya (kg·m/s²) dengan satuan Jarak (m).',
+    explanation: '1 J = 1 N × 1 m = (kg·m/s²) × m = kg·m²/s². Ini menunjukkan bahwa satuan khusus seperti Newton dan Joule sesungguhnya dibangun utuh dari Besaran Pokok Massa, Panjang, dan Waktu.',
+    examinerTip: 'Kemampuan menguraikan besaran turunan ke satuan pokok SI disebut analisis satuan — keterampilan elit calon fisikawan Cambridge!'
+  },
+
   /* ===================== UNIT 2: GRAVITY & FORCES ===================== */
   {
     id: 'q2-c1',

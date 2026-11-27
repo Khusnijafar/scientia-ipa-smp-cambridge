@@ -259,6 +259,29 @@ function renderActiveStudio() {
     .map((v) => `<span class="vocab-pill"><strong>${v.en}</strong> — ${v.id}</span>`)
     .join('');
 
+  const refTablesHtml = unit.referenceTables?.length
+    ? `
+      <section class="ref-table-card" aria-label="Tabel Referensi Besaran dan Satuan">
+        <div class="ref-table-head">
+          <div>
+            <span class="section-eyebrow">Cambridge Reference Tables</span>
+            <h4 id="activeRefTableTitle">${unit.referenceTables[0].title}</h4>
+          </div>
+          <div class="ref-table-tabs" role="tablist">
+            ${unit.referenceTables
+              .map(
+                (t, idx) =>
+                  `<button type="button" class="lab-chip ${idx === 0 ? 'active' : ''}" data-reftab="${t.id}">${t.label}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div class="editorial-table-wrap" id="activeRefTableBody"></div>
+        <p class="ref-table-note" id="activeRefTableNote"></p>
+      </section>
+    `
+    : '';
+
   shell.innerHTML = `
     <div class="studio-hero">
       <div>
@@ -287,6 +310,8 @@ function renderActiveStudio() {
 
     <div class="studio-body">
       <div class="concept-grid">${conceptsHtml}</div>
+
+      ${refTablesHtml}
 
       <div class="formula-diagram-row">
         <div class="formula-plaque">
@@ -354,6 +379,41 @@ function renderActiveStudio() {
       </div>
     </div>
   `;
+
+  // Bind reference tables tabs if present
+  if (unit.referenceTables?.length) {
+    const titleEl = shell.querySelector('#activeRefTableTitle');
+    const bodyEl = shell.querySelector('#activeRefTableBody');
+    const noteEl = shell.querySelector('#activeRefTableNote');
+
+    const renderRefTable = (tableId) => {
+      const tbl = unit.referenceTables.find((t) => t.id === tableId) || unit.referenceTables[0];
+      titleEl.textContent = tbl.title;
+      noteEl.textContent = tbl.note;
+      bodyEl.innerHTML = `
+        <table class="editorial-table">
+          <thead>
+            <tr>${tbl.columns.map((c) => `<th>${c}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${tbl.rows
+              .map((row) => `<tr>${row.map((cell, i) => `<td class="${i === 1 || i === 3 ? 'cell-emphasis' : ''}">${cell}</td>`).join('')}</tr>`)
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    };
+
+    shell.querySelectorAll('[data-reftab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        shell.querySelectorAll('[data-reftab]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderRefTable(btn.dataset.reftab);
+      });
+    });
+
+    renderRefTable(unit.referenceTables[0].id);
+  }
 
   // Bind objectives checkboxes
   shell.querySelectorAll('[data-obj-key]').forEach((cb) => {
