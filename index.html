@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Physica VII — Platform pembelajaran Fisika SMP Kelas VII bergaya editorial elegan dengan pendekatan Kurikulum Cambridge Lower Secondary Stage 7 (0893). Lengkap dengan ilustrasi, laboratorium interaktif, fakta menarik, dan latihan soal berjenjang." />
+  <meta name="description" content="Physica VII — Akademi Pembelajaran Fisika SMP Kelas VII bergaya editorial elegan dengan pendekatan Kurikulum Cambridge Lower Secondary Stage 7 (0893). Setiap bab hadir sebagai halaman mendalam lengkap dengan ilustrasi, laboratorium interaktif, contoh soal bertahap, dan latsol berjenjang." />
   <title>Physica VII — Cambridge Lower Secondary Physics · Kelas VII SMP</title>
 
-  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean UI), JetBrains Mono (Formulas & Codes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Elegant Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1D33'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B68938' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(-30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23B68938'/%3E%3C/svg%3E" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/chapter.css" />
 </head>
 <body>
-  <!-- Subtle Top Reading Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Navigation Header -->
-  <header class="site-header" id="siteHeader">
+  <!-- ==================== GLOBAL HEADER ==================== -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#beranda" class="brand" aria-label="Physica VII Beranda">
+      <a href="index.html" class="brand" aria-label="Physica VII Beranda">
         <span class="brand-crest" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
@@ -38,12 +36,11 @@
         </span>
       </a>
 
-      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
-        <a href="#silabus" class="nav-link">Kurikulum</a>
-        <a href="#studio-belajar" class="nav-link">Materi &amp; Lab</a>
-        <a href="#fakta-menarik" class="nav-link">Fakta Menarik</a>
-        <a href="#latihan-soal" class="nav-link">Latsol Berjenjang</a>
-        <a href="#referensi" class="nav-link">Kamus &amp; Rumus</a>
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link active">Beranda</a>
+        <a href="materi/besaran-dan-satuan.html" class="nav-link">Bab 01 · Besaran</a>
+        <a href="latihan.html" class="nav-link">Latsol Berjenjang</a>
+        <a href="referensi.html" class="nav-link">Kamus &amp; Fakta</a>
       </nav>
 
       <div class="header-actions">
@@ -70,18 +67,16 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#silabus" class="mobile-nav-link">Kurikulum Stage 7</a>
-      <a href="#studio-belajar" class="mobile-nav-link">Materi &amp; Laboratorium Interaktif</a>
-      <a href="#fakta-menarik" class="mobile-nav-link">Fakta Menarik Fisika</a>
-      <a href="#latihan-soal" class="mobile-nav-link">Latihan Soal Berjenjang</a>
-      <a href="#referensi" class="mobile-nav-link">Kamus Bilingual &amp; Rumus</a>
+      <a href="index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum</a>
+      <a href="materi/besaran-dan-satuan.html" class="mobile-nav-link">Bab 01 · Besaran &amp; Satuan (Lengkap)</a>
+      <a href="latihan.html" class="mobile-nav-link">Arena Latihan Soal Berjenjang</a>
+      <a href="referensi.html" class="mobile-nav-link">Kamus Bilingual, Rumus &amp; Fakta</a>
     </div>
   </header>
 
-  <main id="beranda">
-    <!-- ==================== HERO SECTION ==================== -->
+  <main>
+    <!-- ==================== SERENE EDITORIAL HERO ==================== -->
     <section class="hero-section">
       <div class="hero-blueprint-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
@@ -92,34 +87,34 @@
           </div>
 
           <h1 class="hero-title">
-            Memahami Hukum Alam dengan <em>Keanggunan</em> &amp; Nalar Ilmiah.
+            Belajar Fisika Lebih <em>Mendalam</em>, Tenang &amp; Berkelas.
           </h1>
 
           <p class="hero-lead">
-            Ruang belajar Fisika SMP Kelas VII yang dirancang mengikuti kerangka <strong>Cambridge Assessment International Education (0893)</strong> — memadukan ilustrasi ilmiah bergaya editorial, simulasi laboratorium interaktif, fakta sains memukau, dan latihan soal berjenjang dari tingkat <em>Core</em> hingga <em>Checkpoint Challenge</em>.
+            <strong>Physica VII</strong> adalah buku teks digital interaktif untuk Fisika SMP Kelas VII berstandar <strong>Cambridge (0893)</strong>. Setiap bab disajikan pada <strong>halaman studi tersendiri yang mendalam</strong> — lengkap dengan kisah sains, ilustrasi editorial, simulasi laboratorium, contoh soal bertahap, dan latsol berjenjang.
           </p>
 
           <div class="hero-actions">
-            <a href="#studio-belajar" class="btn btn-primary">
-              <span>Mulai Eksplorasi Materi</span>
+            <a href="materi/besaran-dan-satuan.html" class="btn btn-primary">
+              <span>Mulai Bab 01: Besaran &amp; Satuan</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>
             </a>
-            <a href="#latihan-soal" class="btn btn-outline">
-              <span>Uji Latihan Berjenjang</span>
+            <a href="#kurikulum" class="btn btn-outline">
+              <span>Lihat Peta 6 Bab</span>
             </a>
           </div>
 
           <dl class="hero-metrics">
             <div class="metric-item">
-              <dt>6 Unit</dt>
-              <dd>Silabus Fisika Stage 7</dd>
+              <dt>6 Bab</dt>
+              <dd>Halaman Materi Khusus</dd>
             </div>
             <div class="metric-item">
-              <dt>6 Lab Virtual</dt>
-              <dd>Simulasi Eksperimen Langsung</dd>
+              <dt>9+ Lab</dt>
+              <dd>Simulasi &amp; Alat Ukur Virtual</dd>
             </div>
             <div class="metric-item">
-              <dt>3 Jenjang</dt>
+              <dt>42 Soal</dt>
               <dd>Core · Extended · Challenge</dd>
             </div>
           </dl>
@@ -132,249 +127,151 @@
               <span>CAMBRIDGE 0893</span>
             </div>
             <div class="plate-image-wrap">
-              <img src="assets/images/hero-physics.jpg" alt="Ilustrasi ilmiah bola armillary, prisma optik, bandul kuningan, dan orbit planet dalam gaya editorial Cambridge" loading="eager" />
+              <img src="assets/images/hero-physics.jpg" alt="Ilustrasi ilmiah bola armillary, prisma optik, bandul kuningan, dan orbit planet" loading="eager" />
             </div>
             <figcaption class="plate-caption">
               <span class="caption-index">Fig. 0.1</span>
-              <span>Dari gerak orbit planet hingga getaran partikel tak kasatmata — Fisika adalah bahasa universal untuk membaca semesta.</span>
+              <span>Setiap topik Fisika disajikan secara utuh di ruang baca terpisah — dirancang untuk pemahaman konseptual sejati, bukan sekadar ringkasan singkat.</span>
             </figcaption>
           </div>
-          <!-- Floating Academic Card -->
           <div class="hero-floating-card">
-            <div class="floating-label">Thinking &amp; Working Scientifically</div>
-            <div class="floating-quote">“Observe carefully, measure precisely, question bravely.”</div>
+            <div class="floating-label">Cambridge Reading Atelier</div>
+            <div class="floating-quote">“Understand the principle deeply, and every formula writes itself.”</div>
           </div>
         </figure>
       </div>
     </section>
 
     <!-- ==================== CAMBRIDGE PILLARS STRIP ==================== -->
-    <section class="pillars-strip" aria-label="Pendekatan Kurikulum Cambridge">
+    <section class="pillars-strip" aria-label="Metode Belajar Physica VII">
       <div class="container pillars-grid">
         <article class="pillar-item">
           <span class="pillar-num">I.</span>
           <div>
-            <h3>Conceptual Depth</h3>
-            <p>Menekankan pemahaman <em>mengapa</em> fenomena terjadi, bukan sekadar menghafal rumus.</p>
+            <h3>Halaman Bab Mendalam</h3>
+            <p>Setiap materi memiliki ruang baca lapang dengan daftar isi aktif dan pembahasan tuntas.</p>
           </div>
         </article>
         <article class="pillar-item">
           <span class="pillar-num">II.</span>
           <div>
-            <h3>Scientific Enquiry</h3>
-            <p>Melatih hipotesis, variabel eksperimen, ketelitian ukur, dan analisis bukti empiris.</p>
+            <h3>Belajar Lewat Eksperimen</h3>
+            <p>Uji konsep langsung melalui jangka sorong virtual, konverter bertahap, dan simulator lab.</p>
           </div>
         </article>
         <article class="pillar-item">
           <span class="pillar-num">III.</span>
           <div>
-            <h3>Bilingual Fluency</h3>
-            <p>Memperkenalkan terminologi resmi Cambridge (Inggris–Indonesia) secara natural di setiap bab.</p>
+            <h3>Contoh Soal Bertahap</h3>
+            <p>Buka solusi langkah demi langkah (<em>Worked Examples</em>) sebelum melihat jawaban akhir.</p>
           </div>
         </article>
         <article class="pillar-item">
           <span class="pillar-num">IV.</span>
           <div>
-            <h3>Tiered Mastery</h3>
-            <p>Latihan soal bertingkat dari pemahaman inti hingga standar <em>Cambridge Checkpoint</em>.</p>
+            <h3>Latsol Berjenjang</h3>
+            <p>Dari tingkat <em>Core</em>, <em>Extended</em>, hingga <em>Cambridge Checkpoint Challenge</em>.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ==================== SYLLABUS OVERVIEW ==================== -->
-    <section class="section" id="silabus">
+    <!-- ==================== FEATURED CHAPTER + CURRICULUM LIBRARY ==================== -->
+    <section class="section" id="kurikulum">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Curriculum Map · Stage 7</div>
-          <h2 class="section-title">Peta Kurikulum Fisika Kelas VII</h2>
+          <div class="section-eyebrow">Curriculum Library · Stage 7 (0893)</div>
+          <h2 class="section-title">Perpustakaan Bab Fisika Kelas VII</h2>
           <p class="section-subtitle">
-            Enam unit fundamental yang disusun sistematis sesuai strand Fisika dan <em>Earth in Space</em> pada <strong>Cambridge Lower Secondary Science Framework</strong>. Klik salah satu unit untuk membuka ruang belajar &amp; laboratorium interaktifnya.
+            Pilih bab untuk masuk ke halaman pembelajaran khususnya. Mulai dari <strong>Bab 01: Besaran, Satuan &amp; Pengukuran</strong> yang telah hadir dalam <strong>Edisi Deep-Dive Lengkap</strong>.
           </p>
         </div>
 
-        <div class="syllabus-grid" id="syllabusGrid">
-          <!-- Populated dynamically by js/app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== INTERACTIVE STUDY STUDIO & LABS ==================== -->
-    <section class="section section-tinted" id="studio-belajar">
-      <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <div class="section-eyebrow">Interactive Study Atelier</div>
-            <h2 class="section-title">Ruang Materi &amp; Laboratorium Virtual</h2>
-            <p class="section-subtitle">
-              Pelajari konsep inti, telusuri ilustrasi dan diagram Cambridge, uji langsung di simulator eksperimen, dan tandai capaian belajarmu.
-            </p>
-          </div>
-          <div class="unit-progress-summary" id="unitProgressSummary">
-            <span class="summary-label">Capaian Unit Ini</span>
-            <strong id="unitMasteryBadge">0 / 4 Tujuan</strong>
-          </div>
-        </div>
-
-        <!-- Unit Selector Tabs -->
-        <div class="unit-tabs" id="unitTabs" role="tablist" aria-label="Pilih Unit Fisika">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Active Unit Stage -->
-        <div class="studio-shell" id="studioContent">
-          <!-- Populated dynamically by js/app.js + js/labs.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CABINET OF CURIOSITIES (FAKTA MENARIK) ==================== -->
-    <section class="section" id="fakta-menarik">
-      <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <div class="section-eyebrow">Cabinet of Curiosities</div>
-            <h2 class="section-title">Fakta Menarik &amp; Keajaiban Fisika</h2>
-            <p class="section-subtitle">
-              Kisah nyata di balik penemuan besar, fenomena tak terduga di alam semesta, dan fakta sains yang membuat Fisika terasa hidup.
-            </p>
-          </div>
-          <div class="filter-pills" id="factFilterPills" role="group" aria-label="Filter Fakta Menarik">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <div class="facts-grid" id="factsGrid">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TIERED PRACTICE ARENA (LATSOL BERJENJANG) ==================== -->
-    <section class="section section-tinted" id="latihan-soal">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Cambridge Tiered Assessment</div>
-          <h2 class="section-title">Latihan Soal Berjenjang</h2>
-          <p class="section-subtitle">
-            Asah penguasaanmu secara bertahap. Setiap soal dilengkapi petunjuk (<em>Hint</em>), skema penilaian resmi (<em>Mark Scheme</em>), dan catatan miskonsepsi khas penguji Cambridge.
-          </p>
-        </div>
-
-        <!-- Tier Selector Cards -->
-        <div class="tier-cards" id="tierSelector">
-          <button type="button" class="tier-card active" data-tier="all">
-            <div class="tier-badge tier-all">Semua Jenjang</div>
-            <h3>Campuran Lengkap</h3>
-            <p>Latihan menyeluruh mencakup soal Core, Extended, hingga Challenge.</p>
-            <span class="tier-count" id="countAll">30 Soal</span>
-          </button>
-
-          <button type="button" class="tier-card" data-tier="core">
-            <div class="tier-badge tier-core">Level I · Core</div>
-            <h3>Pemahaman Dasar</h3>
-            <p>Definisi, simbol rangkaian, satuan SI, dan konsep fundamental Stage 7.</p>
-            <span class="tier-count" id="countCore">10 Soal</span>
-          </button>
-
-          <button type="button" class="tier-card" data-tier="extended">
-            <div class="tier-badge tier-extended">Level II · Extended</div>
-            <h3>Aplikasi &amp; Analisis</h3>
-            <p>Perhitungan rumus kontekstual, pembacaan tabel/grafik, dan transfer energi.</p>
-            <span class="tier-count" id="countExtended">10 Soal</span>
-          </button>
-
-          <button type="button" class="tier-card" data-tier="challenge">
-            <div class="tier-badge tier-challenge">Level III · Challenge</div>
-            <h3>Cambridge Checkpoint</h3>
-            <p>Soal HOTS, penalaran multi-langkah, dan desain eksperimen ilmiah.</p>
-            <span class="tier-count" id="countChallenge">10 Soal</span>
-          </button>
-        </div>
-
-        <!-- Quiz Filter Bar & Score Strip -->
-        <div class="quiz-toolbar">
-          <div class="quiz-unit-filter">
-            <label for="quizUnitSelect">Filter Topik:</label>
-            <select id="quizUnitSelect" class="editorial-select">
-              <option value="all">Semua Unit (Unit 1 – 6)</option>
-            </select>
-          </div>
-
-          <div class="quiz-stats-inline">
-            <div class="q-stat">
-              <span>Benar</span>
-              <strong id="quizCorrectCount">0</strong>
-            </div>
-            <div class="q-stat">
-              <span>Dijawab</span>
-              <strong id="quizAttemptedCount">0</strong>
-            </div>
-            <div class="q-stat">
-              <span>Akurasi</span>
-              <strong id="quizAccuracy">0%</strong>
-            </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="resetQuizBtn">Ulangi Sesi</button>
-          </div>
-        </div>
-
-        <!-- Interactive Quiz Stage -->
-        <div class="quiz-arena" id="quizArena">
-          <!-- Populated dynamically by js/app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== BILINGUAL GLOSSARY & FORMULA SHEET ==================== -->
-    <section class="section" id="referensi">
-      <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <div class="section-eyebrow">Academic Reference Desk</div>
-            <h2 class="section-title">Kamus Bilingual &amp; Lembar Rumus</h2>
-            <p class="section-subtitle">
-              Referensi cepat terminologi Fisika Cambridge (Inggris–Indonesia) serta ringkasan persamaan penting Stage 7 yang siap dicetak sebagai lembar belajar.
-            </p>
-          </div>
-          <div class="ref-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="printRefBtn">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7V3h10v4M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 12h10v5H5v-5Z"/></svg>
-              <span>Cetak Lembar Rumus</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="reference-layout">
-          <!-- Left: Formula Sheet -->
-          <div class="formula-sheet-panel">
-            <div class="panel-header">
-              <h3>Lembar Rumus Esensial · Stage 7</h3>
-              <span class="mono-tag">SI UNITS</span>
-            </div>
-            <div class="formula-list" id="formulaList">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Right: Bilingual Glossary -->
-          <div class="glossary-panel">
-            <div class="panel-header">
-              <h3>Kamus Istilah Cambridge</h3>
-              <div class="search-box">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.8 3.8"/></svg>
-                <input type="search" id="glossarySearch" placeholder="Cari istilah (mis. Gravity, Ammeter, Echo)..." aria-label="Cari istilah dalam kamus fisika" />
+        <!-- FEATURED FLAGSHIP MONOGRAPH: BAB 01 BESARAN & SATUAN -->
+        <article class="featured-monograph">
+          <div class="featured-monograph-body">
+            <div>
+              <span class="ribbon-badge"><span class="ribbon-dot"></span> Bab Pilihan · Edisi Deep-Dive Lengkap</span>
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);letter-spacing:0.12em;margin-top:14px">
+                BAB 01 · SYLLABUS 7TW.01 – 7TW.05
               </div>
+              <h3>Besaran Pokok, Besaran Turunan, Satuan SI &amp; Pengukuran</h3>
+              <div class="featured-en">Physical Quantities, SI Units, Metric Prefixes &amp; Precision Measurement</div>
+              <p style="font-size:0.94rem;color:var(--ink-secondary);line-height:1.72">
+                Halaman monograf lengkap bergaya buku teks Cambridge: mulai dari kisah nyata hilangnya wahana Mars $125 juta, pembedahan 7 Besaran Pokok (JIWA SMP), mesin perakit Besaran Turunan, Tangga Awalan Metrik interaktif, Simulator Jangka Sorong 0,01 cm, 6 Contoh Soal Bertahap, hingga 12 Latsol Berjenjang.
+              </p>
             </div>
-            <div class="glossary-list" id="glossaryList">
-              <!-- Populated dynamically -->
+
+            <ul class="featured-highlights">
+              <li>8 Sub-Bab Terstruktur + Daftar Isi Aktif</li>
+              <li>Eksplorer 7 Besaran Pokok &amp; Perakit Turunan</li>
+              <li>Simulator Jangka Sorong &amp; Paralaks</li>
+              <li>6 Worked Examples + 12 Latsol Bab 01</li>
+            </ul>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+              <a href="materi/besaran-dan-satuan.html" class="btn btn-primary">
+                <span>Buka Halaman Bab 01</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>
+              </a>
+              <span class="syllabus-mastery-mini" id="homeCh1Progress">0/5 Tujuan · 0/12 Soal</span>
             </div>
           </div>
+
+          <div class="featured-monograph-media">
+            <img src="assets/images/ch1-si-scales.jpg" alt="Ilustrasi ilmiah 7 besaran pokok SI" />
+            <img src="assets/images/ch1-vernier-instruments.jpg" alt="Ilustrasi teknis jangka sorong, mikrometer sekrup, dan gelas ukur" />
+          </div>
+        </article>
+
+        <!-- ALL 6 CHAPTERS ROADMAP GRID -->
+        <div class="syllabus-grid" id="homeChapterGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED STUDY PORTALS ==================== -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Dedicated Study Rooms</div>
+          <h2 class="section-title">Ruang Latihan &amp; Referensi Akademik</h2>
+          <p class="section-subtitle">
+            Setiap aktivitas belajar dipisahkan ke ruang fokusnya masing-masing agar tidak mengganggu ketenangan membaca materi.
+          </p>
+        </div>
+
+        <div class="portal-cards">
+          <article class="portal-card">
+            <div>
+              <span class="mono-tag">EXAM PRACTICE STUDIO · 42 SOAL</span>
+              <h3 style="margin-top:14px">Arena Latihan Soal Berjenjang</h3>
+              <p>
+                Latih ketajaman nalarmu melintasi seluruh Bab 01 hingga Bab 06 dalam 3 tingkatan: <strong>Level I Core</strong>, <strong>Level II Extended</strong>, dan <strong>Level III Challenge (Cambridge Checkpoint)</strong> lengkap dengan <em>Hint</em> dan <em>Mark Scheme</em>.
+              </p>
+            </div>
+            <div>
+              <a href="latihan.html" class="btn btn-primary btn-sm">Masuk Arena Latihan →</a>
+            </div>
+          </article>
+
+          <article class="portal-card">
+            <div>
+              <span class="mono-tag">CURIOSITIES · FORMULAS · GLOSSARY</span>
+              <h3 style="margin-top:14px">Kamus Bilingual, Rumus &amp; Fakta Menarik</h3>
+              <p>
+                Jelajahi 13 kisah menakjubkan di <em>Cabinet of Curiosities</em>, cetak 10 lembar rumus esensial Stage 7, serta cari cepat 36 istilah Fisika Cambridge (Inggris–Indonesia).
+              </p>
+            </div>
+            <div>
+              <a href="referensi.html" class="btn btn-outline btn-sm">Buka Pusat Referensi →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== PROGRESS & SCHOLAR MODAL ==================== -->
+  <!-- ==================== PROGRESS MODAL ==================== -->
   <div class="modal-backdrop" id="progressModal" hidden role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -386,9 +283,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <div class="modal-body" id="progressModalBody">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="modal-body" id="progressModalBody"></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost btn-sm" id="resetAllProgressBtn">Reset Semua Progres</button>
         <button type="button" class="btn btn-primary btn-sm" id="closeProgressOkBtn">Lanjut Belajar</button>
@@ -407,24 +302,22 @@
           </span>
         </div>
         <p class="footer-desc">
-          Dirancang dengan estetika publikasi ilmiah klasik untuk menumbuhkan rasa ingin tahu, ketajaman nalar, dan kecintaan siswa SMP Kelas VII pada ilmu Fisika.
+          Platform belajar Fisika SMP Kelas VII berstandar Cambridge dengan pengalaman baca multi-halaman yang tenang, mendalam, dan interaktif.
         </p>
       </div>
 
       <div class="footer-col">
-        <h4>Unit Pembelajaran</h4>
-        <ul id="footerUnitLinks">
-          <!-- Populated dynamically -->
-        </ul>
+        <h4>Bab Pembelajaran</h4>
+        <ul id="footerUnitLinks"></ul>
       </div>
 
       <div class="footer-col">
-        <h4>Eksplorasi</h4>
+        <h4>Ruang Belajar</h4>
         <ul>
-          <li><a href="#studio-belajar">Laboratorium Virtual Interaktif</a></li>
-          <li><a href="#fakta-menarik">Cabinet of Curiosities</a></li>
-          <li><a href="#latihan-soal">Latihan Soal Berjenjang</a></li>
-          <li><a href="#referensi">Kamus Bilingual &amp; Rumus</a></li>
+          <li><a href="materi/besaran-dan-satuan.html">Bab 01 · Besaran &amp; Satuan (Lengkap)</a></li>
+          <li><a href="latihan.html">Arena Latsol Berjenjang</a></li>
+          <li><a href="referensi.html#fakta">Cabinet of Curiosities</a></li>
+          <li><a href="referensi.html#kamus">Kamus Bilingual &amp; Rumus</a></li>
         </ul>
       </div>
 
@@ -442,6 +335,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

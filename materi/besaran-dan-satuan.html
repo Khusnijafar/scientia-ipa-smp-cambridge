@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bab 01 Fisika SMP Kelas VII Kurikulum Cambridge (0893): Penjelasan mendalam Besaran Pokok, Besaran Turunan, Satuan SI, Awalan Metrik, Alat Ukur Presisi (Jangka Sorong & Mikrometer), Contoh Soal Bertahap, dan Latihan Soal Berjenjang." />
+  <title>Bab 01: Besaran Pokok, Besaran Turunan &amp; Satuan SI — Physica VII Cambridge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1D33'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B68938' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(-30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23B68938'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/chapter.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== GLOBAL HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Physica VII Beranda">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-32 20 20)" stroke="var(--accent-gold)" stroke-width="1.4"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(32 20 20)" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+            <circle cx="20" cy="20" r="3" fill="var(--accent-gold)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Physica <em>VII</em></span>
+          <span class="brand-subtitle">Cambridge Stage 7 · 0893</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="besaran-dan-satuan.html" class="nav-link active">Bab 01 · Besaran</a>
+        <a href="../latihan.html" class="nav-link">Latsol Berjenjang</a>
+        <a href="../referensi.html" class="nav-link">Kamus &amp; Fakta</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-stat" id="openProgressBtn" type="button" title="Lihat Progres Belajar Anda">
+          <span class="pill-dot"></span>
+          <span id="headerMasteryText">0% Dikuasai</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Ubah mode pencahayaan" title="Mode Siang / Malam">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="../index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum</a>
+      <a href="besaran-dan-satuan.html" class="mobile-nav-link">Bab 01 · Besaran &amp; Satuan (Lengkap)</a>
+      <a href="../latihan.html" class="mobile-nav-link">Arena Latihan Soal Berjenjang</a>
+      <a href="../referensi.html" class="mobile-nav-link">Kamus Bilingual, Rumus &amp; Fakta</a>
+    </div>
+  </header>
+
+  <!-- ==================== BREADCRUMB & READING TOOLS ==================== -->
+  <div class="breadcrumb-bar">
+    <div class="container breadcrumb-inner">
+      <div class="breadcrumb-trail">
+        <a href="../index.html">Beranda</a>
+        <span>›</span>
+        <a href="../index.html#kurikulum">Kurikulum Stage 7</a>
+        <span>›</span>
+        <span class="breadcrumb-current">Bab 01 · Besaran, Satuan &amp; Pengukuran</span>
+      </div>
+
+      <div class="reading-tools" aria-label="Pengaturan ukuran huruf baca">
+        <span style="font-family:var(--font-mono);font-size:0.7rem">UKURAN TEKS:</span>
+        <button type="button" class="font-step-btn" id="fontDownBtn" title="Perkecil huruf">A−</button>
+        <button type="button" class="font-step-btn" id="fontResetBtn" title="Reset ukuran huruf">100%</button>
+        <button type="button" class="font-step-btn" id="fontUpBtn" title="Perbesar huruf">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER OPENER SPREAD ==================== -->
+  <section class="chapter-opener">
+    <div class="hero-blueprint-bg" aria-hidden="true"></div>
+    <div class="container chapter-opener-grid" style="position:relative">
+      <div>
+        <div class="chapter-meta-row">
+          <span class="ribbon-badge"><span class="ribbon-dot"></span> Edisi Deep-Dive Lengkap</span>
+          <span class="mono-tag">BAB 01 · 7TW.01 – 7TW.05</span>
+        </div>
+
+        <h1 class="chapter-display-title">
+          Besaran, Satuan &amp; <em>Seni Mengukur</em> Alam Semesta
+        </h1>
+        <div class="chapter-display-en">
+          Physical Quantities, SI Base &amp; Derived Units, Metric Prefixes &amp; Precision Measurement
+        </div>
+
+        <p class="chapter-lead">
+          Setiap penemuan besar dalam Fisika — dari merancang jembatan, meluncurkan satelit ke Mars, hingga memetakan struktur atom — bermula dari satu keterampilan fundamental: <strong>mengukur besaran alam dengan satuan baku yang presisi</strong>. Di halaman khusus ini, kamu akan mendalami materi Besaran Pokok, Besaran Turunan, Sistem Satuan SI, alat ukur presisi, hingga latihan bertahap layaknya buku teks Cambridge.
+        </p>
+
+        <div class="chapter-stats-strip">
+          <span><strong>8</strong> Sub-Bab Mendalam</span>
+          <span><strong>4</strong> Simulasi Interaktif</span>
+          <span><strong>6</strong> Contoh Soal Bertahap</span>
+          <span><strong>12</strong> Soal Latsol Bab 01</span>
+          <span><strong>~25 Menit</strong> Estimasi Belajar</span>
+        </div>
+      </div>
+
+      <figure class="plate-frame" style="margin:0">
+        <div class="plate-meta-top">
+          <span>MONOGRAPH PLATE 1.0</span>
+          <span>STAGE 7 · CAMBRIDGE 0893</span>
+        </div>
+        <div class="plate-image-wrap">
+          <img src="../assets/images/unit-measurement.jpg" alt="Ilustrasi ilmiah jangka sorong kuningan, anak timbangan standar, stopwatch, dan jangka ukur" />
+        </div>
+        <figcaption class="plate-caption">
+          <span class="caption-index">Plate 1.0</span>
+          <span>Instrumen metrologi klasik: simbol ketelitian, konsistensi, dan bahasa pengukuran universal dalam sains.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN READING SHELL ==================== -->
+  <main class="chapter-shell">
+    <div class="container chapter-layout">
+      <!-- STICKY SIDEBAR TOC -->
+      <aside class="chapter-sidebar" aria-label="Daftar Isi Bab 01">
+        <div class="toc-card">
+          <div class="toc-heading">
+            <span>Daftar Isi Bab 01</span>
+            <span id="tocReadPct">0%</span>
+          </div>
+          <ul class="toc-list" id="tocList">
+            <li><a href="#sec-1-1" class="toc-link active" data-sec="sec-1-1"><span class="toc-sec-num">1.1</span><span>Apa Itu Besaran &amp; Mengukur?</span><span class="toc-done-mark" data-done="sec-1-1"></span></a></li>
+            <li><a href="#sec-1-2" class="toc-link" data-sec="sec-1-2"><span class="toc-sec-num">1.2</span><span>Satuan Baku vs Tak Baku</span><span class="toc-done-mark" data-done="sec-1-2"></span></a></li>
+            <li><a href="#sec-1-3" class="toc-link" data-sec="sec-1-3"><span class="toc-sec-num">1.3</span><span>7 Besaran Pokok SI</span><span class="toc-done-mark" data-done="sec-1-3"></span></a></li>
+            <li><a href="#sec-1-4" class="toc-link" data-sec="sec-1-4"><span class="toc-sec-num">1.4</span><span>Besaran Turunan &amp; Penurunan Satuan</span><span class="toc-done-mark" data-done="sec-1-4"></span></a></li>
+            <li><a href="#sec-1-5" class="toc-link" data-sec="sec-1-5"><span class="toc-sec-num">1.5</span><span>Tangga Awalan Metrik &amp; Konversi SI</span><span class="toc-done-mark" data-done="sec-1-5"></span></a></li>
+            <li><a href="#sec-1-6" class="toc-link" data-sec="sec-1-6"><span class="toc-sec-num">1.6</span><span>Alat Ukur Presisi &amp; Galat Ukur</span><span class="toc-done-mark" data-done="sec-1-6"></span></a></li>
+            <li><a href="#sec-1-7" class="toc-link" data-sec="sec-1-7"><span class="toc-sec-num">1.7</span><span>Contoh Soal Bertahap</span><span class="toc-done-mark" data-done="sec-1-7"></span></a></li>
+            <li><a href="#sec-1-8" class="toc-link" data-sec="sec-1-8"><span class="toc-sec-num">1.8</span><span>Latsol Berjenjang Bab 01</span><span class="toc-done-mark" data-done="sec-1-8"></span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-progress-card">
+          <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.13em;color:#D4AE66;text-transform:uppercase">
+            Penguasaan Bab 01
+          </div>
+          <div style="font-family:var(--font-serif);font-size:1.45rem;margin-top:3px" id="ch1MasteryHeading">0% Selesai</div>
+          <div class="pb-bar"><div class="pb-fill" id="ch1MasteryFill" style="width:0%"></div></div>
+          <div style="font-size:0.78rem;color:rgba(247,244,237,0.75)" id="ch1MasteryDetail">
+            0/5 Tujuan · 0/12 Soal Benar
+          </div>
+        </div>
+      </aside>
+
+      <!-- DEEP EDITORIAL ARTICLE COLUMN -->
+      <article class="chapter-article" id="chapterArticle">
+
+        <!-- OPENING HOOK STORY & OBJECTIVES -->
+        <div class="story-callout" style="margin-top:0">
+          <span class="mono-tag">KISAH NYATA SAINS · 23 SEPTEMBER 1999</span>
+          <h3>Hilangnya Wahana Mars Senilai $125 Juta Gara-Gara Satu Kesalahan Satuan</h3>
+          <p>
+            Setelah menempuh perjalanan 9 bulan melintasi ruang hampa, wahana <strong>Mars Climate Orbiter</strong> milik NASA bersiap masuk ke orbit Planet Merah. Namun alih-alih mengorbit dengan anggun, wahana itu menukik terlalu rendah ke atmosfer Mars dan hancur berkeping-keping.
+          </p>
+          <p>
+            Saat investigasi dilakukan, penyebabnya membuat seluruh dunia sains tercengang: tim pembuat perangkat lunak mesin pendorong mengirimkan data gaya dalam satuan Inggris (<em>pound-force seconds</em>), sementara komputer navigasi NASA membacanya dalam <strong>satuan SI (<em>newton seconds</em>)</strong>! Satu kekeliruan satuan saja sanggup melenyapkan misi antariksa bernilai triliunan rupiah. Itulah sebabnya di awal Kelas VII, kita membangun fondasi <strong>Besaran dan Satuan SI</strong> sekuat baja.
+          </p>
+        </div>
+
+        <!-- CAMBRIDGE LEARNING OBJECTIVES CHECKLIST -->
+        <div class="objectives-box" style="margin-bottom:46px">
+          <div class="objectives-title">Cambridge Learning Objectives (Bab 01) — Centang Setelah Kamu Menguasainya</div>
+          <ul class="objectives-list" id="ch1ObjectivesList">
+            <!-- Populated by chapter-besaran.js -->
+          </ul>
+        </div>
+
+        <!-- ================================================================
+             SECTION 1.1: APA ITU BESARAN & MENGUKUR?
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-1">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.1</span><span>·</span><span>FUNDAMENTALS</span></div>
+            <h2>Apa Itu Besaran Fisika &amp; Hakikat Mengukur?</h2>
+            <div class="sec-en">Physical Quantities &amp; The Anatomy of Measurement</div>
+          </div>
+
+          <p class="prose-p drop-cap">
+            Coba perhatikan benda-benda di sekelilingmu saat ini: panjang meja belajarmu, suhu udara ruangan, berat tas sekolah, hingga waktu yang kamu habiskan membaca kalimat ini. Semua sifat alam yang <strong>dapat diukur dan dinyatakan secara objektif dengan angka</strong> disebut <strong>Besaran Fisika (<em>Physical Quantity</em>)</strong>.
+          </p>
+
+          <p class="prose-p">
+            Sebaliknya, hal-hal seperti <em>keindahan lukisan</em>, <em>rasa manis semangka</em>, <em>tingkat kebahagiaan</em>, atau <em>kejujuran seseorang</em> bersifat subjektif — tidak ada alat ukur fisika baku yang dapat memberinya nilai tunggal yang sama bagi semua orang. Karena itu, hal-hal tersebut <strong>bukan besaran fisika</strong>.
+          </p>
+
+          <div class="editorial-note">
+            <div class="editorial-note-title">Definisi Kunci · Mengukur (Measuring)</div>
+            <p>
+              <strong>Mengukur</strong> adalah kegiatan <strong>membandingkan suatu besaran</strong> yang belum diketahui nilainya dengan besaran sejenis lain yang telah ditetapkan sebagai <strong>satuan standar (pembanding)</strong>.
+            </p>
+          </div>
+
+          <p class="prose-p">
+            Dalam setiap laporan eksperimen Cambridge, sebuah angka yang berdiri sendiri <strong>tidak memiliki makna ilmiah</strong>. Jika seorang siswa menulis <em>“Panjang meja = 120”</em>, penguji akan bertanya: 120 milimeter? 120 sentimeter? Atau 120 meter? Setiap hasil pengukuran WAJIB terdiri atas dua komponen yang tak terpisahkan:
+          </p>
+
+          <div class="anatomy-banner">
+            <div class="anatomy-formula">
+              <span class="anatomy-token tok-qty">Panjang Meja</span>
+              <span style="font-family:var(--font-mono);font-size:1.3rem">=</span>
+              <span class="anatomy-token tok-val">1,20</span>
+              <span style="font-family:var(--font-mono);font-size:1.1rem">×</span>
+              <span class="anatomy-token tok-unit">meter (m)</span>
+            </div>
+            <div class="anatomy-legend">
+              <div><strong>1. Besaran (Quantity)</strong><br/>Sifat fisik yang sedang diukur (panjang, massa, suhu, dsb.).</div>
+              <div><strong>2. Nilai / Magnitudo</strong><br/>Angka hasil perbandingan terhadap satuan standar.</div>
+              <div><strong>3. Satuan (Unit)</strong><br/>Pembanding baku agar seluruh manusia memahami skala yang sama.</div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE CLASSIFIER MINI-GAME -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">AKTIVITAS INTERAKTIF 1.1 · PILAH KONSEP</span>
+                <h4>Besaran Fisika atau Bukan?</h4>
+              </div>
+              <span class="mono-tag" id="clfScoreBadge">Skor: 0 / 6</span>
+            </div>
+            <div class="widget-body">
+              <p style="font-size:0.88rem;color:var(--ink-secondary)">
+                Uji nalarmu! Tentukan apakah keenam pernyataan berikut termasuk <strong>Besaran Fisika</strong> (dapat diukur objektif dengan alat ukur &amp; satuan) atau <strong>Bukan Besaran Fisika</strong>.
+              </p>
+              <div class="classifier-items" id="classifierGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.2: SATUAN BAKU VS TAK BAKU & SEJARAH SI
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-2">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.2</span><span>·</span><span>HISTORY OF METROLOGY</span></div>
+            <h2>Satuan Baku vs Tak Baku &amp; Lahirnya Sistem SI</h2>
+            <div class="sec-en">Standard vs Non-Standard Units &amp; The International System</div>
+          </div>
+
+          <p class="prose-p">
+            Ribuan tahun silam, manusia menggunakan anggota tubuh sendiri untuk mengukur: <strong>jengkal</strong> (ujung ibu jari ke kelingking), <strong>hasta / cubit</strong> (siku ke ujung jari tengah), <strong>depa</strong> (rentangan kedua tangan), hingga <strong>kaki (<em>foot</em>)</strong>. Di Mesir Kuno, panjang 1 hasta mengacu pada lengan Firaun yang sedang berkuasa — dan tentu saja berubah setiap kali raja berganti!
+          </p>
+
+          <p class="prose-p">
+            Bayangkan apa yang terjadi jika kamu dan temanmu mengukur lebar pintu kelas memakai jengkal masing-masing: tanganmu mungkin mencatat <em>5 jengkal</em>, sementara temanmu mencatat <em>6 jengkal</em>. Hasil yang berubah-ubah bergantung pada siapa pengukurnya membuat perdagangan tidak adil dan sains mustahil berkembang.
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card caution">
+              <span class="box-tag" style="color:var(--accent-crimson)">✗ SATUAN TAK BAKU (NON-STANDARD)</span>
+              <h4>Berubah-Ubah &amp; Lokal</h4>
+              <ul>
+                <li>Nilainya berbeda pada setiap orang atau daerah (contoh: jengkal, depa, hasta, langkah, tumbak, sendok makan).</li>
+                <li>Tidak dapat dijadikan acuan dalam eksperimen ilmiah atau rekayasa teknik.</li>
+                <li>Sulit dikonversi secara presisi antar wilayah.</li>
+              </ul>
+            </div>
+            <div class="compare-card good">
+              <span class="box-tag" style="color:var(--accent-emerald)">✓ SATUAN BAKU / SI (STANDARD UNITS)</span>
+              <h4>Tetap, Universal &amp; Presisi</h4>
+              <ul>
+                <li><strong>Bersifat Tetap:</strong> nilainya tidak berubah oleh suhu, tempat, atau waktu.</li>
+                <li><strong>Mudah Ditiru:</strong> laboratorium di seluruh dunia dapat mengkalibrasi ulang standarnya.</li>
+                <li><strong>Berlaku Internasional:</strong> disepakati dunia dalam <em>Système International d’Unités (SI)</em> sejak 1960 di Paris.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="editorial-note">
+            <div class="editorial-note-title">Tahukah Kamu? · Evolusi Definisi SI 2019</div>
+            <p>
+              Dahulu, 1 meter dan 1 kilogram mengacu pada batang serta silinder logam platinum-iridium di Paris. Namun logam bisa memuai dan berubah massanya puluhan mikrogram! Sejak <strong>20 Mei 2019</strong>, seluruh satuan dasar SI didefinisikan menggunakan <strong>konstanta abadi alam semesta</strong> — misalnya 1 meter dari kecepatan cahaya ($c = 299\,792\,458\text{ m/s}$) dan 1 kilogram dari Konstanta Planck ($h$).
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.3: TUJUH BESARAN POKOK INTERNASIONAL (SI)
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-3">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.3</span><span>·</span><span>SI BASE QUANTITIES</span></div>
+            <h2>Tujuh Besaran Pokok Internasional</h2>
+            <div class="sec-en">The Seven Fundamental Pillars of Measurement</div>
+          </div>
+
+          <p class="prose-p">
+            Di antara ratusan besaran yang ada di seluruh jagat raya — mulai dari kecepatan roket, tekanan dasar samudra, hingga daya pancar bintang — fisikawan menemukan bahwa semuanya dapat dibangun hanya dari <strong>7 Besaran Pokok (<em>SI Base Quantities</em>)</strong>. Besaran Pokok adalah besaran fundamental yang satuannya ditetapkan terlebih dahulu dan <strong>tidak diturunkan dari besaran lain</strong>.
+          </p>
+
+          <figure class="article-plate">
+            <img src="../assets/images/ch1-si-scales.jpg" alt="Ilustrasi ilmiah 7 besaran pokok SI: penggaris, anak timbangan, kronometer, termometer, ammeter, lilin, dan kristal molekul" />
+            <figcaption>
+              <span class="caption-index">Plate 1.1</span>
+              <span>Tujuh pilar pengukuran universal: Panjang (m), Massa (kg), Waktu (s), Suhu (K), Kuat Arus (A), Intensitas Cahaya (cd), dan Jumlah Zat (mol).</span>
+            </figcaption>
+          </figure>
+
+          <p class="prose-p">
+            Klik setiap kartu di bawah ini untuk mempelajari <strong>definisi modern, alat ukur presisi, skala dunia nyata, serta catatan khusus Cambridge</strong> untuk masing-masing dari ketujuh Besaran Pokok:
+          </p>
+
+          <!-- INTERACTIVE 7 BASE QUANTITIES EXPLORER -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">EKSPLORER INTERAKTIF · 7 SI BASE QUANTITIES</span>
+                <h4>Bedah Mendalam 7 Besaran Pokok</h4>
+              </div>
+              <span class="mono-tag">MNEMONIK: JIWA SMP</span>
+            </div>
+            <div class="widget-body">
+              <div class="base-qty-tabs" id="baseQtyTabs"></div>
+              <div class="bq-detail-panel" id="baseQtyDetail"></div>
+            </div>
+          </div>
+
+          <!-- COMPLETE SUMMARY TABLE -->
+          <div class="ref-table-card" style="margin-top:26px">
+            <div class="ref-table-head">
+              <div>
+                <span class="section-eyebrow">Tabel Ringkasan Wajib Hafal</span>
+                <h4>Tabel 1.1 — Tujuh Besaran Pokok Sistem Internasional (SI)</h4>
+              </div>
+              <span class="mono-tag">JIWA SMP</span>
+            </div>
+            <div class="editorial-table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Besaran Pokok (ID / EN)</th>
+                    <th>Simbol</th>
+                    <th>Satuan SI</th>
+                    <th>Alat Ukur</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td class="cell-emphasis">Panjang (<em>Length</em>)</td><td><code>l</code></td><td class="cell-emphasis">meter (m)</td><td>Mistar, Jangka Sorong, Mikrometer</td></tr>
+                  <tr><td>2</td><td class="cell-emphasis">Massa (<em>Mass</em>)</td><td><code>m</code></td><td class="cell-emphasis">kilogram (kg)</td><td>Neraca Ohaus / Neraca Digital</td></tr>
+                  <tr><td>3</td><td class="cell-emphasis">Waktu (<em>Time</em>)</td><td><code>t</code></td><td class="cell-emphasis">sekon (s)</td><td>Stopwatch / Jam Atom</td></tr>
+                  <tr><td>4</td><td class="cell-emphasis">Suhu (<em>Temperature</em>)</td><td><code>T</code></td><td class="cell-emphasis">kelvin (K)</td><td>Termometer</td></tr>
+                  <tr><td>5</td><td class="cell-emphasis">Kuat Arus Listrik (<em>Current</em>)</td><td><code>I</code></td><td class="cell-emphasis">ampere (A)</td><td>Ammeter (Amperemeter)</td></tr>
+                  <tr><td>6</td><td class="cell-emphasis">Intensitas Cahaya (<em>Luminous Int.</em>)</td><td><code>Iᵥ</code></td><td class="cell-emphasis">candela (cd)</td><td>Luxmeter / Fotometer</td></tr>
+                  <tr><td>7</td><td class="cell-emphasis">Jumlah Zat (<em>Amount of Subst.</em>)</td><td><code>n</code></td><td class="cell-emphasis">mole (mol)</td><td>Perhitungan Massa Molar</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ref-table-note">
+              Jembatan keledai klasik: <strong>“JIWA SMP”</strong> — <strong>J</strong>umlah zat, <strong>I</strong>ntensitas cahaya, <strong>W</strong>aktu, <strong>A</strong>rus listrik, <strong>S</strong>uhu, <strong>M</strong>assa, <strong>P</strong>anjang. Perhatikan: satuan SI Massa adalah <strong>kilogram</strong> (bukan gram), dan satuan SI Suhu adalah <strong>kelvin (K)</strong> tanpa tanda derajat!
+            </p>
+          </div>
+
+          <!-- INLINE CHECK #1 -->
+          <div class="inline-check" data-inline-check="ch1-q1"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.4: BESARAN TURUNAN & CARA MENURUNKAN SATUANNYA
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-4">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.4</span><span>·</span><span>DERIVED QUANTITIES</span></div>
+            <h2>Besaran Turunan: “Lego Fisika” &amp; Cara Menurunkan Satuannya</h2>
+            <div class="sec-en">Derived Quantities &amp; Dimensional Unit Derivation</div>
+          </div>
+
+          <p class="prose-p">
+            Bayangkan 7 Besaran Pokok seperti <strong>7 keping Lego dasar</strong>. Ketika kamu mengalikan atau membagi keping-keping dasar tersebut, lahirlah besaran-besaran baru yang menggambarkan gerak, gaya, kepadatan, hingga energi. Inilah yang disebut <strong>Besaran Turunan (<em>Derived Quantities</em>)</strong>.
+          </p>
+
+          <p class="prose-p">
+            Keindahan Fisika terletak pada konsistensi satuannya: kamu <em>tidak perlu menghafal membabi buta</em>! Jika kamu mengetahui rumus sebuah besaran turunan, kamu dapat <strong>menurunkan sendiri satuan SI-nya</strong> secara otomatis dari satuan besaran pokok penyusunnya.
+          </p>
+
+          <!-- LAB #1: DERIVED QUANTITY SYNTHESIZER -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">LABORATORIUM INTERAKTIF 1.2 · PERAKIT BESARAN</span>
+                <h4>Derived Quantity Synthesizer (Mesin Penurun Satuan)</h4>
+              </div>
+              <span class="mono-tag">8 BESARAN TURUNAN</span>
+            </div>
+            <div class="widget-body">
+              <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px">
+                Pilih salah satu Besaran Turunan di bawah untuk melihat bagaimana satuan SI-nya dirakit dari keping-keping Besaran Pokok beserta contoh nyata di kehidupan sehari-hari:
+              </p>
+              <div class="lab-btn-row" id="synthBtns"></div>
+              <div class="synth-stage" id="synthStage"></div>
+            </div>
+          </div>
+
+          <!-- VISUAL PROOF: WHY 1 m³ = 1,000,000 cm³ -->
+          <div class="diagram-card" style="margin:28px 0">
+            <div class="diagram-card-header">
+              <h4>Fig. 1.2 — Mengapa 1 m³ = 1.000.000 cm³ (Bukan 100 cm³)?</h4>
+              <span class="mono-tag">JEBAKAN KLASIK</span>
+            </div>
+            <div class="diagram-stage" style="padding:18px">
+              <svg viewBox="0 0 560 205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visualisasi kubus 1 meter kubik sama dengan sejuta sentimeter kubik">
+                <!-- Big 1m Cube -->
+                <g transform="translate(36,24)">
+                  <polygon points="40,28 140,28 140,128 40,128" fill="#0F1F3A" opacity="0.10" stroke="#0F1F3A" stroke-width="1.8"/>
+                  <polygon points="40,28 74,4 174,4 140,28" fill="#B38636" opacity="0.22" stroke="#0F1F3A" stroke-width="1.6"/>
+                  <polygon points="140,28 174,4 174,104 140,128" fill="#215B4C" opacity="0.18" stroke="#0F1F3A" stroke-width="1.6"/>
+                  <!-- Tiny 1 cm³ corner cube -->
+                  <rect x="40" y="114" width="14" height="14" fill="#9A3F32"/>
+                  <text x="90" y="148" fill="#0F1F3A" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">1 m = 100 cm</text>
+                  <text x="12" y="82" fill="#0F1F3A" font-size="10.5" font-weight="700" font-family="monospace" text-anchor="middle" transform="rotate(-90 12 82)">100 cm</text>
+                  <text x="172" y="128" fill="#215B4C" font-size="10.5" font-weight="700" font-family="monospace">100 cm</text>
+                  <text x="90" y="82" fill="#0F1F3A" font-size="13" font-weight="700" font-family="serif" text-anchor="middle">1 m³</text>
+                </g>
+                <!-- Right explanation block -->
+                <g transform="translate(242,20)">
+                  <rect width="298" height="162" rx="10" fill="#FAF8F4" stroke="#B38636" stroke-width="1.3"/>
+                  <text x="18" y="28" fill="#B38636" font-size="10" font-weight="700" font-family="monospace">PERKALIAN 3 DIMENSI (p × l × t)</text>
+                  <text x="18" y="56" fill="#0F1F3A" font-size="13" font-weight="700" font-family="monospace">V = 1 m × 1 m × 1 m</text>
+                  <text x="18" y="80" fill="#215B4C" font-size="13" font-weight="700" font-family="monospace">V = 100 cm × 100 cm × 100 cm</text>
+                  <text x="18" y="106" fill="#9A3F32" font-size="14" font-weight="700" font-family="monospace">V = 1.000.000 cm³  (10⁶ cm³)</text>
+                  <line x1="18" y1="120" x2="280" y2="120" stroke="#DDD5C7"/>
+                  <text x="18" y="140" fill="#48566B" font-size="10.5" font-family="sans-serif">Tips: 1 liter = 1 dm³ = 1.000 cm³  →  1 m³ = 1.000 liter</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- COMPLETE DERIVED TABLE -->
+          <div class="ref-table-card">
+            <div class="ref-table-head">
+              <div>
+                <span class="section-eyebrow">Referensi Besaran Turunan</span>
+                <h4>Tabel 1.2 — Besaran Turunan Utama SMP Kelas VII</h4>
+              </div>
+              <span class="mono-tag">DERIVED SI</span>
+            </div>
+            <div class="editorial-table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Besaran Turunan</th>
+                    <th>Rumus</th>
+                    <th>Penurunan Satuan Pokok</th>
+                    <th>Nama Satuan SI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="cell-emphasis">Luas (<em>Area</em>, A)</td><td><code>p × l</code></td><td><code>m × m</code></td><td class="cell-emphasis">m²</td></tr>
+                  <tr><td class="cell-emphasis">Volume (<em>Volume</em>, V)</td><td><code>p × l × t</code></td><td><code>m × m × m</code></td><td class="cell-emphasis">m³</td></tr>
+                  <tr><td class="cell-emphasis">Kelajuan (<em>Speed</em>, v)</td><td><code>s / t</code></td><td><code>m / s</code></td><td class="cell-emphasis">m/s</td></tr>
+                  <tr><td class="cell-emphasis">Percepatan (<em>Accel.</em>, a)</td><td><code>Δv / t</code></td><td><code>(m/s) / s</code></td><td class="cell-emphasis">m/s²</td></tr>
+                  <tr><td class="cell-emphasis">Massa Jenis (<em>Density</em>, ρ)</td><td><code>m / V</code></td><td><code>kg / m³</code></td><td class="cell-emphasis">kg/m³</td></tr>
+                  <tr><td class="cell-emphasis">Gaya / Berat (<em>Force</em>, F/W)</td><td><code>m × a</code></td><td><code>kg · m / s²</code></td><td class="cell-emphasis">newton (N)</td></tr>
+                  <tr><td class="cell-emphasis">Usaha / Energi (<em>Energy</em>, E)</td><td><code>F × s</code></td><td><code>kg · m² / s²</code></td><td class="cell-emphasis">joule (J)</td></tr>
+                  <tr><td class="cell-emphasis">Daya (<em>Power</em>, P)</td><td><code>E / t</code></td><td><code>kg · m² / s³</code></td><td class="cell-emphasis">watt (W)</td></tr>
+                  <tr><td class="cell-emphasis">Tekanan (<em>Pressure</em>, p)</td><td><code>F / A</code></td><td><code>kg / (m · s²)</code></td><td class="cell-emphasis">pascal (Pa)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- INLINE CHECK #2 -->
+          <div class="inline-check" data-inline-check="ch1-q2"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.5: TANGGA AWALAN METRIK & KONVERTER SI BERTAHAP
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-5">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.5</span><span>·</span><span>METRIC PREFIXES &amp; CONVERSIONS</span></div>
+            <h2>Tangga Awalan Metrik &amp; Strategi Konversi Satuan SI</h2>
+            <div class="sec-en">Powers of Ten, Prefixes &amp; Multi-Step Conversion Mastery</div>
+          </div>
+
+          <p class="prose-p">
+            Alam semesta membentang dari jarak antar galaksi yang luar biasa jauh hingga ukuran virus yang amat renik. Menulis diameter virus sebagai <code>0,0000001 meter</code> sangat melelahkan dan rawan salah hitung angka nol! Maka ilmuwan menggunakan <strong>Awalan Metrik (<em>Metric Prefixes</em>)</strong> berbasis pangkat 10 — misalnya <strong>100 nanometer (nm)</strong>.
+          </p>
+
+          <!-- INTERACTIVE METRIC PREFIX LADDER -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">VISUALISASI INTERAKTIF · POWERS OF TEN</span>
+                <h4>Tangga Awalan Satuan SI (Giga hingga nano)</h4>
+              </div>
+              <span class="mono-tag">KLIK ANAK TANGGA</span>
+            </div>
+            <div class="widget-body">
+              <div class="ladder-layout">
+                <div class="ladder-rungs" id="metricLadderRungs"></div>
+                <div class="ladder-inspector" id="metricLadderInspector"></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.55rem;margin:28px 0 12px">4 Pola Konversi Wajib Dikuasai Siswa Kelas VII</h3>
+          <div class="concept-grid">
+            <div class="concept-card">
+              <div class="concept-index">Pola 01 · Skala 1 Dimensi</div>
+              <h4>Panjang &amp; Massa</h4>
+              <p>Setiap turun 1 tangga dikali <code>10</code>; naik 1 tangga dibagi <code>10</code>.</p>
+              <ul class="concept-bullets">
+                <li><code>1 km = 1.000 m</code> &nbsp;|&nbsp; <code>1 m = 100 cm = 1.000 mm</code></li>
+                <li><code>1 ton = 1.000 kg</code> &nbsp;|&nbsp; <code>1 kg = 1.000 g</code></li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <div class="concept-index">Pola 02 · Skala 2D &amp; 3D</div>
+              <h4>Luas (m²) &amp; Volume (m³)</h4>
+              <p>Hati-hati pada pangkat! Faktor 10 ikut dipangkatkan dua atau tiga.</p>
+              <ul class="concept-bullets">
+                <li>Luas: turun 1 tangga <strong>× 100</strong> (<code>1 m² = 10.000 cm²</code>)</li>
+                <li>Volume: turun 1 tangga <strong>× 1.000</strong> (<code>1 m³ = 1.000 L = 10⁶ cm³</code>)</li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <div class="concept-index">Pola 03 · Satuan Gabungan</div>
+              <h4>Kelajuan &amp; Massa Jenis</h4>
+              <p>Ubah pembilang dan penyebut sekaligus secara sistematis.</p>
+              <ul class="concept-bullets">
+                <li><code>km/jam → m/s</code>: <strong>dibagi 3,6</strong> (mis. 72 km/jam = 20 m/s)</li>
+                <li><code>g/cm³ → kg/m³</code>: <strong>dikali 1.000</strong> (mis. air 1 g/cm³ = 1.000 kg/m³)</li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <div class="concept-index">Pola 04 · Skala Mutlak</div>
+              <h4>Suhu Celsius ke Kelvin (SI)</h4>
+              <p>Skala Kelvin tidak mengenal angka negatif karena <code>0 K</code> adalah nol mutlak (−273 °C).</p>
+              <ul class="concept-bullets">
+                <li><code>T(K) = t(°C) + 273</code></li>
+                <li>Contoh: Suhu tubuh 37 °C = <code>37 + 273 = 310 K</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- LAB #2: STEP-BY-STEP SI UNIT CONVERTER -->
+          <div id="mountConverterLab" style="margin-top:26px"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.6: ALAT UKUR PRESISI, JANGKA SORONG & GALAT UKUR
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-6">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.6</span><span>·</span><span>PRECISION INSTRUMENTS &amp; ERRORS</span></div>
+            <h2>Alat Ukur Presisi, Jangka Sorong &amp; Kesalahan Pengukuran</h2>
+            <div class="sec-en">Vernier Caliper, Micrometer, Parallax, Accuracy vs Precision</div>
+          </div>
+
+          <p class="prose-p">
+            Memilih alat ukur yang tepat adalah ciri utama ilmuwan profesional. Kamu tentu tidak mengukur diameter sehelai rambut memakai meteran gulung tukang kayu, bukan? Setiap instrumen memiliki <strong>skala terkecil (ketelitian / <em>resolution</em>)</strong> yang berbeda:
+          </p>
+
+          <figure class="article-plate">
+            <img src="../assets/images/ch1-vernier-instruments.jpg" alt="Ilustrasi teknis jangka sorong kuningan, mikrometer sekrup, silinder tembaga, dan gelas ukur kaca bermeniskus" />
+            <figcaption>
+              <span class="caption-index">Plate 1.2</span>
+              <span>Jangka sorong (ketelitian 0,01 cm), mikrometer sekrup (0,01 mm), dan gelas ukur kaca dengan lengkungan meniskus cekung.</span>
+            </figcaption>
+          </figure>
+
+          <div class="concept-grid" style="margin-bottom:26px">
+            <div class="concept-card">
+              <div class="concept-index">Instrumen 01 · Ketelitian 1 mm</div>
+              <h4>Mistar (Penggaris)</h4>
+              <p>Cocok untuk mengukur panjang buku, meja, atau tali (1 cm – 1 m). Skala terkecilnya <strong>1 mm = 0,1 cm</strong>.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-index">Instrumen 02 · Ketelitian 0,1 mm (0,01 cm)</div>
+              <h4>Jangka Sorong (<em>Vernier Caliper</em>)</h4>
+              <p>Mengukur diameter luar pipa, diameter dalam cincin, dan kedalaman tabung. Hasil baca = <strong>Skala Utama + (Skala Nonius × 0,01 cm)</strong>.</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-index">Instrumen 03 · Ketelitian 0,01 mm</div>
+              <h4>Mikrometer Sekrup</h4>
+              <p>Sangat presisi untuk benda sangat tipis seperti ketebalan pelat logam, kawat, atau kertas. Skala terkecil <strong>0,01 mm</strong> (10× lebih teliti dari jangka sorong!).</p>
+            </div>
+            <div class="concept-card">
+              <div class="concept-index">Instrumen 04 · Volume Benda Tak Beraturan</div>
+              <h4>Gelas Ukur &amp; Meniskus</h4>
+              <p>Untuk mengukur volume batu kecil, masukkan ke gelas ukur berisi air: <code>V_batu = V_akhir − V_awal</code>. Selalu baca <strong>dasar lengkungan meniskus</strong> sejajar mata!</p>
+            </div>
+          </div>
+
+          <!-- LAB #3: INTERACTIVE VERNIER CALIPER SIMULATOR -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">LABORATORIUM INTERAKTIF 1.3 · JANGKA SORONG VIRTUAL</span>
+                <h4>Simulator Membaca Jangka Sorong (Ketelitian 0,01 cm)</h4>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="vernierRandomBtn" style="color:#FAF8F4;border-color:rgba(212,174,102,0.55)">🎲 Acak Ukuran Benda</button>
+            </div>
+            <div class="widget-body">
+              <div class="control-group" style="margin-bottom:16px">
+                <div class="control-label-row">
+                  <span>Geser Rahang Jangka Sorong (Ubah Diameter Silinder)</span>
+                  <span class="control-value" id="vernierTargetLabel">2.36 cm</span>
+                </div>
+                <input type="range" id="vernierSlider" min="0.50" max="4.80" step="0.01" value="2.36" />
+              </div>
+
+              <div class="lab-canvas-wrap" style="margin-bottom:16px">
+                <svg id="vernierSvg" viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+
+              <div class="lab-readouts">
+                <div class="readout-box">
+                  <span>1. Skala Utama (SU)</span>
+                  <strong id="vReadSU">2.3 cm</strong>
+                </div>
+                <div class="readout-box">
+                  <span>2. Skala Nonius (SN)</span>
+                  <strong id="vReadSN" style="color:var(--accent-emerald)">6 × 0.01 = 0.06 cm</strong>
+                </div>
+                <div class="readout-box">
+                  <span>Hasil Akhir (SU + SN)</span>
+                  <strong id="vReadTotal" style="color:var(--accent-gold)">2.36 cm</strong>
+                </div>
+              </div>
+
+              <div class="lab-insight" id="vernierExplain" style="margin-top:14px"></div>
+            </div>
+          </div>
+
+          <!-- ACCURACY VS PRECISION 4-TARGET VISUAL -->
+          <h3 style="font-size:1.55rem;margin:34px 0 8px">Akurasi (<em>Accuracy</em>) vs Presisi (<em>Precision</em>)</h3>
+          <p class="prose-p">
+            Dalam laporan eksperimen Cambridge, kedua istilah ini tidak boleh tertukar. Bayangkan 4 hasil tembakan panah menuju titik tengah sasaran (nilai sebenarnya):
+          </p>
+          <div class="accuracy-grid" id="accuracyGrid"></div>
+
+          <!-- LAB #4: PARALLAX & ZERO ERROR SIMULATOR -->
+          <div id="mountParallaxLab" style="margin-top:28px"></div>
+
+          <!-- INLINE CHECK #3 -->
+          <div class="inline-check" data-inline-check="ch1-q3"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.7: CONTOH SOAL PEMBAHASAN BERTAHAP (WORKED EXAMPLES)
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-7">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.7</span><span>·</span><span>CAMBRIDGE WORKED EXAMPLES</span></div>
+            <h2>Contoh Soal &amp; Pembahasan Bertahap</h2>
+            <div class="sec-en">Guided Step-by-Step Problem Solving Studio</div>
+          </div>
+
+          <p class="prose-p">
+            Pelajari 6 contoh soal standar SMP Kelas VII &amp; Cambridge Stage 7 berikut. Cobalah memikirkan langkah penyelesaiannya terlebih dahulu, lalu klik <strong>“Buka Langkah Berikutnya”</strong> untuk memverifikasi proses berpikirmu tahap demi tahap!
+          </p>
+
+          <div class="worked-list" id="workedExamplesList"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 1.8: EVALUASI & LATSOL BERJENJANG KHUSUS BAB 01
+             ================================================================ -->
+        <section class="prose-section" id="sec-1-8">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 1.8</span><span>·</span><span>CHAPTER 01 ASSESSMENT</span></div>
+            <h2>Latihan Soal Berjenjang · Bab 01</h2>
+            <div class="sec-en">Core · Extended · Challenge (Cambridge Checkpoint Style)</div>
+          </div>
+
+          <p class="prose-p">
+            Uji seluruh pemahamanmu tentang <strong>Besaran Pokok, Besaran Turunan, Satuan SI, Konversi, dan Pengukuran</strong> melalui 12 soal berjenjang khusus Bab 01. Gunakan <em>Hint</em> jika perlu dan pelajari <em>Cambridge Mark Scheme</em> di setiap soal.
+          </p>
+
+          <!-- Tier Filter Pills -->
+          <div class="filter-pills" id="ch1QuizTierPills" style="margin-bottom:18px">
+            <button type="button" class="filter-pill active" data-tier="all">Semua Jenjang (12)</button>
+            <button type="button" class="filter-pill" data-tier="core">Level I · Core (4)</button>
+            <button type="button" class="filter-pill" data-tier="extended">Level II · Extended (4)</button>
+            <button type="button" class="filter-pill" data-tier="challenge">Level III · Challenge (4)</button>
+          </div>
+
+          <div class="quiz-toolbar" style="margin-bottom:18px">
+            <div class="quiz-stats-inline">
+              <div class="q-stat"><span>Benar</span><strong id="ch1QCorrect">0</strong></div>
+              <div class="q-stat"><span>Dijawab</span><strong id="ch1QAttempted">0/12</strong></div>
+              <div class="q-stat"><span>Akurasi</span><strong id="ch1QAcc">0%</strong></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="ch1ResetQuizBtn">Ulangi Latihan Bab 01</button>
+          </div>
+
+          <div class="quiz-arena" id="ch1QuizArena"></div>
+        </section>
+
+        <!-- BOTTOM CHAPTER NAVIGATION -->
+        <nav class="chapter-next-bar" aria-label="Navigasi antar bab">
+          <a href="../index.html" class="nav-card-link">
+            <span class="nav-card-dir">← Kembali ke Portal</span>
+            <span class="nav-card-title">Beranda &amp; Peta Kurikulum</span>
+          </a>
+          <a href="bab.html?unit=gravity" class="nav-card-link align-right">
+            <span class="nav-card-dir">Lanjut ke Bab 02 →</span>
+            <span class="nav-card-title">Gaya, Gravitasi, Berat &amp; Massa</span>
+          </a>
+        </nav>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ==================== PROGRESS MODAL ==================== -->
+  <div class="modal-backdrop" id="progressModal" hidden role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Scholar's Record</span>
+          <h3 id="progressModalTitle">Laporan Penguasaan Fisika VII</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeProgressModal" aria-label="Tutup laporan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="progressModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllProgressBtn">Reset Semua Progres</button>
+        <button type="button" class="btn btn-primary btn-sm" id="closeProgressOkBtn">Lanjut Belajar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0">
+      <span>© 2026 Physica VII · Bab 01: Besaran, Satuan &amp; Pengukuran (Cambridge Stage 7)</span>
+      <span class="mono-tag">SYLLABUS 0893 · 7TW</span>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/chapter-besaran.js"></script>
+</body>
+</html>

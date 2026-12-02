@@ -2487,12 +2487,10 @@ input[type="range"] {
 /* ==================== PRINT STYLESHEET (FORMULA SHEET & REFERENCE) ==================== */
 @media print {
   .site-header,
+  .breadcrumb-bar,
   .hero-section,
   .pillars-strip,
-  #silabus,
-  #studio-belajar,
-  #fakta-menarik,
-  #latihan-soal,
+  #fakta,
   .site-footer,
   .ref-actions,
   .search-box,
@@ -2505,7 +2503,7 @@ input[type="range"] {
     color: #000000 !important;
   }
 
-  #referensi {
+  #kamus {
     padding: 0 !important;
   }
 
