@@ -9,6 +9,7 @@ export const store = {
   completedSections: {}, // { 'ch1-s1': true }
   inlineChecks: {},      // { 'ch1-q1': true }
   quizAnswers: {},       // { 'q1-c1': { selected: 2, correct: true } }
+  osnAnswers: {},        // { 'osn-k1': { selected: 2, correct: true } }
   theme: 'light',
   fontScale: 1
 };
@@ -22,6 +23,7 @@ export function loadStore() {
     if (saved.completedSections) store.completedSections = saved.completedSections;
     if (saved.inlineChecks) store.inlineChecks = saved.inlineChecks;
     if (saved.quizAnswers) store.quizAnswers = saved.quizAnswers;
+    if (saved.osnAnswers) store.osnAnswers = saved.osnAnswers;
     if (saved.theme === 'dark' || saved.theme === 'light') store.theme = saved.theme;
     if (typeof saved.fontScale === 'number' && saved.fontScale >= 0.9 && saved.fontScale <= 1.25) {
       store.fontScale = saved.fontScale;
@@ -38,6 +40,7 @@ export function saveStore() {
         completedSections: store.completedSections,
         inlineChecks: store.inlineChecks,
         quizAnswers: store.quizAnswers,
+        osnAnswers: store.osnAnswers,
         theme: store.theme,
         fontScale: store.fontScale
       })
@@ -189,6 +192,7 @@ export function initSharedChrome({ onProgressReset } = {}) {
         store.completedSections = {};
         store.inlineChecks = {};
         store.quizAnswers = {};
+        store.osnAnswers = {};
         saveStore();
         updateHeaderMastery();
         renderModalBody();

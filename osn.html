@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Akademi Persiapan OSN IPA Fisika SMP — Bank soal terverifikasi merujuk Buku Resmi OSN SMP 2025 Puspresnas Kemendikdasmen (Kabupaten, Provinsi, Semi Final, Final), bedah soal uraian bertahap, peta distribusi topik, dan lembar rumus kunci OSN." />
+  <title>Akademi OSN IPA Fisika SMP (Ref. OSN 2025) — Physica SMP Cambridge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1D33'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B68938' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(-30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23B68938'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/chapter.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== GLOBAL HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Physica SMP Beranda">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-32 20 20)" stroke="var(--accent-gold)" stroke-width="1.4"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(32 20 20)" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+            <circle cx="20" cy="20" r="3" fill="var(--accent-gold)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Physica <em>SMP</em></span>
+          <span class="brand-subtitle">Cambridge Stage 7–9 · OSN Fisika</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="index.html#kurikulum" class="nav-link">Kurikulum VII–IX</a>
+        <a href="osn.html" class="nav-link active">OSN Fisika</a>
+        <a href="latihan.html" class="nav-link">Latsol Berjenjang</a>
+        <a href="referensi.html" class="nav-link">Kamus &amp; Rumus</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-stat" id="openProgressBtn" type="button" title="Lihat Progres Belajar Anda">
+          <span class="pill-dot"></span>
+          <span id="headerMasteryText">0% Dikuasai</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Ubah mode pencahayaan" title="Mode Siang / Malam">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum VII–IX</a>
+      <a href="materi/besaran-dan-satuan.html" class="mobile-nav-link">Bab 01 · Besaran &amp; Satuan (Lengkap)</a>
+      <a href="materi/gaya-dan-gravitasi.html" class="mobile-nav-link">Bab 02 · Gaya, Gravitasi &amp; Berat (Lengkap)</a>
+      <a href="osn.html" class="mobile-nav-link">Akademi Persiapan OSN IPA Fisika</a>
+      <a href="latihan.html" class="mobile-nav-link">Arena Latihan Soal Berjenjang</a>
+      <a href="referensi.html" class="mobile-nav-link">Kamus Bilingual, Rumus &amp; Fakta</a>
+    </div>
+  </header>
+
+  <div class="breadcrumb-bar">
+    <div class="container breadcrumb-inner">
+      <div class="breadcrumb-trail">
+        <a href="index.html">Beranda</a>
+        <span>›</span>
+        <span class="breadcrumb-current">Akademi Persiapan OSN IPA Fisika SMP</span>
+      </div>
+      <span class="mono-tag">REF · PUSPRESNAS OSN SMP 2025</span>
+    </div>
+  </div>
+
+  <!-- ==================== OSN HERO OPENER ==================== -->
+  <section class="chapter-opener">
+    <div class="hero-blueprint-bg" aria-hidden="true"></div>
+    <div class="container chapter-opener-grid" style="position:relative">
+      <div>
+        <div class="chapter-meta-row">
+          <span class="ribbon-badge"><span class="ribbon-dot"></span> Jalur Prestasi Nasional</span>
+          <span class="mono-tag">OSN-K · OSN-P · SEMI FINAL · FINAL</span>
+        </div>
+
+        <h1 class="chapter-display-title">
+          Akademi Persiapan <em>OSN IPA Fisika</em> SMP
+        </h1>
+        <div class="chapter-display-en">
+          National Science Olympiad Training Studio · Ref. Soal Resmi OSN SMP 2025
+        </div>
+
+        <p class="chapter-lead">
+          Dirancang merujuk langsung pada <strong>Buku Kumpulan Soal OSN SMP 2025 Puspresnas Kemendikdasmen</strong>. Kuasai 7 domain utama Fisika Olimpiade — mulai dari Kalor &amp; Asas Black, Kinematika &amp; Hukum Newton, Fluida Archimedes, Gelombang &amp; Efek Doppler, Optika Geometri, Listrik–Kapasitor, hingga Induksi Faraday &amp; IPBA — lengkap dengan pembahasan matematis terverifikasi dan bedah soal uraian Final!
+        </p>
+
+        <div class="hero-actions" style="margin-bottom:24px">
+          <a href="#bank-osn" class="btn btn-primary">
+            <span>Mulai Latihan Bank Soal OSN</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>
+          </a>
+          <a href="#uraian-osn" class="btn btn-outline">
+            <span>Bedah Uraian Final</span>
+          </a>
+        </div>
+
+        <div class="chapter-stats-strip">
+          <span><strong>4</strong> Jenjang Kompetisi</span>
+          <span><strong>24</strong> Soal Pilihan &amp; Isian</span>
+          <span><strong>4</strong> Uraian OSN Final</span>
+          <span><strong>12</strong> Rumus Kunci OSN</span>
+        </div>
+      </div>
+
+      <div class="story-callout" style="margin:0">
+        <span class="mono-tag">PETA JENJANG OLIMPIADE SAINS NASIONAL</span>
+        <h3>Empat Tangga Menuju Medali OSN IPA SMP</h3>
+        <p><strong>1. OSN-K (Kabupaten/Kota):</strong> Ketajaman konsep dasar, konversi satuan, optika cermin/kacamata, Hukum Coulomb, Pipa U, dan Faraday.</p>
+        <p><strong>2. OSN-P (Provinsi):</strong> Penalaran dua-langkah: termometer kustom, GLB susul-menyusul, koin sumur + bunyi, Archimedes akuarium, dan taraf intensitas desibel.</p>
+        <p><strong>3. OSN Semi Final:</strong> Analitik mendalam: gesekan statis vs kinetis, lensa cekung/cembung multi-posisi, baterai paralel dengan hambatan dalam, dan efisiensi trafo.</p>
+        <p><strong>4. OSN Final (Nasional):</strong> Sintesis &amp; uraian: kombinasi lensa–cermin, dinamika Archimedes, bidang miring licin, Efek Doppler 2 kereta, serta cermin konvergen bergerak!</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ==================== 7 DOMAIN BLUEPRINT OSN 2025 ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">OSN SMP 2025 Blueprint · IPA Fisika</div>
+          <h2 class="section-title">Peta Distribusi 7 Bidang Fisika OSN</h2>
+          <p class="section-subtitle">
+            Berdasarkan pemetaan soal Fisika OSN SMP 2025 (Kabupaten hingga Final), berikut tujuh ranah paling sering diujikan. Klik kartu bidang mana saja untuk langsung menyaring soal OSN pada bidang tersebut.
+          </p>
+        </div>
+
+        <div class="osn-domain-grid" id="osnDomainGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE OSN QUESTION ARENA ==================== -->
+    <section class="section section-tinted" id="bank-osn">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-eyebrow">Verified Olympiad Bank · Ref. OSN 2025</div>
+            <h2 class="section-title">Bank Soal &amp; Simulasi Tryout OSN Fisika</h2>
+            <p class="section-subtitle">
+              Pilih jenjang (Kabupaten, Provinsi, Semi Final, atau Final) dan bidang Fisika. Aktifkan <strong>Timer Tryout 30 Menit</strong> bila ingin berlatih di bawah tekanan waktu kompetisi sesungguhnya!
+            </p>
+          </div>
+          <div class="osn-timer-box">
+            <span class="summary-label">Timer Tryout OSN</span>
+            <strong id="osnTimerDisplay">30:00</strong>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <button type="button" class="lab-chip" id="osnTimerToggle">Mulai</button>
+              <button type="button" class="lab-chip" id="osnTimerReset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Selector Pills -->
+        <div class="filter-pills" id="osnLevelPills" style="margin-bottom:18px">
+          <button type="button" class="filter-pill active" data-level="all">Semua Tingkat (24)</button>
+          <button type="button" class="filter-pill" data-level="kabupaten">OSN-K Kabupaten (6)</button>
+          <button type="button" class="filter-pill" data-level="provinsi">OSN-P Provinsi (6)</button>
+          <button type="button" class="filter-pill" data-level="semifinal">Semi Final (6)</button>
+          <button type="button" class="filter-pill" data-level="final">OSN Final (6)</button>
+        </div>
+
+        <div class="quiz-toolbar">
+          <div class="quiz-unit-filter">
+            <label for="osnDomainSelect">Filter Bidang:</label>
+            <select id="osnDomainSelect" class="editorial-select">
+              <option value="all">Semua Bidang Fisika (7 Bidang)</option>
+            </select>
+          </div>
+
+          <div class="quiz-stats-inline">
+            <div class="q-stat"><span>Benar</span><strong id="osnCorrectCount">0</strong></div>
+            <div class="q-stat"><span>Dijawab</span><strong id="osnAttemptedCount">0/24</strong></div>
+            <div class="q-stat"><span>Akurasi</span><strong id="osnAccuracy">0%</strong></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="osnResetBtn">Ulangi Sesi</button>
+          </div>
+        </div>
+
+        <div class="quiz-arena" id="osnQuizArena"></div>
+      </div>
+    </section>
+
+    <!-- ==================== OSN FINAL ESSAY WALKTHROUGH STUDIO ==================== -->
+    <section class="section" id="uraian-osn">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">OSN Final Essay Studio · Pembahasan Bertahap</div>
+          <h2 class="section-title">Bedah 4 Soal Uraian OSN Final IPA Fisika 2025</h2>
+          <p class="section-subtitle">
+            Pada babak Final OSN, kemampuan menyusun alur pembuktian matematis yang rapi menentukan medali. Coba kerjakan di kertas cakaran terlebih dahulu, lalu buka solusi juri langkah demi langkah!
+          </p>
+        </div>
+
+        <div class="worked-list" id="osnEssayList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== OSN GOLDEN FORMULA CHEAT SHEET ==================== -->
+    <section class="section section-tinted" id="rumus-osn">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-eyebrow">High-Yield Formula Reference</div>
+            <h2 class="section-title">12 Rumus Emas OSN Fisika SMP</h2>
+            <p class="section-subtitle">
+              Ringkasan persamaan kunci yang paling sering menjadi penentu skor pada soal-soal OSN Kabupaten hingga Final.
+            </p>
+          </div>
+          <a href="referensi.html" class="btn btn-outline btn-sm">Buka Kamus &amp; Lembar Cetak →</a>
+        </div>
+
+        <div class="osn-formula-grid" id="osnFormulaGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PROGRESS MODAL ==================== -->
+  <div class="modal-backdrop" id="progressModal" hidden role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Scholar's Record</span>
+          <h3 id="progressModalTitle">Laporan Penguasaan Fisika SMP</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeProgressModal" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="progressModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllProgressBtn">Reset Semua Progres</button>
+        <button type="button" class="btn btn-primary btn-sm" id="closeProgressOkBtn">Lanjut Belajar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0">
+      <span>© 2026 Physica SMP · Akademi IPA Fisika SMP (Cambridge Stage 7–9 &amp; Persiapan OSN)</span>
+      <span class="mono-tag">OSN IPA FISIKA · 2025 REF</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/page-osn.js"></script>
+</body>
+</html>

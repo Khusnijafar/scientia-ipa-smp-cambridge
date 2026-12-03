@@ -1171,3 +1171,115 @@
   .main-nav { display: none; }
   .mobile-menu-btn { display: grid; }
 }
+
+/* ==================== OSN ACADEMY & 5-TIER EXTENSIONS ==================== */
+.tier-osn {
+  background: linear-gradient(135deg, #0F1F3A, #1B3359);
+  color: #E7C883;
+  border: 1px solid rgba(212, 174, 102, 0.55);
+}
+
+.tier-cards-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.osn-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.osn-domain-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-xs);
+}
+
+.osn-domain-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-gold-border);
+  box-shadow: var(--shadow-md);
+}
+
+.osn-domain-card.active {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--accent-gold-soft), var(--shadow-sm);
+}
+
+.osn-domain-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.osn-unit-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.osn-domain-card h3 {
+  font-size: 1.38rem;
+  color: var(--ink-primary);
+}
+
+.osn-domain-card p {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.osn-timer-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  box-shadow: var(--shadow-xs);
+}
+
+.osn-timer-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.osn-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grade-pill-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold-border);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1060px) {
+  .tier-cards-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .osn-domain-grid, .osn-formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .tier-cards-5, .osn-domain-grid, .osn-formula-grid { grid-template-columns: 1fr; }
+}

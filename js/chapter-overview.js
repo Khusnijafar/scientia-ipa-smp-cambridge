@@ -26,7 +26,7 @@ function renderBab() {
   labCleanup();
   labCleanup = () => {};
 
-  document.title = `${unit.number}: ${unit.title} — Physica VII Cambridge`;
+  document.title = `${unit.number}: ${unit.title} — Physica SMP Cambridge`;
   document.getElementById('babBreadcrumb').textContent = `${unit.number} · ${unit.shortTitle}`;
 
   const mount = document.getElementById('babMount');

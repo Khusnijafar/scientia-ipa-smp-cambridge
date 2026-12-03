@@ -22,6 +22,8 @@ function updateCounts() {
   document.getElementById('countCore').textContent = `${byUnit.filter((q) => q.tier === 'core').length} Soal`;
   document.getElementById('countExtended').textContent = `${byUnit.filter((q) => q.tier === 'extended').length} Soal`;
   document.getElementById('countChallenge').textContent = `${byUnit.filter((q) => q.tier === 'challenge').length} Soal`;
+  const osnEl = document.getElementById('countOsn');
+  if (osnEl) osnEl.textContent = `${byUnit.filter((q) => q.tier === 'osn').length} Soal`;
 }
 
 function renderArena() {
@@ -46,7 +48,8 @@ function renderArena() {
   const tierLabels = {
     core: { text: 'Level I · Core', cls: 'tier-core' },
     extended: { text: 'Level II · Extended', cls: 'tier-extended' },
-    challenge: { text: 'Level III · Challenge', cls: 'tier-challenge' }
+    challenge: { text: 'Level III · Challenge', cls: 'tier-challenge' },
+    osn: { text: 'Level IV · OSN', cls: 'tier-osn' }
   };
   const ti = tierLabels[q.tier];
 

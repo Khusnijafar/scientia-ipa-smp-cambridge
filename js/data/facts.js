@@ -128,5 +128,35 @@ export const CURIOSITY_FACTS = [
     body: 'Selama 130 tahun, seluruh timbangan di dunia mengacu pada satu silinder logam platinum-iridium bernama Le Grand K di Prancis. Karena massanya perlahan berubah puluhan mikrogram, sejak 20 Mei 2019 ilmuwan menetapkan 1 kilogram secara abadi menggunakan Konstanta Planck (h) melalui timbangan elektromagnetik Kibble Balance!',
     stat: '2019 · Definisi SI Berbasis Konstanta Alam',
     figure: 'BIPM · Metrologi Modern'
+  },
+  {
+    id: 'f14',
+    unitId: 'fluids',
+    category: 'Fluida & Tekanan',
+    number: 'No. 14',
+    title: 'Kapal Baja 200.000 Ton Terapung Berkat Rongga Udara!',
+    body: 'Massa jenis baja (7.870 kg/m³) hampir 8 kali lebih berat dari air laut. Namun kapal pesiar raksasa tetap mengapung karena sebagian besar volumenya berupa ruang kosong berisi udara sehingga massa jenis rata-ratanya lebih kecil dari 1.025 kg/m³ — persis Hukum Archimedes!',
+    stat: 'ρ_rata-rata kapal < 1.025 kg/m³ air laut',
+    figure: 'Archimedes (287–212 SM)'
+  },
+  {
+    id: 'f15',
+    unitId: 'optics',
+    category: 'Cahaya & Optik',
+    number: 'No. 15',
+    title: 'Cahaya Merah Melaju Lebih Cepat daripada Ungu di Dalam Air',
+    body: 'Di ruang hampa semua warna cahaya melaju sama persis (300.000 km/s). Namun begitu masuk ke kaca atau tetesan hujan, cahaya ungu terhambat lebih kuat dibanding merah — perbedaan kecepatan inilah yang memisahkan cahaya putih menjadi lengkung pelangi (soal OSN-K 2025!).',
+    stat: 'Indeks bias air: n_merah ≈ 1,331 vs n_ungu ≈ 1,344',
+    figure: 'Isaac Newton · Opticks'
+  },
+  {
+    id: 'f16',
+    unitId: 'space',
+    category: 'Antariksa',
+    number: 'No. 16',
+    title: 'Gerhana Bulan Total “Blood Moon” 7–8 September 2025',
+    body: 'Saat Bulan masuk penuh ke dalam bayangan Umbra Bumi, ia tidak menghilang gelap total melainkan bersinar merah tembaga. Atmosfer Bumi menyaring cahaya biru dan membiaskan cahaya merah-oranye melengkung tepat ke permukaan Bulan — seolah memproyeksikan seluruh senja dan fajar Bumi ke Bulan secara serentak!',
+    stat: 'OSN Final IPA 2025 · Hamburan Rayleigh',
+    figure: 'Astronomi Observasional'
   }
 ];

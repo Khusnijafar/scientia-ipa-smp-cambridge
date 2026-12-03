@@ -12,8 +12,16 @@ export function mountLab(labId, container) {
       return mountGravityLab(container);
     case 'energy':
       return mountEnergyLab(container);
+    case 'thermal':
+      return mountThermalLab(container);
+    case 'kinematics':
+      return mountKinematicsLab(container);
+    case 'fluids':
+      return mountFluidsLab(container);
     case 'sound':
       return mountSoundLab(container);
+    case 'optics':
+      return mountOpticsLab(container);
     case 'electricity':
       return mountElectricityLab(container);
     case 'space':
@@ -1590,4 +1598,401 @@ function mountSpaceLab(container) {
     autoOrbit = false;
     if (rafId) cancelAnimationFrame(rafId);
   };
+}
+
+/* ==========================================================================
+   LAB 7: THERMAL & ASAS BLACK CALORIMETRY LAB (BAB 04 · OSN)
+   ========================================================================== */
+function mountThermalLab(container) {
+  const metals = {
+    al: { name: 'Aluminium', c: 0.90 },
+    fe: { name: 'Besi', c: 0.45 },
+    cu: { name: 'Tembaga', c: 0.39 }
+  };
+  let metalKey = 'al';
+  let mWater = 1.8;
+  let tWater = 25;
+  let mMetal = 2.8;
+  let tMetal = 165;
+
+  container.innerHTML = `
+    <div class="lab-bench">
+      <div class="lab-header">
+        <div class="lab-header-left">
+          <span class="lab-badge">LABORATORIUM VIRTUAL · ASAS BLACK (REF. OSN FINAL 2025)</span>
+          <h4>Simulator Kalorimeter &amp; Kesetimbangan Termal</h4>
+        </div>
+        <span class="mono-tag">Q_lepas = Q_terima</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-label-row"><span>Jenis Logam Panas</span><span class="control-value" id="thMetalLbl">Aluminium (0,90 kJ/kg°C)</span></div>
+            <div class="lab-btn-row">
+              <button type="button" class="lab-chip active" data-th-m="al">Aluminium (0,90)</button>
+              <button type="button" class="lab-chip" data-th-m="fe">Besi (0,45)</button>
+              <button type="button" class="lab-chip" data-th-m="cu">Tembaga (0,39)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><span>Massa Air (c = 4,2 kJ/kg°C)</span><span class="control-value" id="thMwVal">1,8 kg</span></div>
+            <input type="range" id="thMw" min="0.5" max="4.0" step="0.1" value="1.8" />
+            <div class="control-label-row" style="margin-top:8px"><span>Suhu Awal Air</span><span class="control-value" id="thTwVal">25 °C</span></div>
+            <input type="range" id="thTw" min="5" max="50" step="1" value="25" />
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><span>Massa Logam</span><span class="control-value" id="thMmVal">2,8 kg</span></div>
+            <input type="range" id="thMm" min="0.5" max="5.0" step="0.1" value="2.8" />
+            <div class="control-label-row" style="margin-top:8px"><span>Suhu Awal Logam</span><span class="control-value" id="thTmVal">165 °C</span></div>
+            <input type="range" id="thTm" min="60" max="300" step="5" value="165" />
+          </div>
+          <div class="lab-insight" id="thInsight"></div>
+        </div>
+        <div class="lab-visual">
+          <div class="converter-result-plaque">
+            <span class="plaque-kicker">SUHU KESETIMBANGAN TERMAL (T_camp)</span>
+            <div class="converter-big-eq" id="thEq">T_c = 60,0 °C</div>
+            <div class="converter-step-line" id="thQLine">Q_lepas = Q_terima = 264,6 kJ</div>
+          </div>
+          <div class="lab-readouts">
+            <div class="readout-box"><span>Suhu Akhir (SI)</span><strong id="thRK">333,0 K</strong></div>
+            <div class="readout-box"><span>ΔT Air</span><strong id="thRda" style="color:var(--accent-emerald)">+35,0 °C</strong></div>
+            <div class="readout-box"><span>ΔT Logam</span><strong id="thRdm" style="color:var(--accent-crimson)">−105,0 °C</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function render() {
+    const met = metals[metalKey];
+    const cw = 4.2;
+    const tc = (mWater * cw * tWater + mMetal * met.c * tMetal) / (mWater * cw + mMetal * met.c);
+    const q = mWater * cw * (tc - tWater);
+
+    container.querySelector('#thMetalLbl').textContent = `${met.name} (${met.c.toFixed(2).replace('.', ',')} kJ/kg°C)`;
+    container.querySelector('#thMwVal').textContent = `${mWater.toFixed(1).replace('.', ',')} kg`;
+    container.querySelector('#thTwVal').textContent = `${tWater} °C`;
+    container.querySelector('#thMmVal').textContent = `${mMetal.toFixed(1).replace('.', ',')} kg`;
+    container.querySelector('#thTmVal').textContent = `${tMetal} °C`;
+    container.querySelector('#thEq').textContent = `T_c = ${tc.toFixed(1).replace('.', ',')} °C`;
+    container.querySelector('#thQLine').textContent = `Q_lepas = Q_terima = ${q.toFixed(1).replace('.', ',')} kJ`;
+    container.querySelector('#thRK').textContent = `${(tc + 273).toFixed(1).replace('.', ',')} K`;
+    container.querySelector('#thRda').textContent = `+${(tc - tWater).toFixed(1).replace('.', ',')} °C`;
+    container.querySelector('#thRdm').textContent = `−${(tMetal - tc).toFixed(1).replace('.', ',')} °C`;
+    container.querySelector('#thInsight').innerHTML = `<strong>Asas Black:</strong> Logam ${met.name} melepas <strong>${q.toFixed(1).replace('.', ',')} kJ</strong> dan air menyerap jumlah kalor yang persis sama hingga keduanya seimbang di <strong>${tc.toFixed(1).replace('.', ',')} °C</strong>.`;
+  }
+
+  container.querySelectorAll('[data-th-m]').forEach((b) => {
+    b.addEventListener('click', () => {
+      container.querySelectorAll('[data-th-m]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      metalKey = b.dataset.thM;
+      render();
+    });
+  });
+  container.querySelector('#thMw').addEventListener('input', (e) => { mWater = parseFloat(e.target.value); render(); });
+  container.querySelector('#thTw').addEventListener('input', (e) => { tWater = parseInt(e.target.value, 10); render(); });
+  container.querySelector('#thMm').addEventListener('input', (e) => { mMetal = parseFloat(e.target.value); render(); });
+  container.querySelector('#thTm').addEventListener('input', (e) => { tMetal = parseInt(e.target.value, 10); render(); });
+
+  render();
+  return () => {};
+}
+
+/* ==========================================================================
+   LAB 8: KINEMATICS CHASE LAB (GLB SUSUL-MENYUSUL — REF. OSN-P 2025)
+   ========================================================================== */
+function mountKinematicsLab(container) {
+  let d0 = 28; // cm
+  let v1 = 6;  // cm/s (front)
+  let v2 = 8;  // cm/s (back)
+
+  container.innerHTML = `
+    <div class="lab-bench">
+      <div class="lab-header">
+        <div class="lab-header-left">
+          <span class="lab-badge">LABORATORIUM VIRTUAL · KINEMATIKA GLB (REF. OSN-P 2025)</span>
+          <h4>Simulator Gerak Susul-Menyusul (S₁ &amp; S₂)</h4>
+        </div>
+        <span class="mono-tag">t = Δs₀ / (v₂ − v₁)</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-label-row"><span>Jarak Awal (S₁ di depan S₂)</span><span class="control-value" id="knD0Val">28 cm</span></div>
+            <input type="range" id="knD0" min="10" max="80" step="2" value="28" />
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><span>Kelajuan Benda Depan (v₁)</span><span class="control-value" id="knV1Val">6 cm/s</span></div>
+            <input type="range" id="knV1" min="2" max="14" step="1" value="6" />
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><span>Kelajuan Benda Belakang (v₂)</span><span class="control-value" id="knV2Val">8 cm/s</span></div>
+            <input type="range" id="knV2" min="3" max="18" step="1" value="8" />
+          </div>
+          <div class="lab-insight" id="knInsight"></div>
+        </div>
+        <div class="lab-visual">
+          <div class="lab-canvas-wrap"><svg id="knSvg" viewBox="0 0 460 190"></svg></div>
+          <div class="lab-readouts">
+            <div class="readout-box"><span>Waktu Susul</span><strong id="knRT">14,0 s</strong></div>
+            <div class="readout-box"><span>Jarak S₁</span><strong id="knRS1">84,0 cm</strong></div>
+            <div class="readout-box"><span>Jarak S₂</span><strong id="knRS2">112,0 cm</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function render() {
+    container.querySelector('#knD0Val').textContent = `${d0} cm`;
+    container.querySelector('#knV1Val').textContent = `${v1} cm/s`;
+    container.querySelector('#knV2Val').textContent = `${v2} cm/s`;
+
+    const svg = container.querySelector('#knSvg');
+    if (v2 <= v1) {
+      container.querySelector('#knRT').textContent = 'Tak Tersusul';
+      container.querySelector('#knRS1').textContent = '—';
+      container.querySelector('#knRS2').textContent = '—';
+      container.querySelector('#knInsight').innerHTML = '<strong>Tidak Pernah Menyusul!</strong> Karena v₂ ≤ v₁, benda belakang tidak akan pernah mengejar benda depan.';
+      svg.innerHTML = `<rect width="460" height="190" fill="#FAF8F4"/><text x="230" y="98" fill="#9A3F32" font-size="13" font-weight="700" text-anchor="middle">Perbesar v₂ &gt; v₁ agar benda S₂ dapat menyusul S₁!</text>`;
+      return;
+    }
+
+    const tCatch = d0 / (v2 - v1);
+    const s1 = v1 * tCatch;
+    const s2 = v2 * tCatch;
+
+    container.querySelector('#knRT').textContent = `${tCatch.toFixed(1).replace('.', ',')} s`;
+    container.querySelector('#knRS1').textContent = `${s1.toFixed(1).replace('.', ',')} cm`;
+    container.querySelector('#knRS2').textContent = `${s2.toFixed(1).replace('.', ',')} cm`;
+    container.querySelector('#knInsight').innerHTML = `<strong>Solusi Kecepatan Relatif:</strong> Benda S₂ mendekat sebesar <strong>${v2 - v1} cm/s</strong>, sehingga butuh <strong>${tCatch.toFixed(1).replace('.', ',')} s</strong> untuk menutup jarak ${d0} cm. S₁ berpindah <strong>${s1.toFixed(1).replace('.', ',')} cm</strong>.`;
+
+    // Plot s-t graph showing intersection
+    const x0 = 50, y0 = 156, xMax = 410, yMax = 28;
+    const yD0 = y0 - (d0 / s2) * (y0 - yMax);
+    svg.innerHTML = `
+      <rect width="460" height="190" fill="#FAF8F4"/>
+      <line x1="${x0}" y1="${y0}" x2="430" y2="${y0}" stroke="#0F1F3A" stroke-width="1.5"/>
+      <line x1="${x0}" y1="${y0}" x2="${x0}" y2="18" stroke="#0F1F3A" stroke-width="1.5"/>
+      <!-- S2 line from origin to intersection -->
+      <line x1="${x0}" y1="${y0}" x2="${xMax}" y2="${yMax}" stroke="#215B4C" stroke-width="2.6"/>
+      <!-- S1 line from d0 to intersection -->
+      <line x1="${x0}" y1="${yD0}" x2="${xMax}" y2="${yMax}" stroke="#B38636" stroke-width="2.6"/>
+      <!-- Intersection point -->
+      <circle cx="${xMax}" cy="${yMax}" r="5.5" fill="#9A3F32"/>
+      <line x1="${xMax}" y1="${yMax}" x2="${xMax}" y2="${y0}" stroke="#9A3F32" stroke-dasharray="4 3"/>
+      <text x="${xMax}" y="${y0 + 16}" fill="#9A3F32" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">t = ${tCatch.toFixed(1)} s</text>
+      <text x="${x0 - 6}" y="${yD0 + 4}" fill="#B38636" font-size="9.5" font-weight="700" font-family="monospace" text-anchor="end">${d0}</text>
+      <text x="${x0 - 6}" y="${yMax + 4}" fill="#9A3F32" font-size="9.5" font-weight="700" font-family="monospace" text-anchor="end">${s2.toFixed(0)}</text>
+      <text x="150" y="${(yD0 + yMax) / 2 - 8}" fill="#B38636" font-size="10" font-weight="700">S₁ (depan, ${v1} cm/s)</text>
+      <text x="230" y="${(y0 + yMax) / 2 + 16}" fill="#215B4C" font-size="10" font-weight="700">S₂ (mengejar, ${v2} cm/s)</text>
+    `;
+  }
+
+  container.querySelector('#knD0').addEventListener('input', (e) => { d0 = parseInt(e.target.value, 10); render(); });
+  container.querySelector('#knV1').addEventListener('input', (e) => { v1 = parseInt(e.target.value, 10); render(); });
+  container.querySelector('#knV2').addEventListener('input', (e) => { v2 = parseInt(e.target.value, 10); render(); });
+
+  render();
+  return () => {};
+}
+
+/* ==========================================================================
+   LAB 9: ARCHIMEDES BUOYANCY LAB (BAB 06 · FLUIDA STATIS)
+   ========================================================================== */
+function mountFluidsLab(container) {
+  let rhoObj = 800; // kg/m3
+  let rhoFluid = 1000; // kg/m3 (water)
+
+  container.innerHTML = `
+    <div class="lab-bench">
+      <div class="lab-header">
+        <div class="lab-header-left">
+          <span class="lab-badge">LABORATORIUM VIRTUAL · HUKUM ARCHIMEDES (REF. OSN 2025)</span>
+          <h4>Simulator Terapung, Melayang &amp; Tenggelam</h4>
+        </div>
+        <span class="mono-tag">V_celup / V = ρ_b / ρ_f</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-label-row"><span>Pilih Fluida Bejana</span><span class="control-value" id="flFluidLbl">Air (1.000 kg/m³)</span></div>
+            <div class="lab-btn-row">
+              <button type="button" class="lab-chip" data-fl-f="800">Minyak (800)</button>
+              <button type="button" class="lab-chip active" data-fl-f="1000">Air Murni (1.000)</button>
+              <button type="button" class="lab-chip" data-fl-f="1030">Air Laut (1.030)</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><span>Massa Jenis Balok (ρ_benda)</span><span class="control-value" id="flObjVal">800 kg/m³</span></div>
+            <input type="range" id="flObj" min="300" max="1500" step="25" value="800" />
+          </div>
+          <div class="lab-insight" id="flInsight"></div>
+        </div>
+        <div class="lab-visual">
+          <div class="lab-canvas-wrap"><svg id="flSvg" viewBox="0 0 420 205"></svg></div>
+          <div class="lab-readouts">
+            <div class="readout-box"><span>Status</span><strong id="flStatus">Terapung</strong></div>
+            <div class="readout-box"><span>Bagian Tercelup</span><strong id="flSub">80%</strong></div>
+            <div class="readout-box"><span>Bagian Muncul</span><strong id="flEmerg">20%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function render() {
+    container.querySelector('#flObjVal').textContent = `${rhoObj} kg/m³`;
+    const subRatio = Math.min(1, rhoObj / rhoFluid);
+    const subPct = Math.round(subRatio * 100);
+    const emergPct = 100 - subPct;
+
+    let status = 'Terapung';
+    let insightText = `Karena ρ_benda (${rhoObj}) < ρ_fluida (${rhoFluid}), balok <strong>terapung</strong> dengan <strong>${subPct}% tercelup</strong> dan <strong>${emergPct}% muncul</strong> di permukaan.`;
+    if (rhoObj === rhoFluid) {
+      status = 'Melayang';
+      insightText = 'Karena ρ_benda = ρ_fluida, gaya apung persis sama dengan berat saat seluruh balok tercelup (100%) → <strong>melayang</strong>.';
+    } else if (rhoObj > rhoFluid) {
+      status = 'Tenggelam';
+      insightText = `Karena ρ_benda (${rhoObj}) > ρ_fluida (${rhoFluid}), berat balok mengalahkan gaya apung maksimum → balok <strong>tenggelam ke dasar</strong>.`;
+    }
+
+    container.querySelector('#flStatus').textContent = status;
+    container.querySelector('#flSub').textContent = `${subPct}%`;
+    container.querySelector('#flEmerg').textContent = `${emergPct}%`;
+    container.querySelector('#flInsight').innerHTML = insightText;
+
+    const waterY = 74;
+    const blockH = 60;
+    const blockY = rhoObj > rhoFluid ? 128 : rhoObj === rhoFluid ? 98 : waterY - blockH * (1 - subRatio);
+    const fluidCol = rhoFluid === 800 ? '#D4AE66' : '#2C5D8A';
+
+    container.querySelector('#flSvg').innerHTML = `
+      <rect width="420" height="205" fill="#FAF8F4"/>
+      <!-- Beaker fluid -->
+      <rect x="70" y="${waterY}" width="280" height="114" fill="${fluidCol}" opacity="0.24"/>
+      <line x1="70" y1="${waterY}" x2="350" y2="${waterY}" stroke="${fluidCol}" stroke-width="2" stroke-dasharray="5 3"/>
+      <!-- Block -->
+      <rect x="165" y="${blockY}" width="90" height="${blockH}" rx="6" fill="#0F1F3A" stroke="#B38636" stroke-width="2"/>
+      <text x="210" y="${blockY + 34}" fill="#FAF8F4" font-size="11" font-family="monospace" text-anchor="middle">${rhoObj} kg/m³</text>
+      <!-- Beaker walls -->
+      <polyline points="70,32 70,188 350,188 350,32" fill="none" stroke="#0F1F3A" stroke-width="2.4"/>
+      <text x="342" y="${waterY - 8}" fill="${fluidCol}" font-size="10" font-weight="700" font-family="monospace" text-anchor="end">ρ_f = ${rhoFluid} kg/m³</text>
+    `;
+  }
+
+  container.querySelectorAll('[data-fl-f]').forEach((b) => {
+    b.addEventListener('click', () => {
+      container.querySelectorAll('[data-fl-f]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      rhoFluid = parseInt(b.dataset.flF, 10);
+      container.querySelector('#flFluidLbl').textContent = `${b.textContent} kg/m³`;
+      render();
+    });
+  });
+  container.querySelector('#flObj').addEventListener('input', (e) => { rhoObj = parseInt(e.target.value, 10); render(); });
+  render();
+  return () => {};
+}
+
+/* ==========================================================================
+   LAB 10: CONVERGING LENS RAY DIAGRAM SIMULATOR (BAB 08 · OPTIKA)
+   ========================================================================== */
+function mountOpticsLab(container) {
+  let f = 15; // cm
+  let s = 30; // cm
+
+  container.innerHTML = `
+    <div class="lab-bench">
+      <div class="lab-header">
+        <div class="lab-header-left">
+          <span class="lab-badge">LABORATORIUM VIRTUAL · OPTIKA GEOMETRI (REF. OSN 2025)</span>
+          <h4>Simulator Sinar Istimewa Lensa Cembung (Konvergen)</h4>
+        </div>
+        <span class="mono-tag">1/f = 1/s + 1/s′</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-controls">
+          <div class="control-group">
+            <div class="control-label-row"><span>Jarak Fokus Lensa (+f)</span><span class="control-value" id="opFVal">15 cm</span></div>
+            <input type="range" id="opF" min="10" max="25" step="1" value="15" />
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><span>Jarak Benda (s)</span><span class="control-value" id="opSVal">30 cm</span></div>
+            <input type="range" id="opS" min="6" max="50" step="1" value="30" />
+          </div>
+          <div class="lab-insight" id="opInsight"></div>
+        </div>
+        <div class="lab-visual">
+          <div class="lab-canvas-wrap"><svg id="opSvg" viewBox="0 0 460 195"></svg></div>
+          <div class="lab-readouts">
+            <div class="readout-box"><span>Jarak Bayangan (s′)</span><strong id="opRSp">30,0 cm</strong></div>
+            <div class="readout-box"><span>Perbesaran (M)</span><strong id="opRM">1,0×</strong></div>
+            <div class="readout-box"><span>Sifat Bayangan</span><strong id="opRKind" style="font-size:0.8rem">Nyata, Terbalik</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function render() {
+    container.querySelector('#opFVal').textContent = `${f} cm`;
+    container.querySelector('#opSVal').textContent = `${s} cm`;
+
+    const svg = container.querySelector('#opSvg');
+    const cx = 230, cy = 98, px = 3.6;
+
+    if (s === f) {
+      container.querySelector('#opRSp').textContent = '∞ (Tak Hingga)';
+      container.querySelector('#opRM').textContent = '∞';
+      container.querySelector('#opRKind').textContent = 'Sinar Sejajar';
+      container.querySelector('#opInsight').innerHTML = '<strong>Benda tepat di titik fokus (s = f):</strong> Sinar bias keluar sejajar sehingga bayangan terbentuk di tempat tak berhingga!';
+      svg.innerHTML = `<rect width="460" height="195" fill="#FAF8F4"/><line x1="12" y1="${cy}" x2="448" y2="${cy}" stroke="#707D91" stroke-dasharray="4 4"/><ellipse cx="${cx}" cy="${cy}" rx="10" ry="74" fill="#2C5D8A" opacity="0.2" stroke="#0F1F3A" stroke-width="1.8"/><text x="230" y="34" fill="#B38636" font-size="11" font-weight="700" text-anchor="middle">s = f → Bayangan di Tak Hingga (∞)</text>`;
+      return;
+    }
+
+    const sp = (f * s) / (s - f);
+    const M = Math.abs(sp / s);
+    const isReal = sp > 0;
+    const sizeDesc = Math.abs(M - 1) < 0.05 ? 'Sama Besar' : M > 1 ? 'Diperbesar' : 'Diperkecil';
+    const kind = isReal ? `Nyata, Terbalik, ${sizeDesc}` : `Maya, Tegak, ${sizeDesc}`;
+
+    container.querySelector('#opRSp').textContent = `${sp.toFixed(1).replace('.', ',')} cm`;
+    container.querySelector('#opRM').textContent = `${M.toFixed(2).replace('.', ',')}×`;
+    container.querySelector('#opRKind').textContent = kind;
+    container.querySelector('#opInsight').innerHTML = isReal
+      ? `<strong>Bayangan Nyata (s′ = +${sp.toFixed(1).replace('.', ',')} cm):</strong> Terbentuk di belakang lensa (dapat ditangkap layar), terbalik, perbesaran <strong>${M.toFixed(2).replace('.', ',')}×</strong>.`
+      : `<strong>Bayangan Maya / Prinsip Lup (s′ = ${sp.toFixed(1).replace('.', ',')} cm):</strong> Karena benda di ruang I (s < f), bayangan tegak dan diperbesar <strong>${M.toFixed(2).replace('.', ',')}×</strong> di depan lensa!`;
+
+    const objX = Math.max(24, cx - s * px);
+    const objH = 38;
+    const imgX = Math.min(436, Math.max(24, cx + sp * px));
+    const imgH = Math.min(68, objH * M);
+
+    svg.innerHTML = `
+      <rect width="460" height="195" fill="#FAF8F4"/>
+      <line x1="12" y1="${cy}" x2="448" y2="${cy}" stroke="#707D91" stroke-dasharray="4 4"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="9" ry="76" fill="#2C5D8A" opacity="0.2" stroke="#0F1F3A" stroke-width="1.8"/>
+      <circle cx="${cx - f * px}" cy="${cy}" r="3" fill="#B38636"/>
+      <text x="${cx - f * px}" y="${cy + 14}" fill="#B38636" font-size="9.5" font-weight="700" text-anchor="middle">F</text>
+      <circle cx="${cx + f * px}" cy="${cy}" r="3" fill="#B38636"/>
+      <text x="${cx + f * px}" y="${cy + 14}" fill="#B38636" font-size="9.5" font-weight="700" text-anchor="middle">F′</text>
+      <!-- Object -->
+      <line x1="${objX}" y1="${cy}" x2="${objX}" y2="${cy - objH}" stroke="#0F1F3A" stroke-width="3"/>
+      <polygon points="${objX},${cy - objH - 6} ${objX - 4},${cy - objH + 2} ${objX + 4},${cy - objH + 2}" fill="#0F1F3A"/>
+      <!-- Principal Rays -->
+      <polyline points="${objX},${cy - objH} ${cx},${cy - objH} ${isReal ? `${imgX},${cy + imgH}` : `${cx + f * px},${cy}`}" stroke="#B38636" stroke-width="1.6" fill="none"/>
+      <line x1="${objX}" y1="${cy - objH}" x2="${isReal ? imgX : cx + 80}" y2="${isReal ? cy + imgH : cy + 80 * (objH / (cx - objX))}" stroke="#215B4C" stroke-width="1.5"/>
+      <!-- Image -->
+      <line x1="${imgX}" y1="${cy}" x2="${imgX}" y2="${isReal ? cy + imgH : cy - imgH}" stroke="#9A3F32" stroke-width="3" ${isReal ? '' : 'stroke-dasharray="4 2"'}/>
+      <text x="${imgX}" y="${isReal ? cy + imgH + 14 : cy - imgH - 8}" fill="#9A3F32" font-size="9.5" font-weight="700" text-anchor="middle">${isReal ? 'Nyata' : 'Maya'}</text>
+    `;
+  }
+
+  container.querySelector('#opF').addEventListener('input', (e) => { f = parseInt(e.target.value, 10); render(); });
+  container.querySelector('#opS').addEventListener('input', (e) => { s = parseInt(e.target.value, 10); render(); });
+  render();
+  return () => {};
 }

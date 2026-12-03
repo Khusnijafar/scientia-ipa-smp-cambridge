@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Physica VII — Akademi Pembelajaran Fisika SMP Kelas VII bergaya editorial elegan dengan pendekatan Kurikulum Cambridge Lower Secondary Stage 7 (0893). Setiap bab hadir sebagai halaman mendalam lengkap dengan ilustrasi, laboratorium interaktif, contoh soal bertahap, dan latsol berjenjang." />
-  <title>Physica VII — Cambridge Lower Secondary Physics · Kelas VII SMP</title>
+  <meta name="description" content="Physica SMP — Akademi Pembelajaran IPA Fisika SMP (Kelas VII, VIII & IX) dengan pendekatan Kurikulum Cambridge Lower Secondary (Stage 7–9 · 0893) serta Pusat Persiapan Lomba OSN IPA Fisika SMP." />
+  <title>Physica SMP — IPA Fisika SMP Cambridge (Stage 7–9) &amp; Persiapan OSN</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
   <!-- ==================== GLOBAL HEADER ==================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Physica VII Beranda">
+      <a href="index.html" class="brand" aria-label="Physica SMP Beranda">
         <span class="brand-crest" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
             <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
@@ -31,17 +31,17 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-title">Physica <em>VII</em></span>
-          <span class="brand-subtitle">Cambridge Stage 7 · 0893</span>
+          <span class="brand-title">Physica <em>SMP</em></span>
+          <span class="brand-subtitle">Cambridge Stage 7–9 · OSN Fisika</span>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Navigasi Utama">
         <a href="index.html" class="nav-link active">Beranda</a>
-        <a href="materi/besaran-dan-satuan.html" class="nav-link">Bab 01 · Besaran</a>
-        <a href="materi/gaya-dan-gravitasi.html" class="nav-link">Bab 02 · Gaya</a>
+        <a href="#kurikulum" class="nav-link">Kurikulum VII–IX</a>
+        <a href="osn.html" class="nav-link">OSN Fisika</a>
         <a href="latihan.html" class="nav-link">Latsol Berjenjang</a>
-        <a href="referensi.html" class="nav-link">Kamus &amp; Fakta</a>
+        <a href="referensi.html" class="nav-link">Kamus &amp; Rumus</a>
       </nav>
 
       <div class="header-actions">
@@ -51,27 +51,21 @@
         </button>
 
         <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Ubah mode pencahayaan" title="Mode Siang / Malam (Observatory Mode)">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="12" cy="12" r="4.5"/>
-            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.5 8.5 0 1 0 11 11Z"/>
-          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.5 8.5 0 1 0 11 11Z"/></svg>
         </button>
 
         <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum</a>
+      <a href="index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum VII–IX</a>
       <a href="materi/besaran-dan-satuan.html" class="mobile-nav-link">Bab 01 · Besaran &amp; Satuan (Lengkap)</a>
       <a href="materi/gaya-dan-gravitasi.html" class="mobile-nav-link">Bab 02 · Gaya, Gravitasi &amp; Berat (Lengkap)</a>
+      <a href="osn.html" class="mobile-nav-link">Akademi Persiapan OSN IPA Fisika</a>
       <a href="latihan.html" class="mobile-nav-link">Arena Latihan Soal Berjenjang</a>
       <a href="referensi.html" class="mobile-nav-link">Kamus Bilingual, Rumus &amp; Fakta</a>
     </div>
@@ -85,39 +79,39 @@
         <div class="hero-content">
           <div class="eyebrow-badge">
             <span class="eyebrow-rule"></span>
-            <span>Cambridge Lower Secondary · Stage 7 (Kelas VII SMP)</span>
+            <span>IPA Fisika SMP (Kelas VII – IX) · Cambridge 0893 &amp; OSN</span>
           </div>
 
           <h1 class="hero-title">
-            Belajar Fisika Lebih <em>Mendalam</em>, Tenang &amp; Berkelas.
+            Akademi IPA Fisika SMP: <em>Cambridge Rigor</em> &amp; Jalur Juara OSN.
           </h1>
 
           <p class="hero-lead">
-            <strong>Physica VII</strong> adalah buku teks digital interaktif untuk Fisika SMP Kelas VII berstandar <strong>Cambridge (0893)</strong>. Setiap bab disajikan pada <strong>halaman studi tersendiri yang mendalam</strong> — lengkap dengan kisah sains, ilustrasi editorial, simulasi laboratorium, contoh soal bertahap, dan latsol berjenjang.
+            <strong>Physica SMP</strong> adalah platform pembelajaran IPA Fisika terpadu untuk siswa <strong>Kelas VII, VIII, dan IX</strong> yang memadukan kedalaman konseptual <strong>Cambridge Lower Secondary (Stage 7–9 · 0893)</strong> dengan pembinaan analitis <strong>Olimpiade Sains Nasional (OSN IPA Fisika SMP)</strong> merujuk soal resmi Puspresnas 2025.
           </p>
 
           <div class="hero-actions">
-            <a href="materi/besaran-dan-satuan.html" class="btn btn-primary">
-              <span>Mulai Bab 01: Besaran &amp; Satuan</span>
+            <a href="#kurikulum" class="btn btn-primary">
+              <span>Jelajahi 10 Bab Fisika SMP</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>
             </a>
-            <a href="#kurikulum" class="btn btn-outline">
-              <span>Lihat Peta 6 Bab</span>
+            <a href="osn.html" class="btn btn-outline">
+              <span>Akademi OSN Fisika 2025 →</span>
             </a>
           </div>
 
           <dl class="hero-metrics">
             <div class="metric-item">
-              <dt>6 Bab</dt>
-              <dd>Halaman Materi Khusus</dd>
+              <dt>10 Bab</dt>
+              <dd>Kelas VII · VIII · IX (Stage 7–9)</dd>
             </div>
             <div class="metric-item">
-              <dt>9+ Lab</dt>
-              <dd>Simulasi &amp; Alat Ukur Virtual</dd>
+              <dt>10 Lab Virtual</dt>
+              <dd>Simulasi Eksperimen &amp; Alat Ukur</dd>
             </div>
             <div class="metric-item">
-              <dt>48 Soal</dt>
-              <dd>Core · Extended · Challenge</dd>
+              <dt>96 Soal</dt>
+              <dd>Cambridge 4-Tier + Bank OSN 2025</dd>
             </div>
           </dl>
         </div>
@@ -126,107 +120,116 @@
           <div class="plate-frame">
             <div class="plate-meta-top">
               <span>PLATE I · NATURAL PHILOSOPHY</span>
-              <span>CAMBRIDGE 0893</span>
+              <span>CAMBRIDGE 0893 · OSN SMP</span>
             </div>
             <div class="plate-image-wrap">
               <img src="assets/images/hero-physics.jpg" alt="Ilustrasi ilmiah bola armillary, prisma optik, bandul kuningan, dan orbit planet" loading="eager" />
             </div>
             <figcaption class="plate-caption">
               <span class="caption-index">Fig. 0.1</span>
-              <span>Setiap topik Fisika disajikan secara utuh di ruang baca terpisah — dirancang untuk pemahaman konseptual sejati, bukan sekadar ringkasan singkat.</span>
+              <span>Dari fondasi Pengukuran &amp; Gravitasi (Stage 7), Fluida &amp; Optika (Stage 8), Listrik &amp; Induksi (Stage 9), hingga ketajaman problem-solving OSN Nasional.</span>
             </figcaption>
           </div>
           <div class="hero-floating-card">
-            <div class="floating-label">Cambridge Reading Atelier</div>
-            <div class="floating-quote">“Understand the principle deeply, and every formula writes itself.”</div>
+            <div class="floating-label">Cambridge × OSN Atelier</div>
+            <div class="floating-quote">“Understand the principle deeply, and every Olympiad problem yields.”</div>
           </div>
         </figure>
       </div>
     </section>
 
-    <!-- ==================== CAMBRIDGE PILLARS STRIP ==================== -->
-    <section class="pillars-strip" aria-label="Metode Belajar Physica VII">
+    <!-- ==================== CAMBRIDGE + OSN PILLARS STRIP ==================== -->
+    <section class="pillars-strip" aria-label="Metode Belajar Physica SMP">
       <div class="container pillars-grid">
         <article class="pillar-item">
           <span class="pillar-num">I.</span>
           <div>
-            <h3>Halaman Bab Mendalam</h3>
-            <p>Setiap materi memiliki ruang baca lapang dengan daftar isi aktif dan pembahasan tuntas.</p>
+            <h3>Kurikulum Utuh VII–IX</h3>
+            <p>10 bab mencakup seluruh Cambridge Stage 7, 8 &amp; 9 serta irisan penuh silabus Fisika SMP nasional.</p>
           </div>
         </article>
         <article class="pillar-item">
           <span class="pillar-num">II.</span>
           <div>
-            <h3>Belajar Lewat Eksperimen</h3>
-            <p>Uji konsep langsung melalui jangka sorong virtual, konverter bertahap, dan simulator lab.</p>
+            <h3>10 Laboratorium Virtual</h3>
+            <p>Dari Jangka Sorong, Kalorimeter Asas Black, Archimedes, Sinar Lensa, hingga Osiloskop &amp; Rangkaian.</p>
           </div>
         </article>
         <article class="pillar-item">
           <span class="pillar-num">III.</span>
           <div>
-            <h3>Contoh Soal Bertahap</h3>
-            <p>Buka solusi langkah demi langkah (<em>Worked Examples</em>) sebelum melihat jawaban akhir.</p>
+            <h3>Pembinaan OSN 2025</h3>
+            <p>Bank soal terverifikasi OSN-K, OSN-P, Semi Final, &amp; Uraian Final lengkap dengan timer tryout.</p>
           </div>
         </article>
         <article class="pillar-item">
           <span class="pillar-num">IV.</span>
           <div>
-            <h3>Latsol Berjenjang</h3>
-            <p>Dari tingkat <em>Core</em>, <em>Extended</em>, hingga <em>Cambridge Checkpoint Challenge</em>.</p>
+            <h3>4 Jenjang Penguasaan</h3>
+            <p>Tangga bertahap dari <em>Core</em>, <em>Extended</em>, <em>Checkpoint Challenge</em>, hingga <em>Olimpiade (OSN)</em>.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ==================== FEATURED CHAPTER + CURRICULUM LIBRARY ==================== -->
+    <!-- ==================== CURRICULUM LIBRARY (CLASSES VII - IX) ==================== -->
     <section class="section" id="kurikulum">
       <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Curriculum Library · Stage 7 (0893)</div>
-          <h2 class="section-title">Perpustakaan Bab Fisika Kelas VII</h2>
-          <p class="section-subtitle">
-            Pilih bab untuk masuk ke halaman pembelajaran khususnya. <strong>Bab 01 (Besaran &amp; Satuan)</strong> dan <strong>Bab 02 (Gaya, Gravitasi, Berat &amp; Massa)</strong> kini telah hadir dalam <strong>Edisi Deep-Dive Lengkap</strong>.
-          </p>
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-eyebrow">Curriculum Library · Stage 7–9 (0893)</div>
+            <h2 class="section-title">Perpustakaan 10 Bab IPA Fisika SMP</h2>
+            <p class="section-subtitle">
+              Setiap bab hadir pada halaman pembelajaran tersendiri lengkap dengan simulator lab. <strong>Bab 01 (Besaran &amp; Satuan)</strong> dan <strong>Bab 02 (Gaya &amp; Gravitasi)</strong> sudah tersedia dalam <strong>Edisi Deep-Dive Lengkap</strong>; bab lainnya menyusul bertahap.
+            </p>
+          </div>
+          <div class="filter-pills" id="stageFilterPills" role="group" aria-label="Filter Kelas SMP">
+            <button type="button" class="filter-pill active" data-stage="all">Semua (10 Bab)</button>
+            <button type="button" class="filter-pill" data-stage="7">Kelas VII · Stage 7</button>
+            <button type="button" class="filter-pill" data-stage="8">Kelas VIII · Stage 8</button>
+            <button type="button" class="filter-pill" data-stage="9">Kelas IX · Stage 9</button>
+          </div>
         </div>
 
-        <!-- FEATURED FLAGSHIP MONOGRAPH: BAB 01 BESARAN & SATUAN -->
+        <!-- FEATURED OSN + DEEP DIVE SPOTLIGHT -->
         <article class="featured-monograph">
           <div class="featured-monograph-body">
             <div>
-              <span class="ribbon-badge"><span class="ribbon-dot"></span> Bab Pilihan · Edisi Deep-Dive Lengkap</span>
+              <span class="ribbon-badge"><span class="ribbon-dot"></span> Baru · Pusat Pembinaan OSN SMP 2025</span>
               <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold);letter-spacing:0.12em;margin-top:14px">
-                BAB 01 · SYLLABUS 7TW.01 – 7TW.05
+                OLIMPIADE SAINS NASIONAL · IPA FISIKA SMP
               </div>
-              <h3>Besaran Pokok, Besaran Turunan, Satuan SI &amp; Pengukuran</h3>
-              <div class="featured-en">Physical Quantities, SI Units, Metric Prefixes &amp; Precision Measurement</div>
+              <h3>Akademi Persiapan OSN Fisika SMP (Ref. Puspresnas 2025)</h3>
+              <div class="featured-en">OSN Kabupaten · OSN Provinsi · Semi Final · Bedah Uraian OSN Final</div>
               <p style="font-size:0.94rem;color:var(--ink-secondary);line-height:1.72">
-                Halaman monograf lengkap bergaya buku teks Cambridge: mulai dari kisah nyata hilangnya wahana Mars USD 125 juta, pembedahan 7 Besaran Pokok (JIWA SMP), mesin perakit Besaran Turunan, Tangga Awalan Metrik interaktif, Simulator Jangka Sorong 0,01 cm, 6 Contoh Soal Bertahap, hingga 12 Latsol Berjenjang.
+                Pelajari peta distribusi 7 bidang Fisika OSN 2025, uji ketajamanmu pada <strong>24 soal pilihan &amp; isian terverifikasi</strong> lintas 4 jenjang kompetisi dengan <strong>Timer Tryout 30 Menit</strong>, bedah <strong>4 soal Uraian Final bertahap</strong> (Archimedes dinamis, Bidang Miring, Efek Doppler 2 Kereta, &amp; Cermin Bergerak), dan kuasai <strong>12 Rumus Emas OSN</strong>!
               </p>
             </div>
 
             <ul class="featured-highlights">
-              <li>8 Sub-Bab Terstruktur + Daftar Isi Aktif</li>
-              <li>Eksplorer 7 Besaran Pokok &amp; Perakit Turunan</li>
-              <li>Simulator Jangka Sorong &amp; Paralaks</li>
-              <li>6 Worked Examples + 12 Latsol Bab 01</li>
+              <li>24 Soal Ref. OSN-K, OSN-P, SF &amp; Final 2025</li>
+              <li>4 Bedah Uraian Final Langkah-demi-Langkah</li>
+              <li>Peta Bobot 7 Bidang + 12 Rumus Emas OSN</li>
+              <li>Timer Tryout 30 Menit &amp; Solusi Terverifikasi</li>
             </ul>
 
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
-              <a href="materi/besaran-dan-satuan.html" class="btn btn-primary">
-                <span>Buka Halaman Bab 01</span>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:14px">
+              <a href="osn.html" class="btn btn-primary">
+                <span>Masuk Akademi OSN Fisika</span>
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>
               </a>
-              <span class="syllabus-mastery-mini" id="homeCh1Progress">0/5 Tujuan · 0/12 Soal</span>
+              <a href="materi/besaran-dan-satuan.html" class="btn btn-outline btn-sm">Mulai Bab 01 (Deep-Dive)</a>
+              <span class="syllabus-mastery-mini" id="homeCh1Progress" style="margin-left:auto">0/5 Tujuan · 0/12 Soal</span>
             </div>
           </div>
 
           <div class="featured-monograph-media">
             <img src="assets/images/ch1-si-scales.jpg" alt="Ilustrasi ilmiah 7 besaran pokok SI" />
-            <img src="assets/images/ch1-vernier-instruments.jpg" alt="Ilustrasi teknis jangka sorong, mikrometer sekrup, dan gelas ukur" />
+            <img src="assets/images/ch2-forces-plate.jpg" alt="Ilustrasi ilmiah gaya sentuh dan tak sentuh" />
           </div>
         </article>
 
-        <!-- ALL 6 CHAPTERS ROADMAP GRID -->
+        <!-- ALL 10 CHAPTERS ROADMAP GRID -->
         <div class="syllabus-grid" id="homeChapterGrid"></div>
       </div>
     </section>
@@ -236,19 +239,19 @@
       <div class="container">
         <div class="section-header">
           <div class="section-eyebrow">Dedicated Study Rooms</div>
-          <h2 class="section-title">Ruang Latihan &amp; Referensi Akademik</h2>
+          <h2 class="section-title">Ruang Latihan Berjenjang &amp; Referensi Akademik</h2>
           <p class="section-subtitle">
-            Setiap aktivitas belajar dipisahkan ke ruang fokusnya masing-masing agar tidak mengganggu ketenangan membaca materi.
+            Setiap mode belajar dipisahkan ke halaman khususnya agar siswa bisa fokus penuh saat membaca, berlatih soal, maupun menyiapkan lomba.
           </p>
         </div>
 
         <div class="portal-cards">
           <article class="portal-card">
             <div>
-              <span class="mono-tag">EXAM PRACTICE STUDIO · 48 SOAL</span>
-              <h3 style="margin-top:14px">Arena Latihan Soal Berjenjang</h3>
+              <span class="mono-tag">EXAM PRACTICE STUDIO · 68 SOAL</span>
+              <h3 style="margin-top:14px">Arena Latihan Soal 4 Jenjang</h3>
               <p>
-                Latih ketajaman nalarmu melintasi seluruh Bab 01 hingga Bab 06 dalam 3 tingkatan: <strong>Level I Core</strong>, <strong>Level II Extended</strong>, dan <strong>Level III Challenge (Cambridge Checkpoint)</strong> lengkap dengan <em>Hint</em> dan <em>Mark Scheme</em>.
+                Asah penguasaanmu melintasi <strong>Bab 01 hingga Bab 10</strong> dalam 4 tingkatan: <strong>Core</strong>, <strong>Extended</strong>, <strong>Challenge (Cambridge Checkpoint)</strong>, hingga <strong>Level IV · OSN</strong> — lengkap dengan <em>Hint</em> dan <em>Mark Scheme</em>.
               </p>
             </div>
             <div>
@@ -261,7 +264,7 @@
               <span class="mono-tag">CURIOSITIES · FORMULAS · GLOSSARY</span>
               <h3 style="margin-top:14px">Kamus Bilingual, Rumus &amp; Fakta Menarik</h3>
               <p>
-                Jelajahi 13 kisah menakjubkan di <em>Cabinet of Curiosities</em>, cetak 10 lembar rumus esensial Stage 7, serta cari cepat 36 istilah Fisika Cambridge (Inggris–Indonesia).
+                Jelajahi 16 kisah sains di <em>Cabinet of Curiosities</em>, cetak 16 lembar rumus esensial Stage 7–9 &amp; OSN, serta cari cepat 48 istilah Fisika Cambridge (Inggris–Indonesia).
               </p>
             </div>
             <div>
@@ -279,7 +282,7 @@
       <div class="modal-header">
         <div>
           <span class="section-eyebrow">Scholar's Record</span>
-          <h3 id="progressModalTitle">Laporan Penguasaan Fisika VII</h3>
+          <h3 id="progressModalTitle">Laporan Penguasaan Fisika SMP</h3>
         </div>
         <button type="button" class="icon-btn" id="closeProgressModal" aria-label="Tutup laporan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -299,12 +302,12 @@
       <div class="footer-brand">
         <div class="brand">
           <span class="brand-text">
-            <span class="brand-title">Physica <em>VII</em></span>
-            <span class="brand-subtitle">Cambridge Lower Secondary Physics Atelier</span>
+            <span class="brand-title">Physica <em>SMP</em></span>
+            <span class="brand-subtitle">Cambridge Stage 7–9 &amp; OSN Physics Atelier</span>
           </span>
         </div>
         <p class="footer-desc">
-          Platform belajar Fisika SMP Kelas VII berstandar Cambridge dengan pengalaman baca multi-halaman yang tenang, mendalam, dan interaktif.
+          Akademi pembelajaran IPA Fisika SMP (Kelas VII, VIII &amp; IX) berstandar Cambridge dengan laboratorium interaktif dan pusat pembinaan OSN IPA Fisika.
         </p>
       </div>
 
@@ -318,23 +321,23 @@
         <ul>
           <li><a href="materi/besaran-dan-satuan.html">Bab 01 · Besaran &amp; Satuan (Lengkap)</a></li>
           <li><a href="materi/gaya-dan-gravitasi.html">Bab 02 · Gaya &amp; Gravitasi (Lengkap)</a></li>
+          <li><a href="osn.html">Akademi Persiapan OSN Fisika 2025</a></li>
           <li><a href="latihan.html">Arena Latsol Berjenjang</a></li>
-          <li><a href="referensi.html#fakta">Cabinet of Curiosities</a></li>
-          <li><a href="referensi.html#kamus">Kamus Bilingual &amp; Rumus</a></li>
+          <li><a href="referensi.html#kamus">Kamus Bilingual, Rumus &amp; Fakta</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Standar Kurikulum</h4>
         <p class="footer-note">
-          Disusun mengacu pada <strong>Cambridge Lower Secondary Science (0893) — Stage 7</strong> (Physics &amp; Earth in Space) serta pilar <em>Thinking &amp; Working Scientifically</em>.
+          Disusun mengacu pada <strong>Cambridge Lower Secondary Science (0893) — Stage 7, 8 &amp; 9</strong> serta referensi resmi <strong>Soal OSN SMP 2025 Puspresnas Kemendikdasmen</strong>.
         </p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>© 2026 Physica VII · Pendidikan Fisika SMP Kelas VII</span>
-      <span class="mono-tag">CURRICULUM CODE · 0893 / STAGE 7</span>
+      <span>© 2026 Physica SMP · Pendidikan IPA Fisika SMP &amp; Pembinaan OSN</span>
+      <span class="mono-tag">CAMBRIDGE 0893 · OSN SMP</span>
     </div>
   </footer>
 

@@ -1,10 +1,12 @@
-# Physica VII — Cambridge Lower Secondary Physics (Kelas VII SMP)
+# Physica SMP — IPA Fisika SMP Cambridge (Stage 7–9) & Persiapan OSN
 
-Website pembelajaran Fisika SMP Kelas VII bergaya editorial klasik dan elegan, dirancang mengikuti kerangka kurikulum **Cambridge Lower Secondary Science — Stage 7 Physics (0893)**.
+Website pembelajaran IPA Fisika SMP (Kelas VII, VIII & IX) bergaya editorial klasik dan elegan, dirancang memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)** dengan **Pusat Pembinaan OSN IPA Fisika SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
 
 ## Fitur Utama
 
-- **Halaman Monograf Deep-Dive Multi-Halaman**: Bab 01 ([`materi/besaran-dan-satuan.html`](materi/besaran-dan-satuan.html)) dan Bab 02 ([`materi/gaya-dan-gravitasi.html`](materi/gaya-dan-gravitasi.html)) hadir dalam format halaman baca mendalam lengkap dengan daftar isi aktif, simulasi interaktif, *Worked Examples*, dan 12 soal evaluasi per bab.
+- **Akademi OSN IPA Fisika SMP ([`osn.html`](osn.html))**: Peta distribusi 7 bidang Fisika OSN 2025, 24 soal pilihan & isian terverifikasi lintas 4 tingkat (OSN-K, OSN-P, Semi Final, Final) dengan Timer Tryout 30 Menit, bedah 4 soal Uraian Final bertahap, dan 12 Rumus Emas OSN.
+- **10 Bab IPA Fisika SMP (Kelas VII–IX · Stage 7–9)** lengkap dengan **10 Laboratorium Virtual Interaktif** (termasuk halaman Deep-Dive [`materi/besaran-dan-satuan.html`](materi/besaran-dan-satuan.html) & [`materi/gaya-dan-gravitasi.html`](materi/gaya-dan-gravitasi.html), ditambah lab Kalorimeter Asas Black, Gerak Susul-Menyusul, Hukum Archimedes, dan Sinar Lensa Cembung).
+- **Arena Latihan 4 Jenjang ([`latihan.html`](latihan.html))**: 68 soal terstruktur (*Core · Extended · Challenge · Level IV OSN*) lengkap dengan *Hint*, *Mark Scheme*, dan pelacakan progres.
 - **6 Unit Pembelajaran Terstruktur (Stage 7 Cambridge 0893)**:
   1. *Scientific Enquiry & Measurement* (`7TW`) — Besaran SI, Alat Ukur Presisi, Kesalahan Paralaks, Variabel Ilmiah
   2. *Forces, Gravity & Weight* (`7Pf`) — Massa vs Berat ($W = m \times g$), Medan Gravitasi, Ruang Hampa, Gaya Seimbang

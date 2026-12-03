@@ -55,9 +55,45 @@ export const FORMULA_SHEET = [
   },
   {
     title: 'Konversi Metrik Utama (SI)',
-    unit: 'Unit 01 · Besaran & Satuan',
+    unit: 'Bab 01 · Besaran & Satuan',
     desc: 'Hubungan satuan panjang, massa, dan volume SI',
     equation: '1 km = 1000 m | 1 m³ = 10⁶ cm³'
+  },
+  {
+    title: 'Kalor & Asas Black',
+    unit: 'Bab 04 · Suhu & Kalor (OSN)',
+    desc: 'Kalor sensibel, kalor laten, dan kesetimbangan campuran',
+    equation: 'Q = m·c·ΔT  |  Q_lepas = Q_terima'
+  },
+  {
+    title: 'Kinematika GLBB & Newton II',
+    unit: 'Bab 05 · Kinematika (Stage 8 · OSN)',
+    desc: 'Percepatan seragam, jarak tempuh, dan resultan gaya',
+    equation: 'ΣF = m·a  |  v² = v₀² + 2·a·s'
+  },
+  {
+    title: 'Tekanan Hidrostatis & Archimedes',
+    unit: 'Bab 06 · Fluida Statis (Stage 8 · OSN)',
+    desc: 'Tekanan kedalaman fluida & gaya apung benda tercelup',
+    equation: 'P = ρ·g·h  |  F_a = ρ_f·g·V_celup'
+  },
+  {
+    title: 'Persamaan Cermin, Lensa & Lup',
+    unit: 'Bab 08 · Optika (Stage 8 · OSN)',
+    desc: 'Hubungan fokus, jarak benda, jarak bayangan & dioptri',
+    equation: '1/f = 1/s + 1/s′  |  P = 100/f(cm)'
+  },
+  {
+    title: 'Hukum Ohm, Daya & Coulomb',
+    unit: 'Bab 09 · Listrik (Stage 9 · OSN)',
+    desc: 'Tegangan-arus-hambatan, daya listrik & gaya antar muatan',
+    equation: 'V = I·R  |  P = V²/R  |  F = k·q₁q₂/r²'
+  },
+  {
+    title: 'GGL Faraday & Efisiensi Trafo',
+    unit: 'Bab 10 · Elektromagnet (Stage 9 · OSN)',
+    desc: 'Tegangan induksi perubahan fluks & efisiensi transformator',
+    equation: 'ε = N·ΔΦ/Δt  |  η = (Vs·Is)/(Vp·Ip)'
   }
 ];
 
@@ -97,5 +133,17 @@ export const BILINGUAL_GLOSSARY = [
   { en: 'Solar Eclipse', id: 'Gerhana Matahari', def: 'Fenomena saat Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke Bumi.' },
   { en: 'Umbra & Penumbra', id: 'Umbra & Penumbra', def: 'Umbra adalah bayangan inti gelap total; Penumbra adalah bayangan tepi yang hanya terhalang sebagian.' },
   { en: 'Vacuum', id: 'Ruang Hampa', def: 'Ruang yang sama sekali tidak mengandung partikel materi (udara); bunyi tak dapat merambat di dalamnya.' },
-  { en: 'Weight', id: 'Berat', def: 'Gaya tarik gravitasi yang bekerja pada massa suatu benda, bersatuan newton (N), dihitung dengan W = m × g.' }
+  { en: 'Weight', id: 'Berat', def: 'Gaya tarik gravitasi yang bekerja pada massa suatu benda, bersatuan newton (N), dihitung dengan W = m × g.' },
+  { en: 'Archimedes’ Principle', id: 'Hukum Archimedes', def: 'Benda tercelup dalam fluida menerima gaya apung ke atas sebesar berat fluida yang dipindahkannya (F_a = ρ_f·g·V_celup).' },
+  { en: 'Bimetallic Strip', id: 'Keping Bimetal', def: 'Dua pelat logam berbeda koefisien muai panjang yang direkatkan; melengkung ke logam ber-α kecil saat dipanaskan.' },
+  { en: 'Capacitor', id: 'Kapasitor', def: 'Komponen listrik penyimpan muatan dan energi elektrostatis (C = Q/V, E = ½Q²/C).' },
+  { en: 'Converging Lens', id: 'Lensa Cembung / Konvergen', def: 'Lensa yang mengumpulkan berkas sinar sejajar ke titik fokus positif (+f).' },
+  { en: 'Doppler Effect', id: 'Efek Doppler', def: 'Perubahan frekuensi bunyi yang didengar pengamat akibat gerak relatif antara sumber bunyi dan pengamat.' },
+  { en: 'Electromagnetic Induction', id: 'Induksi Elektromagnetik', def: 'Timbulnya GGL listrik pada kumparan akibat perubahan fluks magnetik terhadap waktu (Hukum Faraday).' },
+  { en: 'Hydrostatic Pressure', id: 'Tekanan Hidrostatis', def: 'Tekanan dalam fluida diam akibat berat kolom fluida di atasnya (P = ρ·g·h).' },
+  { en: 'Inertia', id: 'Inersia / Kelembaman', def: 'Kecenderungan benda mempertahankan keadaan diam atau gerak lurus beraturannya (Hukum I Newton).' },
+  { en: 'Ohm’s Law', id: 'Hukum Ohm', def: 'Kuat arus pada penghantar berbanding lurus dengan beda potensial dan berbanding terbalik dengan hambatan (V = I·R).' },
+  { en: 'Refractive Index', id: 'Indeks Bias', def: 'Perbandingan cepat rambat cahaya di vakum terhadap cepat rambat cahaya di dalam medium (n = c/v).' },
+  { en: 'Specific Heat Capacity', id: 'Kalor Jenis', def: 'Kalor yang diperlukan 1 kg zat untuk menaikkan suhunya sebesar 1 °C atau 1 K (air = 4.200 J/kg°C).' },
+  { en: 'Transformer', id: 'Transformator (Trafo)', def: 'Alat pengubah tegangan arus bolak-balik (AC) berdasarkan induksi elektromagnetik antar kumparan primer dan sekunder.' }
 ];
