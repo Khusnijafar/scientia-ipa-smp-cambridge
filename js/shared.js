@@ -198,7 +198,12 @@ export function initSharedChrome({ onProgressReset } = {}) {
   }
 }
 
+export const DEEP_PAGES = {
+  measurement: 'besaran-dan-satuan.html',
+  gravity: 'gaya-dan-gravitasi.html'
+};
+
 export function getUnitHref(unitId, prefix = '') {
-  if (unitId === 'measurement') return `${prefix}materi/besaran-dan-satuan.html`;
+  if (DEEP_PAGES[unitId]) return `${prefix}materi/${DEEP_PAGES[unitId]}`;
   return `${prefix}materi/bab.html?unit=${unitId}`;
 }

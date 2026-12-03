@@ -4,6 +4,7 @@ Website pembelajaran Fisika SMP Kelas VII bergaya editorial klasik dan elegan, d
 
 ## Fitur Utama
 
+- **Halaman Monograf Deep-Dive Multi-Halaman**: Bab 01 ([`materi/besaran-dan-satuan.html`](materi/besaran-dan-satuan.html)) dan Bab 02 ([`materi/gaya-dan-gravitasi.html`](materi/gaya-dan-gravitasi.html)) hadir dalam format halaman baca mendalam lengkap dengan daftar isi aktif, simulasi interaktif, *Worked Examples*, dan 12 soal evaluasi per bab.
 - **6 Unit Pembelajaran Terstruktur (Stage 7 Cambridge 0893)**:
   1. *Scientific Enquiry & Measurement* (`7TW`) — Besaran SI, Alat Ukur Presisi, Kesalahan Paralaks, Variabel Ilmiah
   2. *Forces, Gravity & Weight* (`7Pf`) — Massa vs Berat ($W = m \times g$), Medan Gravitasi, Ruang Hampa, Gaya Seimbang

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bab 02 Fisika SMP Kelas VII Kurikulum Cambridge (0893): Penjelasan mendalam Gaya Sentuh & Tak Sentuh, Newtonmeter, Massa vs Berat (W = m × g), Medan Gravitasi Planet, Hambatan Udara & Ruang Hampa, Gaya Seimbang, Contoh Soal Bertahap, dan Latsol Berjenjang." />
+  <title>Bab 02: Gaya, Gravitasi, Berat &amp; Massa — Physica VII Cambridge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1D33'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B68938' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(-30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23B68938'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/chapter.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== GLOBAL HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Physica VII Beranda">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-32 20 20)" stroke="var(--accent-gold)" stroke-width="1.4"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(32 20 20)" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+            <circle cx="20" cy="20" r="3" fill="var(--accent-gold)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Physica <em>VII</em></span>
+          <span class="brand-subtitle">Cambridge Stage 7 · 0893</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="besaran-dan-satuan.html" class="nav-link">Bab 01 · Besaran</a>
+        <a href="gaya-dan-gravitasi.html" class="nav-link active">Bab 02 · Gaya</a>
+        <a href="../latihan.html" class="nav-link">Latsol Berjenjang</a>
+        <a href="../referensi.html" class="nav-link">Kamus &amp; Fakta</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-stat" id="openProgressBtn" type="button" title="Lihat Progres Belajar Anda">
+          <span class="pill-dot"></span>
+          <span id="headerMasteryText">0% Dikuasai</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Ubah mode pencahayaan" title="Mode Siang / Malam">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="../index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum</a>
+      <a href="besaran-dan-satuan.html" class="mobile-nav-link">Bab 01 · Besaran &amp; Satuan (Lengkap)</a>
+      <a href="gaya-dan-gravitasi.html" class="mobile-nav-link">Bab 02 · Gaya, Gravitasi &amp; Berat (Lengkap)</a>
+      <a href="../latihan.html" class="mobile-nav-link">Arena Latihan Soal Berjenjang</a>
+      <a href="../referensi.html" class="mobile-nav-link">Kamus Bilingual, Rumus &amp; Fakta</a>
+    </div>
+  </header>
+
+  <!-- ==================== BREADCRUMB & READING TOOLS ==================== -->
+  <div class="breadcrumb-bar">
+    <div class="container breadcrumb-inner">
+      <div class="breadcrumb-trail">
+        <a href="../index.html">Beranda</a>
+        <span>›</span>
+        <a href="../index.html#kurikulum">Kurikulum Stage 7</a>
+        <span>›</span>
+        <span class="breadcrumb-current">Bab 02 · Gaya, Gravitasi, Berat &amp; Massa</span>
+      </div>
+
+      <div class="reading-tools" aria-label="Pengaturan ukuran huruf baca">
+        <span style="font-family:var(--font-mono);font-size:0.7rem">UKURAN TEKS:</span>
+        <button type="button" class="font-step-btn" id="fontDownBtn" title="Perkecil huruf">A−</button>
+        <button type="button" class="font-step-btn" id="fontResetBtn" title="Reset ukuran huruf">100%</button>
+        <button type="button" class="font-step-btn" id="fontUpBtn" title="Perbesar huruf">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER OPENER SPREAD ==================== -->
+  <section class="chapter-opener">
+    <div class="hero-blueprint-bg" aria-hidden="true"></div>
+    <div class="container chapter-opener-grid" style="position:relative">
+      <div>
+        <div class="chapter-meta-row">
+          <span class="ribbon-badge"><span class="ribbon-dot"></span> Edisi Deep-Dive Lengkap</span>
+          <span class="mono-tag">BAB 02 · 7Pf.01 – 7Pf.04</span>
+        </div>
+
+        <h1 class="chapter-display-title">
+          Gaya, Gravitasi, Berat &amp; <em>Rahasia Gerak</em> Benda
+        </h1>
+        <div class="chapter-display-en">
+          Forces, Gravity, Weight vs Mass, Air Resistance &amp; Balanced Motion
+        </div>
+
+        <p class="chapter-lead">
+          Mengapa astronot di Bulan dapat melompat enam kali lebih tinggi sementara tubuhnya tidak bertambah kurus? Mengapa selembar bulu dan palu baja jatuh pada detik yang persis sama di ruang hampa? Di halaman monograf lengkap ini, kamu akan membedah hakikat gaya, mengukur tarikan gravitasi dengan newtonmeter, memisahkan makna <strong>Massa (kg)</strong> dari <strong>Berat (N)</strong>, dan menguasai hukum gaya seimbang ala Cambridge Stage 7.
+        </p>
+
+        <div class="chapter-stats-strip">
+          <span><strong>8</strong> Sub-Bab Mendalam</span>
+          <span><strong>6</strong> Simulasi Interaktif</span>
+          <span><strong>6</strong> Contoh Soal Bertahap</span>
+          <span><strong>12</strong> Soal Latsol Bab 02</span>
+          <span><strong>~30 Menit</strong> Estimasi Belajar</span>
+        </div>
+      </div>
+
+      <figure class="plate-frame" style="margin:0">
+        <div class="plate-meta-top">
+          <span>MONOGRAPH PLATE 2.0</span>
+          <span>STAGE 7 · CAMBRIDGE 0893</span>
+        </div>
+        <div class="plate-image-wrap">
+          <img src="../assets/images/unit-gravity.jpg" alt="Ilustrasi ilmiah medan gravitasi Bumi-Bulan, neraca kuningan, dan apel serta bulu jatuh bebas" />
+        </div>
+        <figcaption class="plate-caption">
+          <span class="caption-index">Plate 2.0</span>
+          <span>Interaksi medan gravitasi Bumi–Bulan, neraca perbandingan massa, dan apel serta bulu yang jatuh bersama di ruang hampa.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN READING SHELL ==================== -->
+  <main class="chapter-shell">
+    <div class="container chapter-layout">
+      <!-- STICKY SIDEBAR TOC -->
+      <aside class="chapter-sidebar" aria-label="Daftar Isi Bab 02">
+        <div class="toc-card">
+          <div class="toc-heading">
+            <span>Daftar Isi Bab 02</span>
+            <span id="tocReadPct">0%</span>
+          </div>
+          <ul class="toc-list" id="tocList">
+            <li><a href="#sec-2-1" class="toc-link active" data-sec="sec-2-1"><span class="toc-sec-num">2.1</span><span>Apa Itu Gaya? Sentuh vs Tak Sentuh</span><span class="toc-done-mark" data-done="sec-2-1"></span></a></li>
+            <li><a href="#sec-2-2" class="toc-link" data-sec="sec-2-2"><span class="toc-sec-num">2.2</span><span>Newtonmeter &amp; Diagram Panah Gaya</span><span class="toc-done-mark" data-done="sec-2-2"></span></a></li>
+            <li><a href="#sec-2-3" class="toc-link" data-sec="sec-2-3"><span class="toc-sec-num">2.3</span><span>Massa (kg) vs Berat (N)</span><span class="toc-done-mark" data-done="sec-2-3"></span></a></li>
+            <li><a href="#sec-2-4" class="toc-link" data-sec="sec-2-4"><span class="toc-sec-num">2.4</span><span>Gravitasi &amp; Medan Gravitasi Planet</span><span class="toc-done-mark" data-done="sec-2-4"></span></a></li>
+            <li><a href="#sec-2-5" class="toc-link" data-sec="sec-2-5"><span class="toc-sec-num">2.5</span><span>Gesekan, Hambatan Udara &amp; Jatuh Bebas</span><span class="toc-done-mark" data-done="sec-2-5"></span></a></li>
+            <li><a href="#sec-2-6" class="toc-link" data-sec="sec-2-6"><span class="toc-sec-num">2.6</span><span>Gaya Seimbang &amp; Tak Seimbang</span><span class="toc-done-mark" data-done="sec-2-6"></span></a></li>
+            <li><a href="#sec-2-7" class="toc-link" data-sec="sec-2-7"><span class="toc-sec-num">2.7</span><span>Contoh Soal Bertahap</span><span class="toc-done-mark" data-done="sec-2-7"></span></a></li>
+            <li><a href="#sec-2-8" class="toc-link" data-sec="sec-2-8"><span class="toc-sec-num">2.8</span><span>Latsol Berjenjang Bab 02</span><span class="toc-done-mark" data-done="sec-2-8"></span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-progress-card">
+          <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.13em;color:#D4AE66;text-transform:uppercase">
+            Penguasaan Bab 02
+          </div>
+          <div style="font-family:var(--font-serif);font-size:1.45rem;margin-top:3px" id="chMasteryHeading">0% Selesai</div>
+          <div class="pb-bar"><div class="pb-fill" id="chMasteryFill" style="width:0%"></div></div>
+          <div style="font-size:0.78rem;color:rgba(247,244,237,0.75)" id="chMasteryDetail">
+            0/4 Tujuan · 0/12 Soal Benar
+          </div>
+        </div>
+      </aside>
+
+      <!-- DEEP EDITORIAL ARTICLE COLUMN -->
+      <article class="chapter-article" id="chapterArticle">
+
+        <!-- OPENING HOOK STORY -->
+        <div class="story-callout" style="margin-top:0">
+          <span class="mono-tag">REKOR TERJUN STRATOSFER · 14 OKTOBER 2012</span>
+          <h3>Terjun dari Ketinggian 39 Kilometer: Menembus Batas Kecepatan Suara</h3>
+          <p>
+            Pada pagi hari tanggal 14 Oktober 2012, penerjun Austria <strong>Felix Baumgartner</strong> naik menggunakan balon helium raksasa hingga ketinggian <strong>39 kilometer</strong> — jauh di atas awan komersial, di lapisan stratosfer tempat langit mulai tampak hitam pekat. Ketika ia melompat ke kehampaan, gaya tarik <strong>gravitasi</strong> langsung mempercepat tubuhnya ke bawah.
+          </p>
+          <p>
+            Di ketinggian setinggi itu, udara masih sangat tipis sehingga <strong>hambatan udara (<em>air resistance</em>)</strong> nyaris tak terasa. Dalam 40 detik, laju jatuhnya menembus <strong>1.357,6 km/jam</strong> — menjadi manusia pertama yang melampaui kecepatan suara tanpa pesawat! Namun semakin ia turun ke lapisan udara yang padat, hambatan udara tumbuh mengimbangi beratnya hingga kecepatannya stabil (<em>terminal velocity</em>), lalu parasut pun mengembang untuk mendaratkannya dengan selamat. Kisah dramatis ini merangkum seluruh hukum <strong>gaya, berat, hambatan udara, dan keseimbangan gaya</strong> yang akan kita kuasai di Bab 02!
+          </p>
+        </div>
+
+        <!-- CAMBRIDGE LEARNING OBJECTIVES CHECKLIST -->
+        <div class="objectives-box" style="margin-bottom:46px">
+          <div class="objectives-title">Cambridge Learning Objectives (Bab 02) — Centang Setelah Kamu Menguasainya</div>
+          <ul class="objectives-list" id="chObjectivesList"></ul>
+        </div>
+
+        <!-- ================================================================
+             SECTION 2.1: APA ITU GAYA? SENTUH VS TAK SENTUH
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-1">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.1</span><span>·</span><span>NATURE OF FORCES</span></div>
+            <h2>Apa Itu Gaya? Gaya Sentuh &amp; Tak Sentuh</h2>
+            <div class="sec-en">Pushes, Pulls, Effects of Forces &amp; Force Classification</div>
+          </div>
+
+          <p class="prose-p drop-cap">
+            Dalam kehidupan sehari-hari, setiap kali kamu membuka pintu lemari, mengayuh sepeda, meremas plastisin, atau sekadar menaruh buku di atas meja, kamu sedang berurusan dengan <strong>gaya (<em>force</em>)</strong>. Secara sederhana, gaya adalah suatu <strong>dorongan (<em>push</em>) atau tarikan (<em>pull</em>)</strong> yang timbul akibat interaksi antara dua benda.
+          </p>
+
+          <p class="prose-p">
+            Kita tidak dapat melihat gaya secara langsung — yang kita lihat adalah <strong>akibat</strong> yang ditimbulkannya pada suatu benda. Suatu gaya dapat melakukan satu atau beberapa dari lima efek berikut: (1) menggerakkan benda yang semula diam, (2) mempercepat gerak benda, (3) memperlambat atau menghentikan benda, (4) membelokkan arah gerak benda, serta (5) mengubah bentuk atau ukuran benda (seperti pegas yang meregang atau tanah liat yang ditekan).
+          </p>
+
+          <div class="editorial-note">
+            <div class="editorial-note-title">Satuan Gaya · Newton (N)</div>
+            <p>
+              Untuk menghormati fisikawan Inggris <strong>Sir Isaac Newton</strong>, satuan SI untuk seluruh jenis gaya (termasuk gaya dorong, gaya gesek, maupun berat) adalah <strong>newton (N)</strong>. Sebagai patokan intuitif di Bumi, berat sebuah apel berukuran sedang (~100 gram) kira-kira tepat <strong>1 N</strong>!
+            </p>
+          </div>
+
+          <figure class="article-plate">
+            <img src="../assets/images/ch2-forces-plate.jpg" alt="Ilustrasi ilmiah gaya sentuh dan tak sentuh: newtonmeter pegas, dorongan peti kayu, magnet tapal kuda, dan apel jatuh" />
+            <figcaption>
+              <span class="caption-index">Plate 2.1</span>
+              <span>Gaya sentuh &amp; tak sentuh: newtonmeter pegas, dorongan pada peti (gesekan), magnet tapal kuda menarik paku, dan apel yang jatuh oleh gravitasi.</span>
+            </figcaption>
+          </figure>
+
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <span class="box-tag" style="color:var(--accent-emerald)">GAYA SENTUH (CONTACT FORCES)</span>
+              <h4>Memerlukan Sentuhan Fisik Langsung</h4>
+              <ul>
+                <li><strong>Gaya Dorong / Tarik (<em>Applied Push/Pull</em>):</strong> tangan mendorong pintu atau tali menarik kereta.</li>
+                <li><strong>Gaya Gesek (<em>Friction</em>):</strong> melawan gerak dua permukaan yang saling bergesekan.</li>
+                <li><strong>Hambatan Udara / Air (<em>Drag / Air Resistance</em>):</strong> tabrakan partikel udara atau air melawan benda bergerak.</li>
+                <li><strong>Gaya Normal / Kontak (<em>Normal Contact Force</em>):</strong> dorongan permukaan meja ke atas menahan buku.</li>
+                <li><strong>Tegangan Tali (<em>Tension</em>):</strong> tarikan yang merambat sepanjang tali atau kabel yang tegang.</li>
+              </ul>
+            </div>
+            <div class="compare-card caution">
+              <span class="box-tag" style="color:var(--accent-crimson)">GAYA TAK SENTUH (NON-CONTACT FORCES)</span>
+              <h4>Bekerja Melintasi Ruang Tanpa Kontak</h4>
+              <ul>
+                <li><strong>Gaya Gravitasi (<em>Gravity</em>):</strong> Bumi menarik apel, Bulan, dan satelit melintasi ruang hampa tanpa tali penghubung.</li>
+                <li><strong>Gaya Magnet (<em>Magnetic Force</em>):</strong> kutub magnet (N/S) menarik paku besi atau menolak magnet lain dari kejauhan.</li>
+                <li><strong>Gaya Listrik Statis (<em>Electrostatic Force</em>):</strong> penggaris plastik yang digosok mampu mengangkat potongan kertas kecil tanpa menyentuhnya terlebih dahulu.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE FORCE CLASSIFIER -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">AKTIVITAS INTERAKTIF 2.1 · KLASIFIKASI GAYA</span>
+                <h4>Gaya Sentuh atau Tak Sentuh?</h4>
+              </div>
+              <span class="mono-tag" id="fcScoreBadge">Skor: 0 / 6</span>
+            </div>
+            <div class="widget-body">
+              <p style="font-size:0.88rem;color:var(--ink-secondary)">
+                Identifikasi keenam fenomena sehari-hari berikut apakah termasuk <strong>Gaya Sentuh</strong> atau <strong>Gaya Tak Sentuh</strong>:
+              </p>
+              <div class="classifier-items" id="forceClassifierGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.2: MENGUKUR GAYA: NEWTONMETER & DIAGRAM PANAH GAYA
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-2">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.2</span><span>·</span><span>MEASURING &amp; DRAWING FORCES</span></div>
+            <h2>Mengukur Gaya dengan Newtonmeter &amp; Diagram Panah Gaya</h2>
+            <div class="sec-en">Using a Forcemeter (Spring Balance) &amp; Force Arrow Conventions</div>
+          </div>
+
+          <p class="prose-p">
+            Bagaimana fisikawan mengukur besarnya suatu gaya? Alat ukur standar di laboratorium sekolah adalah <strong>newtonmeter</strong> (sering pula disebut <strong>forcemeter</strong> atau neraca pegas). Di dalam selongsongnya terdapat sebuah pegas baja presisi yang dihubungkan dengan jarum penunjuk dan pengait beban. Semakin besar tarikan gaya pada pengaitnya, semakin jauh pegas meregang mengikuti skala bertanda <strong>N (newton)</strong>.
+          </p>
+
+          <p class="prose-p">
+            Agar pembacaan newtonmeter akurat bebas galat: (1) periksa apakah jarum tepat di angka <strong>0 N</strong> sebelum dipakai (<em>zero error check</em>), (2) pegang alat tegak lurus sejajar arah tarikan, dan (3) posisikan mata tegak lurus <strong>90°</strong> terhadap jarum penunjuk guna mencegah <em>parallax error</em>.
+          </p>
+
+          <div class="editorial-note">
+            <div class="editorial-note-title">4 Aturan Resmi Cambridge Menggambar Diagram Panah Gaya (Force Arrows)</div>
+            <p>
+              1. <strong>Titik Awal:</strong> Panah harus berawal tepat pada benda (atau pusat massanya) yang dikenai gaya.<br/>
+              2. <strong>Arah Panah:</strong> Ujung anak panah menunjuk ke arah bekerjanya gaya tersebut.<br/>
+              3. <strong>Panjang Panah:</strong> Panjang panah <em>sebanding</em> dengan besarnya gaya — gaya 20 N digambar dua kali lebih panjang daripada gaya 10 N!<br/>
+              4. <strong>Label Jelas:</strong> Setiap panah wajib diberi nama gaya dan besarnya (misal: <em>Weight = 20 N</em>).
+            </p>
+          </div>
+
+          <!-- VIRTUAL NEWTONMETER LAB -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">LABORATORIUM INTERAKTIF 2.2 · VIRTUAL FORCEMETER</span>
+                <h4>Simulator Newtonmeter Pegas Lintas Planet</h4>
+              </div>
+              <span class="mono-tag">SKALA 0 – 25 N</span>
+            </div>
+            <div class="widget-body">
+              <div class="lab-body" style="padding:0">
+                <div class="lab-controls">
+                  <div class="control-group">
+                    <div class="control-label-row"><span>1. Pilih Beban Kuningan Gantung</span></div>
+                    <div class="lab-btn-row">
+                      <button type="button" class="lab-chip" data-fm-mass="0.1">100 g (0,1 kg)</button>
+                      <button type="button" class="lab-chip" data-fm-mass="0.2">200 g (0,2 kg)</button>
+                      <button type="button" class="lab-chip active" data-fm-mass="0.5">500 g (0,5 kg)</button>
+                      <button type="button" class="lab-chip" data-fm-mass="1">1 kg (1.000 g)</button>
+                    </div>
+                  </div>
+
+                  <div class="control-group">
+                    <div class="control-label-row"><span>2. Bawa Newtonmeter ke Planet Lain</span></div>
+                    <div class="lab-btn-row">
+                      <button type="button" class="lab-chip active" data-fm-planet="earth">Bumi (10 N/kg)</button>
+                      <button type="button" class="lab-chip" data-fm-planet="moon">Bulan (1,6)</button>
+                      <button type="button" class="lab-chip" data-fm-planet="mars">Mars (3,7)</button>
+                      <button type="button" class="lab-chip" data-fm-planet="jupiter">Jupiter (24,8)</button>
+                    </div>
+                  </div>
+
+                  <div class="lab-readouts">
+                    <div class="readout-box"><span>Massa</span><strong id="fmMass">500 g (0.5 kg)</strong></div>
+                    <div class="readout-box"><span>Gravitasi (g)</span><strong id="fmG">10 N/kg</strong></div>
+                    <div class="readout-box"><span>Bacaan Pegas</span><strong id="fmWeight" style="color:var(--accent-crimson)">5,00 N</strong></div>
+                  </div>
+
+                  <div class="lab-insight" id="fmInsight"></div>
+                </div>
+
+                <div class="lab-visual">
+                  <div class="lab-canvas-wrap" style="max-width:340px;margin:0 auto">
+                    <svg id="forcemeterSvg" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg"></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.3: MASSA (KG) VS BERAT (N)
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-3">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.3</span><span>·</span><span>MASS VS WEIGHT</span></div>
+            <h2>Massa (kg) vs Berat (N): Miskonsepsi Terbesar di Fisika</h2>
+            <div class="sec-en">Distinguishing Amount of Matter from Gravitational Force</div>
+          </div>
+
+          <p class="prose-p">
+            Di pasar atau klinik kesehatan, kita terbiasa mendengar kalimat: <em>“Berat badan saya 45 kilogram”</em> atau <em>“Beli beras beratnya 5 kg”</em>. Di dalam bahasa sehari-hari, hal itu dimaklumi. Namun di dalam ruang kelas Fisika dan ujian Cambridge, pernyataan tersebut <strong>keliru besar</strong>! Angka 45 kg menyatakan <strong>massa (<em>mass</em>)</strong>, bukanlah berat.
+          </p>
+
+          <p class="prose-p">
+            <strong>Massa</strong> adalah ukuran seberapa banyak materi (atom-atom) yang menyusun tubuhmu. Seandainya kamu terbang menuju Bulan, Mars, atau melayang di antara bintang-bintang, jumlah atom di tubuhmu tidak berkurang satu butir pun — artinya <strong>massamu tetap sama di mana saja</strong>. Sebaliknya, <strong>Berat (<em>Weight</em>)</strong> adalah <strong>gaya tarik gravitasi</strong> planet tempatmu berdiri yang menarik massa tersebut ke bawah!
+          </p>
+
+          <div class="anatomy-banner">
+            <div class="anatomy-formula">
+              <span class="anatomy-token tok-qty">W (Weight / Berat)</span>
+              <span style="font-family:var(--font-mono);font-size:1.3rem">=</span>
+              <span class="anatomy-token tok-val">m (Mass / Massa)</span>
+              <span style="font-family:var(--font-mono);font-size:1.1rem">×</span>
+              <span class="anatomy-token tok-unit">g (Medan Gravitasi)</span>
+            </div>
+            <div class="anatomy-legend">
+              <div><strong>W — Berat (newton, N)</strong><br/>Berubah sesuai kuat medan gravitasi lokasi benda berada.</div>
+              <div><strong>m — Massa (kilogram, kg)</strong><br/>Konstan di seluruh alam semesta; jumlah materi penyusun benda.</div>
+              <div><strong>g — Medan Gravitasi (N/kg)</strong><br/>Besar gaya gravitasi per 1 kg massa (Bumi ≈ 9,8 atau 10 N/kg).</div>
+            </div>
+          </div>
+
+          <div class="ref-table-card" style="margin:26px 0">
+            <div class="ref-table-head">
+              <div>
+                <span class="section-eyebrow">Perbandingan Wajib Hafal</span>
+                <h4>Tabel 2.1 — Perbedaan Tegas Massa vs Berat</h4>
+              </div>
+              <span class="mono-tag">EXAM FAVORITE</span>
+            </div>
+            <div class="editorial-table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Aspek Pembanding</th>
+                    <th>Massa (<em>Mass, m</em>)</th>
+                    <th>Berat (<em>Weight, W</em>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="cell-emphasis">Pengertian</td><td>Banyaknya materi dalam suatu benda</td><td>Gaya tarik gravitasi pada massa benda</td></tr>
+                  <tr><td class="cell-emphasis">Satuan SI</td><td><strong>kilogram (kg)</strong></td><td><strong>newton (N)</strong></td></tr>
+                  <tr><td class="cell-emphasis">Alat Ukur</td><td>Neraca lengan / neraca digital</td><td>Newtonmeter / forcemeter pegas</td></tr>
+                  <tr><td class="cell-emphasis">Berubah jika pindah planet?</td><td><strong>Tidak</strong> (tetap sama di mana pun)</td><td><strong>Ya</strong> (berubah mengikuti nilai <em>g</em>)</td></tr>
+                  <tr><td class="cell-emphasis">Memiliki arah?</td><td>Tidak (besaran skalar)</td><td>Ya, selalu menuju pusat planet (besaran vektor)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PLANET WEIGHT CALCULATOR -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">KALKULATOR INTERAKTIF 2.3 · JELAJAH TATA SURYA</span>
+                <h4>Berapakah Beratmu di Seluruh Planet Tata Surya?</h4>
+              </div>
+              <span class="mono-tag">W = m × g</span>
+            </div>
+            <div class="widget-body">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px">
+                <label for="pwMassInput" style="font-weight:600;font-size:0.9rem">Masukkan Massamu (kg):</label>
+                <input type="number" id="pwMassInput" class="editorial-input" value="50" min="1" max="1000" step="1" />
+                <span id="pwMassNote" style="font-size:0.84rem;color:var(--ink-secondary)"></span>
+              </div>
+              <div class="pw-grid" id="pwGrid"></div>
+            </div>
+          </div>
+
+          <div class="inline-check" data-inline-check="ch2-q1"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.4: GRAVITASI & MEDAN GRAVITASI PLANET
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-4">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.4</span><span>·</span><span>GRAVITY &amp; ORBITS</span></div>
+            <h2>Gravitasi, Kuat Medan Gravitasi &amp; Gerak Orbit</h2>
+            <div class="sec-en">Universal Attraction, Planetary Field Strength &amp; Tides</div>
+          </div>
+
+          <p class="prose-p">
+            Setiap benda di alam semesta yang memiliki <strong>massa</strong> selalu menarik setiap benda bermassa lainnya dengan gaya gravitasi! Kamu sebenarnya juga menarik Bumi — dan menarik buku di dekatmu — dengan gaya gravitasi, namun karena massa tubuhmu teramat kecil dibanding massa Bumi (6 × 10²⁴ kg), tarikan tubuhmu tidak terasa.
+          </p>
+
+          <p class="prose-p">
+            Besarnya gaya tarik gravitasi bergantung pada dua faktor utama: <strong>(1) massa kedua benda</strong> — makin besar massa planet, makin kuat medan gravitasinya; dan <strong>(2) jarak antar pusat kedua benda</strong> — makin jauh jaraknya, gaya tarik gravitasi melemah dengan cepat.
+          </p>
+
+          <p class="prose-p">
+            Di ruang angkasa, gaya gravitasi berperan sebagai “tali pengikat tak kasatmata”. Gravitasi Matahari menarik planet-planet sehingga tetap mengitari Matahari dalam lintasan orbit elips. Sementara itu, gravitasi Bumi menjaga Bulan tetap setia mengorbit Bumi, dan sebaliknya tarikan gravitasi Bulan menarik lautan Bumi sehingga menimbulkan siklus <strong>pasang surut air laut (<em>tides</em>)</strong> dua kali sehari!
+          </p>
+
+          <!-- GRAVITY FACTORS EXPLORER -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">SIMULATOR INTERAKTIF 2.4 · FAKTOR GRAVITASI</span>
+                <h4>Pengaruh Massa &amp; Jarak terhadap Kekuatan Gravitasi</h4>
+              </div>
+              <span class="mono-tag">MASSA &amp; JARAK</span>
+            </div>
+            <div class="widget-body">
+              <div class="lab-body" style="padding:0">
+                <div class="lab-controls">
+                  <div class="control-group">
+                    <div class="control-label-row">
+                      <span>Massa Planet (M)</span>
+                      <span class="control-value" id="gfMassVal">1,0×</span>
+                    </div>
+                    <input type="range" id="gfMass" min="0.5" max="3.0" step="0.1" value="1.0" />
+                  </div>
+                  <div class="control-group">
+                    <div class="control-label-row">
+                      <span>Jarak Pusat Planet–Bulan (d)</span>
+                      <span class="control-value" id="gfDistVal">1,0×</span>
+                    </div>
+                    <input type="range" id="gfDist" min="1.0" max="4.0" step="0.1" value="1.0" />
+                  </div>
+                  <div class="lab-insight" id="gfReadout"></div>
+                </div>
+                <div class="lab-visual">
+                  <div class="lab-canvas-wrap">
+                    <svg id="gfSvg" viewBox="0 0 460 184" xmlns="http://www.w3.org/2000/svg"></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLANETARY g TABLE -->
+          <div class="ref-table-card" style="margin-top:26px">
+            <div class="ref-table-head">
+              <div>
+                <span class="section-eyebrow">Data Astronomi Cambridge</span>
+                <h4>Tabel 2.2 — Kuat Medan Gravitasi (g) di Tata Surya</h4>
+              </div>
+              <span class="mono-tag">SATUAN: N/kg</span>
+            </div>
+            <div class="editorial-table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr><th>Benda Langit</th><th>Kuat Medan Gravitasi (g)</th><th>Karakteristik Singkat</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="cell-emphasis">Merkurius</td><td><code>3,7 N/kg</code></td><td>Planet terkecil, gravitasinya hampir sama dengan Mars</td></tr>
+                  <tr><td class="cell-emphasis">Venus</td><td><code>8,9 N/kg</code></td><td>Sering disebut “kembaran Bumi” karena ukuran &amp; g mirip</td></tr>
+                  <tr><td class="cell-emphasis">Bumi (Earth)</td><td><code>9,8 N/kg (≈ 10 N/kg)</code></td><td>Acuan standar soal SMP Kelas VII (sering dibulatkan 10 N/kg)</td></tr>
+                  <tr><td class="cell-emphasis">Bulan (Moon)</td><td><code>1,6 N/kg</code></td><td>Hanya sekitar 1/6 gravitasi Bumi — memicu pasang surut laut</td></tr>
+                  <tr><td class="cell-emphasis">Mars</td><td><code>3,7 N/kg</code></td><td>Planet Merah; berat benda hanya ~38% dari berat di Bumi</td></tr>
+                  <tr><td class="cell-emphasis">Jupiter</td><td><code>24,8 N/kg</code></td><td>Planet terbesar di Tata Surya; gravitasinya ~2,5× Bumi</td></tr>
+                  <tr><td class="cell-emphasis">Saturnus</td><td><code>10,4 N/kg</code></td><td>Meski diameternya raksasa, kerapatannya sangat rendah</td></tr>
+                  <tr><td class="cell-emphasis">Uranus</td><td><code>8,7 N/kg</code></td><td>Raksasa es dengan medan gravitasi sedikit di bawah Bumi</td></tr>
+                  <tr><td class="cell-emphasis">Neptunus</td><td><code>11,2 N/kg</code></td><td>Planet terluar, tarikan gravitasinya lebih kuat daripada Bumi</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.5: GESEKAN, HAMBATAN UDARA & JATUH BEBAS DI RUANG HAMPA
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-5">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.5</span><span>·</span><span>FRICTION, AIR RESISTANCE &amp; VACUUM</span></div>
+            <h2>Gesekan, Hambatan Udara &amp; Jatuh Bebas di Ruang Hampa</h2>
+            <div class="sec-en">Drag, Terminal Velocity &amp; The Galileo–Apollo Vacuum Proof</div>
+          </div>
+
+          <p class="prose-p">
+            <strong>Gaya gesek (<em>friction</em>)</strong> selalu bekerja <strong>melawan arah gerak</strong> dua permukaan yang saling bersentuhan dan melepaskan energi panas (disipasi termal). Tanpa gesekan, kamu tidak akan bisa berjalan karena sepatumu akan terus terpeleset seperti di atas es licin, dan rem sepeda tidak akan pernah berhenti! Namun di sisi lain, gesekan yang berlebihan juga merugikan karena membuat mesin cepat panas dan aus — itulah sebabnya roda dan rantai diberi pelumas atau bantalan peluru (<em>ball bearings</em>).
+          </p>
+
+          <p class="prose-p">
+            Ketika benda bergerak menembus udara, molekul-molekul gas di depannya menumbuk permukaan benda tersebut dan menghasilkan gaya gesek fluida bernama <strong>hambatan udara (<em>air resistance</em> / <em>drag</em>)</strong>. Besarnya hambatan udara meningkat tajam apabila: (1) <strong>kecepatan benda makin tinggi</strong>, dan (2) <strong>luas penampang depan benda makin lebar</strong> (itulah sebabnya mobil balap didesain ramping <em>streamlined</em>, sedangkan parasut dibuat sangat lebar!).
+          </p>
+
+          <div class="story-callout">
+            <span class="mono-tag">BUKTI SEJARAH · GALILEO &amp; APOLLO 15 (1971)</span>
+            <h3>Mengapa Bola Besi dan Bulu Elang Jatuh Bersamaan Tanpa Udara?</h3>
+            <p>
+              Di dalam ruang kelas, selembar bulu selalu kalah cepat dari bola besi karena luas permukaan bulu yang lebar menangkap banyak molekul udara yang menahannya ke atas. Namun ilmuwan Italia <strong>Galileo Galilei</strong> (abad ke-16) meramalkan bahwa tanpa udara, gravitasi mempercepat benda berat dan benda ringan pada laju yang sama persis.
+            </p>
+            <p>
+              Ramalan Galileo dibuktikan di hadapan jutaan pemirsa TV pada <strong>2 Agustus 1971</strong> oleh Komandan Apollo 15, <strong>David Scott</strong>, di permukaan Bulan yang merupakan <strong>ruang hampa (<em>vacuum</em>)</strong>. Saat ia melepaskan palu geologi (1,32 kg) dan bulu burung elang (0,03 kg) bersamaan, keduanya meluncur turun berdampingan dan menyentuh debu Bulan pada detik yang persis sama!
+            </p>
+          </div>
+
+          <!-- EXISTING FREE-FALL & PLANETARY GRAVITY SIMULATOR FROM labs.js -->
+          <div id="mountFreeFallLab" style="margin:26px 0"></div>
+
+          <!-- 5-STAGE SKYDIVER AIR RESISTANCE & TERMINAL VELOCITY WIDGET -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">SIMULATOR INTERAKTIF 2.5 · TERJUN PAYUNG</span>
+                <h4>5 Tahap Gaya pada Penerjun Payung &amp; Kecepatan Terminal</h4>
+              </div>
+              <span class="mono-tag">BERAT TETAP 700 N</span>
+            </div>
+            <div class="widget-body">
+              <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:14px">
+                Klik kelima tahap secara berurutan untuk mengamati bagaimana gaya hambatan udara (panah hijau) berubah terhadap berat tetap 700 N (panah merah) selama terjun bebas hingga parasut terbuka:
+              </p>
+              <div class="lab-btn-row" id="sdStages" style="margin-bottom:18px"></div>
+              <div class="lab-body" style="padding:0;align-items:center">
+                <div class="lab-visual">
+                  <div class="lab-canvas-wrap" style="max-width:340px;margin:0 auto">
+                    <svg id="sdSvg" viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg"></svg>
+                  </div>
+                </div>
+                <div id="sdDetail"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inline-check" data-inline-check="ch2-q2"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.6: GAYA SEIMBANG & TAK SEIMBANG
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-6">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.6</span><span>·</span><span>BALANCED &amp; UNBALANCED FORCES</span></div>
+            <h2>Gaya Seimbang, Gaya Tak Seimbang &amp; Resultan Gaya</h2>
+            <div class="sec-en">Resultant Force, Constant Velocity &amp; Acceleration</div>
+          </div>
+
+          <p class="prose-p">
+            Di dunia nyata, jarang sekali hanya ada satu gaya yang bekerja pada benda. Gabungan seluruh gaya yang bekerja disebut <strong>Gaya Resultan (<em>Resultant Force</em>)</strong>. Aturannya sangat jernih: gaya yang <strong>searah dijumlahkan</strong>, sedangkan gaya yang <strong>berlawanan arah dikurangkan</strong> dan mengikuti arah gaya yang lebih besar.
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card good">
+              <span class="box-tag" style="color:var(--accent-emerald)">GAYA SEIMBANG (BALANCED · 0 N)</span>
+              <h4>Tidak Ada Perubahan Gerak</h4>
+              <ul>
+                <li>Gaya ke kiri = gaya ke kanan (atau atas = bawah), sehingga <strong>Resultan = 0 N</strong>.</li>
+                <li>Jika benda semula <strong>diam</strong> → ia akan <strong>tetap diam</strong>.</li>
+                <li>Jika benda sudah <strong>bergerak</strong> → ia akan terus bergerak lurus dengan <strong>kecepatan konstan</strong> (tidak bertambah cepat maupun melambat)!</li>
+              </ul>
+            </div>
+            <div class="compare-card caution">
+              <span class="box-tag" style="color:var(--accent-crimson)">GAYA TAK SEIMBANG (UNBALANCED ≠ 0 N)</span>
+              <h4>Terjadi Perubahan Kecepatan atau Arah</h4>
+              <ul>
+                <li>Salah satu arah gaya lebih besar, sehingga ada gaya sisa (<strong>Resultan ≠ 0 N</strong>).</li>
+                <li>Menyebabkan benda mulai bergerak, <strong>bertambah cepat</strong>, <strong>melambat</strong>, atau <strong>berbelok arah</strong> menuju arah gaya resultan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="editorial-note">
+            <div class="editorial-note-title">Jebakan Paling Populer di Ujian Cambridge!</div>
+            <p>
+              Banyak siswa mengira <em>“Jika sebuah mobil sedang bergerak ke depan, pasti gaya mesin ke depan lebih besar daripada gaya gesek ke belakang.”</em> <strong>Salah!</strong> Gaya yang lebih besar hanya dibutuhkan untuk <em>mempercepat</em> mobil. Begitu mobil melaju pada <strong>kecepatan konstan</strong> (misalnya 80 km/jam stabil), gaya mesin ke depan <strong>tepat sama besar</strong> dengan total gesekan &amp; hambatan udara ke belakang (gaya seimbang, resultan = 0 N).
+            </p>
+          </div>
+
+          <!-- RESULTANT FORCE BUILDER -->
+          <div class="interactive-widget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge">LABORATORIUM INTERAKTIF 2.6 · RESULTAN GAYA</span>
+                <h4>Perakit Gaya Seimbang &amp; Tak Seimbang</h4>
+              </div>
+              <span class="mono-tag">ΣF = F_kanan − F_kiri</span>
+            </div>
+            <div class="widget-body">
+              <div class="lab-body" style="padding:0">
+                <div class="lab-controls">
+                  <div class="control-group">
+                    <div class="control-label-row">
+                      <span>Gaya ke Kiri (Gesek / Tarik Kiri)</span>
+                      <span class="control-value" id="rbLeftVal">300 N</span>
+                    </div>
+                    <input type="range" id="rbLeft" min="0" max="1000" step="10" value="300" />
+                  </div>
+
+                  <div class="control-group">
+                    <div class="control-label-row">
+                      <span>Gaya ke Kanan (Dorong / Mesin)</span>
+                      <span class="control-value" id="rbRightVal">500 N</span>
+                    </div>
+                    <input type="range" id="rbRight" min="0" max="1000" step="10" value="500" />
+                  </div>
+
+                  <div class="control-group">
+                    <div class="control-label-row"><span>Skenario Cepat</span></div>
+                    <div class="lab-btn-row">
+                      <button type="button" class="lab-chip" data-rb-preset="500,500">Tarik Tambang Seimbang</button>
+                      <button type="button" class="lab-chip" data-rb-preset="1800,1800">Mobil Melaju Konstan</button>
+                      <button type="button" class="lab-chip" data-rb-preset="3000,0">Mobil Mengerem</button>
+                      <button type="button" class="lab-chip" data-rb-preset="0,2500">Roket Lepas Landas</button>
+                    </div>
+                  </div>
+
+                  <div class="lab-insight" id="rbInsight"></div>
+                </div>
+
+                <div class="lab-visual">
+                  <div class="lab-canvas-wrap">
+                    <svg id="rbSvg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg"></svg>
+                  </div>
+                  <div class="lab-readouts" style="grid-template-columns:1fr 1fr">
+                    <div class="readout-box"><span>Gaya Resultan</span><strong id="rbResultant">200 N ke Kanan</strong></div>
+                    <div class="readout-box"><span>Status Gaya</span><strong id="rbStatus">Tak Seimbang</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inline-check" data-inline-check="ch2-q3"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.7: CONTOH SOAL BERTAHAP (WORKED EXAMPLES)
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-7">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.7</span><span>·</span><span>CAMBRIDGE WORKED EXAMPLES</span></div>
+            <h2>Contoh Soal &amp; Pembahasan Bertahap</h2>
+            <div class="sec-en">Guided Step-by-Step Problem Solving Studio</div>
+          </div>
+
+          <p class="prose-p">
+            Latih alur berpikirmu melalui 6 contoh soal kontekstual standar Cambridge Stage 7 berikut. Klik <strong>“Buka Langkah 1 →”</strong> secara bertahap untuk menguji ketepatan langkah kerjamu sebelum melihat jawaban akhir:
+          </p>
+
+          <div class="worked-list" id="workedExamplesList"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2.8: LATSOL BERJENJANG KHUSUS BAB 02
+             ================================================================ -->
+        <section class="prose-section" id="sec-2-8">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 2.8</span><span>·</span><span>CHAPTER 02 ASSESSMENT</span></div>
+            <h2>Latihan Soal Berjenjang · Bab 02</h2>
+            <div class="sec-en">Core · Extended · Challenge (Cambridge Checkpoint Style)</div>
+          </div>
+
+          <p class="prose-p">
+            Uji seluruh pemahamanmu tentang <strong>Gaya Sentuh &amp; Tak Sentuh, Massa vs Berat, Gravitasi Planet, Ruang Hampa, dan Gaya Seimbang</strong> melalui 12 soal berjenjang khusus Bab 02.
+          </p>
+
+          <div class="filter-pills" id="chQuizTierPills" style="margin-bottom:18px">
+            <button type="button" class="filter-pill active" data-tier="all">Semua Jenjang (12)</button>
+            <button type="button" class="filter-pill" data-tier="core">Level I · Core (4)</button>
+            <button type="button" class="filter-pill" data-tier="extended">Level II · Extended (4)</button>
+            <button type="button" class="filter-pill" data-tier="challenge">Level III · Challenge (4)</button>
+          </div>
+
+          <div class="quiz-toolbar" style="margin-bottom:18px">
+            <div class="quiz-stats-inline">
+              <div class="q-stat"><span>Benar</span><strong id="chQCorrect">0</strong></div>
+              <div class="q-stat"><span>Dijawab</span><strong id="chQAttempted">0/12</strong></div>
+              <div class="q-stat"><span>Akurasi</span><strong id="chQAcc">0%</strong></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="chResetQuizBtn">Ulangi Latihan Bab 02</button>
+          </div>
+
+          <div class="quiz-arena" id="chQuizArena"></div>
+        </section>
+
+        <!-- BOTTOM CHAPTER NAVIGATION -->
+        <nav class="chapter-next-bar" aria-label="Navigasi antar bab">
+          <a href="besaran-dan-satuan.html" class="nav-card-link">
+            <span class="nav-card-dir">← Kembali ke Bab 01</span>
+            <span class="nav-card-title">Besaran, Satuan &amp; Pengukuran</span>
+          </a>
+          <a href="bab.html?unit=energy" class="nav-card-link align-right">
+            <span class="nav-card-dir">Lanjut ke Bab 03 →</span>
+            <span class="nav-card-title">Energi &amp; Diagram Sankey</span>
+          </a>
+        </nav>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ==================== PROGRESS MODAL ==================== -->
+  <div class="modal-backdrop" id="progressModal" hidden role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Scholar's Record</span>
+          <h3 id="progressModalTitle">Laporan Penguasaan Fisika VII</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeProgressModal" aria-label="Tutup laporan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="progressModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllProgressBtn">Reset Semua Progres</button>
+        <button type="button" class="btn btn-primary btn-sm" id="closeProgressOkBtn">Lanjut Belajar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0">
+      <span>© 2026 Physica VII · Bab 02: Gaya, Gravitasi, Berat &amp; Massa (Cambridge Stage 7)</span>
+      <span class="mono-tag">SYLLABUS 0893 · 7Pf</span>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/chapter-gravitasi.js"></script>
+</body>
+</html>

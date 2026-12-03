@@ -1,24 +1,25 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { mountLab } from './labs.js';
-import { initSharedChrome, store, saveStore, updateHeaderMastery } from './shared.js';
+import { initSharedChrome, store, saveStore, updateHeaderMastery, DEEP_PAGES } from './shared.js';
 
 const params = new URLSearchParams(window.location.search);
-const requestedId = params.get('unit') || 'gravity';
+const requestedId = params.get('unit') || 'energy';
 
-// Redirect Unit 01 directly to its dedicated Deep-Dive Monograph page
-if (requestedId === 'measurement') {
-  window.location.replace('besaran-dan-satuan.html');
+// Redirect units that already have dedicated Deep-Dive Monograph pages
+const isRedirecting = Boolean(DEEP_PAGES[requestedId]);
+if (isRedirecting) {
+  window.location.replace(DEEP_PAGES[requestedId]);
 }
 
 const unitIndex = Math.max(0, CURRICULUM_UNITS.findIndex((u) => u.id === requestedId));
-const unit = CURRICULUM_UNITS[unitIndex] || CURRICULUM_UNITS[1];
+const unit = CURRICULUM_UNITS[unitIndex] || CURRICULUM_UNITS[2];
 const prevUnit = unitIndex > 0 ? CURRICULUM_UNITS[unitIndex - 1] : null;
 const nextUnit = unitIndex < CURRICULUM_UNITS.length - 1 ? CURRICULUM_UNITS[unitIndex + 1] : null;
 
 let labCleanup = () => {};
 
 function unitLink(u) {
-  return u.id === 'measurement' ? 'besaran-dan-satuan.html' : `bab.html?unit=${u.id}`;
+  return DEEP_PAGES[u.id] ? DEEP_PAGES[u.id] : `bab.html?unit=${u.id}`;
 }
 
 function renderBab() {
@@ -80,7 +81,7 @@ function renderBab() {
           <div class="editorial-note" style="margin:0">
             <div class="editorial-note-title">Status Edisi Deep-Dive</div>
             <p style="font-size:0.86rem">
-              Bab ini tampil dalam edisi ringkas lengkap dengan simulator laboratorium interaktif. Edisi <em>Deep-Dive Monograph</em> bertahap seperti <a href="besaran-dan-satuan.html" style="color:var(--accent-gold);text-decoration:underline">Bab 01: Besaran &amp; Satuan</a> akan segera menyusul!
+              Bab ini tampil dalam edisi ringkas lengkap dengan simulator laboratorium interaktif. Edisi <em>Deep-Dive Monograph</em> telah hadir pada <a href="besaran-dan-satuan.html" style="color:var(--accent-gold);text-decoration:underline">Bab 01: Besaran &amp; Satuan</a> dan <a href="gaya-dan-gravitasi.html" style="color:var(--accent-gold);text-decoration:underline">Bab 02: Gaya &amp; Gravitasi</a>; bab lainnya akan menyusul!
             </p>
           </div>
         </div>
@@ -190,6 +191,7 @@ function renderBab() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (isRedirecting) return;
   initSharedChrome({ onProgressReset: renderBab });
   renderBab();
 });

@@ -352,6 +352,123 @@ export const TIERED_QUIZZES = [
     explanation: 'Kecepatan konstan berarti percepatan = 0, sehingga gaya resultan = 0 N (balanced forces). Maka total gaya hambatan ke belakang tepat sama besar dengan gaya dorong mesin: 1.800 N.',
     examinerTip: 'Ini salah satu konsep paling penting dalam Fisika: gaya seimbang TIDAK hanya berarti diam, tetapi juga bisa berarti bergerak dengan kecepatan tetap!'
   },
+  {
+    id: 'q2-c3',
+    unitId: 'gravity',
+    unitLabel: 'Unit 02 · Gravitasi',
+    tier: 'core',
+    syllabusRef: '7Pf.01',
+    marks: '1 mark',
+    question: 'Di antara pilihan berikut, manakah yang termasuk gaya tak sentuh (non-contact force)?',
+    options: [
+      'Gaya gesek antara ban sepeda dan aspal',
+      'Hambatan udara yang menahan parasut',
+      'Gaya gravitasi Bumi yang menarik apel jatuh',
+      'Dorongan tangan saat membuka pintu kelas'
+    ],
+    answer: 2,
+    hint: 'Gaya tak sentuh bekerja melintasi ruang meski kedua benda tidak saling bersentuhan fisik.',
+    explanation: 'Gaya gravitasi (bersama gaya magnet dan listrik statis) merupakan gaya tak sentuh karena tetap bekerja melewati ruang tanpa kontak langsung. Gesek, hambatan udara, dan dorongan tangan memerlukan sentuhan langsung.',
+    examinerTip: 'Cambridge sering meminta kamu mengelompokkan daftar gaya ke dalam Contact vs Non-Contact Forces.'
+  },
+  {
+    id: 'q2-c4',
+    unitId: 'gravity',
+    unitLabel: 'Unit 02 · Gravitasi',
+    tier: 'core',
+    syllabusRef: '7Pf.01',
+    marks: '1 mark',
+    question: 'Alat ukur manakah yang digunakan di laboratorium untuk mengukur besar gaya atau berat benda langsung dalam satuan newton (N)?',
+    options: [
+      'Neraca lengan',
+      'Newtonmeter (forcemeter) dengan pegas berskala N',
+      'Stopwatch digital',
+      'Mistar berskala milimeter'
+    ],
+    answer: 1,
+    hint: 'Alat ini bekerja berdasarkan regangan pegas saat ditarik gaya atau beban gantung.',
+    explanation: 'Newtonmeter (forcemeter / neraca pegas) mengukur tarikan gaya atau berat langsung dalam satuan newton (N). Neraca lengan dan neraca digital biasa mengukur massa dalam kilogram atau gram.',
+    examinerTip: 'Ingat selalu: Neraca/timbangan biasa → Massa (kg); Newtonmeter/forcemeter → Gaya/Berat (N).'
+  },
+  {
+    id: 'q2-e3',
+    unitId: 'gravity',
+    unitLabel: 'Unit 02 · Gravitasi',
+    tier: 'extended',
+    syllabusRef: '7Pf.02',
+    marks: '2 marks',
+    question: 'Sebuah kantong apel digantung pada newtonmeter di Bumi (g = 10 N/kg) dan jarumnya menunjukkan angka 3,5 N. Berapakah massa kantong apel tersebut?',
+    context: 'W = 3,5 N  |  g Bumi = 10 N/kg  |  W = m × g',
+    options: [
+      '35 kg',
+      '3,5 kg',
+      '0,35 kg (350 gram)',
+      '0,035 kg (35 gram)'
+    ],
+    answer: 2,
+    hint: 'Balikkan rumus W = m × g menjadi m = W / g.',
+    explanation: 'Menggunakan m = W / g = 3,5 N / 10 N/kg = 0,35 kg (atau 350 gram).',
+    examinerTip: 'Selalu cek kewajaran jawabanmu: 100 g di Bumi beratnya ~1 N, jadi 3,5 N pasti sekitar 350 g (0,35 kg)!'
+  },
+  {
+    id: 'q2-e4',
+    unitId: 'gravity',
+    unitLabel: 'Unit 02 · Gravitasi',
+    tier: 'extended',
+    syllabusRef: '7Pf.03',
+    marks: '2 marks',
+    question: 'Sebuah peti kayu ditarik ke kanan dengan gaya 120 N, sementara gaya gesek lantai menariknya ke kiri sebesar 45 N. Berapakah gaya resultan (resultant force) yang bekerja pada peti?',
+    context: 'Gaya ke kanan = 120 N  |  Gaya ke kiri = 45 N',
+    options: [
+      '75 N ke kanan (peti dipercepat ke kanan)',
+      '165 N ke kanan',
+      '75 N ke kiri',
+      '0 N (gaya seimbang)'
+    ],
+    answer: 0,
+    hint: 'Karena kedua gaya bekerja berlawanan arah, kurangkan gaya yang lebih besar dengan gaya yang lebih kecil.',
+    explanation: 'Resultan = 120 N − 45 N = 75 N mengarah ke gaya yang lebih besar (ke kanan). Karena resultan ≠ 0 N, gaya tidak seimbang dan peti mengalami percepatan ke kanan.',
+    examinerTip: 'Menyebutkan RESULTAN harus selalu lengkap dengan BESAR (75 N) dan ARAHNYA (ke kanan) untuk memperoleh nilai penuh!'
+  },
+  {
+    id: 'q2-ch3',
+    unitId: 'gravity',
+    unitLabel: 'Unit 02 · Gravitasi',
+    tier: 'challenge',
+    syllabusRef: '7Pf.04',
+    marks: '3 marks',
+    question: 'Seorang penerjun payung memiliki berat total 750 N. Setelah beberapa detik jatuh, ia mencapai kecepatan tetap maksimum (terminal velocity). Berapakah besar dan arah gaya hambatan udara yang bekerja padanya saat itu?',
+    context: 'Berat penerjun (ke bawah) = 750 N  |  Kondisi: Terminal velocity (kecepatan konstan)',
+    options: [
+      '0 N karena penerjun masih bergerak turun',
+      'Kurang dari 750 N ke arah atas agar ia tetap turun',
+      'Tepat 750 N ke arah atas sehingga gaya seimbang dan kecepatan konstan',
+      'Lebih dari 750 N ke arah atas'
+    ],
+    answer: 2,
+    hint: 'Saat kecepatan terjun tidak lagi bertambah (konstan), apakah kedua gaya vertikal saling seimbang?',
+    explanation: 'Terminal velocity tercapai tepat ketika hambatan udara ke atas tumbuh sama besar dengan gaya berat ke bawah (750 N). Gaya resultan menjadi 0 N (balanced), sehingga percepatan berhenti dan penerjun turun dengan kecepatan konstan.',
+    examinerTip: 'Jebakan klasik: siswa mengira gaya ke atas > ke bawah membuat berhenti, atau ke bawah > ke atas untuk terus turun. Kecepatan KONSTAN selalu berarti gaya seimbang!'
+  },
+  {
+    id: 'q2-ch4',
+    unitId: 'gravity',
+    unitLabel: 'Unit 02 · Gravitasi',
+    tier: 'challenge',
+    syllabusRef: '7Pf.02',
+    marks: '3 marks',
+    question: 'Para astronot di Stasiun Luar Angkasa Internasional (ISS, orbit ~400 km di atas permukaan Bumi) terlihat melayang bebas di dalam kabin. Penjelasan ilmiah manakah yang paling tepat?',
+    options: [
+      'Di ketinggian 400 km gaya gravitasi Bumi sudah nol mutlak.',
+      'Gravitasi Bumi di ISS masih sekitar 90%, tetapi ISS dan astronot sedang jatuh bebas melingkari Bumi secara terus-menerus.',
+      'Massa tubuh astronot berubah menjadi 0 kg di ruang angkasa.',
+      'Gaya tarik Matahari meniadakan seluruh gravitasi Bumi di orbit.'
+    ],
+    answer: 1,
+    hint: 'Jika tidak ada gravitasi Bumi di orbit ISS, apa yang menjaga ISS tetap berputar mengelilingi Bumi alih-alih melesat lurus ke antariksa?',
+    explanation: 'Pada ketinggian 400 km, kuat medan gravitasi Bumi masih hampir 9 N/kg (~90% dari permukaan!). Gravitasi itulah yang membelokkan lintasan ISS agar tetap mengorbit; karena astronot dan kabin jatuh bersama pada laju yang persis sama, mereka tampak melayang (weightless).',
+    examinerTip: 'Mengerti bahwa gravitasi tetap kuat di orbit rendah membedakan siswa level Challenge dari jawaban awam “tidak ada gravitasi di luar angkasa”.'
+  },
 
   /* ===================== UNIT 3: ENERGY & SANKEY ===================== */
   {

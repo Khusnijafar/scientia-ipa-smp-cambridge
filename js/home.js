@@ -1,6 +1,6 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
-import { initSharedChrome, store, getUnitHref } from './shared.js';
+import { initSharedChrome, store, getUnitHref, DEEP_PAGES } from './shared.js';
 
 function renderHomeGrid() {
   const grid = document.getElementById('homeChapterGrid');
@@ -17,7 +17,7 @@ function renderHomeGrid() {
   }
 
   grid.innerHTML = CURRICULUM_UNITS.map((u) => {
-    const isFull = u.id === 'measurement';
+    const isFull = u.id in DEEP_PAGES;
     const href = getUnitHref(u.id);
     const doneObj = u.objectives.filter((_, i) => store.checkedObjectives[`${u.id}-${i}`]).length;
     return `
