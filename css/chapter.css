@@ -1284,83 +1284,14 @@
   .tier-cards-5, .osn-domain-grid, .osn-formula-grid { grid-template-columns: 1fr; }
 }
 
-/* ==================== AUTHOR COLOPHON & ECOSYSTEM ==================== */
-.author-colophon {
-  padding: 54px 0 64px;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.author-card {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 28px;
-  align-items: center;
-  background: var(--bg-elevated);
-  border: 1px solid var(--accent-gold-border);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  box-shadow: var(--shadow-sm);
-}
-
-.author-monogram {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: var(--bg-navy);
-  color: #D4AE66;
-  border: 1.5px solid #D4AE66;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-
-.author-meta h3 {
-  font-size: 1.6rem;
-  margin: 4px 0 6px;
-  color: var(--ink-primary);
-}
-
-.author-meta p {
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-  max-width: 62ch;
-  line-height: 1.65;
-}
-
-.author-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 210px;
-}
-
 .footer-author-link {
   color: var(--accent-gold);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   transition: opacity 160ms ease;
 }
 
 .footer-author-link:hover {
   text-decoration: underline;
   opacity: 0.9;
-}
-
-@media (max-width: 900px) {
-  .author-card {
-    grid-template-columns: 1fr;
-    text-align: left;
-    gap: 18px;
-    padding: 24px 22px;
-  }
-  .author-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    min-width: 0;
-  }
 }

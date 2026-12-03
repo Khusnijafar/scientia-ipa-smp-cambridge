@@ -1,9 +1,9 @@
 # Physica SMP — IPA Fisika SMP Cambridge (Stage 7–9) & Persiapan OSN
 
-Website pembelajaran IPA Fisika SMP (Kelas VII, VIII & IX) bergaya editorial klasik dan elegan, dirancang oleh **Khusni Ja'far** (bagian dari ekosistem **Khusni Academy**) memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)** dengan **Pusat Pembinaan OSN IPA Fisika SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
+Website pembelajaran IPA Fisika SMP (Kelas VII, VIII & IX) bergaya editorial klasik dan elegan, memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)** dengan **Pusat Pembinaan OSN IPA Fisika SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
 
 - **Situs Live:** https://physica-smp-cambridge.netlify.app
-- **Penulis & Pengembang:** [Khusni Ja'far](https://khusnijafar.netlify.app) · [Khusni Academy](https://khusniacademy.netlify.app)
+- **Author:** Khusni Ja'far · [Khusni Academy](https://khusniacademy.netlify.app)
 
 ## Fitur Utama
 
