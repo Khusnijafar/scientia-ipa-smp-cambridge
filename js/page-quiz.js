@@ -1,6 +1,14 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
-import { initSharedChrome, store, saveStore, updateHeaderMastery } from './shared.js';
+import {
+  initSharedChrome,
+  store,
+  saveStore,
+  updateHeaderMastery,
+  isEn,
+  getLocalizedUnit,
+  getLocalizedQuiz
+} from './shared.js';
 
 const params = new URLSearchParams(window.location.search);
 let quizTier = 'all';
@@ -16,17 +24,35 @@ function getFiltered() {
   });
 }
 
+function populateUnitSelect() {
+  const en = isEn();
+  const select = document.getElementById('quizUnitSelect');
+  if (!select) return;
+  select.innerHTML = `<option value="all">${en ? 'All 10 Chapters (Grade 7–9 + OSN)' : 'Semua 10 Bab (Kelas VII–IX + OSN)'}</option>`;
+  CURRICULUM_UNITS.forEach((raw) => {
+    const u = getLocalizedUnit(raw);
+    const opt = document.createElement('option');
+    opt.value = raw.id;
+    opt.textContent = `${u.number} — ${u.shortTitle}`;
+    select.appendChild(opt);
+  });
+  select.value = quizUnit;
+}
+
 function updateCounts() {
+  const en = isEn();
+  const suf = en ? 'Questions' : 'Soal';
   const byUnit = quizUnit === 'all' ? TIERED_QUIZZES : TIERED_QUIZZES.filter((q) => q.unitId === quizUnit);
-  document.getElementById('countAll').textContent = `${byUnit.length} Soal`;
-  document.getElementById('countCore').textContent = `${byUnit.filter((q) => q.tier === 'core').length} Soal`;
-  document.getElementById('countExtended').textContent = `${byUnit.filter((q) => q.tier === 'extended').length} Soal`;
-  document.getElementById('countChallenge').textContent = `${byUnit.filter((q) => q.tier === 'challenge').length} Soal`;
+  document.getElementById('countAll').textContent = `${byUnit.length} ${suf}`;
+  document.getElementById('countCore').textContent = `${byUnit.filter((q) => q.tier === 'core').length} ${suf}`;
+  document.getElementById('countExtended').textContent = `${byUnit.filter((q) => q.tier === 'extended').length} ${suf}`;
+  document.getElementById('countChallenge').textContent = `${byUnit.filter((q) => q.tier === 'challenge').length} ${suf}`;
   const osnEl = document.getElementById('countOsn');
-  if (osnEl) osnEl.textContent = `${byUnit.filter((q) => q.tier === 'osn').length} Soal`;
+  if (osnEl) osnEl.textContent = `${byUnit.filter((q) => q.tier === 'osn').length} ${suf}`;
 }
 
 function renderArena() {
+  const en = isEn();
   const list = getFiltered();
   const arena = document.getElementById('quizArena');
 
@@ -37,12 +63,12 @@ function renderArena() {
   document.getElementById('quizAccuracy').textContent = `${answered.length ? Math.round((correct.length / answered.length) * 100) : 0}%`;
 
   if (!list.length) {
-    arena.innerHTML = '<p style="text-align:center;color:var(--ink-secondary)">Tidak ada soal untuk filter ini.</p>';
+    arena.innerHTML = `<p style="text-align:center;color:var(--ink-secondary)">${en ? 'No questions match this filter.' : 'Tidak ada soal untuk filter ini.'}</p>`;
     return;
   }
 
   if (quizIndex >= list.length) quizIndex = 0;
-  const q = list[quizIndex];
+  const q = getLocalizedQuiz(list[quizIndex]);
   const record = store.quizAnswers[q.id];
   const letters = ['A', 'B', 'C', 'D'];
   const tierLabels = {
@@ -55,7 +81,7 @@ function renderArena() {
 
   arena.innerHTML = `
     <div class="quiz-progress-track">
-      <span class="mono-tag">SOAL ${quizIndex + 1} / ${list.length}</span>
+      <span class="mono-tag">${en ? 'QUESTION' : 'SOAL'} ${quizIndex + 1} / ${list.length}</span>
       <div class="quiz-bar-outer"><div class="quiz-bar-inner" style="width:${Math.round(((quizIndex + 1) / list.length) * 100)}%"></div></div>
       <span class="mono-tag">${q.marks}</span>
     </div>
@@ -65,7 +91,7 @@ function renderArena() {
       <span class="mono-tag">REF · ${q.syllabusRef}</span>
     </div>
     <div class="quiz-question-text">${q.question}</div>
-    ${q.context ? `<div class="quiz-context-box"><strong>Data / Konteks:</strong> ${q.context}</div>` : ''}
+    ${q.context ? `<div class="quiz-context-box"><strong>${en ? 'Data / Context:' : 'Data / Konteks:'}</strong> ${q.context}</div>` : ''}
     <div class="quiz-options">
       ${q.options
         .map((opt, idx) => {
@@ -78,21 +104,21 @@ function renderArena() {
         })
         .join('')}
     </div>
-    ${showHint && !record ? `<div class="hint-box"><strong>Petunjuk (Hint):</strong> ${q.hint}</div>` : ''}
+    ${showHint && !record ? `<div class="hint-box"><strong>${en ? 'Hint:' : 'Petunjuk (Hint):'}</strong> ${q.hint}</div>` : ''}
     ${
       record
         ? `<div class="explanation-box ${record.correct ? 'is-correct' : 'is-wrong'}">
-             <div class="explanation-title">${record.correct ? '✓ Jawaban Tepat! (Full Marks)' : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`}</div>
+             <div class="explanation-title">${record.correct ? (en ? '✓ Correct Answer! (Full Marks)' : '✓ Jawaban Tepat! (Full Marks)') : (en ? `✗ Not Quite — Correct Answer: ${letters[q.answer]}` : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`)}</div>
              <p><strong>Cambridge Mark Scheme:</strong> ${q.explanation}</p>
              <div class="examiner-tip"><strong>Examiner’s Tip:</strong> ${q.examinerTip}</div>
            </div>`
         : ''
     }
     <div class="quiz-actions-bar">
-      <div>${!record ? `<button type="button" class="btn btn-outline btn-sm" id="toggleHintBtn">${showHint ? 'Sembunyikan Hint' : 'Butuh Petunjuk (Hint)?'}</button>` : '<span style="font-size:0.84rem;color:var(--ink-muted)">Tersimpan otomatis di laporan belajarmu.</span>'}</div>
+      <div>${!record ? `<button type="button" class="btn btn-outline btn-sm" id="toggleHintBtn">${showHint ? (en ? 'Hide Hint' : 'Sembunyikan Hint') : (en ? 'Need a Hint?' : 'Butuh Petunjuk (Hint)?')}</button>` : `<span style="font-size:0.84rem;color:var(--ink-muted)">${en ? 'Saved automatically to your Scholar’s Record.' : 'Tersimpan otomatis di laporan belajarmu.'}</span>`}</div>
       <div style="display:flex;gap:10px">
-        <button type="button" class="btn btn-ghost btn-sm" id="prevQBtn" ${quizIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-        <button type="button" class="btn btn-primary btn-sm" id="nextQBtn">${quizIndex === list.length - 1 ? 'Kembali ke Soal 1' : 'Soal Berikutnya →'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="prevQBtn" ${quizIndex === 0 ? 'disabled' : ''}>${en ? '← Previous' : '← Sebelumnya'}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="nextQBtn">${quizIndex === list.length - 1 ? (en ? 'Back to Q1' : 'Kembali ke Soal 1') : (en ? 'Next Question →' : 'Soal Berikutnya →')}</button>
       </div>
     </div>
     <div class="quiz-question-dots">
@@ -127,18 +153,16 @@ function renderArena() {
   });
 }
 
+function renderAllQuiz() {
+  populateUnitSelect();
+  updateCounts();
+  renderArena();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  initSharedChrome({ onProgressReset: renderArena });
+  initSharedChrome({ onProgressReset: renderArena, onLangSwitch: renderAllQuiz });
 
   const select = document.getElementById('quizUnitSelect');
-  CURRICULUM_UNITS.forEach((u) => {
-    const opt = document.createElement('option');
-    opt.value = u.id;
-    opt.textContent = `${u.number} — ${u.shortTitle}`;
-    select.appendChild(opt);
-  });
-  select.value = quizUnit;
-
   select.addEventListener('change', (e) => {
     quizUnit = e.target.value;
     quizIndex = 0;
@@ -167,6 +191,5 @@ document.addEventListener('DOMContentLoaded', () => {
     renderArena();
   });
 
-  updateCounts();
-  renderArena();
+  renderAllQuiz();
 });

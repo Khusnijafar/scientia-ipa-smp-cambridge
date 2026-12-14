@@ -1,6 +1,14 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
-import { store, saveStore, updateHeaderMastery } from './shared.js';
+import {
+  store,
+  saveStore,
+  updateHeaderMastery,
+  isEn,
+  onLangChange,
+  getLocalizedUnit,
+  getLocalizedQuiz
+} from './shared.js';
 
 export function initFontControls() {
   const article = document.getElementById('chapterArticle');
@@ -66,9 +74,10 @@ export function initScrollSpy() {
 }
 
 export function renderObjectives(unitId, onChange) {
-  const unit = CURRICULUM_UNITS.find((u) => u.id === unitId);
+  const raw = CURRICULUM_UNITS.find((u) => u.id === unitId);
   const list = document.getElementById('chObjectivesList');
-  if (!unit || !list) return;
+  if (!raw || !list) return;
+  const unit = getLocalizedUnit(raw);
 
   list.innerHTML = unit.objectives
     .map((obj, idx) => {
@@ -99,8 +108,9 @@ export function createChapterProgress({ unitId, inlineChecks = {}, finalSectionI
   const unit = CURRICULUM_UNITS.find((u) => u.id === unitId);
   const unitQuestions = TIERED_QUIZZES.filter((q) => q.unitId === unitId);
 
-  return function update() {
+  const update = function update() {
     if (!unit) return;
+    const en = isEn();
     const doneObj = unit.objectives.filter((_, i) => store.checkedObjectives[`${unitId}-${i}`]).length;
     const correctQs = unitQuestions.filter((q) => store.quizAnswers[q.id]?.correct).length;
     const objRatio = unit.objectives.length ? doneObj / unit.objectives.length : 0;
@@ -110,10 +120,12 @@ export function createChapterProgress({ unitId, inlineChecks = {}, finalSectionI
     const heading = document.getElementById('chMasteryHeading');
     const fill = document.getElementById('chMasteryFill');
     const detail = document.getElementById('chMasteryDetail');
-    if (heading) heading.textContent = `${pct}% Selesai`;
+    if (heading) heading.textContent = en ? `${pct}% Complete` : `${pct}% Selesai`;
     if (fill) fill.style.width = `${pct}%`;
     if (detail) {
-      detail.textContent = `${doneObj}/${unit.objectives.length} Tujuan · ${correctQs}/${unitQuestions.length} Soal Benar`;
+      detail.textContent = en
+        ? `${doneObj}/${unit.objectives.length} Objectives · ${correctQs}/${unitQuestions.length} Correct`
+        : `${doneObj}/${unit.objectives.length} Tujuan · ${correctQs}/${unitQuestions.length} Soal Benar`;
     }
 
     Object.entries(inlineChecks).forEach(([qId, cfg]) => {
@@ -127,6 +139,9 @@ export function createChapterProgress({ unitId, inlineChecks = {}, finalSectionI
     }
     updateHeaderMastery();
   };
+
+  onLangChange(update);
+  return update;
 }
 
 export function initInlineChecks(checksMap, onSolved) {
@@ -137,14 +152,19 @@ export function initInlineChecks(checksMap, onSolved) {
     let picked = store.inlineChecks[id] ? q.answer : null;
 
     function draw() {
+      const en = isEn();
       box.innerHTML = `
         <div class="inline-check-head">
-          <span class="mono-tag">${q.badge}</span>
-          ${picked !== null ? `<span style="font-size:0.78rem;font-weight:700;color:${picked === q.answer ? 'var(--accent-emerald)' : 'var(--accent-crimson)'}">${picked === q.answer ? '✓ Dikuasai' : 'Coba pahami pembahasannya'}</span>` : ''}
+          <span class="mono-tag">${en && q.badgeEn ? q.badgeEn : q.badge}</span>
+          ${
+            picked !== null
+              ? `<span style="font-size:0.78rem;font-weight:700;color:${picked === q.answer ? 'var(--accent-emerald)' : 'var(--accent-crimson)'}">${picked === q.answer ? (en ? '✓ Mastered' : '✓ Dikuasai') : (en ? 'Review the explanation below' : 'Coba pahami pembahasannya')}</span>`
+              : ''
+          }
         </div>
-        <div class="inline-check-q">${q.question}</div>
+        <div class="inline-check-q">${en && q.questionEn ? q.questionEn : q.question}</div>
         <div class="inline-check-opts">
-          ${q.options
+          ${(en && q.optionsEn ? q.optionsEn : q.options)
             .map((opt, idx) => {
               let cls = 'inline-opt';
               if (picked !== null) {
@@ -155,7 +175,7 @@ export function initInlineChecks(checksMap, onSolved) {
             })
             .join('')}
         </div>
-        ${picked !== null ? `<div class="inline-check-fb">${q.explanation}</div>` : ''}
+        ${picked !== null ? `<div class="inline-check-fb">${en && q.explanationEn ? q.explanationEn : q.explanation}</div>` : ''}
       `;
 
       box.querySelectorAll('[data-iopt]').forEach((btn) => {
@@ -170,6 +190,7 @@ export function initInlineChecks(checksMap, onSolved) {
         });
       });
     }
+    onLangChange(draw);
     draw();
   });
 }
@@ -183,37 +204,39 @@ export function initWorkedExamples(list) {
   });
 
   function draw() {
+    const en = isEn();
     container.innerHTML = list
       .map((w) => {
         const count = revealed[w.id];
-        const shownSteps = w.steps.slice(0, count);
-        const isDone = count >= w.steps.length;
+        const stepsArr = en && w.stepsEn ? w.stepsEn : w.steps;
+        const shownSteps = stepsArr.slice(0, count);
+        const isDone = count >= stepsArr.length;
         return `
           <article class="worked-card">
             <div class="worked-head">
               <div>
-                <span class="mono-tag">${w.num}</span>
-                <span style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px">${w.tag}</span>
+                <span class="mono-tag">${en && w.numEn ? w.numEn : w.num}</span>
+                <span style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px">${en && w.tagEn ? w.tagEn : w.tag}</span>
               </div>
               <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold)">
-                ${count} / ${w.steps.length} Langkah
+                ${count} / ${stepsArr.length} ${en ? 'Steps' : 'Langkah'}
               </span>
             </div>
             <div class="worked-body">
-              <p class="worked-problem">${w.problem}</p>
+              <p class="worked-problem">${en && w.problemEn ? w.problemEn : w.problem}</p>
               ${
                 shownSteps.length
                   ? `<div class="worked-steps">${shownSteps
-                      .map((s, idx) => `<div class="worked-step ${idx === w.steps.length - 1 ? 'final-step' : ''}">${s}</div>`)
+                      .map((s, idx) => `<div class="worked-step ${idx === stepsArr.length - 1 ? 'final-step' : ''}">${s}</div>`)
                       .join('')}</div>`
                   : ''
               }
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 ${
                   !isDone
-                    ? `<button type="button" class="btn btn-primary btn-sm" data-we-next="${w.id}">${count === 0 ? 'Buka Langkah 1 →' : `Buka Langkah ${count + 1} →`}</button>
-                       <button type="button" class="btn btn-outline btn-sm" data-we-all="${w.id}">Tampilkan Semua</button>`
-                    : `<button type="button" class="btn btn-ghost btn-sm" data-we-reset="${w.id}">↺ Sembunyikan &amp; Ulangi</button>`
+                    ? `<button type="button" class="btn btn-primary btn-sm" data-we-next="${w.id}">${count === 0 ? (en ? 'Reveal Step 1 →' : 'Buka Langkah 1 →') : (en ? `Reveal Step ${count + 1} →` : `Buka Langkah ${count + 1} →`)}</button>
+                       <button type="button" class="btn btn-outline btn-sm" data-we-all="${w.id}">${en ? 'Show All Steps' : 'Tampilkan Semua'}</button>`
+                    : `<button type="button" class="btn btn-ghost btn-sm" data-we-reset="${w.id}">${en ? '↺ Hide & Repeat' : '↺ Sembunyikan &amp; Ulangi'}</button>`
                 }
               </div>
             </div>
@@ -242,6 +265,7 @@ export function initWorkedExamples(list) {
       });
     });
   }
+  onLangChange(draw);
   draw();
 }
 
@@ -260,6 +284,7 @@ export function initChapterQuiz(unitId, onAnswer) {
 
   function render() {
     if (!arena) return;
+    const en = isEn();
     const list = filtered();
     const answered = list.filter((q) => store.quizAnswers[q.id]);
     const correct = answered.filter((q) => store.quizAnswers[q.id].correct);
@@ -273,19 +298,20 @@ export function initChapterQuiz(unitId, onAnswer) {
 
     if (!list.length) return;
     if (idx >= list.length) idx = 0;
-    const q = list[idx];
+    const q = getLocalizedQuiz(list[idx]);
     const rec = store.quizAnswers[q.id];
     const letters = ['A', 'B', 'C', 'D'];
     const tierMap = {
       core: { t: 'Level I · Core', c: 'tier-core' },
       extended: { t: 'Level II · Extended', c: 'tier-extended' },
-      challenge: { t: 'Level III · Challenge', c: 'tier-challenge' }
+      challenge: { t: 'Level III · Challenge', c: 'tier-challenge' },
+      osn: { t: 'Level IV · OSN', c: 'tier-osn' }
     };
-    const ti = tierMap[q.tier];
+    const ti = tierMap[q.tier] || tierMap.core;
 
     arena.innerHTML = `
       <div class="quiz-progress-track">
-        <span class="mono-tag">SOAL ${idx + 1} / ${list.length}</span>
+        <span class="mono-tag">${en ? 'QUESTION' : 'SOAL'} ${idx + 1} / ${list.length}</span>
         <div class="quiz-bar-outer"><div class="quiz-bar-inner" style="width:${Math.round(((idx + 1) / list.length) * 100)}%"></div></div>
         <span class="mono-tag">${q.marks}</span>
       </div>
@@ -294,7 +320,7 @@ export function initChapterQuiz(unitId, onAnswer) {
         <span class="mono-tag">REF · ${q.syllabusRef}</span>
       </div>
       <div class="quiz-question-text">${q.question}</div>
-      ${q.context ? `<div class="quiz-context-box"><strong>Data / Konteks:</strong> ${q.context}</div>` : ''}
+      ${q.context ? `<div class="quiz-context-box"><strong>${en ? 'Data / Context:' : 'Data / Konteks:'}</strong> ${q.context}</div>` : ''}
       <div class="quiz-options">
         ${q.options
           .map((opt, i) => {
@@ -311,17 +337,17 @@ export function initChapterQuiz(unitId, onAnswer) {
       ${
         rec
           ? `<div class="explanation-box ${rec.correct ? 'is-correct' : 'is-wrong'}">
-               <div class="explanation-title">${rec.correct ? '✓ Jawaban Tepat! (Full Marks)' : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`}</div>
+               <div class="explanation-title">${rec.correct ? (en ? '✓ Correct Answer! (Full Marks)' : '✓ Jawaban Tepat! (Full Marks)') : (en ? `✗ Not Quite — Correct Answer: ${letters[q.answer]}` : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`)}</div>
                <p><strong>Cambridge Mark Scheme:</strong> ${q.explanation}</p>
                <div class="examiner-tip"><strong>Examiner’s Tip:</strong> ${q.examinerTip}</div>
              </div>`
           : ''
       }
       <div class="quiz-actions-bar">
-        <div>${!rec ? `<button type="button" class="btn btn-outline btn-sm" id="chHintBtn">${showHint ? 'Sembunyikan Hint' : 'Butuh Hint?'}</button>` : '<span style="font-size:0.83rem;color:var(--ink-muted)">Tersimpan otomatis.</span>'}</div>
+        <div>${!rec ? `<button type="button" class="btn btn-outline btn-sm" id="chHintBtn">${showHint ? (en ? 'Hide Hint' : 'Sembunyikan Hint') : (en ? 'Need a Hint?' : 'Butuh Hint?')}</button>` : `<span style="font-size:0.83rem;color:var(--ink-muted)">${en ? 'Saved automatically.' : 'Tersimpan otomatis.'}</span>`}</div>
         <div style="display:flex;gap:10px">
-          <button type="button" class="btn btn-ghost btn-sm" id="chPrevBtn" ${idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-          <button type="button" class="btn btn-primary btn-sm" id="chNextBtn">${idx === list.length - 1 ? 'Kembali ke Soal 1' : 'Berikutnya →'}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="chPrevBtn" ${idx === 0 ? 'disabled' : ''}>${en ? '← Previous' : '← Sebelumnya'}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="chNextBtn">${idx === list.length - 1 ? (en ? 'Back to Q1' : 'Kembali ke Soal 1') : (en ? 'Next →' : 'Berikutnya →')}</button>
         </div>
       </div>
       <div class="quiz-question-dots">
@@ -376,6 +402,7 @@ export function initChapterQuiz(unitId, onAnswer) {
     render();
   });
 
+  onLangChange(render);
   render();
   return render;
 }

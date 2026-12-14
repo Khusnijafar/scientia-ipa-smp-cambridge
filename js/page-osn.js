@@ -1,31 +1,68 @@
 import { OSN_DOMAINS, OSN_FORMULAS, OSN_MCQ_BANK, OSN_ESSAY_BANK } from './data/osn-bank.js';
-import { initSharedChrome, store, saveStore, getUnitHref } from './shared.js';
+import { OSN_DOMAINS_EN, OSN_FORMULAS_EN, OSN_MCQ_EN, OSN_ESSAYS_EN } from './data/content-en.js';
+import { initSharedChrome, store, saveStore, getUnitHref, isEn } from './shared.js';
 
 let activeLevel = 'all';
 let activeDomain = 'all';
 let curIdx = 0;
 let showHint = false;
+const essayRevealed = {};
+OSN_ESSAY_BANK.forEach((e) => { essayRevealed[e.id] = 0; });
 
-// Ensure osnAnswers map exists in store
 function getOsnAnswers() {
   if (!store.osnAnswers) store.osnAnswers = {};
   return store.osnAnswers;
 }
 
+function locDomain(d) {
+  if (!isEn()) return d;
+  const tr = OSN_DOMAINS_EN[d.id];
+  return tr ? { ...d, ...tr } : d;
+}
+
+function locMcq(q) {
+  if (!isEn()) return q;
+  const tr = OSN_MCQ_EN[q.id];
+  return tr ? { ...q, ...tr } : q;
+}
+
+function locEssay(w) {
+  if (!isEn()) return w;
+  const tr = OSN_ESSAYS_EN[w.id];
+  return tr ? { ...w, ...tr } : w;
+}
+
+function populateDomainSelect() {
+  const en = isEn();
+  const domSelect = document.getElementById('osnDomainSelect');
+  if (!domSelect) return;
+  domSelect.innerHTML = `<option value="all">${en ? 'All 7 Physics Domains' : 'Semua 7 Bidang Fisika'}</option>`;
+  OSN_DOMAINS.forEach((raw) => {
+    const d = locDomain(raw);
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = d.name;
+    domSelect.appendChild(opt);
+  });
+  domSelect.value = activeDomain;
+}
+
 function renderDomains() {
+  const en = isEn();
   const grid = document.getElementById('osnDomainGrid');
-  grid.innerHTML = OSN_DOMAINS.map(
-    (d) => `
+  grid.innerHTML = OSN_DOMAINS.map((raw) => {
+    const d = locDomain(raw);
+    return `
       <article class="osn-domain-card ${activeDomain === d.id ? 'active' : ''}" data-pick-domain="${d.id}">
         <div class="osn-domain-top">
-          <span class="mono-tag">BOBOT ~${d.weight}</span>
-          <a href="${getUnitHref(d.unitId)}" class="osn-unit-link" onclick="event.stopPropagation()">Pelajari Bab →</a>
+          <span class="mono-tag">${en ? `WEIGHT ~${d.weight}` : `BOBOT ~${d.weight}`}</span>
+          <a href="${getUnitHref(d.unitId)}" class="osn-unit-link" onclick="event.stopPropagation()">${en ? 'Study Chapter →' : 'Pelajari Bab →'}</a>
         </div>
         <h3>${d.name}</h3>
         <p>${d.topics}</p>
       </article>
-    `
-  ).join('');
+    `;
+  }).join('');
 
   grid.querySelectorAll('[data-pick-domain]').forEach((card) => {
     card.addEventListener('click', () => {
@@ -50,6 +87,7 @@ function getFilteredOsn() {
 }
 
 function renderOsnArena() {
+  const en = isEn();
   const list = getFilteredOsn();
   const arena = document.getElementById('osnQuizArena');
   const osnAns = getOsnAnswers();
@@ -62,12 +100,12 @@ function renderOsnArena() {
   document.getElementById('osnAccuracy').textContent = `${answered.length ? Math.round((correct.length / answered.length) * 100) : 0}%`;
 
   if (!list.length) {
-    arena.innerHTML = '<p style="text-align:center;color:var(--ink-secondary);padding:18px">Belum ada soal pada kombinasi tingkat &amp; bidang ini. Coba pilih “Semua Tingkat” atau bidang lain.</p>';
+    arena.innerHTML = `<p style="text-align:center;color:var(--ink-secondary);padding:18px">${en ? 'No problems match this stage & domain combination yet. Try selecting “All Stages” or another domain.' : 'Belum ada soal pada kombinasi tingkat &amp; bidang ini. Coba pilih “Semua Tingkat” atau bidang lain.'}</p>`;
     return;
   }
 
   if (curIdx >= list.length) curIdx = 0;
-  const q = list[curIdx];
+  const q = locMcq(list[curIdx]);
   const rec = osnAns[q.id];
   const letters = ['A', 'B', 'C', 'D'];
   const levelClass = {
@@ -77,11 +115,12 @@ function renderOsnArena() {
     final: 'tier-osn'
   }[q.level] || 'tier-osn';
 
-  const domInfo = OSN_DOMAINS.find((d) => d.id === q.domain);
+  const domRaw = OSN_DOMAINS.find((d) => d.id === q.domain);
+  const domInfo = domRaw ? locDomain(domRaw) : null;
 
   arena.innerHTML = `
     <div class="quiz-progress-track">
-      <span class="mono-tag">SOAL ${curIdx + 1} / ${list.length}</span>
+      <span class="mono-tag">${en ? 'PROBLEM' : 'SOAL'} ${curIdx + 1} / ${list.length}</span>
       <div class="quiz-bar-outer"><div class="quiz-bar-inner" style="width:${Math.round(((curIdx + 1) / list.length) * 100)}%"></div></div>
       <span class="mono-tag">${q.ref}</span>
     </div>
@@ -89,7 +128,7 @@ function renderOsnArena() {
     <div class="quiz-q-meta">
       <span class="tier-badge ${levelClass}">${q.levelLabel}</span>
       <span class="mono-tag">${domInfo ? domInfo.name : q.domain}</span>
-      <a href="${getUnitHref(q.unitId)}" class="mono-tag" style="text-decoration:underline">Buka Materi Terkait →</a>
+      <a href="${getUnitHref(q.unitId)}" class="mono-tag" style="text-decoration:underline">${en ? 'Open Related Chapter →' : 'Buka Materi Terkait →'}</a>
     </div>
 
     <div class="quiz-question-text">${q.question}</div>
@@ -107,22 +146,22 @@ function renderOsnArena() {
         .join('')}
     </div>
 
-    ${showHint && !rec ? `<div class="hint-box"><strong>Strategi Olimpiade (Hint):</strong> ${q.hint}</div>` : ''}
+    ${showHint && !rec ? `<div class="hint-box"><strong>${en ? 'Olympiad Strategy (Hint):' : 'Strategi Olimpiade (Hint):'}</strong> ${q.hint}</div>` : ''}
 
     ${
       rec
         ? `<div class="explanation-box ${rec.correct ? 'is-correct' : 'is-wrong'}">
-             <div class="explanation-title">${rec.correct ? '✓ Benar! Nalar Olimpiade Tajam!' : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`}</div>
-             <p><strong>Pembahasan Lengkap:</strong> ${q.solution}</p>
+             <div class="explanation-title">${rec.correct ? (en ? '✓ Correct! Sharp Olympiad Reasoning!' : '✓ Benar! Nalar Olimpiade Tajam!') : (en ? `✗ Not Quite — Correct Answer: ${letters[q.answer]}` : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`)}</div>
+             <p><strong>${en ? 'Full Solution:' : 'Pembahasan Lengkap:'}</strong> ${q.solution}</p>
            </div>`
         : ''
     }
 
     <div class="quiz-actions-bar">
-      <div>${!rec ? `<button type="button" class="btn btn-outline btn-sm" id="osnHintBtn">${showHint ? 'Sembunyikan Hint' : 'Strategi / Hint?'}</button>` : '<span style="font-size:0.83rem;color:var(--ink-muted)">Jawaban tersimpan otomatis.</span>'}</div>
+      <div>${!rec ? `<button type="button" class="btn btn-outline btn-sm" id="osnHintBtn">${showHint ? (en ? 'Hide Hint' : 'Sembunyikan Hint') : (en ? 'Strategy / Hint?' : 'Strategi / Hint?')}</button>` : `<span style="font-size:0.83rem;color:var(--ink-muted)">${en ? 'Answer saved automatically.' : 'Jawaban tersimpan otomatis.'}</span>`}</div>
       <div style="display:flex;gap:10px">
-        <button type="button" class="btn btn-ghost btn-sm" id="osnPrevBtn" ${curIdx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-        <button type="button" class="btn btn-primary btn-sm" id="osnNextBtn">${curIdx === list.length - 1 ? 'Kembali ke Soal 1' : 'Soal Berikutnya →'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="osnPrevBtn" ${curIdx === 0 ? 'disabled' : ''}>${en ? '← Previous' : '← Sebelumnya'}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="osnNextBtn">${curIdx === list.length - 1 ? (en ? 'Back to Problem 1' : 'Kembali ke Soal 1') : (en ? 'Next Problem →' : 'Soal Berikutnya →')}</button>
       </div>
     </div>
 
@@ -156,79 +195,88 @@ function renderOsnArena() {
   });
 }
 
-function initOsnEssays() {
+function renderOsnEssays() {
+  const en = isEn();
   const container = document.getElementById('osnEssayList');
-  const revealed = {};
-  OSN_ESSAY_BANK.forEach((e) => { revealed[e.id] = 0; });
-
-  function draw() {
-    container.innerHTML = OSN_ESSAY_BANK.map((w) => {
-      const count = revealed[w.id];
-      const shown = w.steps.slice(0, count);
-      const done = count >= w.steps.length;
-      return `
-        <article class="worked-card">
-          <div class="worked-head">
-            <div>
-              <span class="tier-badge tier-osn">${w.num}</span>
-              <span style="font-size:0.84rem;color:var(--ink-muted);margin-left:8px">${w.tag}</span>
-            </div>
-            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold)">${count} / ${w.steps.length} Langkah</span>
+  container.innerHTML = OSN_ESSAY_BANK.map((raw) => {
+    const w = locEssay(raw);
+    const count = essayRevealed[w.id];
+    const shown = w.steps.slice(0, count);
+    const done = count >= w.steps.length;
+    return `
+      <article class="worked-card">
+        <div class="worked-head">
+          <div>
+            <span class="tier-badge tier-osn">${w.num}</span>
+            <span style="font-size:0.84rem;color:var(--ink-muted);margin-left:8px">${w.tag}</span>
           </div>
-          <div class="worked-body">
-            <p class="worked-problem">${w.problem}</p>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-gold)">${count} / ${w.steps.length} ${en ? 'Steps' : 'Langkah'}</span>
+        </div>
+        <div class="worked-body">
+          <p class="worked-problem">${w.problem}</p>
+          ${
+            shown.length
+              ? `<div class="worked-steps">${shown
+                  .map((s, idx) => `<div class="worked-step ${idx === w.steps.length - 1 ? 'final-step' : ''}">${s}</div>`)
+                  .join('')}</div>`
+              : ''
+          }
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
             ${
-              shown.length
-                ? `<div class="worked-steps">${shown
-                    .map((s, idx) => `<div class="worked-step ${idx === w.steps.length - 1 ? 'final-step' : ''}">${s}</div>`)
-                    .join('')}</div>`
-                : ''
+              !done
+                ? `<button type="button" class="btn btn-primary btn-sm" data-enext="${w.id}">${count === 0 ? (en ? 'Reveal Step 1 →' : 'Buka Langkah 1 →') : (en ? `Reveal Step ${count + 1} →` : `Buka Langkah ${count + 1} →`)}</button>
+                   <button type="button" class="btn btn-outline btn-sm" data-eall="${w.id}">${en ? 'Show Full Solution' : 'Tampilkan Solusi Penuh'}</button>`
+                : `<button type="button" class="btn btn-ghost btn-sm" data-ereset="${w.id}">${en ? '↺ Hide & Try Again' : '↺ Sembunyikan &amp; Coba Lagi'}</button>`
             }
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              ${
-                !done
-                  ? `<button type="button" class="btn btn-primary btn-sm" data-enext="${w.id}">${count === 0 ? 'Buka Langkah 1 →' : `Buka Langkah ${count + 1} →`}</button>
-                     <button type="button" class="btn btn-outline btn-sm" data-eall="${w.id}">Tampilkan Solusi Penuh</button>`
-                  : `<button type="button" class="btn btn-ghost btn-sm" data-ereset="${w.id}">↺ Sembunyikan &amp; Coba Lagi</button>`
-              }
-            </div>
           </div>
-        </article>
-      `;
-    }).join('');
+        </div>
+      </article>
+    `;
+  }).join('');
 
-    container.querySelectorAll('[data-enext]').forEach((b) => {
-      b.addEventListener('click', () => { revealed[b.dataset.enext]++; draw(); });
+  container.querySelectorAll('[data-enext]').forEach((b) => {
+    b.addEventListener('click', () => { essayRevealed[b.dataset.enext]++; renderOsnEssays(); });
+  });
+  container.querySelectorAll('[data-eall]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const w = OSN_ESSAY_BANK.find((x) => x.id === b.dataset.eall);
+      if (w) essayRevealed[w.id] = w.steps.length;
+      renderOsnEssays();
     });
-    container.querySelectorAll('[data-eall]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const w = OSN_ESSAY_BANK.find((x) => x.id === b.dataset.eall);
-        if (w) revealed[w.id] = w.steps.length;
-        draw();
-      });
-    });
-    container.querySelectorAll('[data-ereset]').forEach((b) => {
-      b.addEventListener('click', () => { revealed[b.dataset.ereset] = 0; draw(); });
-    });
-  }
-  draw();
+  });
+  container.querySelectorAll('[data-ereset]').forEach((b) => {
+    b.addEventListener('click', () => { essayRevealed[b.dataset.ereset] = 0; renderOsnEssays(); });
+  });
 }
 
 function renderOsnFormulas() {
-  document.getElementById('osnFormulaGrid').innerHTML = OSN_FORMULAS.map(
-    (f) => `
+  const en = isEn();
+  document.getElementById('osnFormulaGrid').innerHTML = OSN_FORMULAS.map((f, i) => {
+    const tr = en ? OSN_FORMULAS_EN[i] : null;
+    return `
       <div class="formula-item" style="flex-direction:column;align-items:flex-start;gap:8px">
-        <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:0.12em">${f.domain}</div>
-        <h4 style="font-size:1.18rem">${f.name}</h4>
+        <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:0.12em">${tr ? tr.domain : f.domain}</div>
+        <h4 style="font-size:1.18rem">${tr ? tr.name : f.name}</h4>
         <div class="formula-item-eq" style="white-space:normal;width:100%;text-align:center">${f.eq}</div>
       </div>
-    `
-  ).join('');
+    `;
+  }).join('');
+}
+
+let timerId = null;
+let secondsLeft = 30 * 60;
+
+function syncTimerLabels() {
+  const toggleBtn = document.getElementById('osnTimerToggle');
+  if (!toggleBtn) return;
+  const en = isEn();
+  if (timerId) toggleBtn.textContent = en ? 'Pause' : 'Jeda';
+  else if (secondsLeft === 0) toggleBtn.textContent = en ? 'Done' : 'Selesai';
+  else if (secondsLeft < 30 * 60) toggleBtn.textContent = en ? 'Resume' : 'Lanjut';
+  else toggleBtn.textContent = en ? 'Start' : 'Mulai';
 }
 
 function initTryoutTimer() {
-  let secondsLeft = 30 * 60;
-  let timerId = null;
   const disp = document.getElementById('osnTimerDisplay');
   const toggleBtn = document.getElementById('osnTimerToggle');
   const resetBtn = document.getElementById('osnTimerReset');
@@ -248,9 +296,7 @@ function initTryoutTimer() {
     if (timerId) {
       clearInterval(timerId);
       timerId = null;
-      toggleBtn.textContent = 'Lanjut';
     } else {
-      toggleBtn.textContent = 'Jeda';
       timerId = setInterval(() => {
         if (secondsLeft > 0) {
           secondsLeft--;
@@ -258,34 +304,38 @@ function initTryoutTimer() {
         } else {
           clearInterval(timerId);
           timerId = null;
-          toggleBtn.textContent = 'Selesai';
+          syncTimerLabels();
         }
       }, 1000);
     }
+    syncTimerLabels();
   });
 
   resetBtn.addEventListener('click', () => {
     if (timerId) clearInterval(timerId);
     timerId = null;
     secondsLeft = 30 * 60;
-    toggleBtn.textContent = 'Mulai';
     updateDisplay();
+    syncTimerLabels();
   });
 
   updateDisplay();
+  syncTimerLabels();
+}
+
+function renderAllOsn() {
+  populateDomainSelect();
+  renderDomains();
+  renderOsnArena();
+  renderOsnEssays();
+  renderOsnFormulas();
+  syncTimerLabels();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initSharedChrome({ onProgressReset: renderOsnArena });
+  initSharedChrome({ onProgressReset: renderOsnArena, onLangSwitch: renderAllOsn });
 
   const domSelect = document.getElementById('osnDomainSelect');
-  OSN_DOMAINS.forEach((d) => {
-    const opt = document.createElement('option');
-    opt.value = d.id;
-    opt.textContent = d.name;
-    domSelect.appendChild(opt);
-  });
-
   domSelect.addEventListener('change', (e) => {
     activeDomain = e.target.value;
     curIdx = 0;
@@ -314,9 +364,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderOsnArena();
   });
 
-  renderDomains();
-  renderOsnArena();
-  initOsnEssays();
-  renderOsnFormulas();
   initTryoutTimer();
+  renderAllOsn();
 });

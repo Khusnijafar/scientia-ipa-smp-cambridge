@@ -1,12 +1,14 @@
-# Physica SMP — IPA Fisika SMP Cambridge (Stage 7–9) & Persiapan OSN
+# Physica SMP — Bilingual IPA Fisika SMP Cambridge (Stage 7–9) & OSN
 
-Website pembelajaran IPA Fisika SMP (Kelas VII, VIII & IX) bergaya editorial klasik dan elegan, memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)** dengan **Pusat Pembinaan OSN IPA Fisika SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
+Website pembelajaran **bilingual (Indonesia / English)** IPA Fisika SMP (Kelas VII, VIII & IX) bergaya editorial *Salon d'Automne* (Ochre Gold · Venetian Terracotta · Gallery Arches), memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)**, **26 video referensi YouTube berbahasa Inggris standar Cambridge/GCSE**, dan **Pusat Pembinaan OSN IPA Fisika SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
 
 - **Situs Live:** https://physica-smp-cambridge.netlify.app
 - **Author:** Khusni Ja'far · [Khusni Academy](https://khusniacademy.netlify.app)
 
 ## Fitur Utama
 
+- **Bilingual Instan (`ID | EN`)**: Switcher bahasa di bilah navigasi untuk seluruh 7 halaman, 10 bab kurikulum, 68 soal berjenjang, 24 soal OSN + 4 uraian Final, 16 rumus, 48 istilah kamus, dan 16 fakta sains.
+- **Salon Video YouTube Cambridge (26 Video EN Terverifikasi)**: Tertanam di setiap bab (Bab 01–10) dari kanal Cognito, FuseSchool, Cambridge IGCSE Physics, dan CrashCourse lengkap dengan panduan simak bilingual.
 - **Akademi OSN IPA Fisika SMP ([`osn.html`](osn.html))**: Peta distribusi 7 bidang Fisika OSN 2025, 24 soal pilihan & isian terverifikasi lintas 4 tingkat (OSN-K, OSN-P, Semi Final, Final) dengan Timer Tryout 30 Menit, bedah 4 soal Uraian Final bertahap, dan 12 Rumus Emas OSN.
 - **10 Bab IPA Fisika SMP (Kelas VII–IX · Stage 7–9)** lengkap dengan **10 Laboratorium Virtual Interaktif** (termasuk halaman Deep-Dive [`materi/besaran-dan-satuan.html`](materi/besaran-dan-satuan.html) & [`materi/gaya-dan-gravitasi.html`](materi/gaya-dan-gravitasi.html), ditambah lab Kalorimeter Asas Black, Gerak Susul-Menyusul, Hukum Archimedes, dan Sinar Lensa Cembung).
 - **Arena Latihan 4 Jenjang ([`latihan.html`](latihan.html))**: 68 soal terstruktur (*Core · Extended · Challenge · Level IV OSN*) lengkap dengan *Hint*, *Mark Scheme*, dan pelacakan progres.

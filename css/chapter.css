@@ -1285,7 +1285,7 @@
 }
 
 .footer-author-link {
-  color: var(--accent-gold);
+  color: #F3CA62;
   text-decoration: none;
   font-weight: 500;
   transition: opacity 160ms ease;
@@ -1294,4 +1294,748 @@
 .footer-author-link:hover {
   text-decoration: underline;
   opacity: 0.9;
+}
+
+/* ==========================================================================
+   SALON D'AUTOMNE THEATRICAL EDITORIAL OVERLAY & BILINGUAL + VIDEO STUDIO
+   Inspired by Ballets Russes Exhibition Posters (Ochre · Terracotta · Arches)
+   ========================================================================== */
+
+/* Instant CSS Bilingual Visibility Engine */
+html[data-lang="en"] .lang-id { display: none !important; }
+html[data-lang="id"] .lang-en { display: none !important; }
+
+/* Language Switcher Pill in Header */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-tinted);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lang-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.lang-toggle-btn:hover {
+  color: var(--ink-primary);
+}
+
+.lang-toggle-btn.active {
+  background: var(--bg-terracotta);
+  color: #FFFBF2;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Scroll Progress in Terracotta & Ochre */
+.scroll-progress {
+  background: linear-gradient(90deg, var(--bg-terracotta), var(--bg-ochre));
+}
+
+/* Editorial Header Accent Border */
+.site-header {
+  border-bottom: 1.5px solid var(--border-hairline);
+}
+
+.brand-title {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.38rem;
+}
+
+.brand-title em {
+  color: var(--bg-terracotta);
+}
+
+[data-theme="dark"] .brand-title em {
+  color: var(--accent-gold);
+}
+
+/* Hero Medallion & Twin-Circle Poster Composition */
+.hero-section {
+  background: var(--bg-primary);
+  border-bottom: 1.5px solid var(--border-hairline);
+}
+
+.hero-blueprint-bg {
+  background-image:
+    radial-gradient(circle at 76% 42%, rgba(229, 178, 65, 0.28) 0%, rgba(229, 178, 65, 0.28) 23%, transparent 23.4%),
+    radial-gradient(circle at 86% 56%, rgba(183, 65, 38, 0.16) 0%, rgba(183, 65, 38, 0.16) 17%, transparent 17.4%);
+  background-size: 100% 100%;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+[data-theme="dark"] .hero-blueprint-bg {
+  background-image:
+    radial-gradient(circle at 76% 42%, rgba(201, 149, 41, 0.18) 0%, rgba(201, 149, 41, 0.18) 23%, transparent 23.4%),
+    radial-gradient(circle at 86% 56%, rgba(183, 65, 38, 0.20) 0%, rgba(183, 65, 38, 0.20) 17%, transparent 17.4%);
+}
+
+.hero-title {
+  letter-spacing: 0.01em;
+}
+
+.hero-title em {
+  color: var(--bg-terracotta);
+}
+
+[data-theme="dark"] .hero-title em {
+  color: var(--accent-gold);
+}
+
+/* Hero Plate Styled with Salon Arch & Twin Ochre/Terracotta Halo */
+.hero-plate::before {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--bg-ochre);
+  top: -28px;
+  right: -22px;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.hero-plate::after {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--bg-terracotta);
+  bottom: 18px;
+  right: -18px;
+  z-index: 0;
+  opacity: 0.88;
+}
+
+.hero-plate .plate-frame {
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--ink-primary);
+  border-radius: 170px 170px 18px 18px;
+  padding: 24px 22px 22px;
+  background: var(--bg-elevated);
+}
+
+.hero-plate .plate-meta-top {
+  justify-content: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.hero-plate .plate-image-wrap {
+  border-radius: 136px 136px 12px 12px;
+  border: 1.5px solid var(--border-strong);
+}
+
+/* Speech-Bubble Theatrical Callout (Inspired by Stage Dialogue Bubbles in Reference) */
+.hero-floating-card {
+  z-index: 2;
+  background: #FFFDF7;
+  color: #1E1713;
+  border: 2px solid var(--bg-terracotta);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--bg-ochre);
+}
+
+[data-theme="dark"] .hero-floating-card {
+  background: #2A1D17;
+  color: #FAF3E6;
+  border-color: var(--accent-gold);
+  box-shadow: 6px 6px 0 var(--bg-terracotta);
+}
+
+.hero-floating-card::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  right: 34px;
+  width: 18px;
+  height: 18px;
+  background: inherit;
+  border-top: 2px solid var(--bg-terracotta);
+  border-left: 2px solid var(--bg-terracotta);
+  transform: rotate(45deg);
+}
+
+[data-theme="dark"] .hero-floating-card::after {
+  border-top-color: var(--accent-gold);
+  border-left-color: var(--accent-gold);
+}
+
+.hero-floating-card .floating-label {
+  color: var(--bg-terracotta);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .hero-floating-card .floating-label {
+  color: var(--accent-gold);
+}
+
+/* Theatrical Curtain Drapery Band (.pillars-strip & .site-footer) */
+.pillars-strip {
+  position: relative;
+  background-color: var(--bg-terracotta);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 2px,
+    transparent 2px,
+    transparent 56px,
+    rgba(255, 232, 180, 0.05) 56px,
+    rgba(255, 232, 180, 0.05) 58px,
+    transparent 58px,
+    transparent 112px
+  );
+  border-top: 4px solid var(--bg-ochre);
+  border-bottom: 4px solid var(--bg-ochre);
+  padding: 46px 0 42px;
+}
+
+.pillars-strip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-image: radial-gradient(circle at 24px 0, var(--bg-terracotta-deep) 14px, transparent 15px);
+  background-size: 48px 14px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.pillar-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-ochre);
+  color: #1E1713;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.pillar-item h3 {
+  color: #FFFBF2;
+  letter-spacing: 0.02em;
+}
+
+.pillar-item p {
+  color: rgba(255, 251, 242, 0.86);
+}
+
+/* Full-Bleed Marigold Ochre Quote Band (Panel 2 Reference) */
+.ochre-manifesto-band {
+  background: var(--bg-ochre);
+  color: #1E1713;
+  padding: 58px 0;
+  border-bottom: 1.5px solid rgba(30, 23, 19, 0.16);
+}
+
+[data-theme="dark"] .ochre-manifesto-band {
+  background: #2C1E14;
+  color: #FAF3E6;
+  border-bottom: 1.5px solid var(--accent-gold-border);
+}
+
+.ochre-quote-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  padding: 8px 54px;
+  text-align: center;
+}
+
+.ochre-quote-mark {
+  font-family: var(--font-serif);
+  font-size: 4.8rem;
+  line-height: 0.7;
+  color: var(--bg-terracotta);
+  position: absolute;
+  font-weight: 700;
+  opacity: 0.85;
+  user-select: none;
+}
+
+[data-theme="dark"] .ochre-quote-mark {
+  color: var(--accent-gold);
+}
+
+.ochre-quote-mark.open { top: 0; left: 0; }
+.ochre-quote-mark.close { bottom: -10px; right: 0; }
+
+.ochre-quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.5vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ochre-quote-sub {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+/* Salon d'Automne Arched Exhibition Gallery (Panel 5 Reference) */
+.salon-ochre-gallery {
+  background: var(--bg-ochre);
+  border-top: 2px solid rgba(30, 23, 19, 0.15);
+  border-bottom: 2px solid rgba(30, 23, 19, 0.15);
+  position: relative;
+}
+
+[data-theme="dark"] .salon-ochre-gallery {
+  background: linear-gradient(180deg, #271A12 0%, #1F1510 100%);
+  border-top-color: var(--accent-gold-border);
+  border-bottom-color: var(--accent-gold-border);
+}
+
+.salon-ochre-gallery .section-eyebrow {
+  color: #5E2110;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .salon-ochre-gallery .section-eyebrow {
+  color: var(--accent-gold);
+}
+
+.salon-ochre-gallery .section-title {
+  color: #1E1713;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .salon-ochre-gallery .section-title {
+  color: #FAF3E6;
+}
+
+.salon-ochre-gallery .section-subtitle {
+  color: #3A2C1D;
+}
+
+[data-theme="dark"] .salon-ochre-gallery .section-subtitle {
+  color: var(--ink-secondary);
+}
+
+.salon-ochre-gallery .filter-pill {
+  background: rgba(255, 253, 248, 0.88);
+  color: #1E1713;
+  border: 1.5px solid rgba(30, 23, 19, 0.22);
+}
+
+.salon-ochre-gallery .filter-pill.active,
+.salon-ochre-gallery .filter-pill:hover {
+  background: var(--bg-terracotta);
+  color: #FFFBF2;
+  border-color: var(--bg-terracotta);
+}
+
+[data-theme="dark"] .salon-ochre-gallery .filter-pill {
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .salon-ochre-gallery .filter-pill.active {
+  background: var(--accent-gold);
+  color: #17100D;
+  border-color: var(--accent-gold);
+}
+
+/* Iconic White Roman Arch Cards rising out of the Ochre Gallery */
+.salon-ochre-gallery .syllabus-card {
+  background: #FFFFFF;
+  border: 2px solid rgba(30, 23, 19, 0.14);
+  border-radius: 170px 170px 14px 14px;
+  padding: 20px 18px 20px;
+  box-shadow: 0 14px 32px rgba(94, 52, 12, 0.16);
+}
+
+[data-theme="dark"] .salon-ochre-gallery .syllabus-card {
+  background: var(--bg-elevated);
+  border-color: var(--accent-gold-border);
+  box-shadow: var(--shadow-md);
+}
+
+.salon-ochre-gallery .syllabus-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--bg-terracotta);
+  box-shadow: 0 22px 44px rgba(143, 46, 24, 0.24);
+}
+
+.salon-ochre-gallery .syllabus-card-media {
+  border-radius: 148px 148px 10px 10px;
+  border: 1.5px solid var(--border-hairline);
+  margin-bottom: 4px;
+}
+
+.salon-ochre-gallery .syllabus-card-body {
+  padding: 18px 10px 6px;
+}
+
+.syllabus-code-pill {
+  background: var(--bg-terracotta);
+  color: #FFFBF2;
+  border: 1px solid rgba(255, 232, 180, 0.55);
+}
+
+.status-full {
+  background: var(--bg-ochre);
+  color: #1E1713;
+  font-weight: 700;
+}
+
+.status-compact {
+  background: rgba(30, 23, 19, 0.82);
+  color: #F6DC94;
+}
+
+.syllabus-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--bg-terracotta);
+  background: rgba(183, 65, 38, 0.10);
+  border: 1px solid rgba(183, 65, 38, 0.28);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  margin-left: 6px;
+}
+
+[data-theme="dark"] .syllabus-video-pill {
+  color: #F3B39F;
+  background: rgba(230, 111, 84, 0.16);
+}
+
+/* Featured Monograph & OSN Spotlight — Twin Terracotta Medallion Flair */
+.featured-monograph {
+  border: 2px solid var(--ink-primary);
+  box-shadow: 8px 8px 0 var(--bg-ochre);
+  border-radius: 22px;
+}
+
+[data-theme="dark"] .featured-monograph {
+  border-color: var(--accent-gold);
+  box-shadow: 8px 8px 0 var(--bg-terracotta);
+}
+
+.portal-card {
+  border: 1.5px solid var(--border-strong);
+  border-top: 4px solid var(--bg-terracotta);
+  border-radius: 18px;
+}
+
+.portal-card:hover {
+  border-color: var(--bg-terracotta);
+  box-shadow: 6px 6px 0 var(--bg-ochre);
+}
+
+/* Editorial Footer — Deep Theatrical Drapery */
+.site-footer {
+  background-color: var(--bg-terracotta-deep);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 2px,
+    transparent 2px,
+    transparent 64px
+  );
+  border-top: 4px solid var(--bg-ochre);
+}
+
+.site-footer .footer-col h4 {
+  color: #F6CC63;
+}
+
+.site-footer .footer-bottom {
+  color: rgba(255, 251, 242, 0.78);
+}
+
+.site-footer .mono-tag {
+  background: rgba(229, 178, 65, 0.2);
+  color: #F9DA82;
+  border-color: rgba(249, 218, 130, 0.45);
+}
+
+/* Chapter Opener Arch Accent */
+.chapter-opener {
+  background: linear-gradient(180deg, var(--bg-tinted) 0%, var(--bg-primary) 100%);
+  border-bottom: 2px solid var(--border-hairline);
+}
+
+.chapter-opener .plate-frame {
+  border: 2px solid var(--ink-primary);
+  border-radius: 150px 150px 16px 16px;
+  box-shadow: 8px 8px 0 var(--bg-ochre);
+}
+
+[data-theme="dark"] .chapter-opener .plate-frame {
+  border-color: var(--accent-gold);
+  box-shadow: 8px 8px 0 var(--bg-terracotta);
+}
+
+.chapter-opener .plate-image-wrap {
+  border-radius: 128px 128px 10px 10px;
+}
+
+/* ==========================================================================
+   CAMBRIDGE ENGLISH YOUTUBE VIDEO SCREENING SALON
+   ========================================================================== */
+.video-salon-box {
+  background: var(--bg-tinted);
+  border: 2px solid var(--bg-terracotta);
+  border-radius: 22px;
+  padding: 30px 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 7px 7px 0 var(--bg-ochre);
+}
+
+[data-theme="dark"] .video-salon-box {
+  border-color: var(--accent-gold);
+  box-shadow: 7px 7px 0 var(--bg-terracotta);
+}
+
+.video-salon-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--border-hairline);
+}
+
+.video-salon-header h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  color: var(--ink-primary);
+  margin-top: 6px;
+}
+
+.video-salon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.video-salon-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.video-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--bg-terracotta);
+  box-shadow: var(--shadow-md);
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1A1310;
+  overflow: hidden;
+}
+
+.video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-thumb-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #1A1310;
+  cursor: pointer;
+  display: block;
+}
+
+.video-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: transform 420ms ease, opacity 240ms ease;
+}
+
+.video-thumb-btn:hover img {
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+.video-play-medallion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg-terracotta);
+  color: #FFFBF2;
+  border: 3px solid var(--bg-ochre);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.video-thumb-btn:hover .video-play-medallion {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #9E341D;
+}
+
+.video-play-medallion svg {
+  width: 24px;
+  height: 24px;
+  margin-left: 3px;
+}
+
+.video-lang-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(23, 16, 13, 0.85);
+  color: #F6CC63;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(229, 178, 65, 0.5);
+}
+
+.video-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.video-channel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.video-channel-name {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg-terracotta);
+}
+
+[data-theme="dark"] .video-channel-name {
+  color: var(--accent-gold);
+}
+
+.video-card-body h4 {
+  font-size: 1.24rem;
+  line-height: 1.24;
+  color: var(--ink-primary);
+}
+
+.video-takeaway {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  line-height: 1.56;
+  flex: 1;
+}
+
+.video-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.78rem;
+}
+
+.video-yt-ext {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--bg-terracotta);
+  text-decoration: none;
+}
+
+[data-theme="dark"] .video-yt-ext {
+  color: var(--accent-gold);
+}
+
+.video-yt-ext:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .video-salon-grid,
+  .video-salon-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+  .video-salon-box {
+    padding: 22px 18px;
+  }
+  .ochre-quote-inner {
+    padding: 8px 26px;
+  }
+  .hero-plate::before,
+  .hero-plate::after {
+    display: none;
+  }
 }

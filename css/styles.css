@@ -1,39 +1,44 @@
 /* ==========================================================================
-   Physica VII — Cambridge Lower Secondary Physics Atelier
-   Design System: Warm Ivory · Deep Oxford Navy · Champagne Brass · Botanical Emerald
+   Physica SMP — Cambridge Lower Secondary & OSN Physics Salon
+   Design System: Salon d'Automne · Gallery White · Marigold Ochre · Venetian Terracotta
    ========================================================================== */
 
 :root {
-  /* Palette — Light Editorial (Warm Ivory) */
-  --bg-primary: #FAF8F4;
-  --bg-elevated: #FFFFFF;
-  --bg-tinted: #F3EFE7;
-  --bg-subtle: #EAE4D8;
-  --bg-navy: #0E1C33;
-  --bg-navy-soft: #172A47;
+  /* Palette — Salon d'Automne Light Editorial (Inspired by Theatrical Museum Posters) */
+  --bg-primary: #FFFFFF;
+  --bg-elevated: #FFFDF8;
+  --bg-tinted: #FAF3E3;
+  --bg-subtle: #F2E4C4;
+  --bg-ochre: #E5B241;
+  --bg-ochre-deep: #CC9623;
+  --bg-terracotta: #B74126;
+  --bg-terracotta-deep: #8F2E18;
+  --bg-navy: #B74126;
+  --bg-navy-soft: #96321B;
+  --bg-stage-blue: #466183;
 
-  --ink-primary: #132035;
-  --ink-secondary: #48566B;
-  --ink-muted: #707D91;
-  --ink-on-navy: #F7F4ED;
+  --ink-primary: #1E1713;
+  --ink-secondary: #4D423A;
+  --ink-muted: #7B6D62;
+  --ink-on-navy: #FFFBF2;
 
-  --accent-navy: #0F1F3A;
-  --accent-gold: #B38636;
-  --accent-gold-soft: rgba(179, 134, 54, 0.13);
-  --accent-gold-border: rgba(179, 134, 54, 0.36);
-  --accent-emerald: #215B4C;
-  --accent-emerald-soft: rgba(33, 91, 76, 0.11);
-  --accent-crimson: #9A3F32;
-  --accent-crimson-soft: rgba(154, 63, 50, 0.11);
-  --accent-cerulean: #2C5D8A;
+  --accent-navy: #B74126;
+  --accent-gold: #B07712;
+  --accent-gold-soft: rgba(229, 178, 65, 0.22);
+  --accent-gold-border: rgba(192, 134, 28, 0.48);
+  --accent-emerald: #26604E;
+  --accent-emerald-soft: rgba(38, 96, 78, 0.12);
+  --accent-crimson: #B74126;
+  --accent-crimson-soft: rgba(183, 65, 38, 0.13);
+  --accent-cerulean: #466183;
 
-  --border-hairline: rgba(15, 31, 58, 0.10);
-  --border-strong: rgba(15, 31, 58, 0.20);
+  --border-hairline: rgba(30, 23, 19, 0.12);
+  --border-strong: rgba(30, 23, 19, 0.24);
 
-  --shadow-xs: 0 1px 2px rgba(15, 31, 58, 0.04);
-  --shadow-sm: 0 4px 16px rgba(15, 31, 58, 0.05);
-  --shadow-md: 0 12px 34px rgba(15, 31, 58, 0.08);
-  --shadow-lg: 0 24px 60px rgba(15, 31, 58, 0.12);
+  --shadow-xs: 0 1px 2px rgba(30, 23, 19, 0.05);
+  --shadow-sm: 0 4px 16px rgba(30, 23, 19, 0.07);
+  --shadow-md: 0 12px 34px rgba(30, 23, 19, 0.10);
+  --shadow-lg: 0 24px 60px rgba(30, 23, 19, 0.14);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -50,37 +55,42 @@
   --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Evening Observatory Dark Mode */
+/* Nocturne Theatre Salon Dark Mode */
 [data-theme="dark"] {
-  --bg-primary: #0B1320;
-  --bg-elevated: #111D30;
-  --bg-tinted: #0E1829;
-  --bg-subtle: #182740;
-  --bg-navy: #070D17;
-  --bg-navy-soft: #13223A;
+  --bg-primary: #17100D;
+  --bg-elevated: #221814;
+  --bg-tinted: #2A1D17;
+  --bg-subtle: #38251D;
+  --bg-ochre: #C99529;
+  --bg-ochre-deep: #A5761A;
+  --bg-terracotta: #9E341D;
+  --bg-terracotta-deep: #6E1F0F;
+  --bg-navy: #8C2B16;
+  --bg-navy-soft: #6C1F0E;
+  --bg-stage-blue: #6D8EB5;
 
-  --ink-primary: #F3EFE6;
-  --ink-secondary: #B7C1D1;
-  --ink-muted: #8493AA;
-  --ink-on-navy: #F7F4ED;
+  --ink-primary: #FAF3E6;
+  --ink-secondary: #D4C5B4;
+  --ink-muted: #9E8E7D;
+  --ink-on-navy: #FFFBF2;
 
-  --accent-navy: #E8DEC8;
-  --accent-gold: #D4AE66;
-  --accent-gold-soft: rgba(212, 174, 102, 0.14);
-  --accent-gold-border: rgba(212, 174, 102, 0.36);
-  --accent-emerald: #4EB398;
-  --accent-emerald-soft: rgba(78, 179, 152, 0.14);
-  --accent-crimson: #E07869;
-  --accent-crimson-soft: rgba(224, 120, 105, 0.15);
-  --accent-cerulean: #68A4D8;
+  --accent-navy: #EEBE4E;
+  --accent-gold: #EEBE4E;
+  --accent-gold-soft: rgba(238, 190, 78, 0.16);
+  --accent-gold-border: rgba(238, 190, 78, 0.42);
+  --accent-emerald: #57B89C;
+  --accent-emerald-soft: rgba(87, 184, 156, 0.16);
+  --accent-crimson: #E66F54;
+  --accent-crimson-soft: rgba(230, 111, 84, 0.17);
+  --accent-cerulean: #7FA4CE;
 
-  --border-hairline: rgba(243, 239, 230, 0.10);
-  --border-strong: rgba(243, 239, 230, 0.22);
+  --border-hairline: rgba(250, 243, 230, 0.12);
+  --border-strong: rgba(250, 243, 230, 0.25);
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.38);
-  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.50);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.58);
 }
 
 /* ==================== RESET & BASE ==================== */

@@ -7,7 +7,7 @@ import {
   initWorkedExamples,
   initChapterQuiz
 } from './chapter-kit.js';
-import { initSharedChrome } from './shared.js';
+import { initSharedChrome, renderVideoSalon } from './shared.js';
 import { mountLab } from './labs.js';
 
 /* ==========================================================================
@@ -591,11 +591,18 @@ document.addEventListener('DOMContentLoaded', () => {
     finalSectionId: 'sec-2-8'
   });
 
+  const mountVideos = () => renderVideoSalon('gravity', document.getElementById('ch2VideoSalonMount'));
+
   initSharedChrome({
     onProgressReset: () => {
       renderObjectives('gravity', updateProgress);
       initInlineChecks(INLINE_CHECKS, updateProgress);
       rerenderQuiz();
+      updateProgress();
+    },
+    onLangSwitch: () => {
+      renderObjectives('gravity', updateProgress);
+      mountVideos();
       updateProgress();
     }
   });
@@ -612,6 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initResultantBuilder();
   initInlineChecks(INLINE_CHECKS, updateProgress);
   initWorkedExamples(WORKED_EXAMPLES);
+  mountVideos();
   rerenderQuiz = initChapterQuiz('gravity', updateProgress);
   updateProgress();
 });

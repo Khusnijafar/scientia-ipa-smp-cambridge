@@ -1,6 +1,15 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
-import { initSharedChrome, store, saveStore, updateHeaderMastery } from './shared.js';
+import {
+  initSharedChrome,
+  store,
+  saveStore,
+  updateHeaderMastery,
+  isEn,
+  getLocalizedUnit,
+  getLocalizedQuiz,
+  renderVideoSalon
+} from './shared.js';
 
 const unit1 = CURRICULUM_UNITS.find((u) => u.id === 'measurement');
 const ch1Questions = TIERED_QUIZZES.filter((q) => q.unitId === 'measurement');
@@ -1143,7 +1152,8 @@ function initChapterQuiz() {
     document.getElementById('ch1QAcc').textContent = `${answered.length ? Math.round((correct.length / answered.length) * 100) : 0}%`;
 
     if (idx >= list.length) idx = 0;
-    const q = list[idx];
+    const en = isEn();
+    const q = getLocalizedQuiz(list[idx]);
     const rec = store.quizAnswers[q.id];
     const letters = ['A', 'B', 'C', 'D'];
     const tierMap = {
@@ -1155,7 +1165,7 @@ function initChapterQuiz() {
 
     arena.innerHTML = `
       <div class="quiz-progress-track">
-        <span class="mono-tag">SOAL ${idx + 1} / ${list.length}</span>
+        <span class="mono-tag">${en ? 'QUESTION' : 'SOAL'} ${idx + 1} / ${list.length}</span>
         <div class="quiz-bar-outer"><div class="quiz-bar-inner" style="width:${Math.round(((idx + 1) / list.length) * 100)}%"></div></div>
         <span class="mono-tag">${q.marks}</span>
       </div>
@@ -1164,7 +1174,7 @@ function initChapterQuiz() {
         <span class="mono-tag">REF · ${q.syllabusRef}</span>
       </div>
       <div class="quiz-question-text">${q.question}</div>
-      ${q.context ? `<div class="quiz-context-box"><strong>Data / Konteks:</strong> ${q.context}</div>` : ''}
+      ${q.context ? `<div class="quiz-context-box"><strong>${en ? 'Data / Context:' : 'Data / Konteks:'}</strong> ${q.context}</div>` : ''}
       <div class="quiz-options">
         ${q.options
           .map((opt, i) => {
@@ -1181,17 +1191,17 @@ function initChapterQuiz() {
       ${
         rec
           ? `<div class="explanation-box ${rec.correct ? 'is-correct' : 'is-wrong'}">
-               <div class="explanation-title">${rec.correct ? '✓ Jawaban Tepat! (Full Marks)' : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`}</div>
+               <div class="explanation-title">${rec.correct ? (en ? '✓ Correct Answer! (Full Marks)' : '✓ Jawaban Tepat! (Full Marks)') : (en ? `✗ Not Quite — Correct Answer: ${letters[q.answer]}` : `✗ Belum Tepat — Jawaban Benar: ${letters[q.answer]}`)}</div>
                <p><strong>Cambridge Mark Scheme:</strong> ${q.explanation}</p>
                <div class="examiner-tip"><strong>Examiner’s Tip:</strong> ${q.examinerTip}</div>
              </div>`
           : ''
       }
       <div class="quiz-actions-bar">
-        <div>${!rec ? `<button type="button" class="btn btn-outline btn-sm" id="ch1HintBtn">${showHint ? 'Sembunyikan Hint' : 'Butuh Hint?'}</button>` : '<span style="font-size:0.83rem;color:var(--ink-muted)">Tersimpan otomatis.</span>'}</div>
+        <div>${!rec ? `<button type="button" class="btn btn-outline btn-sm" id="ch1HintBtn">${showHint ? (en ? 'Hide Hint' : 'Sembunyikan Hint') : (en ? 'Need a Hint?' : 'Butuh Hint?')}</button>` : `<span style="font-size:0.83rem;color:var(--ink-muted)">${en ? 'Saved automatically.' : 'Tersimpan otomatis.'}</span>`}</div>
         <div style="display:flex;gap:10px">
-          <button type="button" class="btn btn-ghost btn-sm" id="ch1PrevBtn" ${idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-          <button type="button" class="btn btn-primary btn-sm" id="ch1NextBtn">${idx === list.length - 1 ? 'Kembali ke Soal 1' : 'Berikutnya →'}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="ch1PrevBtn" ${idx === 0 ? 'disabled' : ''}>${en ? '← Previous' : '← Sebelumnya'}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="ch1NextBtn">${idx === list.length - 1 ? (en ? 'Back to Q1' : 'Kembali ke Soal 1') : (en ? 'Next →' : 'Berikutnya →')}</button>
         </div>
       </div>
       <div class="quiz-question-dots">
@@ -1253,17 +1263,34 @@ function initChapterQuiz() {
 /* ==================== BOOTSTRAP ==================== */
 document.addEventListener('DOMContentLoaded', () => {
   let rerenderQuiz = () => {};
+  const mountVideos = () => renderVideoSalon('measurement', document.getElementById('ch1VideoSalonMount'));
   initSharedChrome({
     onProgressReset: () => {
       renderObjectives();
       initInlineChecks();
       rerenderQuiz();
       updateChapterProgress();
+    },
+    onLangSwitch: () => {
+      const list = document.getElementById('ch1ObjectivesList');
+      if (list) {
+        const u = getLocalizedUnit(unit1);
+        list.querySelectorAll('li span').forEach((sp, i) => {
+          if (u.objectives[i]) sp.textContent = u.objectives[i];
+        });
+      }
+      mountVideos();
+      rerenderQuiz();
     }
   });
   initFontControls();
   initScrollSpy();
   renderObjectives();
+  if (isEn()) {
+    const list = document.getElementById('ch1ObjectivesList');
+    const u = getLocalizedUnit(unit1);
+    if (list) list.querySelectorAll('li span').forEach((sp, i) => { if (u.objectives[i]) sp.textContent = u.objectives[i]; });
+  }
   initClassifier();
   initBaseQtyExplorer();
   initDerivedSynthesizer();
@@ -1274,6 +1301,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initParallaxLab();
   initInlineChecks();
   initWorkedExamples();
+  mountVideos();
   rerenderQuiz = initChapterQuiz();
   updateChapterProgress();
 });

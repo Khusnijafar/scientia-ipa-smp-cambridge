@@ -1,18 +1,53 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
+import { CURRICULUM_EN } from './data/curriculum-en.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
+import { QUIZZES_EN } from './data/quizzes-en.js';
+import { CHAPTER_VIDEOS } from './data/videos.js';
 
 export const STORAGE_KEY = 'physica_vii_cambridge_state_v2';
 const LEGACY_KEY = 'physica_vii_cambridge_state_v1';
 
 export const store = {
-  checkedObjectives: {}, // { 'measurement-0': true }
-  completedSections: {}, // { 'ch1-s1': true }
-  inlineChecks: {},      // { 'ch1-q1': true }
-  quizAnswers: {},       // { 'q1-c1': { selected: 2, correct: true } }
-  osnAnswers: {},        // { 'osn-k1': { selected: 2, correct: true } }
+  checkedObjectives: {},
+  completedSections: {},
+  inlineChecks: {},
+  quizAnswers: {},
+  osnAnswers: {},
   theme: 'light',
+  lang: 'id', // 'id' | 'en'
   fontScale: 1
 };
+
+const langListeners = new Set();
+
+export function isEn() {
+  return store.lang === 'en';
+}
+
+export function pick(idText, enText) {
+  return store.lang === 'en' && enText !== undefined ? enText : idText;
+}
+
+export function onLangChange(fn) {
+  if (typeof fn === 'function') langListeners.add(fn);
+}
+
+export function getLocalizedUnit(unit) {
+  if (!unit || store.lang !== 'en') return unit;
+  const tr = CURRICULUM_EN[unit.id];
+  if (!tr) return unit;
+  return {
+    ...unit,
+    ...tr,
+    formula: tr.formula ? { ...unit.formula, ...tr.formula } : unit.formula
+  };
+}
+
+export function getLocalizedQuiz(q) {
+  if (!q || store.lang !== 'en') return q;
+  const tr = QUIZZES_EN[q.id];
+  return tr ? { ...q, ...tr } : q;
+}
 
 export function loadStore() {
   try {
@@ -25,6 +60,7 @@ export function loadStore() {
     if (saved.quizAnswers) store.quizAnswers = saved.quizAnswers;
     if (saved.osnAnswers) store.osnAnswers = saved.osnAnswers;
     if (saved.theme === 'dark' || saved.theme === 'light') store.theme = saved.theme;
+    if (saved.lang === 'id' || saved.lang === 'en') store.lang = saved.lang;
     if (typeof saved.fontScale === 'number' && saved.fontScale >= 0.9 && saved.fontScale <= 1.25) {
       store.fontScale = saved.fontScale;
     }
@@ -42,6 +78,7 @@ export function saveStore() {
         quizAnswers: store.quizAnswers,
         osnAnswers: store.osnAnswers,
         theme: store.theme,
+        lang: store.lang,
         fontScale: store.fontScale
       })
     );
@@ -50,6 +87,42 @@ export function saveStore() {
 
 export function applyTheme() {
   document.documentElement.setAttribute('data-theme', store.theme);
+}
+
+export function applyStaticI18n() {
+  const en = store.lang === 'en';
+  document.documentElement.setAttribute('data-lang', store.lang);
+  document.documentElement.lang = store.lang;
+
+  document.querySelectorAll('[data-i18n-id]').forEach((el) => {
+    el.textContent = en ? (el.dataset.i18nEn || el.dataset.i18nId) : el.dataset.i18nId;
+  });
+
+  document.querySelectorAll('[data-i18n-html-id]').forEach((el) => {
+    el.innerHTML = en ? (el.dataset.i18nHtmlEn || el.dataset.i18nHtmlId) : el.dataset.i18nHtmlId;
+  });
+
+  document.querySelectorAll('[data-placeholder-id]').forEach((el) => {
+    el.setAttribute('placeholder', en ? (el.dataset.placeholderEn || el.dataset.placeholderId) : el.dataset.placeholderId);
+  });
+
+  document.querySelectorAll('.lang-toggle-btn[data-set-lang]').forEach((btn) => {
+    const active = btn.dataset.setLang === store.lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+export function setLang(nextLang) {
+  if (nextLang !== 'id' && nextLang !== 'en') return;
+  if (store.lang === nextLang) return;
+  store.lang = nextLang;
+  saveStore();
+  applyStaticI18n();
+  updateHeaderMastery();
+  langListeners.forEach((fn) => {
+    try { fn(store.lang); } catch (_) {}
+  });
 }
 
 export function computeMastery() {
@@ -83,13 +156,157 @@ export function computeMastery() {
 export function updateHeaderMastery() {
   const m = computeMastery();
   const el = document.getElementById('headerMasteryText');
-  if (el) el.textContent = `${m.overallPct}% Dikuasai`;
+  if (el) el.textContent = isEn() ? `${m.overallPct}% Mastered` : `${m.overallPct}% Dikuasai`;
 }
 
-export function initSharedChrome({ onProgressReset } = {}) {
+function mountLangToggle() {
+  const actions = document.querySelector('.header-actions');
+  if (actions && !document.getElementById('langToggle')) {
+    const wrap = document.createElement('div');
+    wrap.id = 'langToggle';
+    wrap.className = 'lang-toggle';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Language switcher Indonesia / English');
+    wrap.innerHTML = `
+      <button type="button" class="lang-toggle-btn" data-set-lang="id">ID</button>
+      <button type="button" class="lang-toggle-btn" data-set-lang="en">EN</button>
+    `;
+    const firstChild = actions.firstElementChild;
+    actions.insertBefore(wrap, firstChild);
+  }
+
+  document.querySelectorAll('.lang-toggle-btn[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
+}
+
+function autoTranslateCommonChrome() {
+  // Automatically apply clean bilingual labels to shared nav, buttons & modal across all pages
+  const navMap = [
+    ['Beranda', 'Home'],
+    ['Kurikulum VII–IX', 'Curriculum Gr. 7–9'],
+    ['OSN Fisika', 'OSN Physics'],
+    ['Bab 01 · Besaran', 'Ch. 01 · Quantities'],
+    ['Bab 02 · Gravitasi', 'Ch. 02 · Gravity'],
+    ['Akademi OSN', 'OSN Academy'],
+    ['Latsol Berjenjang', 'Tiered Practice'],
+    ['Kamus & Rumus', 'Glossary & Formulas'],
+    ['Kamus & Fakta', 'Glossary & Facts'],
+    ['Beranda & Peta Kurikulum VII–IX', 'Home & Grade 7–9 Curriculum Map'],
+    ['Bab 01 · Besaran & Satuan (Lengkap)', 'Ch. 01 · Quantities & Units (Full)'],
+    ['Bab 02 · Gaya & Gravitasi (Lengkap)', 'Ch. 02 · Forces & Gravity (Full)'],
+    ['Bab 02 · Gaya, Gravitasi & Berat (Lengkap)', 'Ch. 02 · Forces, Gravity & Weight (Full)'],
+    ['Akademi Persiapan OSN IPA Fisika', 'OSN Physics Prep Academy'],
+    ['Akademi OSN IPA Fisika 2025', 'OSN Physics Academy 2025'],
+    ['Arena Latihan Soal Berjenjang', 'Tiered Practice Arena'],
+    ['Arena Latsol Berjenjang', 'Tiered Practice Arena'],
+    ['Kamus Bilingual, Rumus & Fakta', 'Bilingual Glossary, Formulas & Facts'],
+    ['Kamus, Rumus & Fakta Menarik', 'Glossary, Formulas & Curiosities'],
+    ['Reset Semua Progres', 'Reset All Progress'],
+    ['Lanjut Belajar', 'Continue Learning'],
+    ['Laporan Penguasaan Fisika SMP', 'Lower Secondary Physics Mastery Report'],
+    ['Laporan Penguasaan Fisika VII', 'Lower Secondary Physics Mastery Report'],
+    ['Laporan Penguasaan Fisika', 'Physics Mastery Report'],
+    ['Laporan Penguasaan', 'Mastery Report']
+  ];
+  const lookup = new Map(navMap);
+
+  document.querySelectorAll('.nav-link, .mobile-nav-link, #resetAllProgressBtn, #closeProgressOkBtn, #progressModalTitle').forEach((el) => {
+    if (el.dataset.i18nId) return;
+    const txt = el.textContent.trim();
+    if (lookup.has(txt)) {
+      el.dataset.i18nId = txt;
+      el.dataset.i18nEn = lookup.get(txt);
+    }
+  });
+}
+
+export function renderVideoSalon(unitId, mountEl) {
+  if (!mountEl) return;
+  const videos = CHAPTER_VIDEOS[unitId] || [];
+  if (!videos.length) {
+    mountEl.innerHTML = '';
+    return;
+  }
+
+  const en = isEn();
+  const colsClass = videos.length >= 3 ? 'cols-3' : '';
+
+  mountEl.innerHTML = `
+    <div class="video-salon-box">
+      <div class="video-salon-header">
+        <div>
+          <span class="section-eyebrow">${en ? 'CAMBRIDGE ENGLISH VIDEO SCREENING SALON' : 'SALON VIDEO REFERENSI CAMBRIDGE (BAHASA INGGRIS)'}</span>
+          <h3>${en ? 'Curated English YouTube Lectures for This Chapter' : 'Video Penunjang Bahasa Inggris Standar Cambridge'}</h3>
+          <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:6px;max-width:68ch">
+            ${
+              en
+                ? 'Reinforce concepts with verified Cambridge IGCSE & UK GCSE Physics tutorials in English. Click any play medallion to watch directly inside the page.'
+                : 'Perkuat pemahaman sekaligus biasakan istilah Fisika berbahasa Inggris berstandar Cambridge / GCSE. Klik tombol putar untuk menonton langsung di dalam halaman.'
+            }
+          </p>
+        </div>
+        <span class="mono-tag">EN AUDIO · ${videos.length} ${en ? 'VIDEOS' : 'VIDEO TERVERIFIKASI'}</span>
+      </div>
+
+      <div class="video-salon-grid ${colsClass}">
+        ${videos
+          .map(
+            (v) => `
+              <article class="video-card">
+                <div class="video-stage" data-yt-stage="${v.id}">
+                  <button type="button" class="video-thumb-btn" data-yt-play="${v.id}" data-yt-title="${v.title.replace(/"/g, '&quot;')}" aria-label="Play ${v.title.replace(/"/g, '')}">
+                    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title.replace(/"/g, '')}" loading="lazy" />
+                    <span class="video-lang-tag">EN · CAMBRIDGE REF</span>
+                    <span class="video-play-medallion" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                    </span>
+                  </button>
+                </div>
+                <div class="video-card-body">
+                  <div class="video-channel-row">
+                    <span class="video-channel-name">${v.channel}</span>
+                    <span class="mono-tag" style="font-size:0.62rem;padding:2px 8px">${v.syllabusTag}</span>
+                  </div>
+                  <h4>${v.title}</h4>
+                  <p class="video-takeaway">
+                    <strong>${en ? 'Watch For:' : 'Fokus Simak:'}</strong> ${en ? v.focusEn : v.focusId}
+                  </p>
+                  <div class="video-card-foot">
+                    <span style="color:var(--ink-muted);font-size:0.75rem">${en ? 'Click thumbnail to play' : 'Klik gambar untuk putar'}</span>
+                    <a class="video-yt-ext" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">${en ? 'Watch on YouTube ↗' : 'Buka di YouTube ↗'}</a>
+                  </div>
+                </div>
+              </article>
+            `
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  mountEl.querySelectorAll('[data-yt-play]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const vid = btn.dataset.ytPlay;
+      const title = btn.dataset.ytTitle || 'Cambridge Physics Video';
+      const stage = btn.closest('[data-yt-stage]');
+      if (!stage) return;
+      stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    });
+  });
+}
+
+export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
   loadStore();
   applyTheme();
+  mountLangToggle();
+  autoTranslateCommonChrome();
+  applyStaticI18n();
   updateHeaderMastery();
+
+  if (typeof onLangSwitch === 'function') {
+    onLangChange(onLangSwitch);
+  }
 
   // Theme toggle
   const themeBtn = document.getElementById('themeToggleBtn');
@@ -144,11 +361,13 @@ export function initSharedChrome({ onProgressReset } = {}) {
     const body = document.getElementById('progressModalBody');
     if (!body) return;
     const m = computeMastery();
-    const unitRows = CURRICULUM_UNITS.map((u) => {
-      const doneObj = u.objectives.filter((_, i) => store.checkedObjectives[`${u.id}-${i}`]).length;
-      const unitQs = TIERED_QUIZZES.filter((q) => q.unitId === u.id);
+    const en = isEn();
+    const unitRows = CURRICULUM_UNITS.map((raw) => {
+      const u = getLocalizedUnit(raw);
+      const doneObj = raw.objectives.filter((_, i) => store.checkedObjectives[`${raw.id}-${i}`]).length;
+      const unitQs = TIERED_QUIZZES.filter((q) => q.unitId === raw.id);
       const unitCorrect = unitQs.filter((q) => store.quizAnswers[q.id]?.correct).length;
-      const pct = Math.round(((doneObj / u.objectives.length) * 0.5 + (unitCorrect / unitQs.length) * 0.5) * 100);
+      const pct = Math.round(((doneObj / raw.objectives.length) * 0.5 + (unitCorrect / unitQs.length) * 0.5) * 100);
       return `
         <div class="pb-row">
           <div class="pb-head">
@@ -163,10 +382,10 @@ export function initSharedChrome({ onProgressReset } = {}) {
     body.innerHTML = `
       <div class="scholar-banner">
         <div>
-          <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;color:#D4AE66;text-transform:uppercase">Peringkat Akademik</div>
+          <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;color:#F6CC63;text-transform:uppercase">${en ? 'Academic Standing' : 'Peringkat Akademik'}</div>
           <div class="scholar-rank-title">${m.rank}</div>
-          <div style="font-size:0.8rem;color:rgba(247,244,237,0.75);margin-top:4px">
-            ${m.doneObjectives}/${m.totalObjectives} Tujuan Belajar · ${m.correctQuestions}/${m.totalQuestions} Soal Benar
+          <div style="font-size:0.8rem;color:rgba(255,251,242,0.82);margin-top:4px">
+            ${m.doneObjectives}/${m.totalObjectives} ${en ? 'Learning Objectives' : 'Tujuan Belajar'} · ${m.correctQuestions}/${m.totalQuestions} ${en ? 'Questions Correct' : 'Soal Benar'}
           </div>
         </div>
         <div class="scholar-pct">${m.overallPct}%</div>
