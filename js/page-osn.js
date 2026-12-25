@@ -4,7 +4,8 @@ import { initSharedChrome, store, saveStore, getUnitHref, isEn, formatFormulaHtm
 
 let activeLevel = 'all';
 let activeSubject = 'all';
-let activeDomain = 'all';
+const initialDomainParam = new URLSearchParams(window.location.search).get('domain');
+let activeDomain = OSN_DOMAINS.some((d) => d.id === initialDomainParam) ? initialDomainParam : 'all';
 let curIdx = 0;
 let showHint = false;
 const essayRevealed = {};
@@ -265,11 +266,12 @@ function renderOsnFormulas() {
   const en = isEn();
   document.getElementById('osnFormulaGrid').innerHTML = OSN_FORMULAS.map((f, i) => {
     const tr = en ? OSN_FORMULAS_EN[i] : null;
+    const eqRaw = tr && tr.eq ? tr.eq : f.eq;
     return `
       <div class="formula-item" style="flex-direction:column;align-items:flex-start;gap:8px">
         <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:0.12em">${tr ? tr.domain : f.domain}</div>
-        <h4 style="font-size:1.18rem">${tr ? tr.name : f.name}</h4>
-        <div class="formula-item-eq" style="white-space:normal;width:100%;text-align:center">${formatFormulaHtml(f.eq)}</div>
+        <h4 style="font-size:1.18rem">${formatFormulaHtml(tr ? tr.name : f.name)}</h4>
+        <div class="formula-item-eq" style="white-space:normal;width:100%;text-align:center">${formatFormulaHtml(eqRaw)}</div>
       </div>
     `;
   }).join('');

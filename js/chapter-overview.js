@@ -9,7 +9,8 @@ import {
   isEn,
   getLocalizedUnit,
   renderVideoSalon,
-  formatFormulaHtml
+  formatFormulaHtml,
+  localizeDiagramSvg
 } from './shared.js';
 
 const params = new URLSearchParams(window.location.search);
@@ -80,7 +81,7 @@ function renderBab() {
     .join('');
 
   const varsHtml = unit.formula.variables
-    .map((v) => `<div><code>${v.symbol}</code> ${v.desc}</div>`)
+    .map((v) => `<div><code>${formatFormulaHtml(v.symbol)}</code> ${formatFormulaHtml(v.desc)}</div>`)
     .join('');
 
   const vocabHtml = rawUnit.vocab
@@ -141,18 +142,18 @@ function renderBab() {
         <div class="formula-diagram-row">
           <div class="formula-plaque">
             <div>
-              <div class="plaque-kicker">Key Cambridge Equation · ${unit.formula.title}</div>
-              <div class="formula-equation">${formatFormulaHtml(rawUnit.formula.equation)}</div>
+              <div class="plaque-kicker">Key Cambridge Equation · ${formatFormulaHtml(unit.formula.title)}</div>
+              <div class="formula-equation">${formatFormulaHtml(unit.formula.equation)}</div>
               <div class="formula-vars">${varsHtml}</div>
             </div>
-            <div class="formula-example">${unit.formula.example}</div>
+            <div class="formula-example">${formatFormulaHtml(unit.formula.example)}</div>
           </div>
           <div class="diagram-card">
             <div class="diagram-card-header">
               <h4>${unit.diagramTitle}</h4>
               <span class="mono-tag">DIAGRAM</span>
             </div>
-            <div class="diagram-stage">${rawUnit.diagramSvg}</div>
+            <div class="diagram-stage">${localizeDiagramSvg(rawUnit.diagramSvg, en)}</div>
           </div>
         </div>
 

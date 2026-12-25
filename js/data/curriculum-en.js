@@ -42,6 +42,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'SI Unit Conversions & Density',
+      equation: 'ρ = m / V   |   1 km/h = 1/3.6 m/s',
       variables: [
         { symbol: 'ρ (rho)', desc: 'Density (kg/m³) — 1 g/cm³ = 1,000 kg/m³' },
         { symbol: 'T (K)', desc: 'SI Kelvin temperature: T(K) = t(°C) + 273' },
@@ -225,6 +226,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Heat Transfer & Black’s Principle',
+      equation: 'Q = m·c·ΔT   |   Q_lost = Q_gained',
       variables: [
         { symbol: 'Q', desc: 'Thermal energy transferred in joules (J) or kilojoules (kJ)' },
         { symbol: 'c', desc: 'Specific heat capacity (J/kg°C); water = 4,200 J/kg°C' },
@@ -374,6 +376,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Hydrostatic Pressure & Archimedes Upthrust',
+      equation: 'P = ρ · g · h   |   F_b = ρ_f · g · V_sub',
       variables: [
         { symbol: 'P', desc: 'Pressure in pascals (Pa = N/m²)' },
         { symbol: 'ρ_f', desc: 'Fluid density (water = 1,000 kg/m³ = 1 g/cm³)' },
@@ -726,6 +729,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Microscope Magnification & Size Calculation',
+      equation: 'M_total = M_eyepiece × M_objective  |  I = A × M',
       variables: [
         { symbol: 'I', desc: 'Image size measured on drawing or micrograph (mm or μm)' },
         { symbol: 'A', desc: 'Actual specimen size (1 mm = 1,000 μm)' },
@@ -945,6 +949,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Mendelian Ratios & 10% Energy Pyramid',
+      equation: 'F₂ Mono = 3 : 1  |  Dihybrid = 9 : 3 : 3 : 1  |  E_n = E₀ × (0.1)ⁿ',
       variables: [
         { symbol: 'AA / Aa / aa', desc: 'Homozygous dominant, Heterozygous, Homozygous recessive' },
         { symbol: 'E_n', desc: 'Available energy at trophic level n (kJ)' },
@@ -1020,9 +1025,10 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Chromatography Retention Factor (R_f)',
+      equation: 'R_f = d_spot / d_solvent   (0 < R_f < 1)',
       variables: [
-        { symbol: 'd_zat', desc: 'Distance from pencil baseline to centre of dye spot (cm)' },
-        { symbol: 'd_pelarut', desc: 'Distance from pencil baseline to solvent front (cm)' },
+        { symbol: 'd_spot', desc: 'Distance from pencil baseline to centre of dye spot (cm)' },
+        { symbol: 'd_solvent', desc: 'Distance from pencil baseline to solvent front (cm)' },
         { symbol: 'Pencil line', desc: 'Always draw baseline in graphite pencil (insoluble in water/solvent!)' }
       ],
       example: 'Cambridge Example: A blue spot travels 4.5 cm while the solvent front reaches 9.0 cm → R_f = 4.5 / 9.0 = 0.50!'
@@ -1093,6 +1099,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Atomic Notation, Neutrons & Shell Rules',
+      equation: 'p⁺ = Z  |  n⁰ = A − Z  |  Shells: 2 · 8 · 8 · 2',
       variables: [
         { symbol: 'Z', desc: 'Atomic Number — element identity (proton count)' },
         { symbol: 'A', desc: 'Mass Number — total protons + neutrons in nucleus' },
@@ -1241,6 +1248,7 @@ export const CURRICULUM_EN = {
     ],
     formula: {
       title: 'Conservation of Mass & Mean Rate of Reaction',
+      equation: 'Σm_reactants = Σm_products   |   Rate = ΔProduct / Δt',
       variables: [
         { symbol: 'Rate', desc: 'Mean rate (cm³/s for gas volume or g/s for mass loss)' },
         { symbol: 'E_a', desc: 'Minimum activation energy needed for a successful collision' },

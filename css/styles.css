@@ -2482,16 +2482,25 @@ input[type="range"] {
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 1220px) {
   .main-nav {
-    gap: 14px;
+    gap: 11px;
   }
 
   .nav-link {
-    font-size: 0.83rem;
+    font-size: 0.80rem;
   }
 
   .brand-subtitle {
-    font-size: 0.58rem;
-    letter-spacing: 0.08em;
+    font-size: 0.54rem;
+    letter-spacing: 0.05em;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .pill-stat {
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
 }
 
@@ -2604,25 +2613,25 @@ input[type="range"] {
 
 @media (max-width: 560px) {
   .container {
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .header-inner {
-    gap: 8px;
+    gap: 6px;
   }
 
   .brand {
-    gap: 8px;
+    gap: 6px;
   }
 
   .brand-crest {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
   }
 
   .brand-title {
-    font-size: 1.02rem;
-    letter-spacing: 0.03em;
+    font-size: 0.94rem;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 
@@ -2631,17 +2640,17 @@ input[type="range"] {
   }
 
   .header-actions {
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
   }
 
   .pill-stat {
-    padding: 6px 10px;
+    padding: 5px 8px;
   }
 
   .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .lang-toggle {
@@ -2649,8 +2658,8 @@ input[type="range"] {
   }
 
   .lang-toggle-btn {
-    padding: 4px 7px;
-    font-size: 0.66rem;
+    padding: 3px 6px;
+    font-size: 0.64rem;
   }
 
   .tier-card p {

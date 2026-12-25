@@ -1,9 +1,10 @@
 /**
  * Scientia SMP — Interactive Science Laboratory Modules (Physics · Biology · Chemistry)
- * Each lab mounts into a container and returns a cleanup() function
- * to cancel requestAnimationFrame loops or AudioContext cleanly.
+ * 100% Bilingual (ID / EN). Each lab mounts into a container and returns a cleanup()
+ * function to cancel requestAnimationFrame loops or AudioContext cleanly.
  */
 import { mountBioChemLab } from './labs-biochem.js';
+import { isEn } from './shared.js';
 
 export function mountLab(labId, container) {
   switch (labId) {
@@ -32,87 +33,98 @@ export function mountLab(labId, container) {
   }
 }
 
+function fmtLocale(val, digits, en) {
+  const s = val.toFixed(digits);
+  return en ? s : s.replace('.', ',');
+}
+
 /* ==========================================================================
    LAB 1: SI UNIT CONVERTER + VIRTUAL PARALLAX & PRECISION MEASUREMENT BENCH
    ========================================================================== */
 function mountMeasurementLab(container) {
+  const en = isEn();
   let activeMode = 'converter';
   let trueLength = 5.4;
-  let eyeAngle = 0; // degrees (-35 to +35)
-  let zeroError = 0; // 0 or +0.4 cm
+  let eyeAngle = 0;
+  let zeroError = 0;
 
   const categories = {
     length: {
-      name: 'Panjang (Length)',
-      kind: 'Besaran Pokok',
+      name: en ? 'Length' : 'Panjang (Length)',
+      kind: en ? 'Base Quantity' : 'Besaran Pokok',
+      isBase: true,
       siUnit: 'm',
-      baseNote: 'Satuan SI dasar: meter (m)',
+      baseNote: en ? 'SI base unit: metre (m)' : 'Satuan SI dasar: meter (m)',
       units: [
-        { id: 'km', label: 'kilometer (km)', toBase: (v) => v * 1000, fromBase: (v) => v / 1000 },
-        { id: 'm', label: 'meter (m) — SI', toBase: (v) => v, fromBase: (v) => v },
-        { id: 'cm', label: 'sentimeter (cm)', toBase: (v) => v / 100, fromBase: (v) => v * 100 },
-        { id: 'mm', label: 'milimeter (mm)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 }
+        { id: 'km', label: en ? 'kilometre (km)' : 'kilometer (km)', toBase: (v) => v * 1000, fromBase: (v) => v / 1000 },
+        { id: 'm', label: en ? 'metre (m) — SI' : 'meter (m) — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'cm', label: en ? 'centimetre (cm)' : 'sentimeter (cm)', toBase: (v) => v / 100, fromBase: (v) => v * 100 },
+        { id: 'mm', label: en ? 'millimetre (mm)' : 'milimeter (mm)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 }
       ],
       defaultVal: 2.5,
       defaultFrom: 'km',
       defaultTo: 'm'
     },
     mass: {
-      name: 'Massa (Mass)',
-      kind: 'Besaran Pokok',
+      name: en ? 'Mass' : 'Massa (Mass)',
+      kind: en ? 'Base Quantity' : 'Besaran Pokok',
+      isBase: true,
       siUnit: 'kg',
-      baseNote: 'Satuan SI dasar: kilogram (kg)',
+      baseNote: en ? 'SI base unit: kilogram (kg)' : 'Satuan SI dasar: kilogram (kg)',
       units: [
-        { id: 'ton', label: 'ton (t)', toBase: (v) => v * 1000, fromBase: (v) => v / 1000 },
+        { id: 't', label: en ? 'tonne (t)' : 'ton (t)', toBase: (v) => v * 1000, fromBase: (v) => v / 1000 },
         { id: 'kg', label: 'kilogram (kg) — SI', toBase: (v) => v, fromBase: (v) => v },
         { id: 'g', label: 'gram (g)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 },
-        { id: 'mg', label: 'miligram (mg)', toBase: (v) => v / 1e6, fromBase: (v) => v * 1e6 }
+        { id: 'mg', label: en ? 'milligram (mg)' : 'miligram (mg)', toBase: (v) => v / 1e6, fromBase: (v) => v * 1e6 }
       ],
       defaultVal: 450,
       defaultFrom: 'g',
       defaultTo: 'kg'
     },
     temp: {
-      name: 'Suhu (Temperature)',
-      kind: 'Besaran Pokok',
+      name: en ? 'Temperature' : 'Suhu (Temperature)',
+      kind: en ? 'Base Quantity' : 'Besaran Pokok',
+      isBase: true,
       siUnit: 'K',
-      baseNote: 'Satuan SI dasar: kelvin (K) · T(K) = t(°C) + 273',
+      baseNote: en ? 'SI base unit: kelvin (K) · T(K) = t(°C) + 273' : 'Satuan SI dasar: kelvin (K) · T(K) = t(°C) + 273',
       units: [
-        { id: 'C', label: 'Celsius (°C)', toBase: (v) => v + 273, fromBase: (v) => v - 273 },
+        { id: '°C', label: 'Celsius (°C)', toBase: (v) => v + 273, fromBase: (v) => v - 273 },
         { id: 'K', label: 'Kelvin (K) — SI', toBase: (v) => v, fromBase: (v) => v },
-        { id: 'F', label: 'Fahrenheit (°F)', toBase: (v) => ((v - 32) * 5) / 9 + 273, fromBase: (v) => ((v - 273) * 9) / 5 + 32 }
+        { id: '°F', label: 'Fahrenheit (°F)', toBase: (v) => ((v - 32) * 5) / 9 + 273, fromBase: (v) => ((v - 273) * 9) / 5 + 32 }
       ],
       defaultVal: 27,
-      defaultFrom: 'C',
+      defaultFrom: '°C',
       defaultTo: 'K'
     },
     speed: {
-      name: 'Kelajuan (Speed)',
-      kind: 'Besaran Turunan (Panjang / Waktu)',
+      name: en ? 'Speed' : 'Kelajuan (Speed)',
+      kind: en ? 'Derived Quantity (Length / Time)' : 'Besaran Turunan (Panjang / Waktu)',
+      isBase: false,
       siUnit: 'm/s',
-      baseNote: 'Satuan SI turunan: m/s (1 m/s = 3,6 km/jam)',
+      baseNote: en ? 'SI derived unit: m/s (1 m/s = 3.6 km/h)' : 'Satuan SI turunan: m/s (1 m/s = 3,6 km/jam)',
       units: [
-        { id: 'kmh', label: 'km/jam', toBase: (v) => v / 3.6, fromBase: (v) => v * 3.6 },
-        { id: 'ms', label: 'm/s — SI', toBase: (v) => v, fromBase: (v) => v },
-        { id: 'cms', label: 'cm/s', toBase: (v) => v / 100, fromBase: (v) => v * 100 }
+        { id: 'kmh', disp: en ? 'km/h' : 'km/jam', label: en ? 'km/h' : 'km/jam', toBase: (v) => v / 3.6, fromBase: (v) => v * 3.6 },
+        { id: 'm/s', label: 'm/s — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'cm/s', label: 'cm/s', toBase: (v) => v / 100, fromBase: (v) => v * 100 }
       ],
       defaultVal: 72,
       defaultFrom: 'kmh',
-      defaultTo: 'ms'
+      defaultTo: 'm/s'
     },
     volume: {
-      name: 'Volume (Volume)',
-      kind: 'Besaran Turunan (Panjang³)',
+      name: 'Volume',
+      kind: en ? 'Derived Quantity (Length³)' : 'Besaran Turunan (Panjang³)',
+      isBase: false,
       siUnit: 'm³',
-      baseNote: 'Satuan SI turunan: m³ (1 m³ = 1.000 L = 1.000.000 cm³)',
+      baseNote: en ? 'SI derived unit: m³ (1 m³ = 1,000 L = 1,000,000 cm³)' : 'Satuan SI turunan: m³ (1 m³ = 1.000 L = 1.000.000 cm³)',
       units: [
-        { id: 'm3', label: 'm³ — SI', toBase: (v) => v, fromBase: (v) => v },
-        { id: 'L', label: 'liter (L / dm³)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 },
-        { id: 'cm3', label: 'cm³ (mL)', toBase: (v) => v / 1e6, fromBase: (v) => v * 1e6 }
+        { id: 'm³', label: 'm³ — SI', toBase: (v) => v, fromBase: (v) => v },
+        { id: 'L', label: en ? 'litre (L / dm³)' : 'liter (L / dm³)', toBase: (v) => v / 1000, fromBase: (v) => v * 1000 },
+        { id: 'cm³', label: 'cm³ (mL)', toBase: (v) => v / 1e6, fromBase: (v) => v * 1e6 }
       ],
       defaultVal: 500,
-      defaultFrom: 'cm3',
-      defaultTo: 'm3'
+      defaultFrom: 'cm³',
+      defaultTo: 'm³'
     }
   };
 
@@ -122,12 +134,12 @@ function mountMeasurementLab(container) {
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 01 · BESARAN, SATUAN &amp; PENGUKURAN</span>
-          <h4 id="mLabTitle">Konverter Satuan SI &amp; Simulator Paralaks</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB 01 · QUANTITIES, SI UNITS & MEASUREMENT' : 'LABORATORIUM VIRTUAL 01 · BESARAN, SATUAN & PENGUKURAN'}</span>
+          <h4 id="mLabTitle">${en ? 'SI Unit Converter & Parallax Error Simulator' : 'Konverter Satuan SI & Simulator Paralaks'}</h4>
         </div>
         <div class="lab-subtabs">
-          <button type="button" class="lab-subtab active" data-mode="converter">Konverter Satuan SI</button>
-          <button type="button" class="lab-subtab" data-mode="parallax">Simulator Paralaks</button>
+          <button type="button" class="lab-subtab active" data-mode="converter">${en ? 'SI Unit Converter' : 'Konverter Satuan SI'}</button>
+          <button type="button" class="lab-subtab" data-mode="parallax">${en ? 'Parallax Simulator' : 'Simulator Paralaks'}</button>
         </div>
       </div>
 
@@ -136,27 +148,27 @@ function mountMeasurementLab(container) {
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Pilih Besaran Fisika</span>
-              <span class="control-value" id="cKindBadge">Besaran Turunan</span>
+              <span>${en ? 'Select Physical Quantity' : 'Pilih Besaran Fisika'}</span>
+              <span class="control-value" id="cKindBadge">${en ? 'Derived Quantity' : 'Besaran Turunan'}</span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip" data-cat="length">Panjang</button>
-              <button type="button" class="lab-chip" data-cat="mass">Massa</button>
-              <button type="button" class="lab-chip" data-cat="temp">Suhu</button>
-              <button type="button" class="lab-chip active" data-cat="speed">Kelajuan</button>
+              <button type="button" class="lab-chip" data-cat="length">${en ? 'Length' : 'Panjang'}</button>
+              <button type="button" class="lab-chip" data-cat="mass">${en ? 'Mass' : 'Massa'}</button>
+              <button type="button" class="lab-chip" data-cat="temp">${en ? 'Temperature' : 'Suhu'}</button>
+              <button type="button" class="lab-chip active" data-cat="speed">${en ? 'Speed' : 'Kelajuan'}</button>
               <button type="button" class="lab-chip" data-cat="volume">Volume</button>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Masukkan Nilai &amp; Pilih Satuan</span>
+              <span>${en ? 'Enter Value & Choose Units' : 'Masukkan Nilai & Pilih Satuan'}</span>
             </div>
             <div class="converter-inputs">
-              <input type="number" id="cInputVal" class="editorial-input" value="72" step="any" aria-label="Nilai yang akan dikonversi" />
-              <select id="cFromUnit" class="editorial-select" aria-label="Satuan asal"></select>
+              <input type="number" id="cInputVal" class="editorial-input" value="72" step="any" aria-label="${en ? 'Value to convert' : 'Nilai yang akan dikonversi'}" />
+              <select id="cFromUnit" class="editorial-select" aria-label="${en ? 'Source unit' : 'Satuan asal'}"></select>
               <span class="conv-arrow">→</span>
-              <select id="cToUnit" class="editorial-select" aria-label="Satuan tujuan"></select>
+              <select id="cToUnit" class="editorial-select" aria-label="${en ? 'Target unit' : 'Satuan tujuan'}"></select>
             </div>
           </div>
 
@@ -165,21 +177,21 @@ function mountMeasurementLab(container) {
 
         <div class="lab-visual">
           <div class="converter-result-plaque">
-            <span class="plaque-kicker" id="cCatTitle">KELAJUAN (SPEED) · BESARAN TURUNAN</span>
-            <div class="converter-big-eq" id="cBigResult">72 km/jam = 20 m/s</div>
-            <div class="converter-step-line" id="cStepLine">Nilai dalam satuan SI: 20 m/s</div>
+            <span class="plaque-kicker" id="cCatTitle"></span>
+            <div class="converter-big-eq" id="cBigResult"></div>
+            <div class="converter-step-line" id="cStepLine"></div>
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Klasifikasi</span>
-              <strong id="cReadKind" style="font-size:0.86rem">Turunan</strong>
+              <span>${en ? 'Classification' : 'Klasifikasi'}</span>
+              <strong id="cReadKind" style="font-size:0.86rem"></strong>
             </div>
             <div class="readout-box">
-              <span>Satuan SI Baku</span>
+              <span>${en ? 'SI Unit' : 'Satuan SI Baku'}</span>
               <strong id="cReadSI">m/s</strong>
             </div>
             <div class="readout-box">
-              <span>Nilai dalam SI</span>
+              <span>${en ? 'Value in SI' : 'Nilai dalam SI'}</span>
               <strong id="cReadSIVal">20 m/s</strong>
             </div>
           </div>
@@ -191,7 +203,7 @@ function mountMeasurementLab(container) {
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Panjang Sebenarnya Balok</span>
+              <span>${en ? 'True Block Length' : 'Panjang Sebenarnya Balok'}</span>
               <span class="control-value" id="mTrueVal">5.4 cm</span>
             </div>
             <input type="range" id="mTrueSlider" min="2.0" max="8.0" step="0.1" value="5.4" />
@@ -199,15 +211,15 @@ function mountMeasurementLab(container) {
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Sudut Pandang Mata (0° = Tegak Lurus)</span>
-              <span class="control-value" id="mAngleVal">0° (Tepat)</span>
+              <span>${en ? 'Eye Viewing Angle (0° = Perpendicular)' : 'Sudut Pandang Mata (0° = Tegak Lurus)'}</span>
+              <span class="control-value" id="mAngleVal">0°</span>
             </div>
             <input type="range" id="mAngleSlider" min="-35" max="35" step="1" value="0" />
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Kondisi Alat Ukur (Zero Error)</span>
+              <span>${en ? 'Instrument Condition (Zero Error)' : 'Kondisi Alat Ukur (Zero Error)'}</span>
               <span class="control-value" id="mZeroVal">0.0 cm</span>
             </div>
             <div class="lab-btn-row">
@@ -226,15 +238,15 @@ function mountMeasurementLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Nilai Sejati</span>
+              <span>${en ? 'True Value' : 'Nilai Sejati'}</span>
               <strong id="mReadTrue">5.40 cm</strong>
             </div>
             <div class="readout-box">
-              <span>Hasil Terbaca</span>
+              <span>${en ? 'Observed' : 'Hasil Terbaca'}</span>
               <strong id="mReadPerceived">5.40 cm</strong>
             </div>
             <div class="readout-box">
-              <span>Selisih Galat</span>
+              <span>${en ? 'Error' : 'Selisih Galat'}</span>
               <strong id="mReadErr">0.00 cm</strong>
             </div>
           </div>
@@ -243,7 +255,6 @@ function mountMeasurementLab(container) {
     </div>
   `;
 
-  // Sub-tab switching
   const modeConv = container.querySelector('#mModeConverter');
   const modePar = container.querySelector('#mModeParallax');
   container.querySelectorAll('[data-mode]').forEach((btn) => {
@@ -256,7 +267,6 @@ function mountMeasurementLab(container) {
     });
   });
 
-  // Converter Logic
   const cInput = container.querySelector('#cInputVal');
   const cFrom = container.querySelector('#cFromUnit');
   const cTo = container.querySelector('#cToUnit');
@@ -285,18 +295,20 @@ function mountMeasurementLab(container) {
     const val = parseFloat(cInput.value);
     const fromU = cat.units.find((u) => u.id === cFrom.value) || cat.units[0];
     const toU = cat.units.find((u) => u.id === cTo.value) || cat.units[0];
+    const fDisp = fromU.disp || fromU.id;
+    const tDisp = toU.disp || toU.id;
 
     const siVal = Number.isNaN(val) ? 0 : fromU.toBase(val);
     const outVal = Number.isNaN(val) ? 0 : toU.fromBase(siVal);
 
     container.querySelector('#cKindBadge').textContent = cat.kind;
     container.querySelector('#cCatTitle').textContent = `${cat.name.toUpperCase()} · ${cat.kind.toUpperCase()}`;
-    container.querySelector('#cBigResult').textContent = `${Number.isNaN(val) ? 0 : val} ${fromU.id} = ${formatNum(outVal)} ${toU.id}`;
-    container.querySelector('#cStepLine').textContent = `Ekuivalen SI: ${formatNum(siVal)} ${cat.siUnit}`;
-    container.querySelector('#cReadKind').textContent = cat.kind.startsWith('Besaran Pokok') ? 'Besaran Pokok' : 'Besaran Turunan';
+    container.querySelector('#cBigResult').textContent = `${Number.isNaN(val) ? 0 : val} ${fDisp} = ${formatNum(outVal)} ${tDisp}`;
+    container.querySelector('#cStepLine').textContent = `${en ? 'SI Equivalent:' : 'Ekuivalen SI:'} ${formatNum(siVal)} ${cat.siUnit}`;
+    container.querySelector('#cReadKind').textContent = cat.isBase ? (en ? 'Base Quantity' : 'Besaran Pokok') : (en ? 'Derived Quantity' : 'Besaran Turunan');
     container.querySelector('#cReadSI').textContent = cat.siUnit;
     container.querySelector('#cReadSIVal').textContent = `${formatNum(siVal)} ${cat.siUnit}`;
-    container.querySelector('#cInsight').innerHTML = `<strong>Catatan SI:</strong> ${cat.baseNote}.`;
+    container.querySelector('#cInsight').innerHTML = `<strong>${en ? 'SI Note:' : 'Catatan SI:'}</strong> ${cat.baseNote}.`;
   }
 
   container.querySelectorAll('[data-cat]').forEach((btn) => {
@@ -330,7 +342,7 @@ function mountMeasurementLab(container) {
     const diff = perceived - trueLength;
 
     trueVal.textContent = `${trueLength.toFixed(1)} cm`;
-    angleVal.textContent = eyeAngle === 0 ? '0° (Tegak Lurus)' : `${eyeAngle > 0 ? '+' : ''}${eyeAngle}°`;
+    angleVal.textContent = eyeAngle === 0 ? (en ? '0° (Perpendicular)' : '0° (Tegak Lurus)') : `${eyeAngle > 0 ? '+' : ''}${eyeAngle}°`;
     zeroVal.textContent = `${zeroError >= 0 ? '+' : ''}${zeroError.toFixed(1)} cm`;
 
     readTrue.textContent = `${trueLength.toFixed(2)} cm`;
@@ -339,14 +351,19 @@ function mountMeasurementLab(container) {
     readErr.style.color = Math.abs(diff) < 0.05 ? 'var(--accent-emerald)' : 'var(--accent-crimson)';
 
     if (Math.abs(eyeAngle) <= 2 && zeroError === 0) {
-      insight.innerHTML = '<strong>Pengukuran Akurat!</strong> Garis pandang tegak lurus (90°) dan alat bebas zero error sehingga pembacaan sesuai nilai sejati.';
+      insight.innerHTML = en
+        ? '<strong>Accurate Reading!</strong> Your line of sight is perpendicular (90°) with no zero error, matching the true length.'
+        : '<strong>Pengukuran Akurat!</strong> Garis pandang tegak lurus (90°) dan alat bebas zero error sehingga pembacaan sesuai nilai sejati.';
     } else if (zeroError !== 0 && Math.abs(eyeAngle) <= 2) {
-      insight.innerHTML = `<strong>Terdeteksi Zero Error (${zeroError > 0 ? '+' : ''}${zeroError.toFixed(1)} cm):</strong> Walau mata sudah tegak lurus, seluruh hasil bergeser sistematis. Koreksi dengan mengurangi ${zeroError.toFixed(1)} cm.`;
+      insight.innerHTML = en
+        ? `<strong>Zero Error Detected (${zeroError > 0 ? '+' : ''}${zeroError.toFixed(1)} cm):</strong> Even at 90°, every reading shifts systematically. Subtract ${zeroError.toFixed(1)} cm to correct.`
+        : `<strong>Terdeteksi Zero Error (${zeroError > 0 ? '+' : ''}${zeroError.toFixed(1)} cm):</strong> Walau mata sudah tegak lurus, seluruh hasil bergeser sistematis. Koreksi dengan mengurangi ${zeroError.toFixed(1)} cm.`;
     } else {
-      insight.innerHTML = `<strong>Terjadi Kesalahan Paralaks!</strong> Karena mata miring ${eyeAngle}°, ujung balok tampak bergeser ke <strong>${perceived.toFixed(2)} cm</strong>. Geser sudut mata kembali ke 0°.`;
+      insight.innerHTML = en
+        ? `<strong>Parallax Error!</strong> Viewing from ${eyeAngle}° shifts the apparent reading to <strong>${perceived.toFixed(2)} cm</strong>. Move your eye back to 0°.`
+        : `<strong>Terjadi Kesalahan Paralaks!</strong> Karena mata miring ${eyeAngle}°, ujung balok tampak bergeser ke <strong>${perceived.toFixed(2)} cm</strong>. Geser sudut mata kembali ke 0°.`;
     }
 
-    // Draw SVG ruler (0..10 cm maps to x = 40..420 -> 38 px per cm)
     const x0 = 40;
     const pxPerCm = 38;
     const blockStart = x0 + zeroError * pxPerCm;
@@ -365,44 +382,31 @@ function mountMeasurementLab(container) {
       const isCm = i % 10 === 0;
       const isHalf = i % 5 === 0 && !isCm;
       const h = isCm ? 20 : isHalf ? 14 : 8;
-      ticks += `<line x1="${tx}" y1="${rulerTopY}" x2="${tx}" y2="${rulerTopY + h}" stroke="#0F1F3A" stroke-width="${isCm ? 1.5 : 0.85}" />`;
+      ticks += `<line x1="${tx}" y1="${rulerTopY}" x2="${tx}" y2="${rulerTopY + h}" stroke="var(--ink-primary)" stroke-width="${isCm ? 1.5 : 0.85}" />`;
       if (isCm) {
-        ticks += `<text x="${tx}" y="${rulerTopY + 34}" fill="#48566B" font-size="10" font-family="monospace" text-anchor="middle">${i / 10}</text>`;
+        ticks += `<text x="${tx}" y="${rulerTopY + 34}" fill="var(--ink-secondary)" font-size="10" font-family="monospace" text-anchor="middle">${i / 10}</text>`;
       }
     }
 
-    const sightColor = Math.abs(eyeAngle) <= 2 ? '#215B4C' : '#9A3F32';
+    const sightColor = Math.abs(eyeAngle) <= 2 ? 'var(--accent-emerald)' : 'var(--accent-crimson)';
 
     svg.innerHTML = `
-      <rect width="460" height="225" fill="#FAF8F4"/>
-      <!-- Ruler body -->
-      <rect x="26" y="${rulerTopY}" width="408" height="48" rx="5" fill="#F2EDE4" stroke="#B38636" stroke-width="1.5"/>
+      <rect width="460" height="225" fill="var(--bg-primary)"/>
+      <rect x="26" y="${rulerTopY}" width="408" height="48" rx="5" fill="var(--bg-tinted)" stroke="var(--accent-gold)" stroke-width="1.5"/>
       ${ticks}
-      <text x="424" y="${rulerTopY + 34}" fill="#707D91" font-size="9" font-family="monospace">cm</text>
-      <!-- Object block -->
-      <rect x="${blockStart}" y="${blockTopY}" width="${blockWidth}" height="34" rx="4" fill="#0F1F3A" stroke="#B38636" stroke-width="1.5"/>
-      <text x="${blockStart + blockWidth / 2}" y="${blockTopY + 21}" fill="#FAF8F4" font-size="10.5" font-family="monospace" text-anchor="middle">BALOK (${trueLength.toFixed(1)} cm)</text>
-      <!-- Sightline -->
+      <text x="424" y="${rulerTopY + 34}" fill="var(--ink-muted)" font-size="9" font-family="monospace">cm</text>
+      <rect x="${blockStart}" y="${blockTopY}" width="${blockWidth}" height="34" rx="4" fill="#1E293B" stroke="var(--accent-gold)" stroke-width="1.5"/>
+      <text x="${blockStart + blockWidth / 2}" y="${blockTopY + 21}" fill="#FAF8F4" font-size="10.5" font-family="monospace" text-anchor="middle">${en ? 'BLOCK' : 'BALOK'} (${trueLength.toFixed(1)} cm)</text>
       <line x1="${eyeX}" y1="${eyeY}" x2="${perceivedX}" y2="${rulerTopY + 2}" stroke="${sightColor}" stroke-width="2" stroke-dasharray="5 3"/>
-      <!-- Perceived indicator triangle -->
       <polygon points="${perceivedX},${rulerTopY - 2} ${perceivedX - 5},${rulerTopY - 10} ${perceivedX + 5},${rulerTopY - 10}" fill="${sightColor}"/>
-      <!-- Eye graphic -->
-      <ellipse cx="${eyeX}" cy="${eyeY}" rx="17" ry="10" fill="#FFFFFF" stroke="${sightColor}" stroke-width="2"/>
+      <ellipse cx="${eyeX}" cy="${eyeY}" rx="17" ry="10" fill="var(--bg-elevated)" stroke="${sightColor}" stroke-width="2"/>
       <circle cx="${eyeX}" cy="${eyeY}" r="5" fill="${sightColor}"/>
-      <text x="${eyeX}" y="${eyeY - 16}" fill="${sightColor}" font-size="10" font-weight="700" font-family="sans-serif" text-anchor="middle">MATA (${eyeAngle}°)</text>
+      <text x="${eyeX}" y="${eyeY - 16}" fill="${sightColor}" font-size="10" font-weight="700" font-family="sans-serif" text-anchor="middle">${en ? 'EYE' : 'MATA'} (${eyeAngle}°)</text>
     `;
   }
 
-  trueSlider.addEventListener('input', (e) => {
-    trueLength = parseFloat(e.target.value);
-    render();
-  });
-
-  angleSlider.addEventListener('input', (e) => {
-    eyeAngle = parseInt(e.target.value, 10);
-    render();
-  });
-
+  trueSlider.addEventListener('input', (e) => { trueLength = parseFloat(e.target.value); render(); });
+  angleSlider.addEventListener('input', (e) => { eyeAngle = parseInt(e.target.value, 10); render(); });
   zeroBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       zeroBtns.forEach((b) => b.classList.remove('active'));
@@ -420,9 +424,10 @@ function mountMeasurementLab(container) {
    LAB 2: PLANETARY GRAVITY & VACUUM FREE-FALL SIMULATOR
    ========================================================================== */
 function mountGravityLab(container) {
+  const en = isEn();
   const planets = {
-    earth: { name: 'Bumi', g: 9.8, color: '#2C5D8A', sky: '#EAF2F8', ground: '#D8CFC0' },
-    moon: { name: 'Bulan', g: 1.6, color: '#7D8796', sky: '#111A2B', ground: '#5E6674', dark: true },
+    earth: { name: en ? 'Earth' : 'Bumi', g: 9.8, color: '#2C5D8A', sky: '#EAF2F8', ground: '#D8CFC0' },
+    moon: { name: en ? 'Moon' : 'Bulan', g: 1.6, color: '#7D8796', sky: '#111A2B', ground: '#5E6674', dark: true },
     mars: { name: 'Mars', g: 3.7, color: '#B4563B', sky: '#F7E7DF', ground: '#C87659' },
     jupiter: { name: 'Jupiter', g: 24.8, color: '#B38636', sky: '#F4ECDD', ground: '#A67C46' }
   };
@@ -444,8 +449,8 @@ function mountGravityLab(container) {
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 02 · FORCES &amp; SPACE</span>
-          <h4>Eksplorasi Gravitasi Planet &amp; Tabung Jatuh Bebas</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB 02 · FORCES & SPACE' : 'LABORATORIUM VIRTUAL 02 · FORCES & SPACE'}</span>
+          <h4>${en ? 'Planetary Gravity & Vacuum Free-Fall Tube' : 'Eksplorasi Gravitasi Planet & Tabung Jatuh Bebas'}</h4>
         </div>
         <span class="mono-tag">W = m × g</span>
       </div>
@@ -453,12 +458,12 @@ function mountGravityLab(container) {
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Pilih Planet / Benda Langit</span>
-              <span class="control-value" id="gPlanetLabel">Bumi (9.8 N/kg)</span>
+              <span>${en ? 'Select Planet / World' : 'Pilih Planet / Benda Langit'}</span>
+              <span class="control-value" id="gPlanetLabel">${planets.earth.name} (9.8 N/kg)</span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip active" data-planet="earth">Bumi (9.8)</button>
-              <button type="button" class="lab-chip" data-planet="moon">Bulan (1.6)</button>
+              <button type="button" class="lab-chip active" data-planet="earth">${en ? 'Earth (9.8)' : 'Bumi (9.8)'}</button>
+              <button type="button" class="lab-chip" data-planet="moon">${en ? 'Moon (1.6)' : 'Bulan (1.6)'}</button>
               <button type="button" class="lab-chip" data-planet="mars">Mars (3.7)</button>
               <button type="button" class="lab-chip" data-planet="jupiter">Jupiter (24.8)</button>
             </div>
@@ -466,7 +471,7 @@ function mountGravityLab(container) {
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Massa Benda (Mass, m)</span>
+              <span>${en ? 'Object Mass (m)' : 'Massa Benda (Mass, m)'}</span>
               <span class="control-value" id="gMassVal">50 kg</span>
             </div>
             <input type="range" id="gMassSlider" min="5" max="120" step="1" value="50" />
@@ -474,18 +479,18 @@ function mountGravityLab(container) {
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Kondisi Tabung Uji</span>
-              <span class="control-value" id="gEnvVal">Ada Udara</span>
+              <span>${en ? 'Test Chamber Condition' : 'Kondisi Tabung Uji'}</span>
+              <span class="control-value" id="gEnvVal"></span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip active" data-vac="false">Dengan Udara (Air Resistance)</button>
-              <button type="button" class="lab-chip" data-vac="true">Ruang Hampa (Vacuum)</button>
+              <button type="button" class="lab-chip active" data-vac="false">${en ? 'With Air (Air Resistance)' : 'Dengan Udara (Air Resistance)'}</button>
+              <button type="button" class="lab-chip" data-vac="true">${en ? 'Vacuum (No Air)' : 'Ruang Hampa (Vacuum)'}</button>
             </div>
           </div>
 
           <div class="lab-btn-row">
-            <button type="button" class="btn btn-primary btn-sm" id="gDropBtn">Jatuhkan Bola &amp; Bulu</button>
-            <button type="button" class="btn btn-outline btn-sm" id="gResetBtn">Reset Posisi</button>
+            <button type="button" class="btn btn-primary btn-sm" id="gDropBtn">${en ? 'Drop Ball & Feather' : 'Jatuhkan Bola & Bulu'}</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gResetBtn">${en ? 'Reset Position' : 'Reset Posisi'}</button>
           </div>
 
           <div class="lab-insight" id="gInsight"></div>
@@ -497,15 +502,15 @@ function mountGravityLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Massa (Tetap)</span>
+              <span>${en ? 'Mass (Constant)' : 'Massa (Tetap)'}</span>
               <strong id="gReadMass">50 kg</strong>
             </div>
             <div class="readout-box">
-              <span>Gravitasi (g)</span>
+              <span>${en ? 'Gravity (g)' : 'Gravitasi (g)'}</span>
               <strong id="gReadG">9.8 N/kg</strong>
             </div>
             <div class="readout-box">
-              <span>Berat (W = m×g)</span>
+              <span>${en ? 'Weight (W = m×g)' : 'Berat (W = m×g)'}</span>
               <strong id="gReadW">490 N</strong>
             </div>
           </div>
@@ -527,16 +532,22 @@ function mountGravityLab(container) {
     const weight = mass * p.g;
     container.querySelector('#gPlanetLabel').textContent = `${p.name} (${p.g} N/kg)`;
     container.querySelector('#gMassVal').textContent = `${mass} kg`;
-    container.querySelector('#gEnvVal').textContent = isVacuum ? 'Ruang Hampa (0 udara)' : 'Atmosfer (Ada hambatan)';
+    container.querySelector('#gEnvVal').textContent = isVacuum
+      ? (en ? 'Vacuum (0 air)' : 'Ruang Hampa (0 udara)')
+      : (en ? 'Atmosphere (Air drag)' : 'Atmosfer (Ada hambatan)');
     container.querySelector('#gReadMass').textContent = `${mass} kg`;
     container.querySelector('#gReadG').textContent = `${p.g} N/kg`;
     container.querySelector('#gReadW').textContent = `${weight.toFixed(1)} N`;
 
     const insight = container.querySelector('#gInsight');
     if (isVacuum || currentPlanet === 'moon') {
-      insight.innerHTML = `<strong>Mode Hampa Udara:</strong> Tanpa hambatan udara, bola kuningan dan bulu jatuh dengan percepatan sama persis (${p.g} m/s²) dan tiba bersamaan!`;
+      insight.innerHTML = en
+        ? `<strong>Vacuum Mode:</strong> With zero air resistance, the brass ball and feather accelerate equally (${p.g} m/s²) and hit the floor together!`
+        : `<strong>Mode Hampa Udara:</strong> Tanpa hambatan udara, bola kuningan dan bulu jatuh dengan percepatan sama persis (${p.g} m/s²) dan tiba bersamaan!`;
     } else {
-      insight.innerHTML = `<strong>Di ${p.name}:</strong> Massa tetap <strong>${mass} kg</strong>, namun berat menjadi <strong>${weight.toFixed(1)} N</strong>. Udara menahan bulu lebih kuat daripada bola padat.`;
+      insight.innerHTML = en
+        ? `<strong>On ${p.name}:</strong> Mass stays <strong>${mass} kg</strong>, while weight becomes <strong>${weight.toFixed(1)} N</strong>. Air resistance slows the feather far more than the dense brass ball.`
+        : `<strong>Di ${p.name}:</strong> Massa tetap <strong>${mass} kg</strong>, namun berat menjadi <strong>${weight.toFixed(1)} N</strong>. Udara menahan bulu lebih kuat daripada bola padat.`;
     }
   }
 
@@ -550,7 +561,6 @@ function mountGravityLab(container) {
     ctx.fillStyle = p.sky;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle stars on Moon
     if (p.dark) {
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       [[42,35],[118,52],[380,44],[410,92],[75,112],[340,28]].forEach(([sx,sy]) => {
@@ -558,23 +568,19 @@ function mountGravityLab(container) {
       });
     }
 
-    // Chamber frame
     ctx.strokeStyle = p.dark ? 'rgba(212,174,102,0.45)' : 'rgba(15,31,58,0.22)';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(84, 14, 292, floorY - 14);
 
-    // Ground
     ctx.fillStyle = p.ground;
     ctx.fillRect(0, floorY, w, h - floorY);
 
-    // Labels
     ctx.fillStyle = p.dark ? '#F3EFE6' : '#0F1F3A';
     ctx.font = '600 11px "JetBrains Mono", monospace';
-    ctx.fillText(`PLANET: ${p.name.toUpperCase()}`, 14, 24);
+    ctx.fillText(`WORLD: ${p.name.toUpperCase()}`, 14, 24);
     ctx.fillText(isVacuum || currentPlanet === 'moon' ? 'VACUUM (NO AIR)' : 'AIR PRESENT', 14, 40);
     ctx.fillText(`t = ${elapsed.toFixed(2)} s`, w - 82, 24);
 
-    // Brass Ball (x = 175)
     ctx.beginPath();
     ctx.arc(175, ballY, 13, 0, Math.PI * 2);
     const grad = ctx.createRadialGradient(171, ballY - 4, 2, 175, ballY, 13);
@@ -586,7 +592,6 @@ function mountGravityLab(container) {
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
-    // Feather (x = 285)
     ctx.save();
     ctx.translate(285, featherY);
     ctx.rotate(-0.28);
@@ -605,12 +610,11 @@ function mountGravityLab(container) {
     ctx.stroke();
     ctx.restore();
 
-    // Foot captions
     ctx.fillStyle = '#0F1F3A';
     ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Bola Kuningan', 175, floorY + 20);
-    ctx.fillText('Bulu Burung', 285, floorY + 20);
+    ctx.fillText(en ? 'Brass Ball' : 'Bola Kuningan', 175, floorY + 20);
+    ctx.fillText(en ? 'Bird Feather' : 'Bulu Burung', 285, floorY + 20);
     ctx.textAlign = 'left';
   }
 
@@ -632,7 +636,7 @@ function mountGravityLab(container) {
 
     const p = planets[currentPlanet];
     const floorY = canvas.height - 32;
-    const scale = 28; // pixels per meter
+    const scale = 28;
     const noAir = isVacuum || currentPlanet === 'moon';
 
     let stillFalling = false;
@@ -711,17 +715,18 @@ function mountGravityLab(container) {
    LAB 3: INTERACTIVE SANKEY EFFICIENCY STUDIO
    ========================================================================== */
 function mountEnergyLab(container) {
+  const en = isEn();
   let totalInput = 200;
   let efficiency = 75;
-  let deviceName = 'Lampu LED Modern';
-  let usefulLabel = 'Cahaya Berguna';
+  let deviceName = en ? 'Modern LED Lamp' : 'Lampu LED Modern';
+  let usefulLabel = en ? 'Useful Light' : 'Cahaya Berguna';
 
   container.innerHTML = `
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 03 · ENERGY &amp; EFFICIENCY</span>
-          <h4>Studio Diagram Sankey Interaktif</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB 03 · ENERGY & EFFICIENCY' : 'LABORATORIUM VIRTUAL 03 · ENERGY & EFFICIENCY'}</span>
+          <h4>${en ? 'Interactive Sankey Efficiency Studio' : 'Studio Diagram Sankey Interaktif'}</h4>
         </div>
         <span class="mono-tag">CONSERVATION OF ENERGY</span>
       </div>
@@ -729,20 +734,20 @@ function mountEnergyLab(container) {
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Pilih Perangkat Contoh</span>
-              <span class="control-value" id="eDevLabel">Lampu LED Modern</span>
+              <span>${en ? 'Choose Example Device' : 'Pilih Perangkat Contoh'}</span>
+              <span class="control-value" id="eDevLabel">${deviceName}</span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip" data-eff="10" data-name="Lampu Pijar Klasik" data-use="Cahaya Berguna">Lampu Pijar (10%)</button>
-              <button type="button" class="lab-chip" data-eff="28" data-name="Mesin Mobil Bensin" data-use="Energi Kinetik">Mesin Mobil (28%)</button>
-              <button type="button" class="lab-chip active" data-eff="75" data-name="Lampu LED Modern" data-use="Cahaya Berguna">Lampu LED (75%)</button>
-              <button type="button" class="lab-chip" data-eff="88" data-name="Motor Listrik Modern" data-use="Energi Kinetik">Motor Listrik (88%)</button>
+              <button type="button" class="lab-chip" data-eff="10" data-name="${en ? 'Filament Bulb' : 'Lampu Pijar Klasik'}" data-use="${en ? 'Useful Light' : 'Cahaya Berguna'}">${en ? 'Filament Bulb (10%)' : 'Lampu Pijar (10%)'}</button>
+              <button type="button" class="lab-chip" data-eff="28" data-name="${en ? 'Petrol Car Engine' : 'Mesin Mobil Bensin'}" data-use="${en ? 'Kinetic Energy' : 'Energi Kinetik'}">${en ? 'Car Engine (28%)' : 'Mesin Mobil (28%)'}</button>
+              <button type="button" class="lab-chip active" data-eff="75" data-name="${en ? 'Modern LED Lamp' : 'Lampu LED Modern'}" data-use="${en ? 'Useful Light' : 'Cahaya Berguna'}">${en ? 'LED Lamp (75%)' : 'Lampu LED (75%)'}</button>
+              <button type="button" class="lab-chip" data-eff="88" data-name="${en ? 'Electric Motor' : 'Motor Listrik Modern'}" data-use="${en ? 'Kinetic Energy' : 'Energi Kinetik'}">${en ? 'Electric Motor (88%)' : 'Motor Listrik (88%)'}</button>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Total Energi Masuk (Input)</span>
+              <span>${en ? 'Total Energy Input' : 'Total Energi Masuk (Input)'}</span>
               <span class="control-value" id="eInVal">200 J</span>
             </div>
             <input type="range" id="eInSlider" min="100" max="1000" step="20" value="200" />
@@ -750,7 +755,7 @@ function mountEnergyLab(container) {
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Efisiensi Energi (η)</span>
+              <span>${en ? 'Energy Efficiency (η)' : 'Efisiensi Energi (η)'}</span>
               <span class="control-value" id="eEffVal">75%</span>
             </div>
             <input type="range" id="eEffSlider" min="5" max="95" step="1" value="75" />
@@ -765,15 +770,15 @@ function mountEnergyLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Input Total</span>
+              <span>${en ? 'Total Input' : 'Input Total'}</span>
               <strong id="eReadIn">200 J</strong>
             </div>
             <div class="readout-box">
-              <span>Useful Output</span>
+              <span>${en ? 'Useful Output' : 'Useful Output'}</span>
               <strong id="eReadUse" style="color:var(--accent-emerald)">150 J</strong>
             </div>
             <div class="readout-box">
-              <span>Wasted (Panas)</span>
+              <span>${en ? 'Wasted (Thermal)' : 'Wasted (Panas)'}</span>
               <strong id="eReadWaste" style="color:var(--accent-crimson)">50 J</strong>
             </div>
           </div>
@@ -798,8 +803,9 @@ function mountEnergyLab(container) {
     container.querySelector('#eReadUse').textContent = `${useful} J`;
     container.querySelector('#eReadWaste').textContent = `${wasted} J`;
 
-    container.querySelector('#eInsight').innerHTML =
-      `<strong>Hukum Kekekalan Energi:</strong> ${useful} J + ${wasted} J = <strong>${totalInput} J</strong>. Tidak ada energi yang hilang; ${100 - efficiency}% terdisipasi sebagai panas ke lingkungan.`;
+    container.querySelector('#eInsight').innerHTML = en
+      ? `<strong>Conservation of Energy:</strong> ${useful} J + ${wasted} J = <strong>${totalInput} J</strong>. No energy is destroyed; ${100 - efficiency}% dissipates into the surroundings as wasted heat.`
+      : `<strong>Hukum Kekekalan Energi:</strong> ${useful} J + ${wasted} J = <strong>${totalInput} J</strong>. Tidak ada energi yang hilang; ${100 - efficiency}% terdisipasi sebagai panas ke lingkungan.`;
 
     const totalH = 100;
     const topY = 34;
@@ -808,31 +814,24 @@ function mountEnergyLab(container) {
     const splitY = topY + useH;
 
     svg.innerHTML = `
-      <rect width="460" height="230" fill="#FAF8F4"/>
-      <!-- Input Bar -->
-      <rect x="24" y="${topY}" width="115" height="${totalH}" fill="#0F1F3A"/>
-      <text x="81" y="${topY + totalH / 2 - 6}" fill="#FAF8F4" font-size="11" font-weight="700" font-family="sans-serif" text-anchor="middle">INPUT ENERGI</text>
-      <text x="81" y="${topY + totalH / 2 + 12}" fill="#D4AE66" font-size="12" font-family="monospace" text-anchor="middle">${totalInput} J</text>
+      <rect width="460" height="230" fill="var(--bg-primary)"/>
+      <rect x="24" y="${topY}" width="115" height="${totalH}" fill="#1E293B"/>
+      <text x="81" y="${topY + totalH / 2 - 6}" fill="#FAF8F4" font-size="11" font-weight="700" font-family="sans-serif" text-anchor="middle">${en ? 'ENERGY INPUT' : 'INPUT ENERGI'}</text>
+      <text x="81" y="${topY + totalH / 2 + 12}" fill="#F6CC63" font-size="12" font-family="monospace" text-anchor="middle">${totalInput} J</text>
 
-      <!-- Useful Arrow -->
-      <path d="M139 ${topY} H346 V${topY - 12} L394 ${topY + useH / 2} L346 ${splitY + 12} V${splitY} H139 Z" fill="#215B4C"/>
+      <path d="M139 ${topY} H346 V${topY - 12} L394 ${topY + useH / 2} L346 ${splitY + 12} V${splitY} H139 Z" fill="#26604E"/>
       <text x="248" y="${topY + useH / 2 + 4}" fill="#FAF8F4" font-size="11" font-weight="700" font-family="sans-serif" text-anchor="middle">${usefulLabel}: ${useful} J (${efficiency}%)</text>
 
-      <!-- Wasted Curve -->
-      <path d="M139 ${splitY} C200 ${splitY}, 212 ${splitY + 26}, 212 184 L226 184 L202 216 L178 184 L192 184 C192 ${splitY + wasteH + 8}, 182 ${topY + totalH}, 139 ${topY + totalH} Z" fill="#9A3F32"/>
-      <text x="246" y="192" fill="#9A3F32" font-size="11" font-weight="700" font-family="sans-serif">Terdisipasi (Panas &amp; Bunyi)</text>
-      <text x="246" y="209" fill="#48566B" font-size="11" font-family="monospace">${wasted} J (${100 - efficiency}% Wasted)</text>
+      <path d="M139 ${splitY} C200 ${splitY}, 212 ${splitY + 26}, 212 184 L226 184 L202 216 L178 184 L192 184 C192 ${splitY + wasteH + 8}, 182 ${topY + totalH}, 139 ${topY + totalH} Z" fill="#B74126"/>
+      <text x="246" y="192" fill="var(--accent-crimson)" font-size="11" font-weight="700" font-family="sans-serif">${en ? 'Dissipated (Thermal & Sound)' : 'Terdisipasi (Panas & Bunyi)'}</text>
+      <text x="246" y="209" fill="var(--ink-secondary)" font-size="11" font-family="monospace">${wasted} J (${100 - efficiency}% Wasted)</text>
     `;
   }
 
-  inSlider.addEventListener('input', (e) => {
-    totalInput = parseInt(e.target.value, 10);
-    render();
-  });
-
+  inSlider.addEventListener('input', (e) => { totalInput = parseInt(e.target.value, 10); render(); });
   effSlider.addEventListener('input', (e) => {
     efficiency = parseInt(e.target.value, 10);
-    deviceName = 'Perangkat Kustom';
+    deviceName = en ? 'Custom Device' : 'Perangkat Kustom';
     presets.forEach((b) => b.classList.remove('active'));
     render();
   });
@@ -857,6 +856,7 @@ function mountEnergyLab(container) {
    LAB 4: LIVE ACOUSTIC OSCILLOSCOPE & WEB AUDIO TONE SYNTHESIZER
    ========================================================================== */
 function mountSoundLab(container) {
+  const en = isEn();
   let freq = 440;
   let amp = 65;
   let phase = 0;
@@ -871,24 +871,24 @@ function mountSoundLab(container) {
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 04 · WAVES &amp; SOUND</span>
-          <h4>Osiloskop Gelombang Bunyi &amp; Generator Nada</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB 04 · WAVES & SOUND' : 'LABORATORIUM VIRTUAL 04 · WAVES & SOUND'}</span>
+          <h4>${en ? 'Acoustic Oscilloscope & Live Tone Generator' : 'Osiloskop Gelombang Bunyi & Generator Nada'}</h4>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="sAudioBtn" style="color:#FAF8F4;border-color:rgba(212,174,102,0.55)">▶ Dengarkan Nada</button>
+        <button type="button" class="btn btn-outline btn-sm" id="sAudioBtn" style="color:#FAF8F4;border-color:rgba(212,174,102,0.55)">${en ? '▶ Play Tone' : '▶ Dengarkan Nada'}</button>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Frekuensi (Pitch / Tinggi Nada)</span>
-              <span class="control-value" id="sFreqVal">440 Hz (Nada A4)</span>
+              <span>${en ? 'Frequency (Pitch)' : 'Frekuensi (Pitch / Tinggi Nada)'}</span>
+              <span class="control-value" id="sFreqVal">440 Hz</span>
             </div>
             <input type="range" id="sFreqSlider" min="180" max="880" step="10" value="440" />
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Amplitudo (Loudness / Kenyaringan)</span>
+              <span>${en ? 'Amplitude (Loudness)' : 'Amplitudo (Loudness / Kenyaringan)'}</span>
               <span class="control-value" id="sAmpVal">65%</span>
             </div>
             <input type="range" id="sAmpSlider" min="15" max="100" step="1" value="65" />
@@ -896,12 +896,12 @@ function mountSoundLab(container) {
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Preset Nada Musik</span>
+              <span>${en ? 'Musical Pitch Presets' : 'Preset Nada Musik'}</span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip" data-f="260">Rendah (260 Hz)</button>
-              <button type="button" class="lab-chip active" data-f="440">Standar A4 (440 Hz)</button>
-              <button type="button" class="lab-chip" data-f="780">Tinggi (780 Hz)</button>
+              <button type="button" class="lab-chip" data-f="260">${en ? 'Low (260 Hz)' : 'Rendah (260 Hz)'}</button>
+              <button type="button" class="lab-chip active" data-f="440">${en ? 'Concert A4 (440 Hz)' : 'Standar A4 (440 Hz)'}</button>
+              <button type="button" class="lab-chip" data-f="780">${en ? 'High (780 Hz)' : 'Tinggi (780 Hz)'}</button>
             </div>
           </div>
 
@@ -914,15 +914,15 @@ function mountSoundLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Frekuensi (f)</span>
+              <span>${en ? 'Frequency (f)' : 'Frekuensi (f)'}</span>
               <strong id="sReadF">440 Hz</strong>
             </div>
             <div class="readout-box">
-              <span>Kenyaringan</span>
-              <strong id="sReadLoud">Sedang–Keras</strong>
+              <span>${en ? 'Loudness' : 'Kenyaringan'}</span>
+              <strong id="sReadLoud"></strong>
             </div>
             <div class="readout-box">
-              <span>Panjang Gel. (Udara)</span>
+              <span>${en ? 'Wavelength (Air)' : 'Panjang Gel. (Udara)'}</span>
               <strong id="sReadLambda">0.77 m</strong>
             </div>
           </div>
@@ -940,20 +940,15 @@ function mountSoundLab(container) {
 
   function stopAudio() {
     if (osc) {
-      try {
-        osc.stop();
-        osc.disconnect();
-      } catch (_) {}
+      try { osc.stop(); osc.disconnect(); } catch (_) {}
       osc = null;
     }
     if (audioCtx) {
-      try {
-        audioCtx.close();
-      } catch (_) {}
+      try { audioCtx.close(); } catch (_) {}
       audioCtx = null;
     }
     playing = false;
-    audioBtn.textContent = '▶ Dengarkan Nada';
+    audioBtn.textContent = en ? '▶ Play Tone' : '▶ Dengarkan Nada';
   }
 
   function startAudio() {
@@ -964,12 +959,12 @@ function mountSoundLab(container) {
     gainNode = audioCtx.createGain();
     osc.type = 'sine';
     osc.frequency.value = freq;
-    gainNode.gain.value = (amp / 100) * 0.14; // safe comfortable volume
+    gainNode.gain.value = (amp / 100) * 0.14;
     osc.connect(gainNode);
     gainNode.connect(audioCtx.destination);
     osc.start();
     playing = true;
-    audioBtn.textContent = '■ Hentikan Suara';
+    audioBtn.textContent = en ? '■ Stop Tone' : '■ Hentikan Suara';
   }
 
   audioBtn.addEventListener('click', () => {
@@ -979,8 +974,16 @@ function mountSoundLab(container) {
 
   function updateReadouts() {
     const lambda = 340 / freq;
-    const pitchDesc = freq < 320 ? 'Nada Rendah' : freq < 580 ? 'Nada Menengah' : 'Nada Tinggi';
-    const loudDesc = amp < 35 ? 'Pelan' : amp < 75 ? 'Sedang' : 'Keras';
+    const pitchDesc = freq < 320
+      ? (en ? 'Low Pitch' : 'Nada Rendah')
+      : freq < 580
+      ? (en ? 'Mid Pitch' : 'Nada Menengah')
+      : (en ? 'High Pitch' : 'Nada Tinggi');
+    const loudDesc = amp < 35
+      ? (en ? 'Quiet' : 'Pelan')
+      : amp < 75
+      ? (en ? 'Medium' : 'Sedang')
+      : (en ? 'Loud' : 'Keras');
 
     container.querySelector('#sFreqVal').textContent = `${freq} Hz (${pitchDesc})`;
     container.querySelector('#sAmpVal').textContent = `${amp}% (${loudDesc})`;
@@ -988,8 +991,9 @@ function mountSoundLab(container) {
     container.querySelector('#sReadLoud').textContent = loudDesc;
     container.querySelector('#sReadLambda').textContent = `${lambda.toFixed(2)} m`;
 
-    container.querySelector('#sInsight').innerHTML =
-      `<strong>Analisis Osiloskop:</strong> Frekuensi <strong>${freq} Hz</strong> menghasilkan <em>${pitchDesc.toLowerCase()}</em> (gelombang ${freq > 520 ? 'rapat' : 'renggang'}). Amplitudo <strong>${amp}%</strong> menghasilkan bunyi <em>${loudDesc.toLowerCase()}</em>.`;
+    container.querySelector('#sInsight').innerHTML = en
+      ? `<strong>Oscilloscope Analysis:</strong> Frequency <strong>${freq} Hz</strong> produces a <em>${pitchDesc.toLowerCase()}</em> (${freq > 520 ? 'closely packed' : 'wider'} waves). Amplitude <strong>${amp}%</strong> creates a <em>${loudDesc.toLowerCase()}</em> sound.`
+      : `<strong>Analisis Osiloskop:</strong> Frekuensi <strong>${freq} Hz</strong> menghasilkan <em>${pitchDesc.toLowerCase()}</em> (gelombang ${freq > 520 ? 'rapat' : 'renggang'}). Amplitudo <strong>${amp}%</strong> menghasilkan bunyi <em>${loudDesc.toLowerCase()}</em>.`;
 
     if (playing && osc && gainNode && audioCtx) {
       osc.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.03);
@@ -1002,11 +1006,9 @@ function mountSoundLab(container) {
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Dark oscilloscope display
     ctx.fillStyle = '#0D1B2A';
     ctx.fillRect(0, 0, w, h);
 
-    // Grid
     ctx.strokeStyle = 'rgba(212, 174, 102, 0.14)';
     ctx.lineWidth = 1;
     for (let x = 0; x <= w; x += 38) {
@@ -1016,10 +1018,9 @@ function mountSoundLab(container) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
     }
 
-    // Top band: Longitudinal air particles
     ctx.fillStyle = 'rgba(247,244,237,0.65)';
     ctx.font = '600 10px "JetBrains Mono", monospace';
-    ctx.fillText('PARTIKEL UDARA (RAPATAN & REGANGAN)', 14, 18);
+    ctx.fillText(en ? 'AIR PARTICLES (COMPRESSIONS & RAREFACTIONS)' : 'PARTIKEL UDARA (RAPATAN & REGANGAN)', 14, 18);
 
     const k = (freq / 145) * 0.045;
     const maxDisp = (amp / 100) * 14;
@@ -1035,7 +1036,6 @@ function mountSoundLab(container) {
       }
     }
 
-    // Equilibrium line
     const midY = 148;
     ctx.strokeStyle = 'rgba(255,255,255,0.22)';
     ctx.setLineDash([4, 4]);
@@ -1045,7 +1045,6 @@ function mountSoundLab(container) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Sine wave trace
     const waveAmp = (amp / 100) * 62;
     ctx.strokeStyle = '#5EEAD4';
     ctx.lineWidth = 2.6;
@@ -1095,8 +1094,9 @@ function mountSoundLab(container) {
    LAB 5: VIRTUAL SERIES CIRCUIT BENCH
    ========================================================================== */
 function mountElectricityLab(container) {
-  let cells = 2; // 1..3 cells (1.5V each)
-  let lamps = 2; // 1..3 lamps (3 ohms each)
+  const en = isEn();
+  let cells = 2;
+  let lamps = 2;
   let switchClosed = true;
   let electronOffset = 0;
   let rafId = null;
@@ -1105,8 +1105,8 @@ function mountElectricityLab(container) {
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 05 · ELECTRICITY</span>
-          <h4>Meja Uji Rangkaian Seri &amp; Aliran Elektron</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB 05 · ELECTRICITY' : 'LABORATORIUM VIRTUAL 05 · ELECTRICITY'}</span>
+          <h4>${en ? 'Series Circuit Bench & Electron Flow Model' : 'Meja Uji Rangkaian Seri & Aliran Elektron'}</h4>
         </div>
         <span class="mono-tag">I₁ = I₂ (SERIES LAW)</span>
       </div>
@@ -1114,36 +1114,36 @@ function mountElectricityLab(container) {
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Jumlah Sel Baterai (1,5 V / sel)</span>
-              <span class="control-value" id="elCellVal">2 Sel (3.0 V)</span>
+              <span>${en ? 'Number of Cells (1.5 V each)' : 'Jumlah Sel Baterai (1,5 V / sel)'}</span>
+              <span class="control-value" id="elCellVal"></span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip" data-cells="1">1 Sel (1.5 V)</button>
-              <button type="button" class="lab-chip active" data-cells="2">2 Sel (3.0 V)</button>
-              <button type="button" class="lab-chip" data-cells="3">3 Sel (4.5 V)</button>
+              <button type="button" class="lab-chip" data-cells="1">${en ? '1 Cell (1.5 V)' : '1 Sel (1.5 V)'}</button>
+              <button type="button" class="lab-chip active" data-cells="2">${en ? '2 Cells (3.0 V)' : '2 Sel (3.0 V)'}</button>
+              <button type="button" class="lab-chip" data-cells="3">${en ? '3 Cells (4.5 V)' : '3 Sel (4.5 V)'}</button>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Jumlah Lampu Seri Identik</span>
-              <span class="control-value" id="elLampVal">2 Lampu</span>
+              <span>${en ? 'Identical Series Lamps' : 'Jumlah Lampu Seri Identik'}</span>
+              <span class="control-value" id="elLampVal"></span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip" data-lamps="1">1 Lampu</button>
-              <button type="button" class="lab-chip active" data-lamps="2">2 Lampu</button>
-              <button type="button" class="lab-chip" data-lamps="3">3 Lampu</button>
+              <button type="button" class="lab-chip" data-lamps="1">${en ? '1 Lamp' : '1 Lampu'}</button>
+              <button type="button" class="lab-chip active" data-lamps="2">${en ? '2 Lamps' : '2 Lampu'}</button>
+              <button type="button" class="lab-chip" data-lamps="3">${en ? '3 Lamps' : '3 Lampu'}</button>
             </div>
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Sakelar Utama (Switch)</span>
-              <span class="control-value" id="elSwitchVal">Tertutup (ON)</span>
+              <span>${en ? 'Main Switch' : 'Sakelar Utama (Switch)'}</span>
+              <span class="control-value" id="elSwitchVal"></span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip active" data-sw="true">Tertutup (Closed)</button>
-              <button type="button" class="lab-chip" data-sw="false">Terbuka (Open)</button>
+              <button type="button" class="lab-chip active" data-sw="true">${en ? 'Closed (ON)' : 'Tertutup (Closed)'}</button>
+              <button type="button" class="lab-chip" data-sw="false">${en ? 'Open (OFF)' : 'Terbuka (Open)'}</button>
             </div>
           </div>
 
@@ -1156,16 +1156,16 @@ function mountElectricityLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Ammeter A₁ (Kiri)</span>
+              <span>${en ? 'Ammeter A₁ (Left)' : 'Ammeter A₁ (Kiri)'}</span>
               <strong id="elReadA1">0.50 A</strong>
             </div>
             <div class="readout-box">
-              <span>Ammeter A₂ (Kanan)</span>
+              <span>${en ? 'Ammeter A₂ (Right)' : 'Ammeter A₂ (Kanan)'}</span>
               <strong id="elReadA2">0.50 A</strong>
             </div>
             <div class="readout-box">
-              <span>Kecerahan Lampu</span>
-              <strong id="elReadBright">Sedang</strong>
+              <span>${en ? 'Lamp Brightness' : 'Kecerahan Lampu'}</span>
+              <strong id="elReadBright"></strong>
             </div>
           </div>
         </div>
@@ -1186,21 +1186,30 @@ function mountElectricityLab(container) {
   function updateUI() {
     const current = getCurrent();
     const voltage = cells * 1.5;
-    const brightText =
-      current === 0 ? 'Padam' : current < 0.35 ? 'Redup' : current < 0.75 ? 'Sedang' : 'Sangat Terang';
+    const brightText = current === 0
+      ? (en ? 'Off' : 'Padam')
+      : current < 0.35
+      ? (en ? 'Dim' : 'Redup')
+      : current < 0.75
+      ? (en ? 'Normal' : 'Sedang')
+      : (en ? 'Very Bright' : 'Sangat Terang');
 
-    container.querySelector('#elCellVal').textContent = `${cells} Sel (${voltage.toFixed(1)} V)`;
-    container.querySelector('#elLampVal').textContent = `${lamps} Lampu`;
-    container.querySelector('#elSwitchVal').textContent = switchClosed ? 'Tertutup (ON)' : 'Terbuka (OFF)';
+    container.querySelector('#elCellVal').textContent = `${cells} ${en ? (cells === 1 ? 'Cell' : 'Cells') : 'Sel'} (${voltage.toFixed(1)} V)`;
+    container.querySelector('#elLampVal').textContent = `${lamps} ${en ? (lamps === 1 ? 'Lamp' : 'Lamps') : 'Lampu'}`;
+    container.querySelector('#elSwitchVal').textContent = switchClosed ? (en ? 'Closed (ON)' : 'Tertutup (ON)') : (en ? 'Open (OFF)' : 'Terbuka (OFF)');
     container.querySelector('#elReadA1').textContent = `${current.toFixed(2)} A`;
     container.querySelector('#elReadA2').textContent = `${current.toFixed(2)} A`;
     container.querySelector('#elReadBright').textContent = brightText;
 
     const insight = container.querySelector('#elInsight');
     if (!switchClosed) {
-      insight.innerHTML = '<strong>Rangkaian Terbuka!</strong> Jalur kawat terputus di sakelar, sehingga seluruh elektron berhenti mengalir serentak (A₁ = A₂ = 0.00 A).';
+      insight.innerHTML = en
+        ? '<strong>Open Circuit!</strong> The break at the switch stops electron flow everywhere around the loop simultaneously (A₁ = A₂ = 0.00 A).'
+        : '<strong>Rangkaian Terbuka!</strong> Jalur kawat terputus di sakelar, sehingga seluruh elektron berhenti mengalir serentak (A₁ = A₂ = 0.00 A).';
     } else {
-      insight.innerHTML = `<strong>Perhatikan A₁ &amp; A₂:</strong> Keduanya membaca <strong>${current.toFixed(2)} A</strong>! Arus tidak habis setelah melewati lampu — elektron mengalir dengan laju sama di seluruh rangkaian seri.`;
+      insight.innerHTML = en
+        ? `<strong>Compare A₁ &amp; A₂:</strong> Both read <strong>${current.toFixed(2)} A</strong>! Current is never “used up” by lamps — electrons flow at the exact same rate everywhere in a series loop.`
+        : `<strong>Perhatikan A₁ &amp; A₂:</strong> Keduanya membaca <strong>${current.toFixed(2)} A</strong>! Arus tidak habis setelah melewati lampu — elektron mengalir dengan laju sama di seluruh rangkaian seri.`;
     }
   }
 
@@ -1213,7 +1222,6 @@ function mountElectricityLab(container) {
     ctx.fillStyle = '#FAF8F4';
     ctx.fillRect(0, 0, w, h);
 
-    // Circuit loop rectangle: x=68..392, y=46..190
     const left = 68, right = 392, top = 46, bottom = 190;
     ctx.strokeStyle = '#0F1F3A';
     ctx.lineWidth = 2.6;
@@ -1221,7 +1229,6 @@ function mountElectricityLab(container) {
     ctx.rect(left, top, right - left, bottom - top);
     ctx.stroke();
 
-    // Animated electrons along perimeter
     const perimeter = 2 * ((right - left) + (bottom - top));
     const count = 22;
     if (switchClosed) {
@@ -1243,7 +1250,6 @@ function mountElectricityLab(container) {
       ctx.fill();
     }
 
-    // Top: Battery pack (center x=230)
     ctx.fillStyle = '#FAF8F4';
     ctx.fillRect(184, top - 16, 92, 32);
     for (let c = 0; c < cells; c++) {
@@ -1259,12 +1265,9 @@ function mountElectricityLab(container) {
     ctx.textAlign = 'center';
     ctx.fillText(`BATTERY (${(cells * 1.5).toFixed(1)}V)`, 230, top - 22);
 
-    // Left: Ammeter A1 (x=68, y=118)
     drawAmmeter(ctx, left, 118, 'A₁', current);
-    // Right: Ammeter A2 (x=392, y=118)
     drawAmmeter(ctx, right, 118, 'A₂', current);
 
-    // Switch on top-right gap (x=320..356)
     ctx.fillStyle = '#FAF8F4';
     ctx.fillRect(318, top - 14, 42, 26);
     ctx.fillStyle = '#0F1F3A';
@@ -1277,7 +1280,6 @@ function mountElectricityLab(container) {
     ctx.lineTo(356, switchClosed ? top : top - 16);
     ctx.stroke();
 
-    // Bottom: Lamps spaced evenly
     const glowAlpha = Math.min(0.85, current * 0.65);
     for (let i = 0; i < lamps; i++) {
       const lx = left + ((i + 1) / (lamps + 1)) * (right - left);
@@ -1300,7 +1302,7 @@ function mountElectricityLab(container) {
 
     ctx.fillStyle = '#48566B';
     ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Titik biru = Elektron mengalir (kutub − ke +)', 230, h - 10);
+    ctx.fillText(en ? 'Blue dots = Electrons flowing (− to + terminal)' : 'Titik biru = Elektron mengalir (kutub − ke +)', 230, h - 10);
     ctx.textAlign = 'left';
 
     rafId = requestAnimationFrame(drawCircuit);
@@ -1359,7 +1361,8 @@ function mountElectricityLab(container) {
    LAB 6: SOLAR SYSTEM ECLIPSE & LUNAR PHASE SIMULATOR
    ========================================================================== */
 function mountSpaceLab(container) {
-  let angleDeg = 180; // 180 = between Sun (left) and Earth (right) -> Solar Eclipse!
+  const en = isEn();
+  let angleDeg = 180;
   let autoOrbit = false;
   let rafId = null;
 
@@ -1367,16 +1370,16 @@ function mountSpaceLab(container) {
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL 06 · EARTH IN SPACE</span>
-          <h4>Simulator Orbit Bulan &amp; Geometri Gerhana</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB 06 · EARTH IN SPACE' : 'LABORATORIUM VIRTUAL 06 · EARTH IN SPACE'}</span>
+          <h4>${en ? 'Lunar Orbit & Eclipse Geometry Simulator' : 'Simulator Orbit Bulan & Geometri Gerhana'}</h4>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="spAutoBtn" style="color:#FAF8F4;border-color:rgba(212,174,102,0.55)">▶ Putar Orbit</button>
+        <button type="button" class="btn btn-outline btn-sm" id="spAutoBtn" style="color:#FAF8F4;border-color:rgba(212,174,102,0.55)">${en ? '▶ Animate Orbit' : '▶ Putar Orbit'}</button>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
           <div class="control-group">
             <div class="control-label-row">
-              <span>Sudut Orbit Bulan</span>
+              <span>${en ? 'Moon Orbital Angle' : 'Sudut Orbit Bulan'}</span>
               <span class="control-value" id="spAngleVal">180°</span>
             </div>
             <input type="range" id="spAngleSlider" min="0" max="360" step="1" value="180" />
@@ -1384,13 +1387,13 @@ function mountSpaceLab(container) {
 
           <div class="control-group">
             <div class="control-label-row">
-              <span>Posisi Kunci Astronomi</span>
+              <span>${en ? 'Key Astronomical Alignments' : 'Posisi Kunci Astronomi'}</span>
             </div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip active" data-deg="180">Gerhana Matahari (180°)</button>
-              <button type="button" class="lab-chip" data-deg="90">Kuartir Pertama (90°)</button>
-              <button type="button" class="lab-chip" data-deg="0">Gerhana Bulan (0°)</button>
-              <button type="button" class="lab-chip" data-deg="270">Kuartir Akhir (270°)</button>
+              <button type="button" class="lab-chip active" data-deg="180">${en ? 'Solar Eclipse (180°)' : 'Gerhana Matahari (180°)'}</button>
+              <button type="button" class="lab-chip" data-deg="90">${en ? 'First Quarter (90°)' : 'Kuartir Pertama (90°)'}</button>
+              <button type="button" class="lab-chip" data-deg="0">${en ? 'Lunar Eclipse (0°)' : 'Gerhana Bulan (0°)'}</button>
+              <button type="button" class="lab-chip" data-deg="270">${en ? 'Last Quarter (270°)' : 'Kuartir Akhir (270°)'}</button>
             </div>
           </div>
 
@@ -1403,15 +1406,15 @@ function mountSpaceLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box">
-              <span>Fase Bulan</span>
-              <strong id="spReadPhase">Bulan Baru</strong>
+              <span>${en ? 'Lunar Phase' : 'Fase Bulan'}</span>
+              <strong id="spReadPhase"></strong>
             </div>
             <div class="readout-box">
-              <span>Status Gerhana</span>
-              <strong id="spReadEclipse" style="color:var(--accent-gold)">Gerhana Matahari!</strong>
+              <span>${en ? 'Eclipse Status' : 'Status Gerhana'}</span>
+              <strong id="spReadEclipse" style="color:var(--accent-gold)"></strong>
             </div>
             <div class="readout-box">
-              <span>Susunan Benda</span>
+              <span>${en ? 'Alignment' : 'Susunan Benda'}</span>
               <strong id="spReadAlign">S — M — E</strong>
             </div>
           </div>
@@ -1430,33 +1433,45 @@ function mountSpaceLab(container) {
     const a = ((deg % 360) + 360) % 360;
     if (a >= 168 && a <= 192) {
       return {
-        phase: 'Bulan Baru',
-        eclipse: 'Gerhana Matahari!',
+        isLunar: false,
+        phase: en ? 'New Moon' : 'Bulan Baru',
+        eclipse: en ? 'Solar Eclipse!' : 'Gerhana Matahari!',
         align: 'S — M — E',
-        insight: '<strong>Gerhana Matahari (Solar Eclipse):</strong> Bulan tepat di antara Matahari dan Bumi. Bayangan Umbra Bulan jatuh ke permukaan Bumi!'
+        insight: en
+          ? '<strong>Solar Eclipse:</strong> The Moon sits directly between the Sun and Earth, casting its dark Umbra shadow onto Earth’s surface!'
+          : '<strong>Gerhana Matahari (Solar Eclipse):</strong> Bulan tepat di antara Matahari dan Bumi. Bayangan Umbra Bulan jatuh ke permukaan Bumi!'
       };
     }
     if (a <= 12 || a >= 348) {
       return {
-        phase: 'Bulan Purnama',
-        eclipse: 'Gerhana Bulan!',
+        isLunar: true,
+        phase: en ? 'Full Moon' : 'Bulan Purnama',
+        eclipse: en ? 'Lunar Eclipse!' : 'Gerhana Bulan!',
         align: 'S — E — M',
-        insight: '<strong>Gerhana Bulan (Lunar Eclipse):</strong> Bumi berada tepat di antara Matahari dan Bulan, sehingga Bulan masuk ke kerucut bayangan Umbra Bumi.'
+        insight: en
+          ? '<strong>Lunar Eclipse:</strong> Earth lies directly between the Sun and Moon, plunging the Moon into Earth’s dark Umbra cone (turning copper-red).'
+          : '<strong>Gerhana Bulan (Lunar Eclipse):</strong> Bumi berada tepat di antara Matahari dan Bulan, sehingga Bulan masuk ke kerucut bayangan Umbra Bumi.'
       };
     }
     if (a > 12 && a < 168) {
       return {
-        phase: a < 75 ? 'Cembung (Gibbous)' : a < 110 ? 'Kuartir Pertama' : 'Sabit (Crescent)',
-        eclipse: 'Tidak Ada Gerhana',
-        align: 'Tidak Segaris',
-        insight: 'Karena Matahari, Bumi, dan Bulan tidak berada dalam satu garis lurus, bayangan meleset dan tidak terjadi gerhana.'
+        isLunar: false,
+        phase: a < 75 ? (en ? 'Gibbous' : 'Cembung (Gibbous)') : a < 110 ? (en ? 'First Quarter' : 'Kuartir Pertama') : (en ? 'Crescent' : 'Sabit (Crescent)'),
+        eclipse: en ? 'No Eclipse' : 'Tidak Ada Gerhana',
+        align: en ? 'Not Aligned' : 'Tidak Segaris',
+        insight: en
+          ? 'Because the Sun, Earth, and Moon do not lie on a straight line, shadows miss and no eclipse occurs.'
+          : 'Karena Matahari, Bumi, dan Bulan tidak berada dalam satu garis lurus, bayangan meleset dan tidak terjadi gerhana.'
       };
     }
     return {
-      phase: a > 285 ? 'Cembung (Gibbous)' : a > 250 ? 'Kuartir Akhir' : 'Sabit (Crescent)',
-      eclipse: 'Tidak Ada Gerhana',
-      align: 'Tidak Segaris',
-      insight: 'Kita melihat sebagian sisi Bulan yang diterangi Matahari sesuai sudut pandang dari Bumi.'
+      isLunar: false,
+      phase: a > 285 ? (en ? 'Gibbous' : 'Cembung (Gibbous)') : a > 250 ? (en ? 'Last Quarter' : 'Kuartir Akhir') : (en ? 'Crescent' : 'Sabit (Crescent)'),
+      eclipse: en ? 'No Eclipse' : 'Tidak Ada Gerhana',
+      align: en ? 'Not Aligned' : 'Tidak Segaris',
+      insight: en
+        ? 'From Earth we see only the illuminated fraction of the Moon facing us at this orbital angle.'
+        : 'Kita melihat sebagian sisi Bulan yang diterangi Matahari sesuai sudut pandang dari Bumi.'
     };
   }
 
@@ -1478,17 +1493,14 @@ function mountSpaceLab(container) {
     container.querySelector('#spReadAlign').textContent = info.align;
     container.querySelector('#spInsight').innerHTML = info.insight;
 
-    // Deep space background
     ctx.fillStyle = '#091426';
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle stars
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
     [[110,24],[165,195],[220,30],[410,45],[430,180],[360,210],[140,85]].forEach(([sx,sy]) => {
       ctx.beginPath(); ctx.arc(sx, sy, 1.2, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Sun on left
     const sunGrad = ctx.createRadialGradient(26, earthY, 8, 26, earthY, 62);
     sunGrad.addColorStop(0, '#FFF1C1');
     sunGrad.addColorStop(0.55, '#D4AE66');
@@ -1496,7 +1508,6 @@ function mountSpaceLab(container) {
     ctx.fillStyle = sunGrad;
     ctx.beginPath(); ctx.arc(26, earthY, 62, 0, Math.PI * 2); ctx.fill();
 
-    // Earth's shadow cone extending right
     ctx.fillStyle = 'rgba(3, 8, 16, 0.72)';
     ctx.beginPath();
     ctx.moveTo(earthX, earthY - 22);
@@ -1506,7 +1517,6 @@ function mountSpaceLab(container) {
     ctx.closePath();
     ctx.fill();
 
-    // Moon's shadow cone extending right
     ctx.fillStyle = 'rgba(3, 8, 16, 0.78)';
     ctx.beginPath();
     ctx.moveTo(moonX, moonY - 9);
@@ -1516,7 +1526,6 @@ function mountSpaceLab(container) {
     ctx.closePath();
     ctx.fill();
 
-    // Moon orbit dashed circle
     ctx.strokeStyle = 'rgba(212,174,102,0.35)';
     ctx.setLineDash([4, 4]);
     ctx.lineWidth = 1.2;
@@ -1525,7 +1534,6 @@ function mountSpaceLab(container) {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Earth (half lit left, half dark right)
     ctx.beginPath();
     ctx.arc(earthX, earthY, 22, 0, Math.PI * 2);
     ctx.fillStyle = '#2C5D8A';
@@ -1538,25 +1546,22 @@ function mountSpaceLab(container) {
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(earthX, earthY, 22, 0, Math.PI * 2); ctx.stroke();
 
-    // Moon
-    const isLunar = info.eclipse === 'Gerhana Bulan!';
     ctx.beginPath();
     ctx.arc(moonX, moonY, 9.5, 0, Math.PI * 2);
-    ctx.fillStyle = isLunar ? '#A34839' : '#CBD4E1';
+    ctx.fillStyle = info.isLunar ? '#A34839' : '#CBD4E1';
     ctx.fill();
     ctx.beginPath();
     ctx.arc(moonX, moonY, 9.5, -Math.PI / 2, Math.PI / 2);
     ctx.fillStyle = 'rgba(9, 20, 38, 0.75)';
     ctx.fill();
 
-    // Labels
     ctx.fillStyle = '#FAF8F4';
     ctx.font = '600 10px "JetBrains Mono", monospace';
-    ctx.fillText('MATAHARI', 10, earthY + 75);
+    ctx.fillText(en ? 'SUN' : 'MATAHARI', 10, earthY + 75);
     ctx.textAlign = 'center';
-    ctx.fillText('BUMI', earthX, earthY + 38);
+    ctx.fillText(en ? 'EARTH' : 'BUMI', earthX, earthY + 38);
     ctx.fillStyle = '#D4AE66';
-    ctx.fillText('BULAN', moonX, moonY - 15);
+    ctx.fillText(en ? 'MOON' : 'BULAN', moonX, moonY - 15);
     ctx.textAlign = 'left';
   }
 
@@ -1577,7 +1582,7 @@ function mountSpaceLab(container) {
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       autoOrbit = false;
-      autoBtn.textContent = '▶ Putar Orbit';
+      autoBtn.textContent = en ? '▶ Animate Orbit' : '▶ Putar Orbit';
       presetBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       angleDeg = parseFloat(btn.dataset.deg);
@@ -1588,7 +1593,7 @@ function mountSpaceLab(container) {
 
   autoBtn.addEventListener('click', () => {
     autoOrbit = !autoOrbit;
-    autoBtn.textContent = autoOrbit ? '❚❚ Jeda Orbit' : '▶ Putar Orbit';
+    autoBtn.textContent = autoOrbit ? (en ? '❚❚ Pause Orbit' : '❚❚ Jeda Orbit') : (en ? '▶ Animate Orbit' : '▶ Putar Orbit');
     if (autoOrbit) rafId = requestAnimationFrame(tick);
     else if (rafId) cancelAnimationFrame(rafId);
   });
@@ -1605,10 +1610,11 @@ function mountSpaceLab(container) {
    LAB 7: THERMAL & ASAS BLACK CALORIMETRY LAB (BAB 04 · OSN)
    ========================================================================== */
 function mountThermalLab(container) {
+  const en = isEn();
   const metals = {
-    al: { name: 'Aluminium', c: 0.90 },
-    fe: { name: 'Besi', c: 0.45 },
-    cu: { name: 'Tembaga', c: 0.39 }
+    al: { name: en ? 'Aluminium' : 'Aluminium', c: 0.90 },
+    fe: { name: en ? 'Iron' : 'Besi', c: 0.45 },
+    cu: { name: en ? 'Copper' : 'Tembaga', c: 0.39 }
   };
   let metalKey = 'al';
   let mWater = 1.8;
@@ -1620,45 +1626,45 @@ function mountThermalLab(container) {
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL · ASAS BLACK (REF. OSN FINAL 2025)</span>
-          <h4>Simulator Kalorimeter &amp; Kesetimbangan Termal</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB · BLACK’S PRINCIPLE (OSN FINAL 2025 REF.)' : 'LABORATORIUM VIRTUAL · ASAS BLACK (REF. OSN FINAL 2025)'}</span>
+          <h4>${en ? 'Calorimeter & Thermal Equilibrium Simulator' : 'Simulator Kalorimeter & Kesetimbangan Termal'}</h4>
         </div>
-        <span class="mono-tag">Q_lepas = Q_terima</span>
+        <span class="mono-tag">${en ? 'Q<sub>lost</sub> = Q<sub>gained</sub>' : 'Q<sub>lepas</sub> = Q<sub>terima</sub>'}</span>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
           <div class="control-group">
-            <div class="control-label-row"><span>Jenis Logam Panas</span><span class="control-value" id="thMetalLbl">Aluminium (0,90 kJ/kg°C)</span></div>
+            <div class="control-label-row"><span>${en ? 'Hot Metal Block' : 'Jenis Logam Panas'}</span><span class="control-value" id="thMetalLbl"></span></div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip active" data-th-m="al">Aluminium (0,90)</button>
-              <button type="button" class="lab-chip" data-th-m="fe">Besi (0,45)</button>
-              <button type="button" class="lab-chip" data-th-m="cu">Tembaga (0,39)</button>
+              <button type="button" class="lab-chip active" data-th-m="al">${en ? 'Aluminium (0.90)' : 'Aluminium (0,90)'}</button>
+              <button type="button" class="lab-chip" data-th-m="fe">${en ? 'Iron (0.45)' : 'Besi (0,45)'}</button>
+              <button type="button" class="lab-chip" data-th-m="cu">${en ? 'Copper (0.39)' : 'Tembaga (0,39)'}</button>
             </div>
           </div>
           <div class="control-group">
-            <div class="control-label-row"><span>Massa Air (c = 4,2 kJ/kg°C)</span><span class="control-value" id="thMwVal">1,8 kg</span></div>
+            <div class="control-label-row"><span>${en ? 'Water Mass (c = 4.2 kJ/kg°C)' : 'Massa Air (c = 4,2 kJ/kg°C)'}</span><span class="control-value" id="thMwVal"></span></div>
             <input type="range" id="thMw" min="0.5" max="4.0" step="0.1" value="1.8" />
-            <div class="control-label-row" style="margin-top:8px"><span>Suhu Awal Air</span><span class="control-value" id="thTwVal">25 °C</span></div>
+            <div class="control-label-row" style="margin-top:8px"><span>${en ? 'Initial Water Temp.' : 'Suhu Awal Air'}</span><span class="control-value" id="thTwVal">25 °C</span></div>
             <input type="range" id="thTw" min="5" max="50" step="1" value="25" />
           </div>
           <div class="control-group">
-            <div class="control-label-row"><span>Massa Logam</span><span class="control-value" id="thMmVal">2,8 kg</span></div>
+            <div class="control-label-row"><span>${en ? 'Metal Mass' : 'Massa Logam'}</span><span class="control-value" id="thMmVal"></span></div>
             <input type="range" id="thMm" min="0.5" max="5.0" step="0.1" value="2.8" />
-            <div class="control-label-row" style="margin-top:8px"><span>Suhu Awal Logam</span><span class="control-value" id="thTmVal">165 °C</span></div>
+            <div class="control-label-row" style="margin-top:8px"><span>${en ? 'Initial Metal Temp.' : 'Suhu Awal Logam'}</span><span class="control-value" id="thTmVal">165 °C</span></div>
             <input type="range" id="thTm" min="60" max="300" step="5" value="165" />
           </div>
           <div class="lab-insight" id="thInsight"></div>
         </div>
         <div class="lab-visual">
           <div class="converter-result-plaque">
-            <span class="plaque-kicker">SUHU KESETIMBANGAN TERMAL (T_camp)</span>
-            <div class="converter-big-eq" id="thEq">T_c = 60,0 °C</div>
-            <div class="converter-step-line" id="thQLine">Q_lepas = Q_terima = 264,6 kJ</div>
+            <span class="plaque-kicker">${en ? 'THERMAL EQUILIBRIUM TEMPERATURE (T<sub>eq</sub>)' : 'SUHU KESETIMBANGAN TERMAL (T<sub>camp</sub>)'}</span>
+            <div class="converter-big-eq" id="thEq"></div>
+            <div class="converter-step-line" id="thQLine"></div>
           </div>
           <div class="lab-readouts">
-            <div class="readout-box"><span>Suhu Akhir (SI)</span><strong id="thRK">333,0 K</strong></div>
-            <div class="readout-box"><span>ΔT Air</span><strong id="thRda" style="color:var(--accent-emerald)">+35,0 °C</strong></div>
-            <div class="readout-box"><span>ΔT Logam</span><strong id="thRdm" style="color:var(--accent-crimson)">−105,0 °C</strong></div>
+            <div class="readout-box"><span>${en ? 'Final Temp (SI)' : 'Suhu Akhir (SI)'}</span><strong id="thRK"></strong></div>
+            <div class="readout-box"><span>${en ? 'ΔT Water' : 'ΔT Air'}</span><strong id="thRda" style="color:var(--accent-emerald)"></strong></div>
+            <div class="readout-box"><span>${en ? 'ΔT Metal' : 'ΔT Logam'}</span><strong id="thRdm" style="color:var(--accent-crimson)"></strong></div>
           </div>
         </div>
       </div>
@@ -1671,17 +1677,21 @@ function mountThermalLab(container) {
     const tc = (mWater * cw * tWater + mMetal * met.c * tMetal) / (mWater * cw + mMetal * met.c);
     const q = mWater * cw * (tc - tWater);
 
-    container.querySelector('#thMetalLbl').textContent = `${met.name} (${met.c.toFixed(2).replace('.', ',')} kJ/kg°C)`;
-    container.querySelector('#thMwVal').textContent = `${mWater.toFixed(1).replace('.', ',')} kg`;
+    container.querySelector('#thMetalLbl').textContent = `${met.name} (${fmtLocale(met.c, 2, en)} kJ/kg°C)`;
+    container.querySelector('#thMwVal').textContent = `${fmtLocale(mWater, 1, en)} kg`;
     container.querySelector('#thTwVal').textContent = `${tWater} °C`;
-    container.querySelector('#thMmVal').textContent = `${mMetal.toFixed(1).replace('.', ',')} kg`;
+    container.querySelector('#thMmVal').textContent = `${fmtLocale(mMetal, 1, en)} kg`;
     container.querySelector('#thTmVal').textContent = `${tMetal} °C`;
-    container.querySelector('#thEq').textContent = `T_c = ${tc.toFixed(1).replace('.', ',')} °C`;
-    container.querySelector('#thQLine').textContent = `Q_lepas = Q_terima = ${q.toFixed(1).replace('.', ',')} kJ`;
-    container.querySelector('#thRK').textContent = `${(tc + 273).toFixed(1).replace('.', ',')} K`;
-    container.querySelector('#thRda').textContent = `+${(tc - tWater).toFixed(1).replace('.', ',')} °C`;
-    container.querySelector('#thRdm').textContent = `−${(tMetal - tc).toFixed(1).replace('.', ',')} °C`;
-    container.querySelector('#thInsight').innerHTML = `<strong>Asas Black:</strong> Logam ${met.name} melepas <strong>${q.toFixed(1).replace('.', ',')} kJ</strong> dan air menyerap jumlah kalor yang persis sama hingga keduanya seimbang di <strong>${tc.toFixed(1).replace('.', ',')} °C</strong>.`;
+    container.querySelector('#thEq').innerHTML = en ? `T<sub>eq</sub> = ${fmtLocale(tc, 1, true)} °C` : `T<sub>c</sub> = ${fmtLocale(tc, 1, false)} °C`;
+    container.querySelector('#thQLine').innerHTML = en
+      ? `Q<sub>lost</sub> = Q<sub>gained</sub> = ${fmtLocale(q, 1, true)} kJ`
+      : `Q<sub>lepas</sub> = Q<sub>terima</sub> = ${fmtLocale(q, 1, false)} kJ`;
+    container.querySelector('#thRK').textContent = `${fmtLocale(tc + 273, 1, en)} K`;
+    container.querySelector('#thRda').textContent = `+${fmtLocale(tc - tWater, 1, en)} °C`;
+    container.querySelector('#thRdm').textContent = `−${fmtLocale(tMetal - tc, 1, en)} °C`;
+    container.querySelector('#thInsight').innerHTML = en
+      ? `<strong>Black’s Principle:</strong> The hot ${met.name} releases <strong>${fmtLocale(q, 1, true)} kJ</strong> and the water absorbs the exact same thermal energy until both equilibrate at <strong>${fmtLocale(tc, 1, true)} °C</strong>.`
+      : `<strong>Asas Black:</strong> Logam ${met.name} melepas <strong>${fmtLocale(q, 1, false)} kJ</strong> dan air menyerap jumlah kalor yang persis sama hingga keduanya seimbang di <strong>${fmtLocale(tc, 1, false)} °C</strong>.`;
   }
 
   container.querySelectorAll('[data-th-m]').forEach((b) => {
@@ -1705,31 +1715,32 @@ function mountThermalLab(container) {
    LAB 8: KINEMATICS CHASE LAB (GLB SUSUL-MENYUSUL — REF. OSN-P 2025)
    ========================================================================== */
 function mountKinematicsLab(container) {
-  let d0 = 28; // cm
-  let v1 = 6;  // cm/s (front)
-  let v2 = 8;  // cm/s (back)
+  const en = isEn();
+  let d0 = 28;
+  let v1 = 6;
+  let v2 = 8;
 
   container.innerHTML = `
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL · KINEMATIKA GLB (REF. OSN-P 2025)</span>
-          <h4>Simulator Gerak Susul-Menyusul (S₁ &amp; S₂)</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB · UNIFORM MOTION KINEMATICS (OSN-P 2025 REF.)' : 'LABORATORIUM VIRTUAL · KINEMATIKA GLB (REF. OSN-P 2025)'}</span>
+          <h4>${en ? 'Chase Motion & Interception Simulator (S₁ & S₂)' : 'Simulator Gerak Susul-Menyusul (S₁ & S₂)'}</h4>
         </div>
         <span class="mono-tag">t = Δs₀ / (v₂ − v₁)</span>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
           <div class="control-group">
-            <div class="control-label-row"><span>Jarak Awal (S₁ di depan S₂)</span><span class="control-value" id="knD0Val">28 cm</span></div>
+            <div class="control-label-row"><span>${en ? 'Initial Gap (S₁ ahead of S₂)' : 'Jarak Awal (S₁ di depan S₂)'}</span><span class="control-value" id="knD0Val">28 cm</span></div>
             <input type="range" id="knD0" min="10" max="80" step="2" value="28" />
           </div>
           <div class="control-group">
-            <div class="control-label-row"><span>Kelajuan Benda Depan (v₁)</span><span class="control-value" id="knV1Val">6 cm/s</span></div>
+            <div class="control-label-row"><span>${en ? 'Leading Object Speed (v₁)' : 'Kelajuan Benda Depan (v₁)'}</span><span class="control-value" id="knV1Val">6 cm/s</span></div>
             <input type="range" id="knV1" min="2" max="14" step="1" value="6" />
           </div>
           <div class="control-group">
-            <div class="control-label-row"><span>Kelajuan Benda Belakang (v₂)</span><span class="control-value" id="knV2Val">8 cm/s</span></div>
+            <div class="control-label-row"><span>${en ? 'Chasing Object Speed (v₂)' : 'Kelajuan Benda Belakang (v₂)'}</span><span class="control-value" id="knV2Val">8 cm/s</span></div>
             <input type="range" id="knV2" min="3" max="18" step="1" value="8" />
           </div>
           <div class="lab-insight" id="knInsight"></div>
@@ -1737,9 +1748,9 @@ function mountKinematicsLab(container) {
         <div class="lab-visual">
           <div class="lab-canvas-wrap"><svg id="knSvg" viewBox="0 0 460 190"></svg></div>
           <div class="lab-readouts">
-            <div class="readout-box"><span>Waktu Susul</span><strong id="knRT">14,0 s</strong></div>
-            <div class="readout-box"><span>Jarak S₁</span><strong id="knRS1">84,0 cm</strong></div>
-            <div class="readout-box"><span>Jarak S₂</span><strong id="knRS2">112,0 cm</strong></div>
+            <div class="readout-box"><span>${en ? 'Catch-Up Time' : 'Waktu Susul'}</span><strong id="knRT"></strong></div>
+            <div class="readout-box"><span>${en ? 'S₁ Distance' : 'Jarak S₁'}</span><strong id="knRS1"></strong></div>
+            <div class="readout-box"><span>${en ? 'S₂ Distance' : 'Jarak S₂'}</span><strong id="knRS2"></strong></div>
           </div>
         </div>
       </div>
@@ -1753,11 +1764,13 @@ function mountKinematicsLab(container) {
 
     const svg = container.querySelector('#knSvg');
     if (v2 <= v1) {
-      container.querySelector('#knRT').textContent = 'Tak Tersusul';
+      container.querySelector('#knRT').textContent = en ? 'Never' : 'Tak Tersusul';
       container.querySelector('#knRS1').textContent = '—';
       container.querySelector('#knRS2').textContent = '—';
-      container.querySelector('#knInsight').innerHTML = '<strong>Tidak Pernah Menyusul!</strong> Karena v₂ ≤ v₁, benda belakang tidak akan pernah mengejar benda depan.';
-      svg.innerHTML = `<rect width="460" height="190" fill="#FAF8F4"/><text x="230" y="98" fill="#9A3F32" font-size="13" font-weight="700" text-anchor="middle">Perbesar v₂ &gt; v₁ agar benda S₂ dapat menyusul S₁!</text>`;
+      container.querySelector('#knInsight').innerHTML = en
+        ? '<strong>Never Catches Up!</strong> Because v₂ ≤ v₁, the chasing object can never close the gap.'
+        : '<strong>Tidak Pernah Menyusul!</strong> Karena v₂ ≤ v₁, benda belakang tidak akan pernah mengejar benda depan.';
+      svg.innerHTML = `<rect width="460" height="190" fill="var(--bg-primary)"/><text x="230" y="98" fill="var(--accent-crimson)" font-size="12.5" font-weight="700" text-anchor="middle">${en ? 'Increase v₂ &gt; v₁ so S₂ can catch up to S₁!' : 'Perbesar v₂ &gt; v₁ agar benda S₂ dapat menyusul S₁!'}</text>`;
       return;
     }
 
@@ -1765,30 +1778,28 @@ function mountKinematicsLab(container) {
     const s1 = v1 * tCatch;
     const s2 = v2 * tCatch;
 
-    container.querySelector('#knRT').textContent = `${tCatch.toFixed(1).replace('.', ',')} s`;
-    container.querySelector('#knRS1').textContent = `${s1.toFixed(1).replace('.', ',')} cm`;
-    container.querySelector('#knRS2').textContent = `${s2.toFixed(1).replace('.', ',')} cm`;
-    container.querySelector('#knInsight').innerHTML = `<strong>Solusi Kecepatan Relatif:</strong> Benda S₂ mendekat sebesar <strong>${v2 - v1} cm/s</strong>, sehingga butuh <strong>${tCatch.toFixed(1).replace('.', ',')} s</strong> untuk menutup jarak ${d0} cm. S₁ berpindah <strong>${s1.toFixed(1).replace('.', ',')} cm</strong>.`;
+    container.querySelector('#knRT').textContent = `${fmtLocale(tCatch, 1, en)} s`;
+    container.querySelector('#knRS1').textContent = `${fmtLocale(s1, 1, en)} cm`;
+    container.querySelector('#knRS2').textContent = `${fmtLocale(s2, 1, en)} cm`;
+    container.querySelector('#knInsight').innerHTML = en
+      ? `<strong>Relative Speed Solution:</strong> S₂ closes the gap at <strong>${v2 - v1} cm/s</strong>, taking <strong>${fmtLocale(tCatch, 1, true)} s</strong> to cover ${d0} cm. Meanwhile S₁ moves <strong>${fmtLocale(s1, 1, true)} cm</strong>.`
+      : `<strong>Solusi Kecepatan Relatif:</strong> Benda S₂ mendekat sebesar <strong>${v2 - v1} cm/s</strong>, sehingga butuh <strong>${fmtLocale(tCatch, 1, false)} s</strong> untuk menutup jarak ${d0} cm. S₁ berpindah <strong>${fmtLocale(s1, 1, false)} cm</strong>.`;
 
-    // Plot s-t graph showing intersection
     const x0 = 50, y0 = 156, xMax = 410, yMax = 28;
     const yD0 = y0 - (d0 / s2) * (y0 - yMax);
     svg.innerHTML = `
-      <rect width="460" height="190" fill="#FAF8F4"/>
-      <line x1="${x0}" y1="${y0}" x2="430" y2="${y0}" stroke="#0F1F3A" stroke-width="1.5"/>
-      <line x1="${x0}" y1="${y0}" x2="${x0}" y2="18" stroke="#0F1F3A" stroke-width="1.5"/>
-      <!-- S2 line from origin to intersection -->
-      <line x1="${x0}" y1="${y0}" x2="${xMax}" y2="${yMax}" stroke="#215B4C" stroke-width="2.6"/>
-      <!-- S1 line from d0 to intersection -->
-      <line x1="${x0}" y1="${yD0}" x2="${xMax}" y2="${yMax}" stroke="#B38636" stroke-width="2.6"/>
-      <!-- Intersection point -->
-      <circle cx="${xMax}" cy="${yMax}" r="5.5" fill="#9A3F32"/>
-      <line x1="${xMax}" y1="${yMax}" x2="${xMax}" y2="${y0}" stroke="#9A3F32" stroke-dasharray="4 3"/>
-      <text x="${xMax}" y="${y0 + 16}" fill="#9A3F32" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">t = ${tCatch.toFixed(1)} s</text>
-      <text x="${x0 - 6}" y="${yD0 + 4}" fill="#B38636" font-size="9.5" font-weight="700" font-family="monospace" text-anchor="end">${d0}</text>
-      <text x="${x0 - 6}" y="${yMax + 4}" fill="#9A3F32" font-size="9.5" font-weight="700" font-family="monospace" text-anchor="end">${s2.toFixed(0)}</text>
-      <text x="150" y="${(yD0 + yMax) / 2 - 8}" fill="#B38636" font-size="10" font-weight="700">S₁ (depan, ${v1} cm/s)</text>
-      <text x="230" y="${(y0 + yMax) / 2 + 16}" fill="#215B4C" font-size="10" font-weight="700">S₂ (mengejar, ${v2} cm/s)</text>
+      <rect width="460" height="190" fill="var(--bg-primary)"/>
+      <line x1="${x0}" y1="${y0}" x2="430" y2="${y0}" stroke="var(--ink-primary)" stroke-width="1.5"/>
+      <line x1="${x0}" y1="${y0}" x2="${x0}" y2="18" stroke="var(--ink-primary)" stroke-width="1.5"/>
+      <line x1="${x0}" y1="${y0}" x2="${xMax}" y2="${yMax}" stroke="var(--accent-emerald)" stroke-width="2.6"/>
+      <line x1="${x0}" y1="${yD0}" x2="${xMax}" y2="${yMax}" stroke="var(--accent-gold)" stroke-width="2.6"/>
+      <circle cx="${xMax}" cy="${yMax}" r="5.5" fill="var(--accent-crimson)"/>
+      <line x1="${xMax}" y1="${yMax}" x2="${xMax}" y2="${y0}" stroke="var(--accent-crimson)" stroke-dasharray="4 3"/>
+      <text x="${xMax}" y="${y0 + 16}" fill="var(--accent-crimson)" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">t = ${tCatch.toFixed(1)} s</text>
+      <text x="${x0 - 6}" y="${yD0 + 4}" fill="var(--accent-gold)" font-size="9.5" font-weight="700" font-family="monospace" text-anchor="end">${d0}</text>
+      <text x="${x0 - 6}" y="${yMax + 4}" fill="var(--accent-crimson)" font-size="9.5" font-weight="700" font-family="monospace" text-anchor="end">${s2.toFixed(0)}</text>
+      <text x="150" y="${(yD0 + yMax) / 2 - 8}" fill="var(--accent-gold)" font-size="10" font-weight="700">S₁ (${en ? 'leading' : 'depan'}, ${v1} cm/s)</text>
+      <text x="230" y="${(y0 + yMax) / 2 + 16}" fill="var(--accent-emerald)" font-size="10" font-weight="700">S₂ (${en ? 'chasing' : 'mengejar'}, ${v2} cm/s)</text>
     `;
   }
 
@@ -1804,30 +1815,31 @@ function mountKinematicsLab(container) {
    LAB 9: ARCHIMEDES BUOYANCY LAB (BAB 06 · FLUIDA STATIS)
    ========================================================================== */
 function mountFluidsLab(container) {
-  let rhoObj = 800; // kg/m3
-  let rhoFluid = 1000; // kg/m3 (water)
+  const en = isEn();
+  let rhoObj = 800;
+  let rhoFluid = 1000;
 
   container.innerHTML = `
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL · HUKUM ARCHIMEDES (REF. OSN 2025)</span>
-          <h4>Simulator Terapung, Melayang &amp; Tenggelam</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB · ARCHIMEDES’ PRINCIPLE (OSN 2025 REF.)' : 'LABORATORIUM VIRTUAL · HUKUM ARCHIMEDES (REF. OSN 2025)'}</span>
+          <h4>${en ? 'Floating, Neutral Buoyancy & Sinking Simulator' : 'Simulator Terapung, Melayang & Tenggelam'}</h4>
         </div>
-        <span class="mono-tag">V_celup / V = ρ_b / ρ_f</span>
+        <span class="mono-tag">${en ? 'V<sub>sub</sub> / V = ρ<sub>obj</sub> / ρ<sub>f</sub>' : 'V<sub>celup</sub> / V = ρ<sub>b</sub> / ρ<sub>f</sub>'}</span>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
           <div class="control-group">
-            <div class="control-label-row"><span>Pilih Fluida Bejana</span><span class="control-value" id="flFluidLbl">Air (1.000 kg/m³)</span></div>
+            <div class="control-label-row"><span>${en ? 'Beaker Fluid' : 'Pilih Fluida Bejana'}</span><span class="control-value" id="flFluidLbl">${en ? 'Pure Water (1,000 kg/m³)' : 'Air Murni (1.000 kg/m³)'}</span></div>
             <div class="lab-btn-row">
-              <button type="button" class="lab-chip" data-fl-f="800">Minyak (800)</button>
-              <button type="button" class="lab-chip active" data-fl-f="1000">Air Murni (1.000)</button>
-              <button type="button" class="lab-chip" data-fl-f="1030">Air Laut (1.030)</button>
+              <button type="button" class="lab-chip" data-fl-f="800">${en ? 'Oil (800)' : 'Minyak (800)'}</button>
+              <button type="button" class="lab-chip active" data-fl-f="1000">${en ? 'Pure Water (1,000)' : 'Air Murni (1.000)'}</button>
+              <button type="button" class="lab-chip" data-fl-f="1030">${en ? 'Seawater (1,030)' : 'Air Laut (1.030)'}</button>
             </div>
           </div>
           <div class="control-group">
-            <div class="control-label-row"><span>Massa Jenis Balok (ρ_benda)</span><span class="control-value" id="flObjVal">800 kg/m³</span></div>
+            <div class="control-label-row"><span>${en ? 'Block Density (ρ<sub>obj</sub>)' : 'Massa Jenis Balok (ρ<sub>benda</sub>)'}</span><span class="control-value" id="flObjVal">800 kg/m³</span></div>
             <input type="range" id="flObj" min="300" max="1500" step="25" value="800" />
           </div>
           <div class="lab-insight" id="flInsight"></div>
@@ -1835,9 +1847,9 @@ function mountFluidsLab(container) {
         <div class="lab-visual">
           <div class="lab-canvas-wrap"><svg id="flSvg" viewBox="0 0 420 205"></svg></div>
           <div class="lab-readouts">
-            <div class="readout-box"><span>Status</span><strong id="flStatus">Terapung</strong></div>
-            <div class="readout-box"><span>Bagian Tercelup</span><strong id="flSub">80%</strong></div>
-            <div class="readout-box"><span>Bagian Muncul</span><strong id="flEmerg">20%</strong></div>
+            <div class="readout-box"><span>Status</span><strong id="flStatus"></strong></div>
+            <div class="readout-box"><span>${en ? 'Submerged' : 'Bagian Tercelup'}</span><strong id="flSub">80%</strong></div>
+            <div class="readout-box"><span>${en ? 'Above Surface' : 'Bagian Muncul'}</span><strong id="flEmerg">20%</strong></div>
           </div>
         </div>
       </div>
@@ -1850,14 +1862,20 @@ function mountFluidsLab(container) {
     const subPct = Math.round(subRatio * 100);
     const emergPct = 100 - subPct;
 
-    let status = 'Terapung';
-    let insightText = `Karena ρ_benda (${rhoObj}) < ρ_fluida (${rhoFluid}), balok <strong>terapung</strong> dengan <strong>${subPct}% tercelup</strong> dan <strong>${emergPct}% muncul</strong> di permukaan.`;
+    let status = en ? 'Floating' : 'Terapung';
+    let insightText = en
+      ? `Because ρ<sub>obj</sub> (${rhoObj}) &lt; ρ<sub>fluid</sub> (${rhoFluid}), the block <strong>floats</strong> with <strong>${subPct}% submerged</strong> and <strong>${emergPct}% above</strong> the surface.`
+      : `Karena ρ<sub>benda</sub> (${rhoObj}) &lt; ρ<sub>fluida</sub> (${rhoFluid}), balok <strong>terapung</strong> dengan <strong>${subPct}% tercelup</strong> dan <strong>${emergPct}% muncul</strong> di permukaan.`;
     if (rhoObj === rhoFluid) {
-      status = 'Melayang';
-      insightText = 'Karena ρ_benda = ρ_fluida, gaya apung persis sama dengan berat saat seluruh balok tercelup (100%) → <strong>melayang</strong>.';
+      status = en ? 'Suspended' : 'Melayang';
+      insightText = en
+        ? 'Because ρ<sub>obj</sub> = ρ<sub>fluid</sub>, upward buoyancy equals weight when 100% submerged → <strong>neutrally suspended</strong>.'
+        : 'Karena ρ<sub>benda</sub> = ρ<sub>fluida</sub>, gaya apung persis sama dengan berat saat seluruh balok tercelup (100%) → <strong>melayang</strong>.';
     } else if (rhoObj > rhoFluid) {
-      status = 'Tenggelam';
-      insightText = `Karena ρ_benda (${rhoObj}) > ρ_fluida (${rhoFluid}), berat balok mengalahkan gaya apung maksimum → balok <strong>tenggelam ke dasar</strong>.`;
+      status = en ? 'Sinking' : 'Tenggelam';
+      insightText = en
+        ? `Because ρ<sub>obj</sub> (${rhoObj}) &gt; ρ<sub>fluid</sub> (${rhoFluid}), downward weight exceeds maximum upthrust → the block <strong>sinks to the bottom</strong>.`
+        : `Karena ρ<sub>benda</sub> (${rhoObj}) &gt; ρ<sub>fluida</sub> (${rhoFluid}), berat balok mengalahkan gaya apung maksimum → balok <strong>tenggelam ke dasar</strong>.`;
     }
 
     container.querySelector('#flStatus').textContent = status;
@@ -1868,19 +1886,16 @@ function mountFluidsLab(container) {
     const waterY = 74;
     const blockH = 60;
     const blockY = rhoObj > rhoFluid ? 128 : rhoObj === rhoFluid ? 98 : waterY - blockH * (1 - subRatio);
-    const fluidCol = rhoFluid === 800 ? '#D4AE66' : '#2C5D8A';
+    const fluidCol = rhoFluid === 800 ? 'var(--accent-gold)' : 'var(--accent-cerulean)';
 
     container.querySelector('#flSvg').innerHTML = `
-      <rect width="420" height="205" fill="#FAF8F4"/>
-      <!-- Beaker fluid -->
+      <rect width="420" height="205" fill="var(--bg-primary)"/>
       <rect x="70" y="${waterY}" width="280" height="114" fill="${fluidCol}" opacity="0.24"/>
       <line x1="70" y1="${waterY}" x2="350" y2="${waterY}" stroke="${fluidCol}" stroke-width="2" stroke-dasharray="5 3"/>
-      <!-- Block -->
-      <rect x="165" y="${blockY}" width="90" height="${blockH}" rx="6" fill="#0F1F3A" stroke="#B38636" stroke-width="2"/>
+      <rect x="165" y="${blockY}" width="90" height="${blockH}" rx="6" fill="#1E293B" stroke="var(--accent-gold)" stroke-width="2"/>
       <text x="210" y="${blockY + 34}" fill="#FAF8F4" font-size="11" font-family="monospace" text-anchor="middle">${rhoObj} kg/m³</text>
-      <!-- Beaker walls -->
-      <polyline points="70,32 70,188 350,188 350,32" fill="none" stroke="#0F1F3A" stroke-width="2.4"/>
-      <text x="342" y="${waterY - 8}" fill="${fluidCol}" font-size="10" font-weight="700" font-family="monospace" text-anchor="end">ρ_f = ${rhoFluid} kg/m³</text>
+      <polyline points="70,32 70,188 350,188 350,32" fill="none" stroke="var(--ink-primary)" stroke-width="2.4"/>
+      <text x="342" y="${waterY - 8}" fill="${fluidCol}" font-size="10" font-weight="700" font-family="monospace" text-anchor="end">ρf = ${rhoFluid} kg/m³</text>
     `;
   }
 
@@ -1902,26 +1917,27 @@ function mountFluidsLab(container) {
    LAB 10: CONVERGING LENS RAY DIAGRAM SIMULATOR (BAB 08 · OPTIKA)
    ========================================================================== */
 function mountOpticsLab(container) {
-  let f = 15; // cm
-  let s = 30; // cm
+  const en = isEn();
+  let f = 15;
+  let s = 30;
 
   container.innerHTML = `
     <div class="lab-bench">
       <div class="lab-header">
         <div class="lab-header-left">
-          <span class="lab-badge">LABORATORIUM VIRTUAL · OPTIKA GEOMETRI (REF. OSN 2025)</span>
-          <h4>Simulator Sinar Istimewa Lensa Cembung (Konvergen)</h4>
+          <span class="lab-badge">${en ? 'VIRTUAL LAB · GEOMETRICAL OPTICS (OSN 2025 REF.)' : 'LABORATORIUM VIRTUAL · OPTIKA GEOMETRI (REF. OSN 2025)'}</span>
+          <h4>${en ? 'Converging (Convex) Lens Ray Diagram Simulator' : 'Simulator Sinar Istimewa Lensa Cembung (Konvergen)'}</h4>
         </div>
         <span class="mono-tag">1/f = 1/s + 1/s′</span>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
           <div class="control-group">
-            <div class="control-label-row"><span>Jarak Fokus Lensa (+f)</span><span class="control-value" id="opFVal">15 cm</span></div>
+            <div class="control-label-row"><span>${en ? 'Lens Focal Length (+f)' : 'Jarak Fokus Lensa (+f)'}</span><span class="control-value" id="opFVal">15 cm</span></div>
             <input type="range" id="opF" min="10" max="25" step="1" value="15" />
           </div>
           <div class="control-group">
-            <div class="control-label-row"><span>Jarak Benda (s)</span><span class="control-value" id="opSVal">30 cm</span></div>
+            <div class="control-label-row"><span>${en ? 'Object Distance (s)' : 'Jarak Benda (s)'}</span><span class="control-value" id="opSVal">30 cm</span></div>
             <input type="range" id="opS" min="6" max="50" step="1" value="30" />
           </div>
           <div class="lab-insight" id="opInsight"></div>
@@ -1929,9 +1945,9 @@ function mountOpticsLab(container) {
         <div class="lab-visual">
           <div class="lab-canvas-wrap"><svg id="opSvg" viewBox="0 0 460 195"></svg></div>
           <div class="lab-readouts">
-            <div class="readout-box"><span>Jarak Bayangan (s′)</span><strong id="opRSp">30,0 cm</strong></div>
-            <div class="readout-box"><span>Perbesaran (M)</span><strong id="opRM">1,0×</strong></div>
-            <div class="readout-box"><span>Sifat Bayangan</span><strong id="opRKind" style="font-size:0.8rem">Nyata, Terbalik</strong></div>
+            <div class="readout-box"><span>${en ? 'Image Distance (s′)' : 'Jarak Bayangan (s′)'}</span><strong id="opRSp"></strong></div>
+            <div class="readout-box"><span>${en ? 'Magnification (M)' : 'Perbesaran (M)'}</span><strong id="opRM"></strong></div>
+            <div class="readout-box"><span>${en ? 'Image Nature' : 'Sifat Bayangan'}</span><strong id="opRKind" style="font-size:0.8rem"></strong></div>
           </div>
         </div>
       </div>
@@ -1946,26 +1962,38 @@ function mountOpticsLab(container) {
     const cx = 230, cy = 98, px = 3.6;
 
     if (s === f) {
-      container.querySelector('#opRSp').textContent = '∞ (Tak Hingga)';
+      container.querySelector('#opRSp').textContent = en ? '∞ (Infinity)' : '∞ (Tak Hingga)';
       container.querySelector('#opRM').textContent = '∞';
-      container.querySelector('#opRKind').textContent = 'Sinar Sejajar';
-      container.querySelector('#opInsight').innerHTML = '<strong>Benda tepat di titik fokus (s = f):</strong> Sinar bias keluar sejajar sehingga bayangan terbentuk di tempat tak berhingga!';
-      svg.innerHTML = `<rect width="460" height="195" fill="#FAF8F4"/><line x1="12" y1="${cy}" x2="448" y2="${cy}" stroke="#707D91" stroke-dasharray="4 4"/><ellipse cx="${cx}" cy="${cy}" rx="10" ry="74" fill="#2C5D8A" opacity="0.2" stroke="#0F1F3A" stroke-width="1.8"/><text x="230" y="34" fill="#B38636" font-size="11" font-weight="700" text-anchor="middle">s = f → Bayangan di Tak Hingga (∞)</text>`;
+      container.querySelector('#opRKind').textContent = en ? 'Parallel Rays' : 'Sinar Sejajar';
+      container.querySelector('#opInsight').innerHTML = en
+        ? '<strong>Object at focal point (s = f):</strong> Refracted rays emerge parallel, forming the image at infinity!'
+        : '<strong>Benda tepat di titik fokus (s = f):</strong> Sinar bias keluar sejajar sehingga bayangan terbentuk di tempat tak berhingga!';
+      svg.innerHTML = `<rect width="460" height="195" fill="var(--bg-primary)"/><line x1="12" y1="${cy}" x2="448" y2="${cy}" stroke="var(--ink-muted)" stroke-dasharray="4 4"/><ellipse cx="${cx}" cy="${cy}" rx="10" ry="74" fill="var(--accent-cerulean)" opacity="0.22" stroke="var(--ink-primary)" stroke-width="1.8"/><text x="230" y="34" fill="var(--accent-gold)" font-size="11" font-weight="700" text-anchor="middle">${en ? 's = f → Image at Infinity (∞)' : 's = f → Bayangan di Tak Hingga (∞)'}</text>`;
       return;
     }
 
     const sp = (f * s) / (s - f);
     const M = Math.abs(sp / s);
     const isReal = sp > 0;
-    const sizeDesc = Math.abs(M - 1) < 0.05 ? 'Sama Besar' : M > 1 ? 'Diperbesar' : 'Diperkecil';
-    const kind = isReal ? `Nyata, Terbalik, ${sizeDesc}` : `Maya, Tegak, ${sizeDesc}`;
+    const sizeDesc = Math.abs(M - 1) < 0.05
+      ? (en ? 'Same Size' : 'Sama Besar')
+      : M > 1
+      ? (en ? 'Magnified' : 'Diperbesar')
+      : (en ? 'Diminished' : 'Diperkecil');
+    const kind = isReal
+      ? (en ? `Real, Inverted, ${sizeDesc}` : `Nyata, Terbalik, ${sizeDesc}`)
+      : (en ? `Virtual, Upright, ${sizeDesc}` : `Maya, Tegak, ${sizeDesc}`);
 
-    container.querySelector('#opRSp').textContent = `${sp.toFixed(1).replace('.', ',')} cm`;
-    container.querySelector('#opRM').textContent = `${M.toFixed(2).replace('.', ',')}×`;
+    container.querySelector('#opRSp').textContent = `${fmtLocale(sp, 1, en)} cm`;
+    container.querySelector('#opRM').textContent = `${fmtLocale(M, 2, en)}×`;
     container.querySelector('#opRKind').textContent = kind;
     container.querySelector('#opInsight').innerHTML = isReal
-      ? `<strong>Bayangan Nyata (s′ = +${sp.toFixed(1).replace('.', ',')} cm):</strong> Terbentuk di belakang lensa (dapat ditangkap layar), terbalik, perbesaran <strong>${M.toFixed(2).replace('.', ',')}×</strong>.`
-      : `<strong>Bayangan Maya / Prinsip Lup (s′ = ${sp.toFixed(1).replace('.', ',')} cm):</strong> Karena benda di ruang I (s < f), bayangan tegak dan diperbesar <strong>${M.toFixed(2).replace('.', ',')}×</strong> di depan lensa!`;
+      ? (en
+          ? `<strong>Real Image (s′ = +${fmtLocale(sp, 1, true)} cm):</strong> Formed behind the lens (can be projected onto a screen), inverted, with magnification <strong>${fmtLocale(M, 2, true)}×</strong>.`
+          : `<strong>Bayangan Nyata (s′ = +${fmtLocale(sp, 1, false)} cm):</strong> Terbentuk di belakang lensa (dapat ditangkap layar), terbalik, perbesaran <strong>${fmtLocale(M, 2, false)}×</strong>.`)
+      : (en
+          ? `<strong>Virtual Image / Magnifying Glass (s′ = ${fmtLocale(sp, 1, true)} cm):</strong> With the object inside F (s &lt; f), the image is upright and magnified <strong>${fmtLocale(M, 2, true)}×</strong> on the same side!`
+          : `<strong>Bayangan Maya / Prinsip Lup (s′ = ${fmtLocale(sp, 1, false)} cm):</strong> Karena benda di ruang I (s &lt; f), bayangan tegak dan diperbesar <strong>${fmtLocale(M, 2, false)}×</strong> di depan lensa!`);
 
     const objX = Math.max(24, cx - s * px);
     const objH = 38;
@@ -1973,22 +2001,19 @@ function mountOpticsLab(container) {
     const imgH = Math.min(68, objH * M);
 
     svg.innerHTML = `
-      <rect width="460" height="195" fill="#FAF8F4"/>
-      <line x1="12" y1="${cy}" x2="448" y2="${cy}" stroke="#707D91" stroke-dasharray="4 4"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="9" ry="76" fill="#2C5D8A" opacity="0.2" stroke="#0F1F3A" stroke-width="1.8"/>
-      <circle cx="${cx - f * px}" cy="${cy}" r="3" fill="#B38636"/>
-      <text x="${cx - f * px}" y="${cy + 14}" fill="#B38636" font-size="9.5" font-weight="700" text-anchor="middle">F</text>
-      <circle cx="${cx + f * px}" cy="${cy}" r="3" fill="#B38636"/>
-      <text x="${cx + f * px}" y="${cy + 14}" fill="#B38636" font-size="9.5" font-weight="700" text-anchor="middle">F′</text>
-      <!-- Object -->
-      <line x1="${objX}" y1="${cy}" x2="${objX}" y2="${cy - objH}" stroke="#0F1F3A" stroke-width="3"/>
-      <polygon points="${objX},${cy - objH - 6} ${objX - 4},${cy - objH + 2} ${objX + 4},${cy - objH + 2}" fill="#0F1F3A"/>
-      <!-- Principal Rays -->
-      <polyline points="${objX},${cy - objH} ${cx},${cy - objH} ${isReal ? `${imgX},${cy + imgH}` : `${cx + f * px},${cy}`}" stroke="#B38636" stroke-width="1.6" fill="none"/>
-      <line x1="${objX}" y1="${cy - objH}" x2="${isReal ? imgX : cx + 80}" y2="${isReal ? cy + imgH : cy + 80 * (objH / (cx - objX))}" stroke="#215B4C" stroke-width="1.5"/>
-      <!-- Image -->
-      <line x1="${imgX}" y1="${cy}" x2="${imgX}" y2="${isReal ? cy + imgH : cy - imgH}" stroke="#9A3F32" stroke-width="3" ${isReal ? '' : 'stroke-dasharray="4 2"'}/>
-      <text x="${imgX}" y="${isReal ? cy + imgH + 14 : cy - imgH - 8}" fill="#9A3F32" font-size="9.5" font-weight="700" text-anchor="middle">${isReal ? 'Nyata' : 'Maya'}</text>
+      <rect width="460" height="195" fill="var(--bg-primary)"/>
+      <line x1="12" y1="${cy}" x2="448" y2="${cy}" stroke="var(--ink-muted)" stroke-dasharray="4 4"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="9" ry="76" fill="var(--accent-cerulean)" opacity="0.22" stroke="var(--ink-primary)" stroke-width="1.8"/>
+      <circle cx="${cx - f * px}" cy="${cy}" r="3" fill="var(--accent-gold)"/>
+      <text x="${cx - f * px}" y="${cy + 14}" fill="var(--accent-gold)" font-size="9.5" font-weight="700" text-anchor="middle">F</text>
+      <circle cx="${cx + f * px}" cy="${cy}" r="3" fill="var(--accent-gold)"/>
+      <text x="${cx + f * px}" y="${cy + 14}" fill="var(--accent-gold)" font-size="9.5" font-weight="700" text-anchor="middle">F′</text>
+      <line x1="${objX}" y1="${cy}" x2="${objX}" y2="${cy - objH}" stroke="var(--ink-primary)" stroke-width="3"/>
+      <polygon points="${objX},${cy - objH - 6} ${objX - 4},${cy - objH + 2} ${objX + 4},${cy - objH + 2}" fill="var(--ink-primary)"/>
+      <polyline points="${objX},${cy - objH} ${cx},${cy - objH} ${isReal ? `${imgX},${cy + imgH}` : `${cx + f * px},${cy}`}" stroke="var(--accent-gold)" stroke-width="1.6" fill="none"/>
+      <line x1="${objX}" y1="${cy - objH}" x2="${isReal ? imgX : cx + 80}" y2="${isReal ? cy + imgH : cy + 80 * (objH / (cx - objX))}" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+      <line x1="${imgX}" y1="${cy}" x2="${imgX}" y2="${isReal ? cy + imgH : cy - imgH}" stroke="var(--accent-crimson)" stroke-width="3" ${isReal ? '' : 'stroke-dasharray="4 2"'}/>
+      <text x="${imgX}" y="${isReal ? cy + imgH + 14 : cy - imgH - 8}" fill="var(--accent-crimson)" font-size="9.5" font-weight="700" text-anchor="middle">${isReal ? (en ? 'Real' : 'Nyata') : (en ? 'Virtual' : 'Maya')}</text>
     `;
   }
 

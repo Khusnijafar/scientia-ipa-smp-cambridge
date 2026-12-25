@@ -241,7 +241,7 @@ function mountHumanEnzymeHeartLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box"><span>Pepsin (${en ? 'Stomach' : 'Lambung'})</span><strong id="enzPep">0%</strong></div>
-            <div class="readout-box"><span>Amilase (${en ? 'Mouth' : 'Mulut'})</span><strong id="enzAmy">100%</strong></div>
+            <div class="readout-box"><span>${en ? 'Amylase (Mouth)' : 'Amilase (Mulut)'}</span><strong id="enzAmy">100%</strong></div>
             <div class="readout-box"><span>Lipase (${en ? 'Intestine' : 'Usus'})</span><strong id="enzLip">78%</strong></div>
           </div>
           <div class="lab-insight" id="enzInsight"></div>
@@ -431,10 +431,10 @@ function mountMatterLab(container) {
       : `Pada <strong>${tempC} °C</strong>, air berwujud <strong>${state}</strong>. Pada kromatografi, <strong>R<sub>f</sub> = ${dyeDist.toFixed(1)} / ${solvDist.toFixed(1)} = ${rf.toFixed(2)}</strong> (${rf > 0.65 ? 'sangat mudah larut dalam pelarut' : 'lebih kuat tertahan pada kertas'}).`;
 
     const pts = tempC < 0
-      ? [0,1,2,3,4,5,6,7,8].map((i) => `<circle cx="${52 + (i % 3)*32}" cy="${68 + Math.floor(i/3)*32}" r="11" fill="#3B5984"/>`).join('')
+      ? [0,1,2,3,4,5,6,7,8].map((i) => `<circle cx="${52 + (i % 3)*32}" cy="${68 + Math.floor(i/3)*32}" r="11" fill="var(--accent-cerulean)"/>`).join('')
       : tempC < 100
-      ? [[48,130],[78,136],[110,126],[62,102],[94,106],[122,98],[56,78],[88,78]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#26604E"/>`).join('')
-      : [[44,44],[124,52],[78,88],[118,124],[52,134]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#B74126"/>`).join('');
+      ? [[48,130],[78,136],[110,126],[62,102],[94,106],[122,98],[56,78],[88,78]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="10" fill="var(--accent-emerald)"/>`).join('')
+      : [[44,44],[124,52],[78,88],[118,124],[52,134]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="8" fill="var(--accent-crimson)"/>`).join('');
 
     const spotY = 160 - (dyeDist / solvDist) * 124;
     container.querySelector('#matSvg').innerHTML = `
@@ -537,10 +537,10 @@ function mountBohrAtomLab(container) {
       const dots = Array.from({ length: cnt }, (_, ei) => {
         const ang = (ei / cnt) * Math.PI * 2 - Math.PI / 2;
         const x = 190 + r * Math.cos(ang), y = 105 + r * Math.sin(ang);
-        const col = si === shells.length - 1 ? '#B74126' : '#3B5984';
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.8" fill="${col}" stroke="#FFFDF8" stroke-width="1"/>`;
+        const col = si === shells.length - 1 ? 'var(--accent-crimson)' : 'var(--accent-cerulean)';
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.8" fill="${col}" stroke="var(--bg-elevated)" stroke-width="1"/>`;
       }).join('');
-      return `<circle cx="190" cy="105" r="${r}" fill="none" stroke="#3B5984" stroke-opacity="0.45" stroke-width="1.3"/>${dots}`;
+      return `<circle cx="190" cy="105" r="${r}" fill="none" stroke="var(--accent-cerulean)" stroke-opacity="0.5" stroke-width="1.3"/>${dots}`;
     }).join('');
 
     container.querySelector('#atomSvg').innerHTML = `

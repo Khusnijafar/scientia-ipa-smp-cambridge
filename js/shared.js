@@ -3,6 +3,7 @@ import { CURRICULUM_EN } from './data/curriculum-en.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
 import { QUIZZES_EN } from './data/quizzes-en.js';
 import { CHAPTER_VIDEOS } from './data/videos.js';
+import { initQuickSearch } from './quick-search.js';
 
 export const STORAGE_KEY = 'physica_vii_cambridge_state_v2';
 const LEGACY_KEY = 'physica_vii_cambridge_state_v1';
@@ -99,6 +100,59 @@ export function formatFormulaHtml(raw) {
     .replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>')
     .replace(/\^([A-Za-z0-9Δ−+-]+)/g, '<sup>$1</sup>')
     .replace(/_([A-Za-z0-9Δρ]+)/g, '<sub>$1</sub>');
+}
+
+const DIAGRAM_SVG_EN_MAP = [
+  ['TEPAT (90°)', 'EXACT (90°)'],
+  ['Melebur (0°C · Q=mL)', 'Melting (0°C · Q=mL)'],
+  ['Mendidih (100°C)', 'Boiling (100°C)'],
+  ['KALOR DIBERIKAN (Q) →', 'HEAT SUPPLIED (Q) →'],
+  ['Luas = Perpindahan (s)', 'Area = Displacement (s)'],
+  ['GLBB (a = gradien)', 'Accel. (a = gradient)'],
+  ['GLB (a = 0)', 'Steady (a = 0)'],
+  ['WAKTU (t, sekon)', 'TIME (t, seconds)'],
+  ['Benda (s)', 'Object (s)'],
+  ['Bayangan (s′)', 'Image (s′)'],
+  ['Seri: A₁ = A₂', 'Series: A₁ = A₂'],
+  ['MATAHARI', 'SUN'],
+  ['BULAN', 'MOON'],
+  ['BUMI', 'EARTH'],
+  ['SEL TUMBUHAN (Dinding + Kloroplas)', 'PLANT CELL (Cell Wall + Chloroplasts)'],
+  ['SEL HEWAN (Tanpa Dinding Sel)', 'ANIMAL CELL (No Cell Wall)'],
+  ['Cahaya Pembatas', 'Light Limiting'],
+  ['Plateau: CO₂ / Suhu Pembatas', 'Plateau: CO₂ / Temp Limiting'],
+  ['INTENSITAS CAHAYA →', 'LIGHT INTENSITY →'],
+  ['Amilase (pH 7)', 'Amylase (pH 7)'],
+  ['SKALA pH (1 → 14)', 'pH SCALE (1 → 14)'],
+  ['Produsen (Tumbuhan) · 10.000 kJ', 'Producers (Plants) · 10,000 kJ'],
+  ['Konsumen I (Herbivora) · 1.000 kJ', 'Primary Consumers (Herbivores) · 1,000 kJ'],
+  ['Konsumen II · 100 kJ', 'Secondary Consumers · 100 kJ'],
+  ['PADAT (Teratur)', 'SOLID (Ordered)'],
+  ['CAIR (Acak Rapat)', 'LIQUID (Close Random)'],
+  ['GAS (Bebas Cepat)', 'GAS (Fast &amp; Free)'],
+  ['1 e⁻ valensi', '1 valence e⁻'],
+  ['7 NETRAL', '7 NEUTRAL'],
+  ['← ASAM (pH &lt; 7)', '← ACIDIC (pH &lt; 7)'],
+  ['BASA / ALKALI (pH &gt; 7) →', 'ALKALINE / BASE (pH &gt; 7) →'],
+  ['Serbuk / Suhu Tinggi (Cepat)', 'Powder / High Temp (Fast)'],
+  ['Bongkahan (Lebih Lambat)', 'Lumps (Slower)'],
+  ['WAKTU REAKSI (t, sekon) →', 'REACTION TIME (t, seconds) →']
+];
+
+export function localizeDiagramSvg(svgHtml, en = isEn()) {
+  if (!svgHtml) return '';
+  let out = String(svgHtml).replace(
+    'F_a = ρ_f · g · V_celup',
+    en
+      ? 'F<tspan dy="2.5" font-size="75%">b</tspan><tspan dy="-2.5"> = ρ</tspan><tspan dy="2.5" font-size="75%">f</tspan><tspan dy="-2.5"> · g · V</tspan><tspan dy="2.5" font-size="75%">sub</tspan>'
+      : 'F<tspan dy="2.5" font-size="75%">a</tspan><tspan dy="-2.5"> = ρ</tspan><tspan dy="2.5" font-size="75%">f</tspan><tspan dy="-2.5"> · g · V</tspan><tspan dy="2.5" font-size="75%">celup</tspan>'
+  );
+  if (en) {
+    for (const [idTxt, enTxt] of DIAGRAM_SVG_EN_MAP) {
+      out = out.split(idTxt).join(enTxt);
+    }
+  }
+  return out;
 }
 
 export function applyStaticI18n() {
@@ -403,6 +457,7 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
   applyStaticI18n();
   updateHeaderMastery();
   mountChapterQuickSwitcher();
+  initQuickSearch();
 
   onLangChange(() => {
     mountChapterQuickSwitcher();

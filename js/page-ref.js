@@ -15,14 +15,15 @@ function renderFormulasAndGlossary() {
   const en = isEn();
   document.getElementById('formulaList').innerHTML = FORMULA_SHEET.map((f, i) => {
     const tr = en ? FORMULAS_EN[i] : null;
+    const eqRaw = tr && tr.equation ? tr.equation : f.equation;
     return `
       <div class="formula-item">
         <div class="formula-item-info">
           <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:0.1em">${tr ? tr.unit : f.unit}</div>
-          <h4>${tr ? tr.title : f.title}</h4>
-          <p>${tr ? tr.desc : f.desc}</p>
+          <h4>${formatFormulaHtml(tr ? tr.title : f.title)}</h4>
+          <p>${formatFormulaHtml(tr ? tr.desc : f.desc)}</p>
         </div>
-        <div class="formula-item-eq">${formatFormulaHtml(f.equation)}</div>
+        <div class="formula-item-eq">${formatFormulaHtml(eqRaw)}</div>
       </div>
     `;
   }).join('');
@@ -55,7 +56,7 @@ function drawGlossary(query = '') {
             <span class="glossary-en">${g.en}</span>
             <span class="glossary-id">${g.id}</span>
           </div>
-          <p class="glossary-def">${defText}</p>
+          <p class="glossary-def">${formatFormulaHtml(defText)}</p>
         </div>
       `;
     })
@@ -106,7 +107,7 @@ function renderFacts() {
             <p>${f.body}</p>
           </div>
           <div>
-            <div class="fact-highlight-stat">${f.stat}</div>
+            <div class="fact-highlight-stat">${formatFormulaHtml(f.stat)}</div>
             <div class="fact-footer" style="margin-top:12px">
               <span>${f.figure}</span>
               <a href="${getUnitHref(f.unitId)}" style="color:var(--accent-gold);font-weight:600">${en ? 'Open Chapter →' : 'Buka Bab →'}</a>
@@ -126,7 +127,11 @@ function renderAllRef() {
 document.addEventListener('DOMContentLoaded', () => {
   initSharedChrome({ onLangSwitch: renderAllRef });
   const searchInput = document.getElementById('glossarySearch');
-  if (searchInput) searchInput.addEventListener('input', (e) => drawGlossary(e.target.value));
+  if (searchInput) {
+    const initialQ = new URLSearchParams(window.location.search).get('q');
+    if (initialQ) searchInput.value = initialQ;
+    searchInput.addEventListener('input', (e) => drawGlossary(e.target.value));
+  }
   document.getElementById('printRefBtn')?.addEventListener('click', () => window.print());
   renderAllRef();
 });

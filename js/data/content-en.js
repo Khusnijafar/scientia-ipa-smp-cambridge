@@ -168,22 +168,22 @@ export const FORMULAS_EN = [
   { title: 'Current in a Series Circuit', unit: 'Ch. 09 · Electricity', desc: 'Electric current (Amperes) is identical at every point around a single series loop' },
   { title: 'Arithmetic Mean (Repeats)', unit: 'Ch. 01 · Scientific Enquiry', desc: 'Average of repeated measurements after excluding anomalous outliers' },
   { title: 'Density — Derived Quantity', unit: 'Ch. 01 · Quantities & Units', desc: 'ρ = density (kg/m³), m = mass (kg), V = volume (m³)' },
-  { title: 'Temperature & Speed to SI', unit: 'Ch. 01 · Quantities & Units', desc: 'SI temperature uses Kelvin (K); SI speed uses m/s (divide km/h by 3.6)' },
+  { title: 'Temperature & Speed to SI', unit: 'Ch. 01 · Quantities & Units', equation: 'T(K) = t(°C) + 273 | v(m/s) = km/h ÷ 3.6', desc: 'SI temperature uses Kelvin (K); SI speed uses m/s (divide km/h by 3.6)' },
   { title: 'Core SI Metric Conversions', unit: 'Ch. 01 · Quantities & Units', desc: 'Standard conversions between length, mass, and cubic volume units' },
-  { title: 'Heat Energy & Black’s Principle', unit: 'Ch. 04 · Thermal Physics (OSN)', desc: 'Sensible heat transfer, latent heat, and thermal equilibrium of mixtures' },
+  { title: 'Heat Energy & Black’s Principle', unit: 'Ch. 04 · Thermal Physics (OSN)', equation: 'Q = m·c·ΔT  |  Q_lost = Q_gained', desc: 'Sensible heat transfer, latent heat, and thermal equilibrium of mixtures' },
   { title: 'Uniform Acceleration & Newton II', unit: 'Ch. 05 · Kinematics (Stage 8 · OSN)', desc: 'Constant acceleration kinematics and resultant force dynamics' },
-  { title: 'Hydrostatic Pressure & Archimedes', unit: 'Ch. 06 · Static Fluids (Stage 8 · OSN)', desc: 'Fluid pressure with depth and upward buoyant force (upthrust)' },
+  { title: 'Hydrostatic Pressure & Archimedes', unit: 'Ch. 06 · Static Fluids (Stage 8 · OSN)', equation: 'P = ρ·g·h  |  F_b = ρ_f·g·V_sub', desc: 'Fluid pressure with depth and upward buoyant force (upthrust)' },
   { title: 'Mirror, Lens & Magnifier Equations', unit: 'Ch. 08 · Optics (Stage 8 · OSN)', desc: 'Focal length, object/image distances, and lens optical power in dioptres' },
   { title: 'Ohm’s Law, Power & Coulomb', unit: 'Ch. 09 · Electricity (Stage 9 · OSN)', desc: 'Voltage–current–resistance, electrical power, and electrostatic force' },
   { title: 'Faraday EMF & Transformer Efficiency', unit: 'Ch. 10 · Electromagnetism (Stage 9 · OSN)', desc: 'Induced EMF from magnetic flux change and AC transformer efficiency' },
-  { title: 'Microscope Magnification & Cell Size', unit: 'Ch. 11 · Cell Biology (Stage 7)', desc: 'I = image size, A = actual cell size, M = total magnification (1 mm = 1,000 μm)' },
+  { title: 'Microscope Magnification & Cell Size', unit: 'Ch. 11 · Cell Biology (Stage 7)', equation: 'M = M_eye × M_obj  |  I = A × M', desc: 'I = image size, A = actual cell size, M = total magnification (1 mm = 1,000 μm)' },
   { title: 'Photosynthesis & Aerobic Respiration', unit: 'Ch. 12 · Plant Physiology (Stage 8–9)', desc: 'Photosynthesis absorbs light (endothermic); respiration releases ATP energy (exothermic)' },
   { title: 'Cardiac Output Equation', unit: 'Ch. 13 · Human Organ Systems (Stage 8)', desc: 'Blood volume pumped per minute = heart rate (bpm) × stroke volume (mL)' },
-  { title: '10% Energy Pyramid & Mendel Ratios', unit: 'Ch. 14 · Genetics & Ecosystems (Stage 9 · OSN)', desc: '10% trophic energy transfer per level; classic F₂ monohybrid & dihybrid phenotype ratios' },
-  { title: 'Chromatography Retention Factor (R_f)', unit: 'Ch. 15 · Matter & Separation (Chemistry)', desc: 'Ratio of pigment spot distance to solvent front distance (always 0 < R_f < 1)' },
+  { title: '10% Energy Pyramid & Mendel Ratios', unit: 'Ch. 14 · Genetics & Ecosystems (Stage 9 · OSN)', equation: 'E_n = E₁·(0.1)^(n−1)  |  3:1 & 9:3:3:1', desc: '10% trophic energy transfer per level; classic F₂ monohybrid & dihybrid phenotype ratios' },
+  { title: 'Chromatography Retention Factor (R_f)', unit: 'Ch. 15 · Matter & Separation (Chemistry)', equation: 'R_f = d_spot / d_solvent', desc: 'Ratio of pigment spot distance to solvent front distance (always 0 < R_f < 1)' },
   { title: 'Subatomic Particles & Mass Number', unit: 'Ch. 16 · Atomic Structure (Chemistry · Stage 8–9)', desc: 'Z = proton count (= neutral electrons); A = protons + neutrons in nucleus' },
   { title: 'Neutralisation & Logarithmic pH Scale', unit: 'Ch. 17 · Acids, Bases & pH (Chemistry)', desc: 'Acid + Base forms Salt + Water; each 1-unit pH drop raises [H⁺] tenfold' },
-  { title: 'Conservation of Mass & Mean Rate', unit: 'Ch. 18 · Chemical Reactions (Chemistry · Stage 9)', desc: 'Total mass of reactants equals products; mean rate = product change divided by time' }
+  { title: 'Conservation of Mass & Mean Rate', unit: 'Ch. 18 · Chemical Reactions (Chemistry · Stage 9)', equation: 'Σm_reactants = Σm_products  |  v = Δproduct / Δt', desc: 'Total mass of reactants equals products; mean rate = product change divided by time' }
 ];
 
 export const GLOSSARY_DEF_EN = {
@@ -275,22 +275,22 @@ export const OSN_DOMAINS_EN = {
 };
 
 export const OSN_FORMULAS_EN = [
-  { domain: 'Thermometry', name: 'Custom Thermometer Scale (°A)' },
+  { domain: 'Thermometry', name: 'Custom Thermometer Scale (°A)', eq: '(T_A − T_low) / (T_high − T_low) = T_C / 100 = T_R / 80' },
   { domain: 'Calorimetry', name: 'Black’s Principle & Heater Power' },
-  { domain: 'Kinematics', name: 'Chase Motion & Uniform Acceleration' },
-  { domain: 'Energy', name: 'Free-Fall Energy Ratio (OSN)' },
-  { domain: 'Fluids', name: 'U-Tube Manometer & Floating Fraction' },
+  { domain: 'Kinematics', name: 'Chase Motion & Uniform Acceleration', eq: 't_catch = Δs₀ / (v₂ − v₁)  |  v² = v₀² + 2as' },
+  { domain: 'Energy', name: 'Free-Fall Energy Ratio (OSN)', eq: 'KE / GPE = (h₀ − h) / h' },
+  { domain: 'Fluids', name: 'U-Tube Manometer & Floating Fraction', eq: 'ΔP = ρ·g·Δh  |  V_sub / V_total = ρ_obj / ρ_fluid' },
   { domain: 'Oscillations', name: 'Simple Pendulum & SHM Wave' },
-  { domain: 'Acoustics', name: 'Sound Level (dB) & Doppler Effect' },
-  { domain: 'Optics', name: 'Angled Mirrors, Lens & Magnifier' },
+  { domain: 'Acoustics', name: 'Sound Level (dB) & Doppler Effect', eq: 'L_n = L₁ + 10 log n  |  f_o = f_s · (v ± v_o)/(v ∓ v_s)' },
+  { domain: 'Optics', name: 'Angled Mirrors, Lens & Magnifier', eq: 'n = 360°/θ − 1  |  1/f = 1/s + 1/s′  |  M_mag = D/f (+1)' },
   { domain: 'Electrostatics', name: 'Coulomb, Zero-Field & Capacitor Energy' },
-  { domain: 'Circuits', name: 'Parallel Cells & Lamp Power Scaling' },
+  { domain: 'Circuits', name: 'Parallel Cells & Lamp Power Scaling', eq: 'I = E/(R + r/n)  |  P_new = (V_new/V_rated)² · P_rated' },
   { domain: 'Electromagnetism', name: 'Faraday EMF & Transformer Efficiency' },
   { domain: 'Gravitation', name: 'Inverse-Square Gravity Law' },
-  { domain: 'Cell Biology', name: 'Microscope Magnification & Actual Size' },
-  { domain: 'Ecology & Genetics', name: '10% Energy Pyramid & Mendel F₂ Ratios' },
-  { domain: 'Atomic Chemistry', name: 'Atomic Notation & Chromatography R_f' },
-  { domain: 'pH & Kinetics', name: 'Logarithmic pH Scale & Reaction Rate' }
+  { domain: 'Cell Biology', name: 'Microscope Magnification & Actual Size', eq: 'M_total = M_eye × M_obj  |  A = I / M (1 mm = 10³ μm)' },
+  { domain: 'Ecology & Genetics', name: '10% Energy Pyramid & Mendel F₂ Ratios', eq: 'E_n = E₁ × (0.1)^(n−1)  |  Mono 3:1 · Dihybrid 9:3:3:1' },
+  { domain: 'Atomic Chemistry', name: 'Atomic Notation & Chromatography R_f', eq: 'n⁰ = A − Z  |  R_f = d_spot / d_solvent' },
+  { domain: 'pH & Kinetics', name: 'Logarithmic pH Scale & Reaction Rate', eq: '[H⁺]₁ / [H⁺]₂ = 10^(pH₂ − pH₁)  |  Rate = ΔV_gas / Δt' }
 ];
 
 export const OSN_MCQ_EN = {
