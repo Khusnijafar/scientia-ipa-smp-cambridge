@@ -8,7 +8,8 @@ import {
   DEEP_PAGES,
   isEn,
   getLocalizedUnit,
-  renderVideoSalon
+  renderVideoSalon,
+  formatFormulaHtml
 } from './shared.js';
 
 const params = new URLSearchParams(window.location.search);
@@ -141,7 +142,7 @@ function renderBab() {
           <div class="formula-plaque">
             <div>
               <div class="plaque-kicker">Key Cambridge Equation · ${unit.formula.title}</div>
-              <div class="formula-equation">${rawUnit.formula.equation}</div>
+              <div class="formula-equation">${formatFormulaHtml(rawUnit.formula.equation)}</div>
               <div class="formula-vars">${varsHtml}</div>
             </div>
             <div class="formula-example">${unit.formula.example}</div>

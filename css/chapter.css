@@ -1281,7 +1281,9 @@
 }
 
 @media (max-width: 720px) {
-  .tier-cards-5, .osn-domain-grid, .osn-formula-grid { grid-template-columns: 1fr; }
+  .osn-domain-grid, .osn-formula-grid { grid-template-columns: 1fr; }
+  .tier-cards-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tier-cards-5 .tier-card:first-child { grid-column: 1 / -1; }
 }
 
 .footer-author-link {
@@ -1484,6 +1486,35 @@ html[data-lang="id"] .lang-en { display: none !important; }
 
 .main-nav .nav-link {
   white-space: nowrap;
+}
+
+.brand-subtitle {
+  white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  .brand-subtitle {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .main-nav {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-title {
+    font-size: 1.02rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-title {
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+  }
 }
 
 [data-theme="dark"] .hero-floating-card {
@@ -1846,6 +1877,107 @@ html[data-lang="id"] .lang-en { display: none !important; }
   border: 1.5px solid var(--border-strong);
   border-top: 4px solid var(--bg-terracotta);
   border-radius: 18px;
+}
+
+.portal-card .mono-tag {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.45;
+}
+
+[data-theme="dark"] .syllabus-card-media img {
+  filter: brightness(0.92) contrast(1.04);
+}
+
+/* Quick Chapter Jump Switcher inside Chapter Breadcrumb Bar */
+.breadcrumb-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quick-chapter-select {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 28px 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--accent-gold-border);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  cursor: pointer;
+  max-width: 260px;
+  text-overflow: ellipsis;
+}
+
+.quick-chapter-select:focus {
+  outline: none;
+  border-color: var(--bg-terracotta);
+}
+
+/* Grouped Subject Sections inside Scholar's Record Modal */
+.modal-subject-group {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--bg-primary);
+}
+
+.modal-subject-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.modal-subject-pct {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+/* Mobile Horizontal Scroll Cue on Deep-Dive Tables */
+.table-wrap,
+.editorial-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 720px) {
+  .portal-card {
+    padding: 22px 18px;
+  }
+
+  .quick-chapter-select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .table-wrap::after,
+  .editorial-table-wrap::after {
+    content: '← Geser tabel →';
+    display: block;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    padding: 5px 8px 2px;
+  }
+
+  html[data-lang="en"] .table-wrap::after,
+  html[data-lang="en"] .editorial-table-wrap::after {
+    content: '← Scroll table →';
+  }
+
+  .quiz-question-dots {
+    padding-bottom: 42px;
+  }
 }
 
 .portal-card:hover {

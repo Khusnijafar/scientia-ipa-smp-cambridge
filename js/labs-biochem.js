@@ -97,24 +97,24 @@ function mountCellOsmosisLab(container) {
       const vw = 88 * shrink;
       const vh = 56 * shrink;
       svg.innerHTML = `
-        <rect width="420" height="205" fill="#FAF8F3"/>
-        <rect x="92" y="26" width="236" height="152" rx="22" fill="#26604E" fill-opacity="0.12" stroke="#26604E" stroke-width="6"/>
-        <rect x="${210 - mw/2}" y="${102 - mh/2}" width="${mw}" height="${mh}" rx="14" fill="#FFFDF8" stroke="#B74126" stroke-width="2.2" stroke-dasharray="${isHypo ? '' : '5 3'}"/>
-        <ellipse cx="218" cy="106" rx="${vw/2}" ry="${vh/2}" fill="#466183" fill-opacity="0.28" stroke="#466183" stroke-width="1.6"/>
-        <circle cx="${210 - mw/2 + 28}" cy="${102 - mh/2 + 28}" r="14" fill="#B74126" opacity="0.85"/>
-        <ellipse cx="${210 + mw/2 - 24}" cy="${102 - mh/2 + 24}" rx="12" ry="6" fill="#26604E"/>
-        <ellipse cx="${210 - mw/2 + 28}" cy="${102 + mh/2 - 22}" rx="12" ry="6" fill="#26604E"/>
-        <text x="210" y="196" fill="#26604E" font-size="10.5" font-weight="700" text-anchor="middle">${state}</text>
+        <rect width="420" height="205" fill="var(--bg-primary)"/>
+        <rect x="92" y="26" width="236" height="152" rx="22" fill="#26604E" fill-opacity="0.16" stroke="var(--accent-emerald)" stroke-width="6"/>
+        <rect x="${210 - mw/2}" y="${102 - mh/2}" width="${mw}" height="${mh}" rx="14" fill="var(--bg-elevated)" stroke="var(--accent-crimson)" stroke-width="2.2" stroke-dasharray="${isHypo ? '' : '5 3'}"/>
+        <ellipse cx="218" cy="106" rx="${vw/2}" ry="${vh/2}" fill="var(--accent-cerulean)" fill-opacity="0.3" stroke="var(--accent-cerulean)" stroke-width="1.6"/>
+        <circle cx="${210 - mw/2 + 28}" cy="${102 - mh/2 + 28}" r="14" fill="var(--accent-crimson)" opacity="0.88"/>
+        <ellipse cx="${210 + mw/2 - 24}" cy="${102 - mh/2 + 24}" rx="12" ry="6" fill="var(--accent-emerald)"/>
+        <ellipse cx="${210 - mw/2 + 28}" cy="${102 + mh/2 - 22}" rx="12" ry="6" fill="var(--accent-emerald)"/>
+        <text x="210" y="196" fill="var(--accent-emerald)" font-size="10.5" font-weight="700" text-anchor="middle">${state}</text>
       `;
     } else {
       const r = isHypo ? 68 : 54 * shrink;
       svg.innerHTML = `
-        <rect width="420" height="205" fill="#FAF8F3"/>
-        <circle cx="210" cy="100" r="${r}" fill="#E5B241" fill-opacity="0.24" stroke="#B74126" stroke-width="3" stroke-dasharray="${isHypo && saltPct === 0 ? '9 5' : ''}"/>
-        <circle cx="210" cy="100" r="18" fill="#B74126" opacity="0.85"/>
-        <ellipse cx="${210 - r*0.48}" cy="84" rx="10" ry="5" fill="#B07712"/>
-        <ellipse cx="${210 + r*0.45}" cy="118" rx="10" ry="5" fill="#B07712"/>
-        <text x="210" y="194" fill="#B74126" font-size="10.5" font-weight="700" text-anchor="middle">${state}</text>
+        <rect width="420" height="205" fill="var(--bg-primary)"/>
+        <circle cx="210" cy="100" r="${r}" fill="#E5B241" fill-opacity="0.24" stroke="var(--accent-crimson)" stroke-width="3" stroke-dasharray="${isHypo && saltPct === 0 ? '9 5' : ''}"/>
+        <circle cx="210" cy="100" r="18" fill="var(--accent-crimson)" opacity="0.88"/>
+        <ellipse cx="${210 - r*0.48}" cy="84" rx="10" ry="5" fill="var(--accent-gold)"/>
+        <ellipse cx="${210 + r*0.45}" cy="118" rx="10" ry="5" fill="var(--accent-gold)"/>
+        <text x="210" y="194" fill="var(--accent-crimson)" font-size="10.5" font-weight="700" text-anchor="middle">${state}</text>
       `;
     }
   }
@@ -202,13 +202,13 @@ function mountPhotosynthesisLab(container) {
     }).join('');
 
     container.querySelector('#phSvg').innerHTML = `
-      <rect width="420" height="205" fill="#FAF8F3"/>
-      <circle cx="64" cy="48" r="${16 + light * 0.14}" fill="#E5B241" opacity="${0.3 + light * 0.007}"/>
-      <rect x="148" y="34" width="124" height="148" rx="10" fill="#466183" fill-opacity="0.14" stroke="#3B5984" stroke-width="2"/>
-      <path d="M180 172 C175 138, 195 126, 210 112 C225 126, 245 138, 240 172 Z" fill="#26604E" opacity="0.86"/>
+      <rect width="420" height="205" fill="var(--bg-primary)"/>
+      <circle cx="64" cy="48" r="${16 + light * 0.14}" fill="#E5B241" opacity="${0.35 + light * 0.0065}"/>
+      <rect x="148" y="34" width="124" height="148" rx="10" fill="var(--accent-cerulean)" fill-opacity="0.16" stroke="var(--accent-cerulean)" stroke-width="2"/>
+      <path d="M180 172 C175 138, 195 126, 210 112 C225 126, 245 138, 240 172 Z" fill="var(--accent-emerald)" opacity="0.9"/>
       ${bubbles}
-      <text x="342" y="92" fill="#26604E" font-size="22" font-weight="700" font-family="monospace" text-anchor="middle">${rate}</text>
-      <text x="342" y="112" fill="#4D423A" font-size="10" text-anchor="middle">${en ? 'O₂ bubbles/min' : 'O₂ / menit'}</text>
+      <text x="342" y="92" fill="var(--accent-emerald)" font-size="22" font-weight="700" font-family="monospace" text-anchor="middle">${rate}</text>
+      <text x="342" y="112" fill="var(--ink-secondary)" font-size="10" text-anchor="middle">${en ? 'O₂ bubbles/min' : 'O₂ / menit'}</text>
     `;
   }
 
@@ -272,18 +272,18 @@ function mountHumanEnzymeHeartLab(container) {
       : (en ? '<strong>Neutral Mouth (pH ~7):</strong> Salivary Amylase rapidly breaks down starch into maltose sugar.' : '<strong>Suasana Netral Mulut (pH ~7):</strong> Amilase air liur bekerja maksimal memecah amilum menjadi maltosa.');
 
     const bars = [
-      { label: 'Pepsin', val: pep, x: 78, col: '#B74126' },
-      { label: 'Amilase', val: amy, x: 188, col: '#26604E' },
-      { label: 'Lipase', val: lip, x: 298, col: '#3B5984' }
+      { label: 'Pepsin', val: pep, x: 78, col: 'var(--accent-crimson)' },
+      { label: en ? 'Amylase' : 'Amilase', val: amy, x: 188, col: 'var(--accent-emerald)' },
+      { label: 'Lipase', val: lip, x: 298, col: 'var(--accent-cerulean)' }
     ];
     container.querySelector('#enzSvg').innerHTML = `
-      <rect width="420" height="195" fill="#FAF8F3"/>
-      <line x1="36" y1="158" x2="390" y2="158" stroke="#1E1713" stroke-width="1.5"/>
+      <rect width="420" height="195" fill="var(--bg-primary)"/>
+      <line x1="36" y1="158" x2="390" y2="158" stroke="var(--ink-primary)" stroke-width="1.5"/>
       ${bars.map((b) => {
         const h = Math.max(4, b.val * 1.18);
         return `<rect x="${b.x}" y="${158 - h}" width="54" height="${h}" rx="6" fill="${b.col}"/>
                 <text x="${b.x + 27}" y="${150 - h}" fill="${b.col}" font-size="11" font-weight="700" text-anchor="middle">${b.val}%</text>
-                <text x="${b.x + 27}" y="177" fill="#1E1713" font-size="10.5" font-weight="700" text-anchor="middle">${b.label}</text>`;
+                <text x="${b.x + 27}" y="177" fill="var(--ink-primary)" font-size="10.5" font-weight="700" text-anchor="middle">${b.label}</text>`;
       }).join('')}
     `;
   }
@@ -354,11 +354,11 @@ function mountGeneticsLab(container) {
       : `<strong>Persilangan ${p1} × ${p2}:</strong> Genotipe AA (${counts.AA * 25}%) : Aa (${counts.Aa * 25}%) : aa (${counts.aa * 25}%). Rasio Fenotipe = <strong>${domPct}% Dominan : ${recPct}% Resesif</strong>.`;
 
     container.querySelector('#genSvg').innerHTML = `
-      <rect width="380" height="205" fill="#FAF8F3"/>
-      <text x="150" y="34" fill="#B74126" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g2[0]}</text>
-      <text x="246" y="34" fill="#B74126" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g2[1]}</text>
-      <text x="72" y="88" fill="#26604E" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g1[0]}</text>
-      <text x="72" y="158" fill="#26604E" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g1[1]}</text>
+      <rect width="380" height="205" fill="var(--bg-primary)"/>
+      <text x="150" y="34" fill="var(--accent-crimson)" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g2[0]}</text>
+      <text x="246" y="34" fill="var(--accent-crimson)" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g2[1]}</text>
+      <text x="72" y="88" fill="var(--accent-emerald)" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g1[0]}</text>
+      <text x="72" y="158" fill="var(--accent-emerald)" font-size="16" font-weight="700" font-family="monospace" text-anchor="middle">${g1[1]}</text>
       ${cells.map((c, idx) => {
         const col = idx % 2, row = Math.floor(idx / 2);
         const x = 104 + col * 96, y = 48 + row * 70;
@@ -394,7 +394,7 @@ function mountMatterLab(container) {
           <span class="lab-kicker">CHEMISTRY VIRTUAL LAB · 7Cm / MATTER &amp; CHROMATOGRAPHY</span>
           <h4>${en ? 'States of Water & Chromatography Rf Calculator' : 'Simulator Wujud Zat & Nilai Rf Kromatografi'}</h4>
         </div>
-        <span class="mono-tag">R_f = d_spot / d_solvent</span>
+        <span class="mono-tag">R<sub>f</sub> = d<sub>spot</sub> / d<sub>solvent</sub></span>
       </div>
       <div class="lab-body">
         <div class="lab-controls">
@@ -408,7 +408,7 @@ function mountMatterLab(container) {
           </div>
           <div class="lab-readouts">
             <div class="readout-box"><span>${en ? 'Physical State' : 'Wujud Zat'}</span><strong id="matState">-</strong></div>
-            <div class="readout-box"><span>${en ? 'Chromatography R_f' : 'Nilai R_f'}</span><strong id="matRf">0.60</strong></div>
+            <div class="readout-box"><span>${en ? 'Chromatography R<sub>f</sub>' : 'Nilai R<sub>f</sub>'}</span><strong id="matRf">0.60</strong></div>
           </div>
           <div class="lab-insight" id="matInsight"></div>
         </div>
@@ -427,8 +427,8 @@ function mountMatterLab(container) {
     container.querySelector('#matState').textContent = state;
     container.querySelector('#matRf').textContent = rf.toFixed(2);
     container.querySelector('#matInsight').innerHTML = en
-      ? `At <strong>${tempC} °C</strong>, water is <strong>${state}</strong>. In chromatography, <strong>R_f = ${dyeDist.toFixed(1)} / ${solvDist.toFixed(1)} = ${rf.toFixed(2)}</strong> (${rf > 0.65 ? 'highly soluble in mobile solvent' : 'stronger attraction to paper stationary phase'}).`
-      : `Pada <strong>${tempC} °C</strong>, air berwujud <strong>${state}</strong>. Pada kromatografi, <strong>R_f = ${dyeDist.toFixed(1)} / ${solvDist.toFixed(1)} = ${rf.toFixed(2)}</strong> (${rf > 0.65 ? 'sangat mudah larut dalam pelarut' : 'lebih kuat tertahan pada kertas'}).`;
+      ? `At <strong>${tempC} °C</strong>, water is <strong>${state}</strong>. In chromatography, <strong>R<sub>f</sub> = ${dyeDist.toFixed(1)} / ${solvDist.toFixed(1)} = ${rf.toFixed(2)}</strong> (${rf > 0.65 ? 'highly soluble in mobile solvent' : 'stronger attraction to paper stationary phase'}).`
+      : `Pada <strong>${tempC} °C</strong>, air berwujud <strong>${state}</strong>. Pada kromatografi, <strong>R<sub>f</sub> = ${dyeDist.toFixed(1)} / ${solvDist.toFixed(1)} = ${rf.toFixed(2)}</strong> (${rf > 0.65 ? 'sangat mudah larut dalam pelarut' : 'lebih kuat tertahan pada kertas'}).`;
 
     const pts = tempC < 0
       ? [0,1,2,3,4,5,6,7,8].map((i) => `<circle cx="${52 + (i % 3)*32}" cy="${68 + Math.floor(i/3)*32}" r="11" fill="#3B5984"/>`).join('')
@@ -438,14 +438,14 @@ function mountMatterLab(container) {
 
     const spotY = 160 - (dyeDist / solvDist) * 124;
     container.querySelector('#matSvg').innerHTML = `
-      <rect width="420" height="195" fill="#FAF8F3"/>
-      <rect x="24" y="24" width="132" height="146" rx="10" fill="#FFFDF8" stroke="#1E1713" stroke-width="1.6"/>
+      <rect width="420" height="195" fill="var(--bg-primary)"/>
+      <rect x="24" y="24" width="132" height="146" rx="10" fill="var(--bg-elevated)" stroke="var(--ink-primary)" stroke-width="1.6"/>
       ${pts}
-      <rect x="220" y="22" width="160" height="150" rx="8" fill="#FFFDF8" stroke="#3B5984" stroke-width="1.6"/>
-      <line x1="234" y1="160" x2="366" y2="160" stroke="#7B6D62" stroke-width="1.5"/>
-      <line x1="234" y1="36" x2="366" y2="36" stroke="#3B5984" stroke-dasharray="5 3" stroke-width="1.5"/>
-      <circle cx="300" cy="${spotY}" r="10" fill="#B74126" opacity="0.85"/>
-      <text x="300" y="186" fill="#3B5984" font-size="10" font-weight="700" text-anchor="middle">R_f = ${rf.toFixed(2)}</text>
+      <rect x="220" y="22" width="160" height="150" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-cerulean)" stroke-width="1.6"/>
+      <line x1="234" y1="160" x2="366" y2="160" stroke="var(--ink-muted)" stroke-width="1.5"/>
+      <line x1="234" y1="36" x2="366" y2="36" stroke="var(--accent-cerulean)" stroke-dasharray="5 3" stroke-width="1.5"/>
+      <circle cx="300" cy="${spotY}" r="10" fill="var(--accent-crimson)" opacity="0.88"/>
+      <text x="300" y="186" fill="var(--accent-cerulean)" font-size="10" font-weight="700" text-anchor="middle">Rf = ${rf.toFixed(2)}</text>
     `;
   }
   container.querySelector('#matT').addEventListener('input', (e) => { tempC = Number(e.target.value); draw(); });
@@ -544,9 +544,9 @@ function mountBohrAtomLab(container) {
     }).join('');
 
     container.querySelector('#atomSvg').innerHTML = `
-      <rect width="380" height="210" fill="#FAF8F3"/>
+      <rect width="380" height="210" fill="var(--bg-primary)"/>
       ${rings}
-      <circle cx="190" cy="105" r="18" fill="#E5B241" stroke="#B74126" stroke-width="2"/>
+      <circle cx="190" cy="105" r="18" fill="#E5B241" stroke="var(--accent-crimson)" stroke-width="2"/>
       <text x="190" y="110" fill="#1E1713" font-size="13" font-weight="700" font-family="monospace" text-anchor="middle">${sym}</text>
     `;
   }
@@ -618,11 +618,11 @@ function mountPhLab(container) {
       : (en ? '<strong>Excess Alkali:</strong> Red litmus turns blue. Add more HCl acid to neutralise toward pH 7!' : '<strong>Kelebihan Basa:</strong> Kertas lakmus merah berubah biru. Tambahkan asam HCl untuk menetralkan ke pH 7!');
 
     container.querySelector('#phMixSvg').innerHTML = `
-      <rect width="380" height="195" fill="#FAF8F3"/>
-      <polygon points="158,34 222,34 256,162 124,162" fill="#FFFDF8" stroke="#1E1713" stroke-width="2.2"/>
+      <rect width="380" height="195" fill="var(--bg-primary)"/>
+      <polygon points="158,34 222,34 256,162 124,162" fill="var(--bg-elevated)" stroke="var(--ink-primary)" stroke-width="2.2"/>
       <polygon points="142,96 238,96 254,160 126,160" fill="${col}" opacity="0.86"/>
       <text x="190" y="138" fill="#FFFFFF" font-size="18" font-weight="700" font-family="monospace" text-anchor="middle">pH ${pH.toFixed(1)}</text>
-      <text x="190" y="182" fill="#1E1713" font-size="10.5" font-weight="700" text-anchor="middle">${nat}</text>
+      <text x="190" y="182" fill="var(--ink-primary)" font-size="10.5" font-weight="700" text-anchor="middle">${nat}</text>
     `;
   }
   container.querySelector('#phAcid').addEventListener('input', (e) => { acidVol = Number(e.target.value); draw(); });
@@ -690,13 +690,13 @@ function mountReactionRateLab(container) {
     }).join(' ');
 
     container.querySelector('#rrSvg').innerHTML = `
-      <rect width="420" height="195" fill="#FAF8F3"/>
-      <line x1="42" y1="158" x2="390" y2="158" stroke="#1E1713" stroke-width="1.5"/>
-      <line x1="42" y1="158" x2="42" y2="24" stroke="#1E1713" stroke-width="1.5"/>
-      <line x1="42" y1="43" x2="386" y2="43" stroke="#26604E" stroke-dasharray="4 3" opacity="0.5"/>
-      <polyline points="${pts}" fill="none" stroke="#B74126" stroke-width="3"/>
-      <text x="380" y="37" fill="#26604E" font-size="9.5" font-weight="700" text-anchor="end">Max Yield = 60 cm³</text>
-      <text x="216" y="180" fill="#4D423A" font-size="10" font-family="monospace" text-anchor="middle">${en ? 'REACTION TIME (seconds) →' : 'WAKTU REAKSI (sekon) →'}</text>
+      <rect width="420" height="195" fill="var(--bg-primary)"/>
+      <line x1="42" y1="158" x2="390" y2="158" stroke="var(--ink-primary)" stroke-width="1.5"/>
+      <line x1="42" y1="158" x2="42" y2="24" stroke="var(--ink-primary)" stroke-width="1.5"/>
+      <line x1="42" y1="43" x2="386" y2="43" stroke="var(--accent-emerald)" stroke-dasharray="4 3" opacity="0.6"/>
+      <polyline points="${pts}" fill="none" stroke="var(--accent-crimson)" stroke-width="3"/>
+      <text x="380" y="37" fill="var(--accent-emerald)" font-size="9.5" font-weight="700" text-anchor="end">Max Yield = 60 cm³</text>
+      <text x="216" y="180" fill="var(--ink-secondary)" font-size="10" font-family="monospace" text-anchor="middle">${en ? 'REACTION TIME (seconds) →' : 'WAKTU REAKSI (sekon) →'}</text>
     `;
   }
 

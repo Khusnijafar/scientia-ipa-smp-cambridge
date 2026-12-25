@@ -89,6 +89,18 @@ export function applyTheme() {
   document.documentElement.setAttribute('data-theme', store.theme);
 }
 
+export function formatFormulaHtml(raw) {
+  if (!raw) return '';
+  const escaped = String(raw)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>')
+    .replace(/\^([A-Za-z0-9Δ−+-]+)/g, '<sup>$1</sup>')
+    .replace(/_([A-Za-z0-9Δρ]+)/g, '<sub>$1</sub>');
+}
+
 export function applyStaticI18n() {
   const en = store.lang === 'en';
   document.documentElement.setAttribute('data-lang', store.lang);
@@ -111,6 +123,33 @@ export function applyStaticI18n() {
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
+
+  // Bilingual brand subtitle & button accessible labels
+  document.querySelectorAll('.brand-subtitle').forEach((el) => {
+    if (el.textContent.includes('0893')) {
+      el.textContent = en ? 'Cambridge 0893 · Physics · Biology · Chemistry' : 'Cambridge 0893 · Fisika · Biologi · Kimia';
+    }
+  });
+  const progBtn = document.getElementById('openProgressBtn');
+  if (progBtn) {
+    const lbl = en ? 'Open Learning Progress Report' : 'Lihat Progres Belajar Anda';
+    progBtn.setAttribute('aria-label', lbl);
+    progBtn.setAttribute('title', lbl);
+  }
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    const lbl = en ? 'Toggle Light / Dark Mode' : 'Ubah mode pencahayaan';
+    themeBtn.setAttribute('aria-label', lbl);
+    themeBtn.setAttribute('title', lbl);
+  }
+  const glSearch = document.getElementById('glossarySearch');
+  if (glSearch) {
+    glSearch.setAttribute('aria-label', en ? 'Search scientific terms' : 'Cari istilah sains');
+  }
+  const mobBtn = document.getElementById('mobileMenuBtn');
+  if (mobBtn) {
+    mobBtn.setAttribute('aria-label', en ? 'Open navigation menu' : 'Buka menu navigasi');
+  }
 }
 
 export function setLang(nextLang) {
@@ -301,6 +340,61 @@ export function renderVideoSalon(unitId, mountEl) {
   });
 }
 
+function detectChapterContext() {
+  const path = window.location.pathname || '';
+  if (!path.includes('/materi/')) return null;
+  if (path.includes('besaran-dan-satuan')) return 'measurement';
+  if (path.includes('gaya-dan-gravitasi')) return 'gravity';
+  const params = new URLSearchParams(window.location.search);
+  return params.get('unit') || 'energy';
+}
+
+function mountChapterQuickSwitcher() {
+  const currentId = detectChapterContext();
+  const bar = document.querySelector('.breadcrumb-inner');
+  if (!currentId || !bar) return;
+
+  const en = isEn();
+  let select = document.getElementById('quickChapterSelect');
+  if (!select) {
+    select = document.createElement('select');
+    select.id = 'quickChapterSelect';
+    select.className = 'quick-chapter-select';
+    select.addEventListener('change', (e) => {
+      const targetId = e.target.value;
+      if (!targetId || targetId === currentId) return;
+      const href = DEEP_PAGES[targetId] ? DEEP_PAGES[targetId] : `bab.html?unit=${targetId}`;
+      window.location.href = href;
+    });
+
+    const tools = bar.querySelector('.reading-tools');
+    if (tools) {
+      bar.insertBefore(select, tools);
+    } else {
+      bar.appendChild(select);
+    }
+  }
+
+  select.setAttribute('aria-label', en ? 'Jump to another chapter' : 'Lompat ke bab lain');
+  const groups = [
+    { key: 'physics', label: en ? 'Physics (Ch. 01–10)' : 'Fisika (Bab 01–10)' },
+    { key: 'biology', label: en ? 'Biology (Ch. 11–14)' : 'Biologi (Bab 11–14)' },
+    { key: 'chemistry', label: en ? 'Chemistry (Ch. 15–18)' : 'Kimia (Bab 15–18)' }
+  ];
+
+  select.innerHTML = groups
+    .map((g) => {
+      const opts = CURRICULUM_UNITS.filter((u) => (u.subject || 'physics') === g.key)
+        .map((raw) => {
+          const u = getLocalizedUnit(raw);
+          return `<option value="${raw.id}" ${raw.id === currentId ? 'selected' : ''}>${u.number} · ${u.shortTitle}</option>`;
+        })
+        .join('');
+      return `<optgroup label="${g.label}">${opts}</optgroup>`;
+    })
+    .join('');
+}
+
 export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
   loadStore();
   applyTheme();
@@ -308,6 +402,11 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
   autoTranslateCommonChrome();
   applyStaticI18n();
   updateHeaderMastery();
+  mountChapterQuickSwitcher();
+
+  onLangChange(() => {
+    mountChapterQuickSwitcher();
+  });
 
   if (typeof onLangSwitch === 'function') {
     onLangChange(onLangSwitch);
@@ -367,22 +466,50 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
     if (!body) return;
     const m = computeMastery();
     const en = isEn();
-    const unitRows = CURRICULUM_UNITS.map((raw) => {
-      const u = getLocalizedUnit(raw);
-      const doneObj = raw.objectives.filter((_, i) => store.checkedObjectives[`${raw.id}-${i}`]).length;
-      const unitQs = TIERED_QUIZZES.filter((q) => q.unitId === raw.id);
-      const unitCorrect = unitQs.filter((q) => store.quizAnswers[q.id]?.correct).length;
-      const pct = Math.round(((doneObj / raw.objectives.length) * 0.5 + (unitCorrect / unitQs.length) * 0.5) * 100);
-      return `
-        <div class="pb-row">
-          <div class="pb-head">
-            <span><strong>${u.number}</strong> · ${u.shortTitle}</span>
-            <span style="font-family:var(--font-mono);color:var(--accent-gold)">${pct}%</span>
+
+    const groups = [
+      { key: 'physics', label: en ? 'Physics (10 Ch.)' : 'Fisika (10 Bab)', cls: 'subject-physics' },
+      { key: 'biology', label: en ? 'Biology (4 Ch.)' : 'Biologi (4 Bab)', cls: 'subject-biology' },
+      { key: 'chemistry', label: en ? 'Chemistry (4 Ch.)' : 'Kimia (4 Bab)', cls: 'subject-chemistry' }
+    ];
+
+    const groupedHtml = groups
+      .map((g) => {
+        const units = CURRICULUM_UNITS.filter((u) => (u.subject || 'physics') === g.key);
+        let pctSum = 0;
+        const rows = units
+          .map((raw) => {
+            const u = getLocalizedUnit(raw);
+            const doneObj = raw.objectives.filter((_, i) => store.checkedObjectives[`${raw.id}-${i}`]).length;
+            const unitQs = TIERED_QUIZZES.filter((q) => q.unitId === raw.id);
+            const unitCorrect = unitQs.filter((q) => store.quizAnswers[q.id]?.correct).length;
+            const objScore = raw.objectives.length ? doneObj / raw.objectives.length : 0;
+            const quizScore = unitQs.length ? unitCorrect / unitQs.length : 0;
+            const pct = Math.round((objScore * 0.5 + quizScore * 0.5) * 100);
+            pctSum += pct;
+            return `
+              <div class="pb-row">
+                <div class="pb-head">
+                  <span><strong>${u.number}</strong> · ${u.shortTitle}</span>
+                  <span style="font-family:var(--font-mono);color:var(--accent-gold)">${pct}%</span>
+                </div>
+                <div class="pb-bar"><div class="pb-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          })
+          .join('');
+        const avgPct = units.length ? Math.round(pctSum / units.length) : 0;
+        return `
+          <div class="modal-subject-group">
+            <div class="modal-subject-head">
+              <span class="subject-badge ${g.cls}">${g.label}</span>
+              <span class="modal-subject-pct">${avgPct}%</span>
+            </div>
+            <div class="progress-breakdown">${rows}</div>
           </div>
-          <div class="pb-bar"><div class="pb-fill" style="width:${pct}%"></div></div>
-        </div>
-      `;
-    }).join('');
+        `;
+      })
+      .join('');
 
     body.innerHTML = `
       <div class="scholar-banner">
@@ -395,7 +522,7 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
         </div>
         <div class="scholar-pct">${m.overallPct}%</div>
       </div>
-      <div class="progress-breakdown">${unitRows}</div>
+      ${groupedHtml}
     `;
   }
 
@@ -409,6 +536,9 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
     if (okBtn) okBtn.addEventListener('click', close);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) close();
     });
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {

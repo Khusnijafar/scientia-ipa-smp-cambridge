@@ -1,6 +1,6 @@
 import { OSN_DOMAINS, OSN_FORMULAS, OSN_MCQ_BANK, OSN_ESSAY_BANK } from './data/osn-bank.js';
 import { OSN_DOMAINS_EN, OSN_FORMULAS_EN, OSN_MCQ_EN, OSN_ESSAYS_EN } from './data/content-en.js';
-import { initSharedChrome, store, saveStore, getUnitHref, isEn } from './shared.js';
+import { initSharedChrome, store, saveStore, getUnitHref, isEn, formatFormulaHtml } from './shared.js';
 
 let activeLevel = 'all';
 let activeSubject = 'all';
@@ -269,7 +269,7 @@ function renderOsnFormulas() {
       <div class="formula-item" style="flex-direction:column;align-items:flex-start;gap:8px">
         <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:0.12em">${tr ? tr.domain : f.domain}</div>
         <h4 style="font-size:1.18rem">${tr ? tr.name : f.name}</h4>
-        <div class="formula-item-eq" style="white-space:normal;width:100%;text-align:center">${f.eq}</div>
+        <div class="formula-item-eq" style="white-space:normal;width:100%;text-align:center">${formatFormulaHtml(f.eq)}</div>
       </div>
     `;
   }).join('');

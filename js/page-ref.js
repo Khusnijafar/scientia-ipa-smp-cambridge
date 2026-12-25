@@ -1,7 +1,7 @@
 import { CURIOSITY_FACTS } from './data/facts.js';
 import { FORMULA_SHEET, BILINGUAL_GLOSSARY } from './data/glossary.js';
 import { FACTS_EN, FORMULAS_EN, GLOSSARY_DEF_EN } from './data/content-en.js';
-import { initSharedChrome, getUnitHref, isEn } from './shared.js';
+import { initSharedChrome, getUnitHref, isEn, formatFormulaHtml } from './shared.js';
 
 let factFilter = 'all';
 
@@ -22,7 +22,7 @@ function renderFormulasAndGlossary() {
           <h4>${tr ? tr.title : f.title}</h4>
           <p>${tr ? tr.desc : f.desc}</p>
         </div>
-        <div class="formula-item-eq">${f.equation}</div>
+        <div class="formula-item-eq">${formatFormulaHtml(f.equation)}</div>
       </div>
     `;
   }).join('');
