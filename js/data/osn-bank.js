@@ -1,18 +1,21 @@
 /**
- * Bank Soal & Analisis OSN IPA Fisika SMP
- * Disusun & diverifikasi secara matematis merujuk langsung pada
+ * Bank Soal & Analisis OSN IPA SMP (Fisika · Biologi · Kimia)
+ * Disusun & diverifikasi secara ilmiah merujuk langsung pada
  * Buku Resmi Puspresnas Kemendikdasmen: Soal OSN Tingkat SMP 2025
  * (Tingkat Kabupaten, Provinsi, Semi Final, dan Final).
  */
 
 export const OSN_DOMAINS = [
-  { id: 'thermal', name: 'Suhu, Pemuaian & Kalor', weight: '15%', unitId: 'thermal', topics: 'Termometer kustom, bimetal, Asas Black, pemanas, perubahan wujud' },
-  { id: 'kinematics', name: 'Kinematika, Gaya & Energi', weight: '20%', unitId: 'kinematics', topics: 'GLB kejar-kejaran, GLBB, bidang miring, Newton I–III, Ek/Ep' },
-  { id: 'fluids', name: 'Tekanan & Fluida Statis', weight: '10%', unitId: 'fluids', topics: 'Pipa U hidrostatis, Archimedes terapung, dinamika balok di air' },
-  { id: 'sound', name: 'Getaran, Gelombang & Bunyi', weight: '17%', unitId: 'sound', topics: 'GHS pegas/bandul, beda fase, taraf intensitas dB, Efek Doppler' },
-  { id: 'optics', name: 'Cahaya & Optika Geometri', weight: '18%', unitId: 'optics', topics: 'Cermin bersudut, lensa-cermin gabungan, cacat mata, lup, dispersi' },
-  { id: 'electricity', name: 'Listrik Statis & Dinamis', weight: '12%', unitId: 'electricity', topics: 'Coulomb, medan nol, seri-paralel, baterai paralel, daya kWh, kapasitor' },
-  { id: 'em_space', name: 'Elektromagnet & IPBA', weight: '8%', unitId: 'space', topics: 'Faraday, generator, efisiensi trafo, Lorentz, megathrust, Blood Moon' }
+  { id: 'thermal', subject: 'physics', name: 'Suhu, Pemuaian & Kalor', weight: '8%', unitId: 'thermal', topics: 'Termometer kustom, bimetal, Asas Black, pemanas, perubahan wujud' },
+  { id: 'kinematics', subject: 'physics', name: 'Kinematika, Gaya & Energi', weight: '10%', unitId: 'kinematics', topics: 'GLB kejar-kejaran, GLBB, bidang miring, Newton I–III, Ek/Ep' },
+  { id: 'fluids', subject: 'physics', name: 'Tekanan & Fluida Statis', weight: '5%', unitId: 'fluids', topics: 'Pipa U hidrostatis, Archimedes terapung, dinamika balok di air' },
+  { id: 'sound', subject: 'physics', name: 'Getaran, Gelombang & Bunyi', weight: '8%', unitId: 'sound', topics: 'GHS pegas/bandul, beda fase, taraf intensitas dB, Efek Doppler' },
+  { id: 'optics', subject: 'physics', name: 'Cahaya & Optika Geometri', weight: '9%', unitId: 'optics', topics: 'Cermin bersudut, lensa-cermin gabungan, cacat mata, lup, dispersi' },
+  { id: 'electricity', subject: 'physics', name: 'Listrik Statis & Dinamis', weight: '6%', unitId: 'electricity', topics: 'Coulomb, medan nol, seri-paralel, baterai paralel, daya kWh, kapasitor' },
+  { id: 'em_space', subject: 'physics', name: 'Elektromagnet & IPBA', weight: '4%', unitId: 'space', topics: 'Faraday, generator, efisiensi trafo, Lorentz, megathrust, Blood Moon' },
+  { id: 'bio_cell_eco', subject: 'biology', name: 'Biologi Sel, Evolusi & Ekologi', weight: '18%', unitId: 'bio-cells', topics: 'Urey–Miller, prokariotik/Archaea, keanekaragaman hayati, seleksi alam, osmosis, ekosistem' },
+  { id: 'bio_physio_gen', subject: 'biology', name: 'Fisiologi Tumbuhan, Manusia & Genetika', weight: '17%', unitId: 'bio-plants', topics: 'Anatomi daun palisade, fotosintesis, enzim, jantung, nefron, persilangan Mendel' },
+  { id: 'chem_matter_rxn', subject: 'chemistry', name: 'Kimia: Materi, Atom, pH & Laju Reaksi', weight: '15%', unitId: 'chem-reactions', topics: 'Pemisahan/kromatografi Rf, konfigurasi atom/ion, skala logaritmik pH, Lavoisier & tumbukan' }
 ];
 
 export const OSN_FORMULAS = [
@@ -27,7 +30,11 @@ export const OSN_FORMULAS = [
   { domain: 'Listrik Statis', name: 'Coulomb, Medan Nol & Kapasitor', eq: 'F = k·q₁q₂/r²  |  x/(d−x) = √(q₁/q₂)  |  E = ½Q²/C' },
   { domain: 'Listrik Dinamis', name: 'Baterai Paralel & Daya Lampu', eq: 'I = E/(R + r/n)  |  P_baru = (V_baru/V_nom)² · P_nom' },
   { domain: 'Elektromagnet', name: 'GGL Faraday & Efisiensi Trafo', eq: 'ε = N·ΔΦ/Δt  |  η = (Vs·Is)/(Vp·Ip)' },
-  { domain: 'Gravitasi', name: 'Hukum Kuadrat Terbalik', eq: 'F₂ / F₁ = (r₁ / r₂)²' }
+  { domain: 'Gravitasi', name: 'Hukum Kuadrat Terbalik', eq: 'F₂ / F₁ = (r₁ / r₂)²' },
+  { domain: 'Biologi Sel', name: 'Perbesaran Mikroskop & Ukuran Sel', eq: 'M_total = M_ok × M_obj  |  A = I / M (1 mm = 10³ μm)' },
+  { domain: 'Biologi Ekologi', name: 'Piramida Energi 10% & Rasio Mendel', eq: 'E_n = E₁ × (0,1)^(n−1)  |  Mono 3:1 · Dihibrid 9:3:3:1' },
+  { domain: 'Kimia Atom', name: 'Notasi Atom & Kromatografi R_f', eq: 'n⁰ = A − Z  |  R_f = d_noda / d_pelarut' },
+  { domain: 'Kimia pH & Laju', name: 'Skala Logaritmik pH & Laju Reaksi', eq: '[H⁺]₁ / [H⁺]₂ = 10^(pH₂ − pH₁)  |  v = ΔV_gas / Δt' }
 ];
 
 export const OSN_MCQ_BANK = [
@@ -369,6 +376,135 @@ export const OSN_MCQ_BANK = [
     answer: 0,
     hint: 'Cahaya biru berpanjang gelombang pendek dihamburkan atmosfer Bumi (hamburan Rayleigh), sedangkan cahaya merah-oranye menembus dan dibiaskan menuju bayangan Umbra.',
     solution: 'Saat Bumi di antara Matahari dan Bulan, atmosfer Bumi menghamburkan cahaya biru dan membiaskan cahaya merah-oranye berpanjang gelombang panjang melengkung masuk ke kerucut Umbra sehingga menyinari Bulan dengan warna merah tembaga.'
+  },
+
+  /* ===================== TAMBAHAN OSN BIOLOGI & KIMIA (REF. OSN IPA 2025) ===================== */
+  {
+    id: 'osn-k7',
+    level: 'kabupaten',
+    levelLabel: 'OSN-K · Kabupaten (Biologi)',
+    domain: 'bio_cell_eco',
+    unitId: 'bio-genetics',
+    ref: 'Ref. OSN-K IPA 2025 #1 & #3',
+    question: 'Dalam eksperimen Urey–Miller yang menyimulasikan atmosfer Bumi purba, loncatan listrik pada gas CH₄, NH₃, H₂, dan uap air berhasil membentuk asam amino. Sementara itu, perbedaan corak warna bulu pada berbagai ras kucing domestik (Felis catus) merupakan contoh keanekaragaman hayati tingkat...',
+    options: [
+      'Asam amino (abiotik); keanekaragaman tingkat GEN',
+      'Sel hidup utuh; keanekaragaman tingkat JENIS (Spesies)',
+      'Gas oksigen bebas; keanekaragaman tingkat EKOSISTEM',
+      'Asam amino; keanekaragaman tingkat BIOMA'
+    ],
+    answer: 0,
+    hint: 'Semua kucing domestik berada dalam SATU spesies yang sama (Felis catus) — variasi di dalam spesies tunggal disebut keanekaragaman tingkat apa?',
+    solution: 'Eksperimen Urey–Miller membuktikan pembentukan abiotik asam amino dari gas reduktif purba. Variasi sifat (warna bulu, bentuk wajah) di dalam satu spesies tunggal (Felis catus) adalah keanekaragaman hayati tingkat GEN (Ref. OSN-K IPA 2025 #1 & #3).'
+  },
+  {
+    id: 'osn-k8',
+    level: 'kabupaten',
+    levelLabel: 'OSN-K · Kabupaten (Kimia)',
+    domain: 'chem_matter_rxn',
+    unitId: 'chem-matter',
+    ref: 'Ref. OSN-K IPA · Pemisahan',
+    question: 'Seorang siswa ingin memisahkan campuran padat yang terdiri atas serbuk besi, pasir silika, garam dapur (NaCl), dan kapur barus (kamfer) di laboratorium. Urutan langkah pemisahan paling efisien adalah...',
+    options: [
+      'Destilasi langsung → filtrasi → kromatografi',
+      'Pemisahan magnetik (besi) → sublimasi (kamfer) → pelarutan air & filtrasi (pasir) → evaporasi/kristalisasi (garam)',
+      'Filtrasi kering → sentrifugasi → elektrolisis',
+      'Sublimasi → pemisahan magnetik → penyaringan tanpa air'
+    ],
+    answer: 1,
+    hint: 'Manfaatkan sifat fisik khas tiap komponen: besi magnetik, kamfer menyublim, pasir tak larut air, garam larut air!',
+    solution: 'Langkah 1: Magnet menarik serbuk besi. Langkah 2: Pemanasan lembut menyublimkan kamfer murni. Langkah 3: Tambah air hangat lalu filtrasi memisahkan residu pasir dari filtrat air garam. Langkah 4: Evaporasi/kristalisasi menghasilkan kristal garam NaCl.'
+  },
+  {
+    id: 'osn-p7',
+    level: 'provinsi',
+    levelLabel: 'OSN-P · Provinsi (Biologi)',
+    domain: 'bio_cell_eco',
+    unitId: 'bio-genetics',
+    ref: 'Ref. OSN-P IPA 2025 #2',
+    question: 'Pengamatan dua danau menunjukkan Danau A jernih (DO / oksigen terlarut = 8,2 mg/L, pH = 7,1, nitrat rendah) sedangkan Danau B hijau pekat akibat ledakan alga (DO malam hari turun ke 1,8 mg/L, nitrat & fosfat tinggi). Proses ekologis apakah yang terjadi di Danau B dan mengapa ikan banyak mati saat malam?',
+    options: [
+      'Suksesi primer; ikan kekurangan cahaya untuk berenang',
+      'Eutrofikasi; dekomposisi alga mati oleh bakteri aerob dan respirasi malam menguras oksigen terlarut (hipoksia)',
+      'Bioakumulasi logam berat; kadar CO₂ menjadi nol',
+      'Nitrifikasi alami; pH air naik menjadi 14'
+    ],
+    answer: 1,
+    hint: 'Limbah pupuk (nitrat/fosfat) memicu algal bloom — saat alga mati membusuk oleh bakteri aerob, gas apakah yang habis dikonsumsi?',
+    solution: 'Kelebihan nutrien nitrat/fosfat memicu eutrofikasi (ledakan alga). Lapisan alga menghalangi cahaya ke dasar dan saat alga mati, bakteri pengurai aerob mengonsumsi oksigen terlarut (DO) secara masif hingga ikan mengalami hipoksia dan mati (Ref. OSN-P IPA 2025 #2).'
+  },
+  {
+    id: 'osn-p8',
+    level: 'provinsi',
+    levelLabel: 'OSN-P · Provinsi (Kimia)',
+    domain: 'chem_matter_rxn',
+    unitId: 'chem-acids',
+    ref: 'Ref. OSN-P IPA · Skala pH',
+    question: 'Sebanyak 10 mL larutan asam kuat HCl dengan pH = 2 diencerkan dengan air murni hingga volume totalnya tepat menjadi 1.000 mL (pengenceran 100 kali). Berapakah nilai pH larutan HCl setelah pengenceran tersebut?',
+    options: ['pH = 0', 'pH = 3', 'pH = 4', 'pH = 7'],
+    answer: 2,
+    hint: 'Pengenceran 100 kali (= 10²×) menurunkan konsentrasi [H⁺] menjadi 1/100 kali semula → pH asam kuat naik sebesar log₁₀(100)!',
+    solution: 'Awal: pH = 2 berarti [H⁺] = 10⁻² M. Setelah diencerkan 100× (10 mL → 1.000 mL), [H⁺] baru = 10⁻² / 100 = 10⁻⁴ M → pH = −log(10⁻⁴) = 4!'
+  },
+  {
+    id: 'osn-sf7',
+    level: 'semifinal',
+    levelLabel: 'OSN Semi Final (Biologi)',
+    domain: 'bio_physio_gen',
+    unitId: 'bio-plants',
+    ref: 'Ref. OSN-K/SF IPA 2025 · Fisiologi Daun',
+    question: 'Pada eksperimen Ingenhousz (tumbuhan air Hydrilla dalam corong kaca), laju pelepasan gelembung O₂ meningkat tajam saat diberi tambahan natrium bikarbonat (NaHCO₃) ke dalam air di bawah cahaya terang. Peran kimia NaHCO₃ dalam eksperimen ini adalah...',
+    options: [
+      'Menyerap gas oksigen agar air menjadi vakum',
+      'Meningkatkan konsentrasi karbon dioksida (CO₂) terlarut sehingga menghilangkan CO₂ sebagai faktor pembatas fotosintesis',
+      'Menurunkan suhu air hingga 0 °C agar enzim aktif',
+      'Berfungsi sebagai pupuk klorofil instan'
+    ],
+    answer: 1,
+    hint: 'NaHCO₃ dalam air terurai melepaskan gas CO₂ — bahan baku utama fotosintesis bersama air!',
+    solution: 'Natrium bikarbonat (NaHCO₃) larut dalam air menyediakan sumber tambahan CO₂ terlarut. Ketika cahaya sudah cukup terang, peningkatan CO₂ mengatasi faktor pembatas sehingga laju fotosintesis dan jumlah gelembung O₂ melonjak drastis.'
+  },
+  {
+    id: 'osn-sf8',
+    level: 'semifinal',
+    levelLabel: 'OSN Semi Final (Kimia)',
+    domain: 'chem_matter_rxn',
+    unitId: 'chem-atoms',
+    ref: 'Ref. OSN SF IPA · Ikatan & Konfigurasi',
+    question: 'Unsur M bernomor atom 12 bereaksi sempurna dengan unsur X bernomor atom 17 membentuk suatu senyawa stabil. Rumus kimia senyawa dan jenis ikatan yang terbentuk adalah...',
+    options: [
+      'MX — ikatan kovalen tunggal',
+      'MX₂ — ikatan ionik (transfer 2 elektron dari satu atom M ke dua atom X)',
+      'M₂X — ikatan ionik',
+      'MX₂ — ikatan kovalen rangkap dua'
+    ],
+    answer: 1,
+    hint: 'Tulis konfigurasi elektron M (Z=12 → 2.8.2) dan X (Z=17 → 2.8.7) untuk menentukan muatan ion masing-masing!',
+    solution: 'M (2.8.2, Magnesium) melepas 2 elektron membentuk kation M²⁺. X (2.8.7, Klorin) menangkap 1 elektron membentuk anion X⁻. Agar muatan netral, 1 ion M²⁺ mengikat 2 ion X⁻ → rumus ionik MX₂ (MgCl₂)!'
+  },
+  {
+    id: 'osn-f7',
+    level: 'final',
+    levelLabel: 'OSN Final · Nasional (Biologi)',
+    domain: 'bio_physio_gen',
+    unitId: 'bio-genetics',
+    ref: 'Ref. OSN Final IPA · Genetika',
+    question: 'Pada persilangan dihibrid kacang kapri bergenotipe heterozigot ganda BbKk (bulat kuning) × BbKk (bulat kuning), dari 320 biji keturunan F₂ yang dihasilkan, berapakah perkiraan jumlah biji yang berfenotipe BULAT HIJAU (B_kk)?',
+    options: ['20 biji', '60 biji', '180 biji', '240 biji'],
+    hint: 'Rasio fenotipe dihibrid F₂ adalah 9 (bulat kuning) : 3 (bulat hijau) : 3 (keriput kuning) : 1 (keriput hijau) dari total 16 bagian!',
+    solution: 'Fraksi fenotipe Bulat Hijau (B_kk) pada dihibrid F₂ adalah 3/16. Maka dari 320 biji: (3/16) × 320 = 3 × 20 = 60 biji!'
+  },
+  {
+    id: 'osn-f8',
+    level: 'final',
+    levelLabel: 'OSN Final · Nasional (Kimia)',
+    domain: 'chem_matter_rxn',
+    unitId: 'chem-reactions',
+    ref: 'Ref. OSN Final IPA · Stoikiometri',
+    question: 'Dalam reaksi pembakaran sempurna gas metana: CH₄ + 2O₂ → CO₂ + 2H₂O, diketahui massa 16 g CH₄ bereaksi tepat habis dengan 64 g O₂ menghasilkan 44 g CO₂ dan sejumlah air. Jika tersedia 8 g CH₄ dan 64 g O₂, berapakah massa gas CO₂ maksimum yang dapat terbentuk?',
+    options: ['11 gram', '22 gram', '44 gram', '66 gram'],
+    hint: 'Tentukan pereaksi pembatas (limiting reactant): 8 g CH₄ adalah SETENGAH dari 16 g CH₄, sedangkan 64 g O₂ berlebih!',
+    solution: 'Perbandingan massa tetap (Hukum Proust): 16 g CH₄ : 64 g O₂ → 44 g CO₂ : 36 g H₂O. Dengan hanya 8 g CH₄ (setengahnya), CH₄ bertindak sebagai pereaksi pembatas (hanya butuh 32 g O₂, sisa 32 g O₂) sehingga menghasilkan tepat ½ × 44 g = 22 gram CO₂!'
   }
 ];
 
@@ -419,6 +555,30 @@ export const OSN_ESSAY_BANK = [
       '<strong>Langkah 2 — Masukkan ke persamaan GLBB (v₀ = 0):</strong> L = ½ · a · t² = ½ · (g · h / L) · t² → kalikan kedua ruas dengan L: <strong>L² = ½ · g · h · t²</strong>.',
       '<strong>Langkah 3 — Substitusi angka:</strong> L² = ½ × 10 × 1,8 × (1)² = <strong>9 m²</strong> → L = <strong>3,0 meter</strong>!',
       '<strong>Jawaban Akhir (Pythagoras ΔPRQ):</strong> RQ = √(L² − h²) = √(3² − 1,8²) = √(9 − 3,24) = √5,76 = <strong>2,4 meter</strong>!'
+    ]
+  },
+  {
+    id: 'osn-e5',
+    num: 'Uraian OSN Final Biologi #1',
+    tag: 'Genetika Dihibrid & Aliran Energi Ekosistem',
+    problem: 'Seorang peneliti menyilangkan tanaman kapri galur murni batang tinggi biji bulat (TTBB) dengan batang pendek biji keriput (ttbb) hingga menghasilkan F₁ seluruhnya TtBb, lalu menyilangkan sesama F₁ (TtBb × TtBb) menghasilkan 480 tanaman F₂. (1) Tentukan rasio fenotipe F₂ dan perkiraan jumlah tanaman batang TINGGI biji KERIPUT (T_bb)! (2) Jika populasi tanaman tersebut menyimpan energi 80.000 kJ sebagai produsen dalam rantai makanan Produsen → Ulat → Burung Kutilang → Elang, hitung energi yang diterima populasi Elang (efisiensi trofik 10%)!',
+    steps: [
+      '<strong>Langkah 1 — Gamet F₁ (TtBb):</strong> Setiap induk heterozigot ganda membentuk 4 macam gamet sama banyak: <strong>TB, Tb, tB, tb</strong>.',
+      '<strong>Langkah 2 — Rasio Fenotipe Dihibrid F₂ (16 Kombinasi):</strong> 9 Tinggi Bulat (T_B_) : <strong>3 Tinggi Keriput (T_bb)</strong> : 3 Pendek Bulat (ttB_) : 1 Pendek Keriput (ttbb).',
+      '<strong>Langkah 3 — Jumlah Tanaman Tinggi Keriput dari 480 F₂:</strong> (3 / 16) × 480 = 3 × 30 = <strong>90 tanaman</strong>!',
+      '<strong>Jawaban Akhir (Aturan 10% Ekosistem):</strong> Produsen = 80.000 kJ → Ulat (×0,1) = 8.000 kJ → Burung Kutilang (×0,1) = 800 kJ → Elang (×0,1) = <strong>80 kJ</strong>!'
+    ]
+  },
+  {
+    id: 'osn-e6',
+    num: 'Uraian OSN Final Kimia #2',
+    tag: 'Kekekalan Massa, Laju Reaksi & Netralisasi',
+    problem: 'Dalam eksperimen reaksi antara pualam CaCO₃ dengan asam klorida HCl encer pada labu terbuka di atas neraca: CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g). Massa total awal sistem adalah 120,00 g. Setelah 60 detik reaksi berhenti tepat saat massa pada neraca menjadi 117,80 g. Tentukan: (1) massa total gas CO₂ yang dilepaskan, (2) laju reaksi rata-rata dalam gram CO₂ per detik selama 60 detik pertama, dan (3) bagaimana grafik berubah jika bongkahan pualam digerus menjadi serbuk halus dengan massa sama?',
+    steps: [
+      '<strong>Langkah 1 — Hukum Kekekalan Massa Lavoisier:</strong> Penurunan angka neraca pada labu terbuka semata berasal dari gas CO₂ yang lolos ke udara: m_CO₂ = 120,00 g − 117,80 g = <strong>2,20 gram CO₂</strong>.',
+      '<strong>Langkah 2 — Laju Reaksi Rata-Rata:</strong> Laju = Δm_gas / Δt = 2,20 g / 60 s ≈ <strong>0,0367 g/detik</strong> (atau 2,20 g/menit).',
+      '<strong>Langkah 3 — Analisis Teori Tumbukan (Serbuk Halus):</strong> Menggerus CaCO₃ memperbesar luas permukaan sentuh → frekuensi tumbukan efektif per detik meningkat tajam → <strong>kurva awal jauh lebih curam</strong> dan reaksi selesai dalam waktu lebih singkat (< 60 detik).',
+      '<strong>Jawaban Akhir:</strong> (1) <strong>2,20 g CO₂</strong>; (2) <strong>0,0367 g/s</strong>; (3) Grafik serbuk halus lebih curam & cepat mendatar, namun <strong>massa total gas akhir tetap tepat 2,20 g</strong> (massa akhir neraca tetap 117,80 g) karena massa reaktan pembatas tidak berubah!'
     ]
   }
 ];

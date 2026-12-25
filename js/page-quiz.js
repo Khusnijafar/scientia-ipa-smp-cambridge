@@ -12,43 +12,82 @@ import {
 
 const params = new URLSearchParams(window.location.search);
 let quizTier = 'all';
+let quizSubject = 'all';
 let quizUnit = CURRICULUM_UNITS.some((u) => u.id === params.get('unit')) ? params.get('unit') : 'all';
 let quizIndex = 0;
 let showHint = false;
 
-function getFiltered() {
+const unitSubjectMap = new Map(CURRICULUM_UNITS.map((u) => [u.id, u.subject || 'physics']));
+
+if (quizUnit !== 'all') {
+  quizSubject = unitSubjectMap.get(quizUnit) || 'all';
+}
+
+function getBySubjectAndUnit() {
   return TIERED_QUIZZES.filter((q) => {
-    const matchTier = quizTier === 'all' || q.tier === quizTier;
+    const subj = unitSubjectMap.get(q.unitId) || 'physics';
+    const matchSubj = quizSubject === 'all' || subj === quizSubject;
     const matchUnit = quizUnit === 'all' || q.unitId === quizUnit;
-    return matchTier && matchUnit;
+    return matchSubj && matchUnit;
   });
+}
+
+function getFiltered() {
+  return getBySubjectAndUnit().filter((q) => quizTier === 'all' || q.tier === quizTier);
 }
 
 function populateUnitSelect() {
   const en = isEn();
   const select = document.getElementById('quizUnitSelect');
   if (!select) return;
-  select.innerHTML = `<option value="all">${en ? 'All 10 Chapters (Grade 7–9 + OSN)' : 'Semua 10 Bab (Kelas VII–IX + OSN)'}</option>`;
-  CURRICULUM_UNITS.forEach((raw) => {
+
+  const visibleUnits =
+    quizSubject === 'all'
+      ? CURRICULUM_UNITS
+      : CURRICULUM_UNITS.filter((u) => (u.subject || 'physics') === quizSubject);
+
+  const allLabel =
+    quizSubject === 'all'
+      ? en
+        ? 'All 18 Science Chapters (Physics · Biology · Chemistry)'
+        : 'Semua 18 Bab IPA (Fisika · Biologi · Kimia)'
+      : quizSubject === 'physics'
+      ? en
+        ? 'All 10 Physics Chapters'
+        : 'Semua 10 Bab Fisika'
+      : quizSubject === 'biology'
+      ? en
+        ? 'All 4 Biology Chapters'
+        : 'Semua 4 Bab Biologi'
+      : en
+      ? 'All 4 Chemistry Chapters'
+      : 'Semua 4 Bab Kimia';
+
+  select.innerHTML = `<option value="all">${allLabel}</option>`;
+  visibleUnits.forEach((raw) => {
     const u = getLocalizedUnit(raw);
     const opt = document.createElement('option');
     opt.value = raw.id;
     opt.textContent = `${u.number} — ${u.shortTitle}`;
     select.appendChild(opt);
   });
+
+  if (quizUnit !== 'all' && !visibleUnits.some((u) => u.id === quizUnit)) {
+    quizUnit = 'all';
+  }
   select.value = quizUnit;
 }
 
 function updateCounts() {
   const en = isEn();
   const suf = en ? 'Questions' : 'Soal';
-  const byUnit = quizUnit === 'all' ? TIERED_QUIZZES : TIERED_QUIZZES.filter((q) => q.unitId === quizUnit);
-  document.getElementById('countAll').textContent = `${byUnit.length} ${suf}`;
-  document.getElementById('countCore').textContent = `${byUnit.filter((q) => q.tier === 'core').length} ${suf}`;
-  document.getElementById('countExtended').textContent = `${byUnit.filter((q) => q.tier === 'extended').length} ${suf}`;
-  document.getElementById('countChallenge').textContent = `${byUnit.filter((q) => q.tier === 'challenge').length} ${suf}`;
+  const base = getBySubjectAndUnit();
+  document.getElementById('countAll').textContent = `${base.length} ${suf}`;
+  document.getElementById('countCore').textContent = `${base.filter((q) => q.tier === 'core').length} ${suf}`;
+  document.getElementById('countExtended').textContent = `${base.filter((q) => q.tier === 'extended').length} ${suf}`;
+  document.getElementById('countChallenge').textContent = `${base.filter((q) => q.tier === 'challenge').length} ${suf}`;
   const osnEl = document.getElementById('countOsn');
-  if (osnEl) osnEl.textContent = `${byUnit.filter((q) => q.tier === 'osn').length} ${suf}`;
+  if (osnEl) osnEl.textContent = `${base.filter((q) => q.tier === 'osn').length} ${suf}`;
 }
 
 function renderArena() {
@@ -154,6 +193,9 @@ function renderArena() {
 }
 
 function renderAllQuiz() {
+  document.querySelectorAll('#quizSubjectPills [data-subject]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.subject === quizSubject);
+  });
   populateUnitSelect();
   updateCounts();
   renderArena();
@@ -161,6 +203,16 @@ function renderAllQuiz() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initSharedChrome({ onProgressReset: renderArena, onLangSwitch: renderAllQuiz });
+
+  document.querySelectorAll('#quizSubjectPills [data-subject]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      quizSubject = btn.dataset.subject;
+      quizUnit = 'all';
+      quizIndex = 0;
+      showHint = false;
+      renderAllQuiz();
+    });
+  });
 
   const select = document.getElementById('quizUnitSelect');
   select.addEventListener('change', (e) => {

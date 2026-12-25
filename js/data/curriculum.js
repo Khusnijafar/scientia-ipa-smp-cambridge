@@ -1,4 +1,6 @@
-export const CURRICULUM_UNITS = [
+import { BIOCHEM_UNITS } from './curriculum-biochem.js';
+
+const PHYSICS_UNITS = [
   {
     id: 'measurement',
     number: 'Bab 01',
@@ -815,4 +817,6 @@ export const CURRICULUM_UNITS = [
     ],
     labId: 'space'
   }
-];
+].map((u) => ({ subject: 'physics', ...u }));
+
+export const CURRICULUM_UNITS = [...PHYSICS_UNITS, ...BIOCHEM_UNITS];

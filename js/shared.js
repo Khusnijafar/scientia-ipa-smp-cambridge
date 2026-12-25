@@ -139,7 +139,7 @@ export function computeMastery() {
 
   let rank = 'Junior Apprentice';
   if (overallPct >= 85) rank = 'Royal Society Laureate';
-  else if (overallPct >= 60) rank = 'Cambridge Physics Fellow';
+  else if (overallPct >= 60) rank = 'Cambridge Science Fellow';
   else if (overallPct >= 30) rank = 'Natural Philosopher';
 
   return {
@@ -185,28 +185,33 @@ function autoTranslateCommonChrome() {
   const navMap = [
     ['Beranda', 'Home'],
     ['Kurikulum VII–IX', 'Curriculum Gr. 7–9'],
-    ['OSN Fisika', 'OSN Physics'],
+    ['Kurikulum IPA', 'Science Curriculum'],
+    ['OSN Fisika', 'OSN Science'],
+    ['OSN IPA', 'OSN Science'],
     ['Bab 01 · Besaran', 'Ch. 01 · Quantities'],
     ['Bab 02 · Gravitasi', 'Ch. 02 · Gravity'],
     ['Akademi OSN', 'OSN Academy'],
     ['Latsol Berjenjang', 'Tiered Practice'],
     ['Kamus & Rumus', 'Glossary & Formulas'],
     ['Kamus & Fakta', 'Glossary & Facts'],
+    ['Beranda & Peta Kurikulum IPA VII–IX', 'Home & Grade 7–9 Science Map'],
     ['Beranda & Peta Kurikulum VII–IX', 'Home & Grade 7–9 Curriculum Map'],
     ['Bab 01 · Besaran & Satuan (Lengkap)', 'Ch. 01 · Quantities & Units (Full)'],
     ['Bab 02 · Gaya & Gravitasi (Lengkap)', 'Ch. 02 · Forces & Gravity (Full)'],
     ['Bab 02 · Gaya, Gravitasi & Berat (Lengkap)', 'Ch. 02 · Forces, Gravity & Weight (Full)'],
-    ['Akademi Persiapan OSN IPA Fisika', 'OSN Physics Prep Academy'],
-    ['Akademi OSN IPA Fisika 2025', 'OSN Physics Academy 2025'],
+    ['Akademi Persiapan OSN IPA SMP', 'OSN Science Prep Academy'],
+    ['Akademi Persiapan OSN IPA Fisika', 'OSN Science Prep Academy'],
+    ['Akademi OSN IPA Fisika 2025', 'OSN Science Academy 2025'],
     ['Arena Latihan Soal Berjenjang', 'Tiered Practice Arena'],
     ['Arena Latsol Berjenjang', 'Tiered Practice Arena'],
     ['Kamus Bilingual, Rumus & Fakta', 'Bilingual Glossary, Formulas & Facts'],
     ['Kamus, Rumus & Fakta Menarik', 'Glossary, Formulas & Curiosities'],
     ['Reset Semua Progres', 'Reset All Progress'],
     ['Lanjut Belajar', 'Continue Learning'],
-    ['Laporan Penguasaan Fisika SMP', 'Lower Secondary Physics Mastery Report'],
-    ['Laporan Penguasaan Fisika VII', 'Lower Secondary Physics Mastery Report'],
-    ['Laporan Penguasaan Fisika', 'Physics Mastery Report'],
+    ['Laporan Penguasaan IPA SMP', 'Lower Secondary Science Mastery Report'],
+    ['Laporan Penguasaan Fisika SMP', 'Lower Secondary Science Mastery Report'],
+    ['Laporan Penguasaan Fisika VII', 'Lower Secondary Science Mastery Report'],
+    ['Laporan Penguasaan Fisika', 'Science Mastery Report'],
     ['Laporan Penguasaan', 'Mastery Report']
   ];
   const lookup = new Map(navMap);
@@ -241,8 +246,8 @@ export function renderVideoSalon(unitId, mountEl) {
           <p style="font-size:0.88rem;color:var(--ink-secondary);margin-top:6px;max-width:68ch">
             ${
               en
-                ? 'Reinforce concepts with verified Cambridge IGCSE & UK GCSE Physics tutorials in English. Click any play medallion to watch directly inside the page.'
-                : 'Perkuat pemahaman sekaligus biasakan istilah Fisika berbahasa Inggris berstandar Cambridge / GCSE. Klik tombol putar untuk menonton langsung di dalam halaman.'
+                ? 'Reinforce concepts with verified Cambridge IGCSE & UK GCSE Science tutorials in English. Click any play medallion to watch directly inside the page.'
+                : 'Perkuat pemahaman sekaligus biasakan istilah IPA berbahasa Inggris berstandar Cambridge / GCSE. Klik tombol putar untuk menonton langsung di dalam halaman.'
             }
           </p>
         </div>

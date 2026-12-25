@@ -668,5 +668,594 @@ export const CURRICULUM_EN = {
       title: 'The 400 × 400 Cosmic Coincidence & 2025 Blood Moon',
       body: 'The Sun’s diameter is ~400× larger than the Moon’s and it lies ~400× farther away. On 7–8 September 2025, Indonesia witnessed a spectacular Total Blood Moon Lunar Eclipse!'
     }
+  },
+
+  /* ===================== BIOLOGY (4 CHAPTERS) ===================== */
+  'bio-cells': {
+    number: 'Ch. 11',
+    gradeLabel: 'Grade 7 · Stage 7',
+    osnDomain: 'Cell Biology & Taxonomy',
+    shortTitle: 'Cells, Organelles & Classification',
+    title: 'Animal & Plant Cells, Microscopy, Osmosis & Five-Kingdom Taxonomy',
+    plateCaption: 'Antique brass compound microscope alongside cross-sections of a chloroplast-rich plant cell and an animal cell.',
+    summary: 'Master animal vs plant cell organelles, compound microscope magnification, diffusion & osmosis (turgidity vs plasmolysis), and Five-Kingdom Linnaean classification.',
+    overview: 'Cells are the structural and functional building blocks of life. Across Cambridge Stage 7 and OSN IPA 2025, master prokaryotic vs eukaryotic structure, organelle roles, osmotic water transport, and binomial classification.',
+    objectives: [
+      'Compare animal and plant cell structures (cell wall, chloroplasts, large permanent vacuole) and state each organelle’s function.',
+      'Distinguish prokaryotic cells (Bacteria / Archaebacteria) from eukaryotic cells (plants, animals, fungi, protists).',
+      'Analyse diffusion and osmosis across partially permeable membranes under hypotonic, isotonic, and hypertonic solutions.',
+      'Classify organisms across the 5 Kingdoms and apply Linnaean Binomial Nomenclature.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 11.1',
+        title: 'Animal vs Plant Cells & Organelles',
+        body: 'All cells contain a cell membrane, cytoplasm, and DNA, while plant cells carry three extra specialised structures.',
+        bullets: [
+          '<strong>Nucleus:</strong> controls cell activity & stores DNA. <strong>Mitochondria:</strong> site of aerobic respiration releasing ATP.',
+          '<strong>Plant-only structures:</strong> <em>Cellulose cell wall</em> (rigidity), <em>Chloroplasts</em> (photosynthesis), and <em>Large permanent vacuole</em> (turgor).'
+        ]
+      },
+      {
+        index: 'Concept 11.2',
+        title: 'Diffusion & Osmosis (Membrane Transport)',
+        body: 'Passive transport moves substances down their concentration gradient without expending cellular ATP.',
+        bullets: [
+          '<strong>Diffusion:</strong> net spreading of solute/gas particles from high to low concentration (e.g. O₂ entering blood in alveoli).',
+          '<strong>Osmosis:</strong> net movement of <em>water</em> from dilute (hypotonic) to concentrated (hypertonic) solutions across a partially permeable membrane — causing plant <em>turgidity</em> or <em>plasmolysis</em>!'
+        ]
+      },
+      {
+        index: 'Concept 11.3',
+        title: 'Microscopy & Total Magnification',
+        body: 'Compound light microscopes magnify specimens through two converging lenses (eyepiece and objective).',
+        bullets: [
+          '<strong>Total Magnification:</strong> M_total = M_eyepiece × M_objective (e.g. 10× × 40× = 400×).',
+          '<strong>Cambridge Magnification Triangle:</strong> Actual Size = Image Size / Magnification (I = A × M).'
+        ]
+      },
+      {
+        index: 'Concept 11.4',
+        title: 'Taxonomy, 5 Kingdoms & Archaebacteria (OSN 2025)',
+        body: 'Carl Linnaeus established binomial scientific naming (Genus + species, italicised).',
+        bullets: [
+          '<strong>Taxonomic Rank:</strong> Kingdom → Phylum → Class → Order → Family → Genus → Species.',
+          '<strong>Archaebacteria (OSN-K 2025 #4):</strong> unicellular prokaryotes thriving in extreme environments (hot springs, salt lakes, acidic vents).'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Microscope Magnification & Size Calculation',
+      variables: [
+        { symbol: 'I', desc: 'Image size measured on drawing or micrograph (mm or μm)' },
+        { symbol: 'A', desc: 'Actual specimen size (1 mm = 1,000 μm)' },
+        { symbol: 'M', desc: 'Total magnification factor (dimensionless)' }
+      ],
+      example: 'Cambridge Example: A cell appears 40 mm wide under 400× magnification → actual size A = 40 / 400 = 0.1 mm = 100 μm!'
+    },
+    diagramTitle: 'Fig. 11.1 — Plant Cell vs Animal Cell Architecture',
+    misconception: {
+      myth: '“Plant cells only perform photosynthesis and do not carry out cellular respiration.”',
+      truth: 'Incorrect! Plant cells contain <strong>both chloroplasts and mitochondria</strong> — they photosynthesise in light but <strong>respire 24 hours a day</strong> to stay alive!'
+    },
+    curiosity: {
+      title: 'An Ostrich Egg Yolk Is a Single Cell Visible to the Naked Eye!',
+      body: 'While typical human cells measure 10–30 μm across, an ostrich egg yolk is one giant single cell roughly 15 cm wide!'
+    }
+  },
+
+  'bio-plants': {
+    number: 'Ch. 12',
+    gradeLabel: 'Grade 8 · Stage 8–9',
+    osnDomain: 'Plant Physiology',
+    shortTitle: 'Photosynthesis & Plant Transport',
+    title: 'Leaf Structure, Photosynthesis, Limiting Factors, Xylem–Phloem & Respiration',
+    plateCaption: 'Palisade leaf anatomy, gas-exchange stomata, xylem–phloem vascular bundles, and cellular energy flow.',
+    summary: 'Explore leaf cross-section adaptations, photosynthesis equations, starch tests, limiting-factor graphs, xylem transpiration vs phloem translocation, and cellular respiration.',
+    overview: 'Photosynthesis captures solar energy for Earth’s entire biosphere. Connect palisade leaf anatomy (OSN-K 2025 #7) to limiting-factor curves, mineral transport, and aerobic respiration.',
+    objectives: [
+      'Link leaf layers (cuticle, palisade mesophyll, spongy mesophyll, stomata) to efficient photosynthesis.',
+      'Write word and symbol equations for photosynthesis and interpret 3 limiting factors (light, CO₂, temperature).',
+      'Distinguish Xylem (one-way water & mineral transpiration) from Phloem (two-way sucrose translocation).',
+      'Compare aerobic respiration (high ATP yield) with anaerobic respiration / fermentation.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 12.1',
+        title: 'Leaf Adaptation & Palisade Mesophyll (OSN-K 2025 #7)',
+        body: 'Broad, thin leaves maximise sunlight interception while keeping gas diffusion paths short.',
+        bullets: [
+          '<strong>Palisade Layer:</strong> tightly packed upright cells packed with <strong>chloroplasts</strong> beneath the upper epidermis → primary site of photosynthesis.',
+          '<strong>Stomata & Guard Cells:</strong> microscopic pores controlling CO₂ entry, O₂ exit, and water vapour transpiration.'
+        ]
+      },
+      {
+        index: 'Concept 12.2',
+        title: 'Photosynthesis Equation & Starch Iodine Test',
+        body: 'Chlorophyll absorbs light energy to convert CO₂ and water into glucose (stored as starch) and oxygen.',
+        bullets: [
+          '<strong>6CO₂ + 6H₂O —(light & chlorophyll)→ C₆H₁₂O₆ + 6O₂.</strong>',
+          '<strong>Iodine Test:</strong> decolourised leaves containing starch turn <strong>blue-black</strong>.'
+        ]
+      },
+      {
+        index: 'Concept 12.3',
+        title: 'Xylem (Transpiration) vs Phloem (Translocation)',
+        body: 'Vascular plants rely on two specialised transport tubes.',
+        bullets: [
+          '<strong>Xylem (dead lignin-walled tubes):</strong> carries <em>water & mineral ions</em> upward only via transpiration pull.',
+          '<strong>Phloem (living sieve tubes):</strong> transports <em>dissolved sugars</em> in both directions to roots, fruits, and growing tips.'
+        ]
+      },
+      {
+        index: 'Concept 12.4',
+        title: 'Limiting Factors & Cellular Respiration',
+        body: 'The overall rate of photosynthesis is capped by whichever factor is in shortest supply.',
+        bullets: [
+          '<strong>Excessive heat (> 45 °C):</strong> photosynthetic enzymes <strong>denature</strong>, causing the rate to crash sharply to zero!',
+          '<strong>Aerobic Respiration (Mitochondria):</strong> C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy (ATP).'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Photosynthesis vs Aerobic Respiration',
+      variables: [
+        { symbol: '→ Right', desc: 'Photosynthesis in Chloroplasts (endothermic — absorbs light)' },
+        { symbol: '← Left', desc: 'Aerobic Respiration in Mitochondria (exothermic — releases ATP)' },
+        { symbol: 'Mg²⁺ & NO₃⁻', desc: 'Magnesium builds chlorophyll; Nitrates build amino acids & proteins' }
+      ],
+      example: 'Cambridge Example: When light intensity keeps rising yet O₂ rate plateaus flat, CO₂ concentration or temperature has become the limiting factor!'
+    },
+    diagramTitle: 'Fig. 12.1 — Limiting Factors Graph for Photosynthesis',
+    misconception: {
+      myth: '“Trees gain most of their dry woody mass from soil absorbed through roots.”',
+      truth: 'Over 90% of a tree’s dry mass is assembled from airborne <strong>carbon dioxide (CO₂)</strong> and water converted into cellulose during photosynthesis!'
+    },
+    curiosity: {
+      title: 'Over Half of Earth’s Oxygen Comes From the Ocean!',
+      body: 'Microscopic photosynthetic phytoplankton drifting in sunlit ocean waters generate more than 50% of the oxygen we breathe every day.'
+    }
+  },
+
+  'bio-human': {
+    number: 'Ch. 13',
+    gradeLabel: 'Grade 8 · Stage 8',
+    osnDomain: 'Human Physiology',
+    shortTitle: 'Human Organ Systems',
+    title: 'Digestive Enzymes, Double Circulation, Gas Exchange & Kidney Excretion',
+    plateCaption: 'Four-chambered double circulatory heart, alveolar capillary exchange, and pH-specific digestive enzymes.',
+    summary: 'Master digestive enzymes (amylase, pepsin, lipase), food tests, double circulation (heart & blood vessels), alveolar gas diffusion, and kidney nephron filtration.',
+    overview: 'Human organ systems collaborate seamlessly to maintain homeostasis. Learn enzyme lock-and-key specificity, pulmonary vs systemic blood loops, breathing mechanics, and nephron urine formation.',
+    objectives: [
+      'State the substrates, products, and optimum pH of Amylase, Protease (Pepsin), Lipase, and bile.',
+      'Trace human double circulation through all 4 heart chambers and compare arteries, veins, and capillaries.',
+      'Explain diaphragm mechanics during inhalation/exhalation and alveolar adaptations for rapid gas exchange.',
+      'Sequence the 3 stages of urine formation in a nephron (filtration, selective reabsorption, secretion).'
+    ],
+    concepts: [
+      {
+        index: 'Concept 13.1',
+        title: 'Digestive Enzymes & Cambridge Food Tests',
+        body: 'Enzymes act as specific biological catalysts (<em>Lock & Key</em>) with narrow optimum pH and temperature windows.',
+        bullets: [
+          '<strong>Amylase (mouth/pancreas, pH ~7):</strong> Starch → Maltose. <strong>Pepsin (stomach, pH ~2):</strong> Protein → Peptides. <strong>Lipase (small intestine, pH ~8):</strong> Lipids → Fatty acids + Glycerol.',
+          '<strong>Food Tests:</strong> Starch (Iodine → blue-black), Reducing Sugar (Benedict’s + heat → brick-red), Protein (Biuret → purple).'
+        ]
+      },
+      {
+        index: 'Concept 13.2',
+        title: 'Double Circulation & The Four-Chambered Heart',
+        body: 'Humans use a closed double circulatory system where blood passes through the heart twice per full body circuit.',
+        bullets: [
+          '<strong>Pulmonary Loop:</strong> Right ventricle → Pulmonary artery (deoxygenated!) → Lungs → Pulmonary vein (oxygenated!) → Left atrium.',
+          '<strong>Left Ventricle has the thickest muscular wall</strong> to pump high-pressure blood all around the body via the Aorta.'
+        ]
+      },
+      {
+        index: 'Concept 13.3',
+        title: 'Ventilation & Alveolar Gas Exchange',
+        body: 'During inhalation, the diaphragm contracts and flattens → thorax volume increases → lung pressure drops → air rushes in!',
+        bullets: [
+          '<strong>Alveoli Adaptations:</strong> hundreds of millions (huge surface area), one-cell-thick moist walls, and rich capillary blood supply.'
+        ]
+      },
+      {
+        index: 'Concept 13.4',
+        title: 'Excretion & Kidney Nephrons',
+        body: 'Kidneys filter urea, excess salts, and water to regulate body fluid balance.',
+        bullets: [
+          '<strong>1. Ultrafiltration (Glomerulus):</strong> filters small solutes into primary filtrate.',
+          '<strong>2. Selective Reabsorption (Proximal Tubule):</strong> reclaims 100% of useful glucose & amino acids.',
+          '<strong>3. Secretion / Concentration (Distal Tubule & Collecting Duct):</strong> produces final urine.'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Cardiac Output & Respiratory Volume',
+      variables: [
+        { symbol: 'CO', desc: 'Cardiac Output — blood volume pumped per minute (mL/min)' },
+        { symbol: 'HR', desc: 'Heart Rate — beats per minute (resting ≈ 70 BPM)' },
+        { symbol: 'SV', desc: 'Stroke Volume — blood ejected per heartbeat (≈ 70 mL)' }
+      ],
+      example: 'At rest (70 BPM × 70 mL), your heart pumps ~4.9 litres of blood every minute — rising up to 4× during intense exercise!'
+    },
+    diagramTitle: 'Fig. 13.1 — Optimum pH Curves: Pepsin (Stomach) vs Amylase',
+    misconception: {
+      myth: '“All arteries carry oxygenated blood and all veins carry deoxygenated blood.”',
+      truth: 'Key Cambridge exception: the <strong>Pulmonary Artery</strong> carries deoxygenated blood to the lungs, while the <strong>Pulmonary Vein</strong> returns oxygenated blood to the heart!'
+    },
+    curiosity: {
+      title: 'Your Lungs’ Internal Surface Area Equals a Tennis Court!',
+      body: 'Flattened out, the 300–500 million alveoli inside your lungs span ~70 m², allowing instant oxygen diffusion into haemoglobin.'
+    }
+  },
+
+  'bio-genetics': {
+    number: 'Ch. 14',
+    gradeLabel: 'Grade 9 · Stage 9',
+    osnDomain: 'Genetics & Ecology',
+    shortTitle: 'Mendelian Genetics & Ecology',
+    title: 'DNA, Mendelian Inheritance, Natural Selection, Ecosystems & Biotechnology',
+    plateCaption: 'DNA double helix, Mendelian Punnett inheritance, natural selection, and the 10% ecological energy pyramid.',
+    summary: 'Master DNA & chromosomes, monohybrid & dihybrid Punnett squares, natural selection & biodiversity (OSN 2025), 10% trophic energy pyramids, and biotechnology.',
+    overview: 'Why do inherited traits follow predictable mathematical ratios? Unite Grade 9 Cambridge Genetics & Ecology with real OSN IPA 2025 concepts: biodiversity levels, peppered-moth selection, biotic–abiotic interactions, and biotechnology.',
+    objectives: [
+      'Relate chromosomes, DNA, genes, dominant/recessive alleles, genotype, and phenotype.',
+      'Predict F₁ and F₂ genotype and phenotype ratios in monohybrid and dihybrid crosses using Punnett squares.',
+      'Analyse trophic energy transfer (10% rule), biotic–abiotic interactions, and the 3 levels of biodiversity.',
+      'Distinguish conventional fermentation biotechnology from modern genetic engineering (recombinant insulin).'
+    ],
+    concepts: [
+      {
+        index: 'Concept 14.1',
+        title: 'Genes, Alleles & Mendelian Punnett Squares',
+        body: 'Each gene carries two alleles: homozygous dominant (AA), heterozygous (Aa), or homozygous recessive (aa).',
+        bullets: [
+          '<strong>Monohybrid (Aa × Aa):</strong> Genotype ratio <strong>1 AA : 2 Aa : 1 aa</strong> → Complete dominance Phenotype ratio <strong>3 : 1</strong>.',
+          '<strong>Dihybrid (AaBb × AaBb):</strong> Classic Mendelian Phenotype ratio = <strong>9 : 3 : 3 : 1</strong>.'
+        ]
+      },
+      {
+        index: 'Concept 14.2',
+        title: 'Natural Selection & Biodiversity (OSN-K 2025)',
+        body: 'Individuals carrying traits better suited to their habitat survive and pass those advantageous alleles to offspring.',
+        bullets: [
+          '<strong>3 Biodiversity Levels (OSN-K 2025 #3):</strong> <em>Genetic</em> (pest-resistant maize varieties), <em>Species</em> (200 bird species), and <em>Ecosystem</em> (forest, river, marsh).',
+          '<strong>Natural Selection (OSN-K 2025 #5):</strong> dark peppered moths survived better on soot-darkened bark against visual predators.'
+        ]
+      },
+      {
+        index: 'Concept 14.3',
+        title: 'Ecosystem Energy Flow & The 10% Rule',
+        body: 'Energy flows one way from Sun → Producers → Primary Consumers → Secondary Consumers → Apex Predators.',
+        bullets: [
+          '<strong>10% Rule (Lindeman):</strong> only ~10% of stored energy passes to the next trophic level; ~90% dissipates via respiration & movement.',
+          '<strong>Biotic–Abiotic Interaction (OSN-K 2025 #2):</strong> grass (biotic) absorbing soil water & minerals (abiotic) for photosynthesis.'
+        ]
+      },
+      {
+        index: 'Concept 14.4',
+        title: 'Conventional vs Modern Biotechnology',
+        body: 'Harnessing living organisms and biological processes to manufacture useful products.',
+        bullets: [
+          '<strong>Conventional:</strong> <em>Rhizopus oryzae</em> (tempeh), <em>Saccharomyces cerevisiae</em> (bread), <em>Lactobacillus bulgaricus</em> (yoghurt).',
+          '<strong>Modern:</strong> recombinant DNA inserting human insulin genes into <em>E. coli</em> bacterial plasmids.'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Mendelian Ratios & 10% Energy Pyramid',
+      variables: [
+        { symbol: 'AA / Aa / aa', desc: 'Homozygous dominant, Heterozygous, Homozygous recessive' },
+        { symbol: 'E_n', desc: 'Available energy at trophic level n (kJ)' },
+        { symbol: '2ⁿ', desc: 'Distinct gamete types from n heterozygous gene pairs' }
+      ],
+      example: 'Ecology Example: If producers capture 10,000 kJ, secondary consumers receive only 10,000 × 10% × 10% = 100 kJ!'
+    },
+    diagramTitle: 'Fig. 14.1 — Trophic Energy Pyramid (10% Rule)',
+    misconception: {
+      myth: '“A dominant allele is always the most common and healthiest trait in a population.”',
+      truth: 'Dominant strictly means the allele <strong>masks the recessive allele</strong> in a heterozygote (Aa) — polydactyly (6 fingers) is dominant yet very rare!'
+    },
+    curiosity: {
+      title: 'Your Body’s DNA Stretches Across the Solar System!',
+      body: 'Unspooled end-to-end, the DNA inside your ~37 trillion cells spans tens of billions of kilometres — reaching Pluto and back!'
+    }
+  },
+
+  /* ===================== CHEMISTRY (4 CHAPTERS) ===================== */
+  'chem-matter': {
+    number: 'Ch. 15',
+    gradeLabel: 'Grade 7 · Stage 7',
+    osnDomain: 'Matter & Separation',
+    shortTitle: 'States of Matter & Separation',
+    title: 'Particle Theory, Elements–Compounds–Mixtures & Separation Techniques',
+    plateCaption: 'Solid–liquid–gas particle arrangements, classic glass distillation alembic, and paper chromatography.',
+    summary: 'Master kinetic particle theory, physical vs chemical changes, elements–compounds–mixtures, and 5 separation techniques (filtration, crystallisation, distillation, sublimation, chromatography).',
+    overview: 'Why does perfume diffuse rapidly across a classroom while an iron bar holds its shape? Cambridge Stage 7 Chemistry starts with the Particle Model and teaches precision separation methods used in real labs.',
+    objectives: [
+      'Describe particle arrangement, spacing, and motion in solids, liquids, and gases and during state changes.',
+      'Distinguish Elements, Compounds, and Mixtures with examples and chemical formulae.',
+      'Select the best separation method: filtration, crystallisation, simple/fractional distillation, sublimation, or paper chromatography.',
+      'Calculate retention factor (R_f) values in paper chromatography to identify pure dyes vs mixtures.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 15.1',
+        title: 'Kinetic Particle Theory (Solid · Liquid · Gas)',
+        body: 'All matter consists of tiny moving particles whose kinetic energy rises with temperature.',
+        bullets: [
+          '<strong>Solid:</strong> tightly packed in regular rows, vibrating in fixed positions → fixed shape & volume.',
+          '<strong>Liquid:</strong> close together yet randomly arranged, sliding past each other → fixed volume, takes container shape.',
+          '<strong>Gas:</strong> far apart, darting rapidly in all directions → easily compressed to fill any container.'
+        ]
+      },
+      {
+        index: 'Concept 15.2',
+        title: 'Elements, Compounds & Mixtures',
+        body: 'Classifying matter by atom types and chemical bonding.',
+        bullets: [
+          '<strong>Element:</strong> 1 type of atom only (Fe, O₂, Au). <strong>Compound:</strong> ≥ 2 elements chemically bonded in fixed ratios (H₂O, NaCl) with brand-new properties!',
+          '<strong>Mixture:</strong> physically combined with no new bonds; variable ratios and easily separated physically.'
+        ]
+      },
+      {
+        index: 'Concept 15.3',
+        title: 'Laboratory Separation Techniques (Cambridge)',
+        body: 'Choose the right apparatus based on physical property differences (particle size, boiling point, solubility).',
+        bullets: [
+          '<strong>Filtration:</strong> removes insoluble solids (sand + water). <strong>Crystallisation:</strong> recovers dissolved solids (salt from brine).',
+          '<strong>Distillation:</strong> separates liquids by <em>boiling-point differences</em> (ethanol 78 °C & water 100 °C). <strong>Sublimation:</strong> purifies iodine/camphor.'
+        ]
+      },
+      {
+        index: 'Concept 15.4',
+        title: 'Paper Chromatography & R_f Value',
+        body: 'Separates dissolved inks/dyes based on differing solubilities in the mobile solvent phase vs paper stationary phase.',
+        bullets: [
+          '<strong>R_f = distance travelled by dye / distance travelled by solvent front</strong> (always between 0 and 1!).',
+          'A pure substance yields exactly <strong>1 spot</strong>; a mixture separates into 2 or more distinct spots.'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Chromatography Retention Factor (R_f)',
+      variables: [
+        { symbol: 'd_zat', desc: 'Distance from pencil baseline to centre of dye spot (cm)' },
+        { symbol: 'd_pelarut', desc: 'Distance from pencil baseline to solvent front (cm)' },
+        { symbol: 'Pencil line', desc: 'Always draw baseline in graphite pencil (insoluble in water/solvent!)' }
+      ],
+      example: 'Cambridge Example: A blue spot travels 4.5 cm while the solvent front reaches 9.0 cm → R_f = 4.5 / 9.0 = 0.50!'
+    },
+    diagramTitle: 'Fig. 15.1 — Solid, Liquid & Gas Particle Arrangement',
+    misconception: {
+      myth: '“When ice melts into liquid water, the individual water particles themselves melt and grow larger.”',
+      truth: 'Water molecules (H₂O) themselves <strong>never melt or change size</strong> — heating simply supplies kinetic energy to overcome rigid attractions so molecules slide past each other!'
+    },
+    curiosity: {
+      title: 'Why Must Chromatography Baselines Be Drawn in Pencil?',
+      body: 'Ink from a pen would dissolve and travel up the paper with the solvent, ruining your test. Graphite pencil is completely insoluble and stays anchored!'
+    }
+  },
+
+  'chem-atoms': {
+    number: 'Ch. 16',
+    gradeLabel: 'Grade 8–9 · Stage 8–9',
+    osnDomain: 'Atomic Structure & Bonding',
+    shortTitle: 'Atoms, Periodic Table & Bonding',
+    title: 'Atomic Structure (p⁺, n⁰, e⁻), Electron Shells, Periodic Table & Bonding',
+    plateCaption: 'Bohr electron shell model (2, 8, 8) orbiting a proton–neutron nucleus alongside ionic crystal geometry.',
+    summary: 'Master subatomic particles (protons, neutrons, electrons), atomic & mass numbers, electron shells (elements 1–20), Periodic Table groups & periods, and ionic vs covalent bonding.',
+    overview: 'Why does sodium fizz violently in water while neon stays utterly inert? The secret lies in outer-shell valence electrons! Unlock the Periodic Table and chemical bonding the Cambridge way.',
+    objectives: [
+      'Calculate protons, electrons, and neutrons in atoms and ions from Atomic Number (Z) and Mass Number (A).',
+      'Write electronic configurations (2, 8, 8 rule) for elements 1–20 and identify their Periodic Table Group & Period.',
+      'Explain key trends across Group 1 (Alkali Metals), Group 7 (Halogens), and Group 0 (Noble Gases).',
+      'Distinguish Ionic Bonding (electron transfer between metal & non-metal) from Covalent Bonding (electron sharing).'
+    ],
+    concepts: [
+      {
+        index: 'Concept 16.1',
+        title: 'Protons, Neutrons & Electrons (Nuclear Notation)',
+        body: 'The tiny central nucleus holds positive protons (+) and neutral neutrons (0), orbited by negative electrons (−).',
+        bullets: [
+          '<strong>Atomic Number (Z)</strong> = number of Protons (= Electrons in a neutral atom).',
+          '<strong>Mass Number (A)</strong> = Protons + Neutrons → hence <strong>Neutrons = A − Z</strong>!',
+          '<strong>Isotopes:</strong> atoms of the same element (same Z) with different neutron counts (e.g. Carbon-12 & Carbon-14).'
+        ]
+      },
+      {
+        index: 'Concept 16.2',
+        title: 'Electron Shells & The Periodic Table',
+        body: 'For elements Z = 1 to 20, electron shells fill sequentially up to <strong>2, 8, 8, 2</strong>.',
+        bullets: [
+          '<strong>Number of occupied shells</strong> = <strong>Period</strong> (horizontal row).',
+          '<strong>Outer valence electrons</strong> = <strong>Group</strong> (vertical column) — governing chemical reactivity! E.g. Sodium (Z=11 → 2, 8, 1) → Period 3, Group 1.'
+        ]
+      },
+      {
+        index: 'Concept 16.3',
+        title: 'Ionic Bonding (Metal + Non-Metal)',
+        body: 'Atoms react to achieve full, Noble-Gas-like outer electron shells (octet 8 / duplet 2).',
+        bullets: [
+          '<strong>Electron Transfer:</strong> Metals lose electrons → positive <em>Cations (+)</em>; Non-metals gain electrons → negative <em>Anions (−)</em>.',
+          'Example NaCl: Na (2,8,1) gives 1 e⁻ → Na⁺ (2,8); Cl (2,8,7) gains 1 e⁻ → Cl⁻ (2,8,8) → strong electrostatic bond!'
+        ]
+      },
+      {
+        index: 'Concept 16.4',
+        title: 'Covalent Bonding (Non-Metal + Non-Metal)',
+        body: 'Two non-metal atoms achieve full outer shells by <strong>sharing pairs of electrons</strong>.',
+        bullets: [
+          'Examples: <strong>H₂O</strong> (2 single bonds), <strong>CO₂</strong> (double bonds O=C=O), <strong>CH₄</strong> (methane), and <strong>N₂</strong> (triple bond).'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Atomic Notation, Neutrons & Shell Rules',
+      variables: [
+        { symbol: 'Z', desc: 'Atomic Number — element identity (proton count)' },
+        { symbol: 'A', desc: 'Mass Number — total protons + neutrons in nucleus' },
+        { symbol: 'Ion X⁺ / X⁻', desc: 'Cation (+) loses electrons; Anion (−) gains electrons' }
+      ],
+      example: 'Cambridge Example: Chlorine-35 (Z = 17, A = 35) has 17 protons, 18 neutrons (35−17), shells 2, 8, 7 → Group 7, Period 3!'
+    },
+    diagramTitle: 'Fig. 16.1 — Bohr Electron Shells of Sodium (₁₁Na: 2, 8, 1)',
+    misconception: {
+      myth: '“When an atom forms a positive ion (e.g. Na⁺), it gains an extra proton.”',
+      truth: 'Protons inside the nucleus NEVER change during chemical reactions! Na⁺ forms when Sodium <strong>loses 1 negative electron (−)</strong>, leaving a +1 net charge.'
+    },
+    curiosity: {
+      title: '99.999999999999% of Every Atom Is Empty Space!',
+      body: 'If an atomic nucleus were scaled up to a marble at the centre of a football pitch, its outermost electrons would orbit out beyond the stadium stands!'
+    }
+  },
+
+  'chem-acids': {
+    number: 'Ch. 17',
+    gradeLabel: 'Grade 7–8 · Stage 7–8',
+    osnDomain: 'Acids, Alkalis & Salts',
+    shortTitle: 'Acids, Alkalis & pH Scale',
+    title: 'Acids, Alkalis, Universal Indicators, pH Scale & Neutralisation',
+    plateCaption: 'Universal indicator pH 1–14 colour spectrum in glass Erlenmeyer flasks alongside a neutralisation burette.',
+    summary: 'Master acids (H⁺ ions) vs alkalis (OH⁻ ions), litmus & universal indicators (pH 0–14), neutralisation forming salt + water, and real-world antacids & soil chemistry.',
+    overview: 'From tart lemon juice to alkaline soap and stomach antacids, acid–base chemistry surrounds us daily. Master the logarithmic pH scale, salt naming rules, and acid reactions with metals and carbonates.',
+    objectives: [
+      'Identify acids (pH < 7, H⁺ ions, turn blue litmus red) and alkalis (pH > 7, OH⁻ ions, turn red litmus blue).',
+      'Interpret Universal Indicator colours (red → yellow → green pH 7 → blue → purple) and natural indicators (red cabbage).',
+      'Write balanced neutralisation equations: Acid + Alkali → Salt + Water (e.g. HCl + NaOH → NaCl + H₂O).',
+      'Explain everyday neutralisation: antacids (Mg(OH)₂), agricultural liming of acidic soil, and alkaline toothpaste.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 17.1',
+        title: 'The pH Scale (0–14) & Universal Indicator',
+        body: 'The pH scale measures acidity or alkalinity based on hydrogen ion (H⁺) concentration.',
+        bullets: [
+          '<strong>pH 0–3 (Red/Orange):</strong> Strong Acid (stomach HCl, battery H₂SO₄). <strong>pH 4–6 (Yellow):</strong> Weak Acid (vinegar, citrus).',
+          '<strong>pH 7 (Green):</strong> Neutral (pure water, NaCl solution).',
+          '<strong>pH 8–11 (Blue):</strong> Weak Alkali (baking soda, soap). <strong>pH 12–14 (Purple):</strong> Strong Alkali (NaOH, drain cleaner).'
+        ]
+      },
+      {
+        index: 'Concept 17.2',
+        title: 'Litmus Paper & Natural Indicators',
+        body: 'Litmus tells acid vs alkali, whereas Universal Indicator reveals exact <em>strength</em> along pH 0–14.',
+        bullets: [
+          '<strong>Quick Litmus Rule:</strong> Acid turns litmus <strong>Red</strong>; Alkali/Base turns litmus <strong>Blue</strong>!',
+          '<strong>Red Cabbage Extract:</strong> turns pink-red in acids, violet in neutral water, and green/yellow in alkalis.'
+        ]
+      },
+      {
+        index: 'Concept 17.3',
+        title: 'Neutralisation & Naming Salts (Cambridge)',
+        body: 'Mixing exact amounts of acid and alkali combines H⁺ and OH⁻ ions into neutral water (H₂O)!',
+        bullets: [
+          '<strong>Hydrochloric acid (HCl)</strong> → forms <strong>Chloride</strong> salts (NaCl).',
+          '<strong>Sulfuric acid (H₂SO₄)</strong> → <strong>Sulfate</strong> salts (MgSO₄). <strong>Nitric acid (HNO₃)</strong> → <strong>Nitrate</strong> salts (KNO₃).'
+        ]
+      },
+      {
+        index: 'Concept 17.4',
+        title: 'Acid + Metal & Acid + Carbonate Gas Tests',
+        body: 'Two signature Cambridge practical reactions producing distinct gases:',
+        bullets: [
+          '<strong>Acid + Metal → Salt + Hydrogen (H₂):</strong> lighted splint produces a <em>squeaky pop</em>!',
+          '<strong>Acid + Carbonate → Salt + Water + CO₂:</strong> turns clear <em>limewater</em> milky cloudy!'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Core Neutralisation & Ionic Equation',
+      variables: [
+        { symbol: 'H⁺', desc: 'Hydrogen ions making solutions acidic (pH < 7)' },
+        { symbol: 'OH⁻', desc: 'Hydroxide ions making solutions alkaline (pH > 7)' },
+        { symbol: 'ΔpH = 1', desc: 'Each 1-unit drop in pH means 10× higher acidity!' }
+      ],
+      example: 'Cambridge Example: Excess stomach acid (HCl) neutralised by milk of magnesia: 2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O!'
+    },
+    diagramTitle: 'Fig. 17.1 — Universal Indicator Colour Spectrum (pH 1–14)',
+    misconception: {
+      myth: '“Only strong acids are corrosive and hazardous, whereas strong alkalis like NaOH are harmless.”',
+      truth: 'Strong alkalis (pH 13–14 such as sodium hydroxide) are <strong>just as corrosive and dangerous</strong> to skin and eyes as strong acids!'
+    },
+    curiosity: {
+      title: 'Hydrangea Flowers Act as Living Soil pH Indicators!',
+      body: 'Hydrangea shrubs bloom bright <strong>blue</strong> in acidic soils (pH < 6) and shift to <strong>pink</strong> when grown in alkaline soils (pH > 7)!'
+    }
+  },
+
+  'chem-reactions': {
+    number: 'Ch. 18',
+    gradeLabel: 'Grade 9 · Stage 8–9',
+    osnDomain: 'Reactions & Kinetics',
+    shortTitle: 'Chemical Reactions & Rates',
+    title: 'Conservation of Mass, Balancing Equations, Energy Changes & Reaction Rates',
+    plateCaption: 'Mass conservation, collision theory particles, activation energy profiles, and laboratory catalysts.',
+    summary: 'Master Lavoisier’s Law of Conservation of Mass, balancing chemical equations, exothermic vs endothermic reactions, collision theory & 4 rate factors, and food additives.',
+    overview: 'In every chemical reaction, atoms are never created or destroyed — only rearranged into new bonds! Master equation balancing, temperature energy profiles, and controlling reaction speeds via Collision Theory.',
+    objectives: [
+      'Apply Conservation of Mass (Lavoisier) to predict reactant or product masses in closed and open vessels.',
+      'Balance chemical symbol equations using coefficients without ever altering chemical subscripts.',
+      'Distinguish Exothermic reactions (release heat, temperature rises) from Endothermic reactions (absorb heat, temperature drops).',
+      'Explain all 4 factors affecting reaction rate (temperature, concentration, surface area, catalyst) via Collision Theory.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 18.1',
+        title: 'Law of Conservation of Mass (Lavoisier)',
+        body: 'Total mass of reactants entering a reaction always equals total mass of products formed.',
+        bullets: [
+          '<strong>Why does mass seem to drop in an open flask?</strong> A gaseous product (e.g. CO₂) escaped into the air!',
+          '<strong>Why does burning magnesium gain mass?</strong> Magnesium atoms chemically bonded with airborne <em>Oxygen (O₂)</em> to form MgO!'
+        ]
+      },
+      {
+        index: 'Concept 18.2',
+        title: 'Balancing Symbol Equations',
+        body: 'Every element must have the exact same atom count on both sides of the reaction arrow.',
+        bullets: [
+          '<strong>Golden Rule:</strong> adjust only <strong>big coefficients</strong> in front of formulae — NEVER alter small subscripts!',
+          'Examples: <strong>2Mg + O₂ → 2MgO</strong> | <strong>CH₄ + 2O₂ → CO₂ + 2H₂O</strong>.'
+        ]
+      },
+      {
+        index: 'Concept 18.3',
+        title: 'Exothermic vs Endothermic Reactions',
+        body: 'Breaking bonds absorbs energy; forming new bonds releases energy.',
+        bullets: [
+          '<strong>Exothermic (heat exits):</strong> transfers thermal energy to surroundings → thermometer <strong>RISES</strong> (combustion, neutralisation, respiration).',
+          '<strong>Endothermic (heat enters):</strong> absorbs energy from surroundings → thermometer <strong>DROPS</strong> (photosynthesis, thermal decomposition, instant cold packs).'
+        ]
+      },
+      {
+        index: 'Concept 18.4',
+        title: 'Collision Theory & 4 Factors Affecting Rate',
+        body: 'Particles react only when they collide with at least the minimum Activation Energy (E_a).',
+        bullets: [
+          '<strong>Higher Temperature:</strong> faster particles → more frequent AND more energetic collisions.',
+          '<strong>Higher Concentration / Powdered Solid (larger Surface Area):</strong> sharper collision frequency.',
+          '<strong>Catalyst:</strong> offers an alternative reaction pathway with <em>lower activation energy</em> without being used up!'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Conservation of Mass & Mean Rate of Reaction',
+      variables: [
+        { symbol: 'Rate', desc: 'Mean rate (cm³/s for gas volume or g/s for mass loss)' },
+        { symbol: 'E_a', desc: 'Minimum activation energy needed for a successful collision' },
+        { symbol: 'Catalyst', desc: 'Lowers E_a without changing final total product yield' }
+      ],
+      example: 'Cambridge Example: If 60 cm³ of H₂ gas forms in 30 s, mean reaction rate = 60 / 30 = 2.0 cm³/s!'
+    },
+    diagramTitle: 'Fig. 18.1 — Rate Curve: Fine Powder (Fast) vs Large Lumps (Slow)',
+    misconception: {
+      myth: '“Adding a catalyst or heating a reaction creates a larger total volume of product gas.”',
+      truth: 'Catalysts and higher temperatures only <strong>reach the finish line faster</strong> — the final total product yield stays identical unless you add more limiting reactant!'
+    },
+    curiosity: {
+      title: 'Catalase Enzyme in Your Liver Breaks Down 40 Million Molecules Every Second!',
+      body: 'This biological catalyst converts toxic hydrogen peroxide (H₂O₂) into harmless water and oxygen millions of times faster than an uncatalysed reaction!'
+    }
   }
 };

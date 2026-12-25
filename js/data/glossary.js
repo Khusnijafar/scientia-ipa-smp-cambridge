@@ -94,6 +94,54 @@ export const FORMULA_SHEET = [
     unit: 'Bab 10 · Elektromagnet (Stage 9 · OSN)',
     desc: 'Tegangan induksi perubahan fluks & efisiensi transformator',
     equation: 'ε = N·ΔΦ/Δt  |  η = (Vs·Is)/(Vp·Ip)'
+  },
+  {
+    title: 'Perbesaran Mikroskop & Ukuran Sel',
+    unit: 'Bab 11 · Biologi Sel (Stage 7)',
+    desc: 'I = ukuran gambar, A = ukuran sel sebenarnya, M = perbesaran total (1 mm = 1.000 μm)',
+    equation: 'M = M_ok × M_obj  |  I = A × M'
+  },
+  {
+    title: 'Fotosintesis & Respirasi Aerob',
+    unit: 'Bab 12 · Fisiologi Tumbuhan (Stage 8–9)',
+    desc: 'Fotosintesis menyerap cahaya (endotermik); respirasi melepaskan energi ATP (eksotermik)',
+    equation: '6CO₂ + 6H₂O ⇌ C₆H₁₂O₆ + 6O₂'
+  },
+  {
+    title: 'Curah Jantung (Cardiac Output)',
+    unit: 'Bab 13 · Sistem Organ Manusia (Stage 8)',
+    desc: 'Volume darah dipompa per menit = denyut jantung (bpm) × volume sekuncup (mL)',
+    equation: 'CO = HR × SV'
+  },
+  {
+    title: 'Piramida Energi 10% & Rasio Mendel',
+    unit: 'Bab 14 · Genetika & Ekosistem (Stage 9 · OSN)',
+    desc: 'Energi berpindah 10% per tingkat trofik; rasio fenotipe F₂ monohibrid & dihibrid',
+    equation: 'E_n = E₁·(0,1)^(n−1)  |  3:1 & 9:3:3:1'
+  },
+  {
+    title: 'Faktor Retensi Kromatografi (R_f)',
+    unit: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    desc: 'Perbandingan jarak tempuh noda pigmen terhadap jarak batas pelarut (0 < R_f < 1)',
+    equation: 'R_f = d_noda / d_pelarut'
+  },
+  {
+    title: 'Partikel Subatomik & Nomor Massa',
+    unit: 'Bab 16 · Struktur Atom (Kimia · Stage 8–9)',
+    desc: 'Z = jumlah proton (= elektron atom netral); A = proton + neutron di inti atom',
+    equation: 'p⁺ = Z  |  n⁰ = A − Z'
+  },
+  {
+    title: 'Reaksi Netralisasi & Skala pH',
+    unit: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    desc: 'Asam + Basa menghasilkan Garam + Air; tiap 1 satuan pH = faktor 10× konsentrasi [H⁺]',
+    equation: 'H⁺ + OH⁻ → H₂O  |  Δ[H⁺] = 10^ΔpH'
+  },
+  {
+    title: 'Kekekalan Massa & Laju Reaksi Rata-Rata',
+    unit: 'Bab 18 · Reaksi Kimia (Kimia · Stage 9)',
+    desc: 'Total massa reaktan = total massa produk; laju = perubahan produk dibagi waktu',
+    equation: 'Σm_reaktan = Σm_produk  |  v = Δproduk / Δt'
   }
 ];
 
@@ -145,5 +193,29 @@ export const BILINGUAL_GLOSSARY = [
   { en: 'Ohm’s Law', id: 'Hukum Ohm', def: 'Kuat arus pada penghantar berbanding lurus dengan beda potensial dan berbanding terbalik dengan hambatan (V = I·R).' },
   { en: 'Refractive Index', id: 'Indeks Bias', def: 'Perbandingan cepat rambat cahaya di vakum terhadap cepat rambat cahaya di dalam medium (n = c/v).' },
   { en: 'Specific Heat Capacity', id: 'Kalor Jenis', def: 'Kalor yang diperlukan 1 kg zat untuk menaikkan suhunya sebesar 1 °C atau 1 K (air = 4.200 J/kg°C).' },
-  { en: 'Transformer', id: 'Transformator (Trafo)', def: 'Alat pengubah tegangan arus bolak-balik (AC) berdasarkan induksi elektromagnetik antar kumparan primer dan sekunder.' }
+  { en: 'Transformer', id: 'Transformator (Trafo)', def: 'Alat pengubah tegangan arus bolak-balik (AC) berdasarkan induksi elektromagnetik antar kumparan primer dan sekunder.' },
+  { en: 'Chloroplast', id: 'Kloroplas', def: 'Organel khas sel tumbuhan berisi pigmen hijau klorofil yang menjadi tempat terjadinya fotosintesis.' },
+  { en: 'Mitochondria', id: 'Mitokondria', def: 'Organel “pembangkit tenaga” di sel hewan & tumbuhan tempat berlangsungnya respirasi aerob penghasil energi ATP.' },
+  { en: 'Osmosis', id: 'Osmosis', def: 'Perpindahan molekul air dari larutan encer (potensi air tinggi) ke larutan pekat melalui membran semipermeabel.' },
+  { en: 'Prokaryote', id: 'Sel Prokariotik', def: 'Sel sederhana tanpa membran inti sejati (DNA melayang di sitoplasma), contohnya Eubacteria dan Archaebacteria.' },
+  { en: 'Photosynthesis', id: 'Fotosintesis', def: 'Proses endotermik di kloroplas yang mengubah CO₂ dan air menggunakan energi cahaya menjadi glukosa dan gas oksigen.' },
+  { en: 'Limiting Factor', id: 'Faktor Pembatas', def: 'Faktor lingkungan (cahaya, CO₂, atau suhu) yang persediaannya paling kurang sehingga menahan laju fotosintesis.' },
+  { en: 'Xylem & Phloem', id: 'Xilem & Floem', def: 'Xilem mengangkut air & mineral satu arah ke atas (transpirasi); Floem mengangkut sukrosa dua arah (translokasi).' },
+  { en: 'Enzyme Denaturation', id: 'Denaturasi Enzim', def: 'Perubahan bentuk 3D sisi aktif enzim secara permanen akibat suhu terlalu tinggi atau pH ekstrem sehingga substrat tak lagi cocok.' },
+  { en: 'Double Circulation', id: 'Peredaran Darah Ganda', def: 'Sistem sirkulasi mamalia di mana darah melewati jantung dua kali dalam satu putaran penuh (paru-paru/pulmonal & seluruh tubuh/sistemik).' },
+  { en: 'Alveoli', id: 'Alveolus Paru-Paru', def: 'Jutaan kantung udara mikroskopis berdinding setebal satu sel di paru-paru tempat difusi gas O₂ dan CO₂ berlangsung efisien.' },
+  { en: 'Allele & Genotype', id: 'Alel & Genotipe', def: 'Alel adalah variasi bentuk suatu gen (mis. B atau b); Genotipe adalah kombinasi alel penyusun sifat suatu individu (BB, Bb, bb).' },
+  { en: 'Eutrophication', id: 'Eutrofikasi', def: 'Ledakan pertumbuhan alga di perairan akibat limpasan nutrien (nitrat/fosfat) yang memicu penurunan drastis oksigen terlarut.' },
+  { en: 'Element & Compound', id: 'Unsur & Senyawa', def: 'Unsur tersusun atas satu jenis atom saja (Fe, O₂); Senyawa tersusun atas dua atau lebih unsur yang terikat kimia tetap (H₂O, NaCl).' },
+  { en: 'Distillation', id: 'Destilasi / Penyulingan', def: 'Pemisahan campuran zat cair berdasarkan perbedaan titik didih melalui penguapan diikuti pengembunan (kondensasi).' },
+  { en: 'Chromatography', id: 'Kromatografi', def: 'Teknik pemisahan zat terlarut (seperti pigmen tinta) berdasarkan perbedaan kelarutan dan daya serap pada fase diam & gerak.' },
+  { en: 'Atomic Number (Z)', id: 'Nomor Atom', def: 'Jumlah proton di dalam inti atom yang menjadi identitas mutlak suatu unsur pada Tabel Periodik.' },
+  { en: 'Isotope', id: 'Isotop', def: 'Atom-atom dari unsur yang sama (jumlah proton sama) namun memiliki jumlah neutron dan nomor massa berbeda (mis. ¹²C & ¹⁴C).' },
+  { en: 'Ionic Bonding', id: 'Ikatan Ionik', def: 'Ikatan elektrostatis kuat antara ion positif (kation logam) dan ion negatif (anion nonlogam) akibat serah-terima elektron.' },
+  { en: 'Covalent Bonding', id: 'Ikatan Kovalen', def: 'Ikatan kimia antar atom nonlogam yang terbentuk melalui pemakaian bersama pasangan elektron valensi (contoh H₂O, CO₂, CH₄).' },
+  { en: 'Universal Indicator', id: 'Indikator Universal', def: 'Campuran indikator yang menampilkan spektrum warna lengkap dari merah (pH 1, asam kuat), hijau (pH 7, netral), hingga ungu (pH 14, basa kuat).' },
+  { en: 'Neutralisation', id: 'Reaksi Netralisasi', def: 'Reaksi kimia antara asam dan basa yang saling meniadakan membentuk garam dan air (H⁺ + OH⁻ → H₂O).' },
+  { en: 'Conservation of Mass', id: 'Hukum Kekekalan Massa', def: 'Hukum Lavoisier: dalam reaksi kimia, tidak ada atom yang diciptakan atau dimusnahkan sehingga massa total reaktan sama dengan produk.' },
+  { en: 'Exothermic / Endothermic', id: 'Eksotermik / Endotermik', def: 'Eksotermik melepaskan energi kalor ke lingkungan (suhu naik); Endotermik menyerap energi kalor dari lingkungan (suhu turun).' },
+  { en: 'Catalyst', id: 'Katalis', def: 'Zat (atau enzim biologis) yang mempercepat laju reaksi dengan menyediakan jalur berenergi aktivasi lebih rendah tanpa ikut habis bereaksi.' }
 ];

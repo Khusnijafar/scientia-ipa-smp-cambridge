@@ -1,39 +1,23 @@
-# Physica SMP — Bilingual IPA Fisika SMP Cambridge (Stage 7–9) & OSN
+# Scientia SMP — Bilingual IPA SMP Cambridge (Fisika · Biologi · Kimia) & OSN
 
-Website pembelajaran **bilingual (Indonesia / English)** IPA Fisika SMP (Kelas VII, VIII & IX) bergaya editorial *Salon d'Automne* (Ochre Gold · Venetian Terracotta · Gallery Arches), memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)**, **26 video referensi YouTube berbahasa Inggris standar Cambridge/GCSE**, dan **Pusat Pembinaan OSN IPA Fisika SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
+Website pembelajaran **bilingual (Indonesia / English)** **IPA SMP Terpadu** (Fisika, Biologi & Kimia · Kelas VII, VIII & IX) bergaya editorial *Salon d'Automne* (Marigold Ochre · Venetian Terracotta · Gallery Arches), memadukan **Cambridge Lower Secondary Science (0893 — Stage 7, 8 & 9)**, **49 video referensi YouTube berbahasa Inggris standar Cambridge/GCSE**, **18 laboratorium virtual interaktif**, dan **Pusat Pembinaan OSN IPA SMP** merujuk Buku Resmi Soal OSN SMP 2025 Puspresnas Kemendikdasmen.
 
 - **Situs Live:** https://physica-smp-cambridge.netlify.app
 - **Author:** Khusni Ja'far · [Khusni Academy](https://khusniacademy.netlify.app)
 
 ## Fitur Utama
 
-- **Bilingual Instan (`ID | EN`)**: Switcher bahasa di bilah navigasi untuk seluruh 7 halaman, 10 bab kurikulum, 68 soal berjenjang, 24 soal OSN + 4 uraian Final, 16 rumus, 48 istilah kamus, dan 16 fakta sains.
-- **Salon Video YouTube Cambridge (26 Video EN Terverifikasi)**: Tertanam di setiap bab (Bab 01–10) dari kanal Cognito, FuseSchool, Cambridge IGCSE Physics, dan CrashCourse lengkap dengan panduan simak bilingual.
-- **Akademi OSN IPA Fisika SMP ([`osn.html`](osn.html))**: Peta distribusi 7 bidang Fisika OSN 2025, 24 soal pilihan & isian terverifikasi lintas 4 tingkat (OSN-K, OSN-P, Semi Final, Final) dengan Timer Tryout 30 Menit, bedah 4 soal Uraian Final bertahap, dan 12 Rumus Emas OSN.
-- **10 Bab IPA Fisika SMP (Kelas VII–IX · Stage 7–9)** lengkap dengan **10 Laboratorium Virtual Interaktif** (termasuk halaman Deep-Dive [`materi/besaran-dan-satuan.html`](materi/besaran-dan-satuan.html) & [`materi/gaya-dan-gravitasi.html`](materi/gaya-dan-gravitasi.html), ditambah lab Kalorimeter Asas Black, Gerak Susul-Menyusul, Hukum Archimedes, dan Sinar Lensa Cembung).
-- **Arena Latihan 4 Jenjang ([`latihan.html`](latihan.html))**: 68 soal terstruktur (*Core · Extended · Challenge · Level IV OSN*) lengkap dengan *Hint*, *Mark Scheme*, dan pelacakan progres.
-- **6 Unit Pembelajaran Terstruktur (Stage 7 Cambridge 0893)**:
-  1. *Scientific Enquiry & Measurement* (`7TW`) — Besaran SI, Alat Ukur Presisi, Kesalahan Paralaks, Variabel Ilmiah
-  2. *Forces, Gravity & Weight* (`7Pf`) — Massa vs Berat ($W = m \times g$), Medan Gravitasi, Ruang Hampa, Gaya Seimbang
-  3. *Energy Stores, Transfers & Efficiency* (`7Pe`) — 8 Simpanan Energi, 4 Jalur Transfer, Disipasi, Diagram Sankey
-  4. *Sound Waves & Echoes* (`7Ps`) — Gelombang Longitudinal, Amplitudo & Frekuensi, Osiloskop, Gema & Sonar
-  5. *Electricity & Series Circuits* (`7Pe`) — Aliran Elektron, Simbol Rangkaian Standar Cambridge, Ammeter & Rangkaian Seri
-  6. *Earth in Space, Orbits & Eclipses* (`7ESs`) — Pembentukan Tata Surya, Kemiringan Sumbu, Fase Bulan & Gerhana
-- **6 Laboratorium Simulasi Interaktif**:
-  - Virtual SI Unit & Precision Lab
-  - Planetary Gravity & Free-Fall Vacuum Simulator
-  - Interactive Sankey Efficiency Studio
-  - Live Acoustic Oscilloscope + Web Audio Tone Generator
-  - Virtual Series Circuit Bench (animasi elektron & pembacaan Ammeter)
-  - Solar System Eclipse & Lunar Phase Orbit Simulator
-- **Latihan Soal Berjenjang (*Tiered Cambridge Practice*)**:
-  - **Tier I — Core**: Pemahaman konsep dasar, simbol, dan definisi
-  - **Tier II — Extended**: Perhitungan kontekstual, grafik, dan analisis sebab-akibat
-  - **Tier III — Challenge**: Penalaran *Cambridge Checkpoint*, desain eksperimen (*Thinking & Working Scientifically*), dan soal HOTS
-  - Dilengkapi **Hint**, **Mark Scheme / Pembahasan Lengkap**, **Examiner's Note**, dan pelacakan progres otomatis (`localStorage`).
-- **Cabinet of Curiosities**: Galeri fakta-fakta menarik Fisika & kisah ilmuwan dunia.
-- **Kamus Bilingual Cambridge & Lembar Rumus Siap Cetak**: Istilah Inggris–Indonesia dan ringkasan rumus Stage 7.
-- **Mode Belajar Siang (*Warm Ivory*) & Malam (*Midnight Observatory*)**.
+- **18 Bab IPA SMP Terpadu (Kelas VII–IX · Stage 7–9)** dengan filter Cabang IPA (`Fisika`, `Biologi`, `Kimia`) & Kelas (`VII`, `VIII`, `IX`):
+  - **Fisika (10 Bab — Bab 01–10)**: Besaran & Satuan (*Full Monograph*), Gaya & Gravitasi (*Full Monograph*), Energi & Sankey, Suhu & Kalor, Kinematika & Newton, Tekanan & Fluida Archimedes, Gelombang & Bunyi, Cahaya & Optika, Listrik Statis & Dinamis, Elektromagnet & Antariksa.
+  - **Biologi (4 Bab — Bab 11–14)**: Sel, Organel, Osmosis & Klasifikasi 5 Kingdom; Fotosintesis, Faktor Pembatas & Xilem–Floem; Sistem Organ Manusia (Pencernaan Enzim, Jantung, Pernapasan & Ekskresi); Genetika Mendel, Seleksi Alam & Ekosistem.
+  - **Kimia (4 Bab — Bab 15–18)**: Wujud Materi, Unsur–Senyawa–Campuran & Pemisahan/Kromatografi; Struktur Atom (p⁺, n⁰, e⁻), Tabel Periodik & Ikatan Ionik–Kovalen; Asam, Basa, Indikator Universal & Netralisasi; Hukum Kekekalan Massa, Penyetaraan, Eksoterm–Endoterm & Laju Reaksi.
+- **18 Laboratorium Virtual Interaktif**: Jangka Sorong, Gravitasi Planet, Sankey, Kalorimeter Asas Black, Gerak Susul-Menyusul, Archimedes, Osiloskop, Sinar Lensa, Rangkaian Listrik, Gerhana, Osmosis Sel, Faktor Pembatas Fotosintesis, Aktivitas Enzim pH, Punnett Square, Wujud Air & Kromatografi $R_f$, Pembangun Atom Bohr ($Z = 1\text{–}20$), Titrasi Indikator pH, dan Teori Tumbukan Laju Reaksi.
+- **Bilingual Instan (`ID | EN`)**: Switcher bahasa di bilah navigasi untuk seluruh 7 halaman, 18 bab kurikulum, 18 lab virtual, 100 soal latsol berjenjang, 32 soal OSN + 6 uraian Final, 24 rumus, 72 istilah kamus, dan 22 fakta sains.
+- **Salon Video YouTube Cambridge (49 Video EN Terverifikasi)**: Tertanam di seluruh 18 bab dari kanal Cognito, FuseSchool, Cambridge IGCSE, dan CrashCourse lengkap dengan panduan simak bilingual.
+- **Akademi OSN IPA SMP ([`osn.html`](osn.html))**: Peta distribusi 10 bidang IPA OSN 2025 (Fisika, Biologi & Kimia), 32 soal pilihan & isian terverifikasi lintas 4 tingkat (OSN-K, OSN-P, Semi Final, Final) dengan Timer Tryout 30 Menit, bedah 6 soal Uraian Final bertahap, dan 16 Rumus Emas OSN.
+- **Arena Latihan 4 Jenjang ([`latihan.html`](latihan.html))**: 100 soal terstruktur (*Core · Extended · Challenge · Level IV OSN*) dengan filter Cabang IPA & Bab, *Hint*, *Mark Scheme*, dan pelacakan progres.
+- **Pusat Referensi Akademik ([`referensi.html`](referensi.html))**: 24 Lembar Rumus siap cetak, 72 Kamus Istilah Cambridge Inggris–Indonesia, dan 22 Fakta Sains (*Cabinet of Curiosities*).
+- **Mode Belajar Siang (*Salon Gallery*) & Malam (*Midnight Observatory*)**.
 
 ## Menjalankan Secara Lokal
 

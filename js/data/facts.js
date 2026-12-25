@@ -158,5 +158,65 @@ export const CURIOSITY_FACTS = [
     body: 'Saat Bulan masuk penuh ke dalam bayangan Umbra Bumi, ia tidak menghilang gelap total melainkan bersinar merah tembaga. Atmosfer Bumi menyaring cahaya biru dan membiaskan cahaya merah-oranye melengkung tepat ke permukaan Bulan — seolah memproyeksikan seluruh senja dan fajar Bumi ke Bulan secara serentak!',
     stat: 'OSN Final IPA 2025 · Hamburan Rayleigh',
     figure: 'Astronomi Observasional'
+  },
+  {
+    id: 'f17',
+    unitId: 'bio-cells',
+    category: 'Biologi Sel',
+    number: 'No. 17',
+    title: 'Sel Telur Burung Unta Adalah Sel Tunggal Raksasa 1,4 Kilogram!',
+    body: 'Meskipun rata-rata sel tubuh manusia hanya berdiameter 10–30 mikrometer sehingga butuh mikroskop, satu butir kuning telur burung unta sebenarnya merupakan satu sel tunggal raksasa berdiameter ~15 cm — 5.000 kali lebih lebar daripada sel pipi manusia!',
+    stat: 'Diameter sel terbesar: ~15 cm (1,4 kg)',
+    figure: 'Sitologi Komparatif'
+  },
+  {
+    id: 'f18',
+    unitId: 'bio-plants',
+    category: 'Biologi Tumbuhan',
+    number: 'No. 18',
+    title: 'Lebih dari 50% Oksigen yang Kita Hirup Berasal dari Lautan!',
+    body: 'Hutan hujan tropis memang “paru-paru daratan”, namun fitoplankton mikroskopis (alga bersel satu & sianobakteri seperti Prochlorococcus) yang berfotosintesis di permukaan samudra menghasilkan 50% hingga 80% seluruh suplai oksigen atmosfer Bumi!',
+    stat: '50–80% O₂ Bumi dari Fitoplankton Laut',
+    figure: 'Ekologi Laut & Fotosintesis'
+  },
+  {
+    id: 'f19',
+    unitId: 'bio-genetics',
+    category: 'Genetika',
+    number: 'No. 19',
+    title: 'DNA di Tubuhmu Bisa Membentang ke Pluto Pulang-Pergi!',
+    body: 'Setiap satu sel tubuh manusia menyimpan ~2 meter untaian DNA yang tergulung rapat dalam nukleus mikroskopis. Jika seluruh DNA dari ~37 triliun sel tubuhmu direntangkan ujung ke ujung, panjang totalnya melampaui jarak Bumi–Pluto pulang-pergi berkali-kali!',
+    stat: 'Total panjang DNA tubuh ≈ 70 miliar km',
+    figure: 'Biologi Molekuler'
+  },
+  {
+    id: 'f20',
+    unitId: 'chem-atoms',
+    category: 'Kimia Atom',
+    number: 'No. 20',
+    title: '99,999999999999% Volume Setiap Atom Adalah Ruang Kosong!',
+    body: 'Jika inti atom diperbesar seukuran kelereng di titik tengah stadion sepak bola raksasa, elektron terluarnya akan mengorbit di kursi tribun paling atas! Benda padat terasa keras bukan karena padat materi, melainkan karena tolakan gaya elektrostatis awan elektronnya.',
+    stat: 'Rasio diameter atom : inti ≈ 100.000 : 1',
+    figure: 'Ernest Rutherford · 1911'
+  },
+  {
+    id: 'f21',
+    unitId: 'chem-acids',
+    category: 'Kimia pH',
+    number: 'No. 21',
+    title: 'Bunga Hydrangea Adalah Indikator pH Tanah Alami!',
+    body: 'Tanaman Hydrangea (bunga bokor) mengubah warna kelopaknya mengikuti keasaman tanah: di tanah asam (pH < 5,5) bunganya mekar biru cerah karena ion aluminium mudah diserap akar; di tanah basa (pH > 6,5) warnanya berubah menjadi merah muda!',
+    stat: 'Tanah Asam → Biru · Tanah Basa → Merah Muda',
+    figure: 'Kimia Asam-Basa Alami'
+  },
+  {
+    id: 'f22',
+    unitId: 'chem-reactions',
+    category: 'Laju Reaksi',
+    number: 'No. 22',
+    title: 'Enzim Katalase di Hatimu Memecah 40 Juta Molekul per Detik!',
+    body: 'Hidrogen peroksida (H₂O₂) adalah racun sampingan metabolisme sel. Tanpa katalis, penguraiannya berjalan sangat lambat — tetapi satu molekul enzim katalase di sel hatimu mampu menurunkan energi aktivasi dan menguraikan hingga 40 juta molekul H₂O₂ per detik menjadi air dan oksigen aman!',
+    stat: 'Katalis biologis: 40.000.000 reaksi / detik',
+    figure: 'Kinetika Kimia & Biokatalis'
   }
 ];

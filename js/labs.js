@@ -1,8 +1,9 @@
 /**
- * Physica VII — Interactive Physics Laboratory Modules
+ * Scientia SMP — Interactive Science Laboratory Modules (Physics · Biology · Chemistry)
  * Each lab mounts into a container and returns a cleanup() function
  * to cancel requestAnimationFrame loops or AudioContext cleanly.
  */
+import { mountBioChemLab } from './labs-biochem.js';
 
 export function mountLab(labId, container) {
   switch (labId) {
@@ -27,7 +28,7 @@ export function mountLab(labId, container) {
     case 'space':
       return mountSpaceLab(container);
     default:
-      return () => {};
+      return mountBioChemLab(labId, container);
   }
 }
 

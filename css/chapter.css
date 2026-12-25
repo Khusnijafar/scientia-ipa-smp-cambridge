@@ -1430,19 +1430,37 @@ html[data-lang="id"] .lang-en { display: none !important; }
   z-index: 1;
   border: 2px solid var(--ink-primary);
   border-radius: 170px 170px 18px 18px;
-  padding: 24px 22px 22px;
+  padding: 18px 18px 22px;
   background: var(--bg-elevated);
+  overflow: hidden;
 }
 
-.hero-plate .plate-meta-top {
-  justify-content: center;
-  gap: 14px;
-  padding-top: 8px;
+.hero-plate .plate-meta-top,
+.chapter-opener .plate-meta-top {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 4px 10px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .hero-plate .plate-image-wrap {
-  border-radius: 136px 136px 12px 12px;
+  border-radius: 152px 152px 12px 12px;
   border: 1.5px solid var(--border-strong);
+}
+
+.chapter-opener .plate-frame {
+  border: 2px solid var(--ink-primary);
+  border-radius: 156px 156px 16px 16px;
+  padding: 16px 16px 20px;
+  box-shadow: 8px 8px 0 var(--bg-ochre);
+  overflow: hidden;
+}
+
+.chapter-opener .plate-image-wrap {
+  border-radius: 140px 140px 10px 10px;
 }
 
 /* Speech-Bubble Theatrical Callout (Inspired by Stage Dialogue Bubbles in Reference) */
@@ -1674,8 +1692,8 @@ html[data-lang="id"] .lang-en { display: none !important; }
 .salon-ochre-gallery .syllabus-card {
   background: #FFFFFF;
   border: 2px solid rgba(30, 23, 19, 0.14);
-  border-radius: 170px 170px 14px 14px;
-  padding: 20px 18px 20px;
+  border-radius: 168px 168px 14px 14px;
+  padding: 16px 16px 20px;
   box-shadow: 0 14px 32px rgba(94, 52, 12, 0.16);
 }
 
@@ -1692,13 +1710,74 @@ html[data-lang="id"] .lang-en { display: none !important; }
 }
 
 .salon-ochre-gallery .syllabus-card-media {
-  border-radius: 148px 148px 10px 10px;
+  border-radius: 152px 152px 10px 10px;
   border: 1.5px solid var(--border-hairline);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .salon-ochre-gallery .syllabus-card-body {
-  padding: 18px 10px 6px;
+  padding: 14px 8px 4px;
+}
+
+/* Clean unclipped badge strip sitting directly below the arch artwork */
+.syllabus-arch-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.syllabus-arch-badges .syllabus-code-pill,
+.syllabus-arch-badges .chapter-status-pill {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  padding: 3px 9px;
+  line-height: 1.2;
+}
+
+/* Subject Color Badges (Fisika · Biologi · Kimia) */
+.subject-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.subject-physics {
+  background: #B74126;
+  color: #FFFBF2;
+}
+
+.subject-biology {
+  background: #26604E;
+  color: #FFFBF2;
+}
+
+.subject-chemistry {
+  background: #3B5984;
+  color: #FFFBF2;
+}
+
+.subject-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+  .subject-filter-bar {
+    align-items: flex-start;
+  }
 }
 
 .syllabus-code-pill {
@@ -1794,19 +1873,9 @@ html[data-lang="id"] .lang-en { display: none !important; }
   border-bottom: 2px solid var(--border-hairline);
 }
 
-.chapter-opener .plate-frame {
-  border: 2px solid var(--ink-primary);
-  border-radius: 150px 150px 16px 16px;
-  box-shadow: 8px 8px 0 var(--bg-ochre);
-}
-
 [data-theme="dark"] .chapter-opener .plate-frame {
   border-color: var(--accent-gold);
   box-shadow: 8px 8px 0 var(--bg-terracotta);
-}
-
-.chapter-opener .plate-image-wrap {
-  border-radius: 128px 128px 10px 10px;
 }
 
 /* ==========================================================================

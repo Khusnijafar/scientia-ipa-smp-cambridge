@@ -231,5 +231,209 @@ export const CHAPTER_VIDEOS = {
       focusId: 'Penjelasan standar Cambridge tentang orbit Bulan (27,3–29,5 hari), siklus 8 fase Bulan, dan perbedaan posisi sejajar saat gerhana Matahari dan Bulan.',
       focusEn: 'Cambridge-aligned explanation of the lunar orbit, the 8 phases of the Moon, and Earth–Moon–Sun alignments during solar and lunar eclipses.'
     }
+  ],
+
+  /* ===================== BIOLOGI SMP (CAMBRIDGE / GCSE ENGLISH) ===================== */
+  'bio-cells': [
+    {
+      id: 'qHkUOlC8Nbo',
+      title: 'GCSE Biology — Cell Types and Cell Structure',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 7Bs / GCSE Biology',
+      focusId: 'Perbandingan lengkap struktur sel hewan, sel tumbuhan (dinding sel, kloroplas, vakuola), serta sel prokariotik bakteri.',
+      focusEn: 'Clear visual comparison of eukaryotic animal and plant cell organelles alongside prokaryotic bacterial cells.'
+    },
+    {
+      id: 'vCJVXYmXkzM',
+      title: 'GCSE Biology — Osmosis',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 7Bs–8Bs',
+      focusId: 'Mekanisme perpindahan air melalui membran semipermeabel dari larutan hipotonik ke hipertonik beserta efeknya pada sel.',
+      focusEn: 'How water molecules diffuse across partially permeable membranes down a water-concentration gradient and affect living cells.'
+    },
+    {
+      id: 'qRqa454ZIro',
+      title: 'GCSE Biology — Classification Systems | Linnaean System',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 7Bp / OSN Bio',
+      focusId: 'Hierarki klasifikasi Linnaeus (Kingdom hingga Spesies), aturan penulisan Binomial Nomenclature, dan sistem tiga domain.',
+      focusEn: 'Hierarchical Linnaean taxonomy from Kingdom to Species, binomial naming rules, and Carl Woese’s three-domain system.'
+    }
+  ],
+  'bio-plants': [
+    {
+      id: 'cucQtak-jco',
+      title: 'GCSE Biology — Photosynthesis',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Bp / GCSE Biology',
+      focusId: 'Persamaan kimia fotosintesis di kloroplas dan bagaimana tumbuhan memanfaatkan glukosa untuk pati, selulosa, dan respirasi.',
+      focusEn: 'The photosynthesis equation inside chloroplasts and the five key ways plants utilise produced glucose.'
+    },
+    {
+      id: '6sLrh-SDv_Y',
+      title: 'GCSE Biology — Factors Affecting the Rate of Photosynthesis | Limiting Factor Graphs',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Bp / OSN Bio',
+      focusId: 'Cara membaca grafik faktor pembatas (intensitas cahaya, kadar CO₂, dan denaturasi enzim pada suhu ekstrem).',
+      focusEn: 'Interpreting limiting-factor graphs for light intensity, CO₂ concentration, and high-temperature enzyme denaturation.'
+    },
+    {
+      id: 's06FvGH3QJo',
+      title: 'GCSE Biology — Transpiration & Translocation (Xylem & Phloem)',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Bp–9Bp',
+      focusId: 'Perbedaan pembuluh Xilem (transpirasi air satu arah) dan Floem (translokasi gula dua arah) serta peran stomata daun.',
+      focusEn: 'Contrasting xylem water transpiration with phloem sugar translocation and how guard cells regulate stomata.'
+    }
+  ],
+  'bio-human': [
+    {
+      id: 'G2y6_VShnwc',
+      title: 'GCSE Biology — Digestive Enzymes',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Bs / GCSE Biology',
+      focusId: 'Cara kerja spesifik enzim Amilase, Protease, Lipase, serta peran cairan empedu dalam mengemulsikan lemak.',
+      focusEn: 'How amylase, proteases, and lipases break down nutrients and how bile neutralises stomach acid and emulsifies fats.'
+    },
+    {
+      id: '31nyaBdC-q8',
+      title: 'GCSE Biology — The Circulatory System & The Heart',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Bs',
+      focusId: 'Alur sirkulasi darah ganda melewati 4 ruang jantung, katup pencegah arus balik, serta perbandingan arteri, vena, dan kapiler.',
+      focusEn: 'Double circulatory pathways through the four chambers of the heart, valves, and structural differences among blood vessels.'
+    },
+    {
+      id: 'Nn4ke02sW8Q',
+      title: 'GCSE Biology — The Lungs & Gas Exchange',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Bs',
+      focusId: 'Struktur trakea, bronkus, bronkiolus, dan adaptasi jutaan alveolus untuk mempercepat difusi O₂ dan CO₂.',
+      focusEn: 'Anatomy of the breathing system and how millions of thin-walled alveoli maximise oxygen and carbon dioxide diffusion.'
+    }
+  ],
+  'bio-genetics': [
+    {
+      id: 'fy2F8yFxqOI',
+      title: 'GCSE Biology — DNA Part 1 | Chromosomes & Genome',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Bs',
+      focusId: 'Hubungan antara nukleus, kromosom, struktur heliks ganda DNA, gen pengode protein, dan genom.',
+      focusEn: 'How chromosomes package double-helix DNA inside the nucleus and how genes code for specific proteins.'
+    },
+    {
+      id: 'BtPo9F-nkho',
+      title: 'GCSE Biology — Genetic Diagrams | Punnett Squares',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Bs / OSN Bio',
+      focusId: 'Langkah menggambar diagram Punnett untuk memprediksi peluang genotipe & fenotipe alel dominan–resesif.',
+      focusEn: 'Step-by-step Punnett square crosses predicting dominant and recessive offspring genotype and phenotype ratios.'
+    },
+    {
+      id: 'Tn0_L-8amjM',
+      title: 'GCSE Biology — Pyramids of Biomass & Trophic Energy Transfer',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Be / OSN Bio',
+      focusId: 'Mengapa hanya ~10% energi yang berpindah antar tingkat trofik dalam piramida biomassa dan cara menghitung efisiensinya.',
+      focusEn: 'Why only ~10% of biomass transfers between trophic levels and how to calculate ecological transfer efficiency.'
+    }
+  ],
+
+  /* ===================== KIMIA SMP (CAMBRIDGE / GCSE ENGLISH) ===================== */
+  'chem-matter': [
+    {
+      id: 'zjkBMk5d3tM',
+      title: 'GCSE Science — Particle Theory & States of Matter | Solids, Liquids & Gases',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 7Cm',
+      focusId: 'Susunan dan gerak partikel padat, cair, dan gas serta perubahan energi saat mencair, mendidih, dan menyublim.',
+      focusEn: 'Particle arrangement, kinetic energy, and intermolecular forces across solids, liquids, gases, and state changes.'
+    },
+    {
+      id: '29Rd-Lly-fw',
+      title: 'GCSE Chemistry — Separation Techniques: Filtration, Evaporation & Crystallisation',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 7Cp–8Cm',
+      focusId: 'Memisahkan campuran padatan tak larut dengan filtrasi serta memperoleh kristal garam murni melalui kristalisasi.',
+      focusEn: 'Choosing filtration for insoluble solids and gentle evaporation/crystallisation to recover pure soluble salts.'
+    },
+    {
+      id: 'wFZrm7CAg0M',
+      title: 'GCSE Chemistry — Simple & Fractional Distillation',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Cm / IGCSE 0620',
+      focusId: 'Cara kerja labu destilasi dan kondensor Liebig untuk memisahkan cairan berdasarkan perbedaan titik didihnya.',
+      focusEn: 'Separating pure liquids from solutions and miscible liquid mixtures using boiling-point differences and a Liebig condenser.'
+    }
+  ],
+  'chem-atoms': [
+    {
+      id: 'zuQ469vjwgo',
+      title: 'GCSE Chemistry — Atoms & Ions | Protons, Neutrons, Electrons',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Cm–9Cm',
+      focusId: 'Massa relatif dan muatan proton, neutron, elektron serta cara menghitung jumlahnya dari nomor atom (Z) dan massa (A).',
+      focusEn: 'Relative masses and charges of protons, neutrons, and electrons, plus determining particle counts for atoms and ions.'
+    },
+    {
+      id: 'kvTzdD1eGUQ',
+      title: 'GCSE Chemistry — Electronic Structure (2, 8, 8 Shells)',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Cm / IGCSE 0620',
+      focusId: 'Cara mengisi elektron pada kulit atom (aturan 2, 8, 8) untuk 20 unsur pertama dan hubungannya dengan Golongan Tabel Periodik.',
+      focusEn: 'Filling electron shells (2, 8, 8 rule) for the first 20 elements and linking outer electrons to Periodic Table groups.'
+    },
+    {
+      id: 'MdU44WeiLps',
+      title: 'GCSE Chemistry — Ionic Bonding | Dot and Cross Diagrams',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Cm',
+      focusId: 'Proses serah-terima elektron antara logam dan nonlogam membentuk kation (+) dan anion (−) pada ikatan ionik.',
+      focusEn: 'How metals transfer electrons to non-metals to form oppositely charged ions held by strong electrostatic attraction.'
+    }
+  ],
+  'chem-acids': [
+    {
+      id: 'ckbsHM2igT0',
+      title: 'What Is The pH Scale | Acids, Bases & Alkalis | Chemistry',
+      channel: 'FuseSchool · Global Education',
+      syllabusTag: 'Cambridge 0893 · 7Cc',
+      focusId: 'Mengenal spektrum warna indikator universal pada skala pH 0–14 dan cara membedakan larutan asam, netral, dan alkali.',
+      focusEn: 'Visual walkthrough of the 0–14 pH scale, universal indicator colours, and identifying acidic, neutral, and alkaline solutions.'
+    },
+    {
+      id: 'vcxlISVJ6Os',
+      title: 'GCSE Chemistry — Neutralisation Reactions | Reactions of Acids',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 7Cc–9Cc / IGCSE 0620',
+      focusId: 'Persamaan umum reaksi asam dengan basa, oksida logam, dan karbonat beserta cara menamai garam yang dihasilkan.',
+      focusEn: 'General equations for acid neutralisation with alkalis, metal oxides, and carbonates, plus naming the resulting salts.'
+    }
+  ],
+  'chem-reactions': [
+    {
+      id: 'oQalH_mfOfg',
+      title: 'GCSE Chemistry — Balancing Equations | Word & Symbol Equations',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Cc–9Cc',
+      focusId: 'Teknik menyetarakan reaksi kimia dengan menambahkan koefisien di depan rumus sesuai Hukum Kekekalan Massa.',
+      focusEn: 'Step-by-step method for balancing chemical symbol equations using coefficients without altering chemical subscripts.'
+    },
+    {
+      id: 'hNNvIsQLSV8',
+      title: 'GCSE Chemistry — Exothermic & Endothermic Reactions | Reaction Profiles',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Cc–9Cc',
+      focusId: 'Perbedaan reaksi eksotermik (melepas panas) dan endotermik (menyerap panas) lengkap dengan diagram energi aktivasi.',
+      focusEn: 'Contrasting exothermic heat release and endothermic heat absorption using energy-level reaction profiles and activation energy.'
+    },
+    {
+      id: 'HaQm4pNMZug',
+      title: 'GCSE Chemistry — Rates of Reaction | Graphs & Collision Theory',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Cc / IGCSE 0620',
+      focusId: 'Cara mengukur kecepatan reaksi kimia dari grafik volume gas terhadap waktu serta pengaruh suhu, konsentrasi, luas permukaan, dan katalis.',
+      focusEn: 'Measuring mean reaction rates from product–time curves and understanding how temperature, concentration, surface area, and catalysts speed collisions.'
+    }
   ]
 };

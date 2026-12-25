@@ -1263,5 +1263,627 @@ export const TIERED_QUIZZES = [
     hint: 'Ek = Ep_awal − Ep_akhir = mg(3,5 − 2,0). Bandingkan langsung dengan Ep = mg(2,0)!',
     explanation: 'Ek / Ep = (3,5 − 2,0) / 2,0 = 1,5 / 2,0 = 3/4. Massa 240 g saling menghilangkan!',
     examinerTip: 'Di soal OSN, selalu sederhanakan rumus rasio secara aljabar dulu sebelum mengalikan angka!'
+  },
+
+  /* ===================== BAB 11: BIOLOGI — SEL, ORGANEL & KLASIFIKASI ===================== */
+  {
+    id: 'q15-c1',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'core',
+    syllabusRef: '7Bs.01',
+    marks: '1 mark',
+    question: 'Manakah tiga struktur yang dimiliki oleh sel tumbuhan namun TIDAK ditemukan pada sel hewan?',
+    options: [
+      'Membran sel, sitoplasma, dan nukleus',
+      'Dinding sel selulosa, kloroplas, dan vakuola sentral besar',
+      'Mitokondria, ribosom, dan membran sel',
+      'Nukleus, dinding sel, dan mitokondria'
+    ],
+    answer: 1,
+    hint: 'Ingat organel khas tumbuhan untuk kekokohan, fotosintesis, dan tekanan turgor.',
+    explanation: 'Sel tumbuhan memiliki dinding sel selulosa (cellulose cell wall), kloroplas (chloroplasts), dan vakuola sentral besar (large permanent vacuole) yang tidak dimiliki sel hewan.',
+    examinerTip: 'Keduanya (hewan & tumbuhan) sama-sama memiliki membran sel, sitoplasma, nukleus, ribosom, dan mitokondria!'
+  },
+  {
+    id: 'q15-e1',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'extended',
+    syllabusRef: '7Bs.02',
+    marks: '2 marks',
+    question: 'Sebuah sel bawang merah diamati menggunakan mikroskop dengan lensa okuler 10× dan lensa objektif 40×. Jika panjang bayangan sel pada fotomikrograf adalah 48 mm, berapakah ukuran sebenarnya sel tersebut dalam mikrometer (μm)?',
+    context: 'Rumus Cambridge: I = A × M  |  1 mm = 1.000 μm',
+    options: ['12 μm', '120 μm', '480 μm', '1.200 μm'],
+    answer: 1,
+    hint: 'Hitung perbesaran total M = 10 × 40 = 400×, lalu ubah 48 mm menjadi 48.000 μm sebelum dibagi 400.',
+    explanation: 'M_total = 10 × 40 = 400×. Ukuran gambar I = 48 mm = 48.000 μm. Ukuran sebenarnya A = I / M = 48.000 / 400 = 120 μm (0,12 mm).',
+    examinerTip: 'Di ujian Cambridge, selalu ubah mm ke μm (× 1.000) sejak awal agar bebas kesalahan koma desimal!'
+  },
+  {
+    id: 'q15-ch1',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'challenge',
+    syllabusRef: '8Bs · Osmosis',
+    marks: '3 marks',
+    question: 'Sepotong silinder kentang bermassa awal 4,00 g direndam dalam larutan sukrosa pekat (hipertonik) selama 1 jam, lalu ditimbang ulang. Apakah yang terjadi pada massa dan kondisi sel kentang tersebut?',
+    context: 'Konsentrasi air di dalam vakuola kentang lebih tinggi daripada di larutan sukrosa pekat.',
+    options: [
+      'Massa bertambah dan sel menjadi turgid karena air masuk melalui osmosis.',
+      'Massa berkurang dan sel menjadi lembek/plasmolisis karena air keluar dari sel melalui osmosis.',
+      'Massa tetap 4,00 g karena sukrosa menembus dinding sel secara bebas.',
+      'Massa berkurang karena kentang melakukan fotosintesis di dalam larutan.'
+    ],
+    answer: 1,
+    hint: 'Osmosis selalu memindahkan molekul AIR dari wilayah konsentrasi air tinggi (encer) ke konsentrasi air rendah (pekat).',
+    explanation: 'Air bergerak keluar dari vakuola sel kentang menuju larutan sukrosa pekat (hipertonik) melalui membran semipermeabel secara osmosis. Akibatnya massa kentang menyusut dan membran sel terlepas dari dinding sel (plasmolisis).',
+    examinerTip: 'Tulis secara spesifik “molekul air berpindah melalui membran semipermeabel” untuk meraih nilai penuh Cambridge!'
+  },
+  {
+    id: 'q15-osn1',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN-K 2025 #4',
+    marks: '4 marks (OSN)',
+    question: 'Sekelompok mikroorganisme uniseluler prokariotik ditemukan hidup subur pada sumber mata air panas bersuhu 95 °C dan kawah bersalinitas sangat tinggi. Dalam klasifikasi modern, organisme ekstremofil ini termasuk ke dalam kelompok...',
+    options: [
+      'Protista fotosintetik',
+      'Fungi saprofit',
+      'Archaebacteria (Archaea)',
+      'Bryophyta non-vaskuler'
+    ],
+    answer: 2,
+    hint: 'Kelompok prokariotik purba dengan komposisi dinding sel tanpa peptidoglikan yang tahan lingkungan ekstrem.',
+    explanation: 'Archaebacteria (Archaea) adalah prokariotik uniseluler yang mampu bertahan di lingkungan ekstrem seperti suhu tinggi (termoasidofil), kadar garam tinggi (halofil), maupun lingkungan anaerob penghasil metana (metanogen).',
+    examinerTip: 'Bedakan Eubacteria (berdinding peptidoglikan, lingkungan umum) dengan Archaebacteria (tanpa peptidoglikan, ekstremofil).'
+  },
+
+  /* ===================== BAB 12: BIOLOGI — FOTOSINTESIS & TRANSPORTASI ===================== */
+  {
+    id: 'q16-c1',
+    unitId: 'bio-plants',
+    unitLabel: 'Bab 12 · Fotosintesis (Biologi)',
+    tier: 'core',
+    syllabusRef: '9Bp.01',
+    marks: '1 mark',
+    question: 'Manakah persamaan kimia setara yang benar untuk proses fotosintesis pada tumbuhan hijau?',
+    options: [
+      'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O',
+      '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (dengan cahaya & klorofil)',
+      '6CO₂ + 6O₂ → C₆H₁₂O₆ + 6H₂O',
+      'C₆H₁₂O₆ + 6H₂O → 6CO₂ + 6O₂'
+    ],
+    answer: 1,
+    hint: 'Tumbuhan menyerap karbon dioksida dan air menggunakan energi cahaya untuk membuat glukosa serta melepaskan oksigen.',
+    explanation: 'Persamaan fotosintesis: 6CO₂ + 6H₂O —(cahaya & klorofil)→ C₆H₁₂O₆ + 6O₂. Sebaliknya, pilihan A adalah respirasi aerob!',
+    examinerTip: 'Ingat bahwa fotosintesis bersifat ENDOTERMIK karena menyerap energi cahaya ke dalam ikatan kimia glukosa.'
+  },
+  {
+    id: 'q16-e1',
+    unitId: 'bio-plants',
+    unitLabel: 'Bab 12 · Fotosintesis (Biologi)',
+    tier: 'extended',
+    syllabusRef: '8Bp · 9Bp.03',
+    marks: '2 marks',
+    question: 'Manakah perbandingan yang TEPAT antara pembuluh Xilem dan Floem pada batang tumbuhan dikotil?',
+    options: [
+      'Xilem mengangkut glukosa/sukrosa dua arah; Floem mengangkut air satu arah ke atas.',
+      'Xilem mengangkut air dan mineral satu arah dari akar ke daun (transpirasi); Floem mengangkut sukrosa dua arah (translokasi).',
+      'Keduanya terdiri atas sel mati berdinding lignin.',
+      'Keduanya hanya mengangkut zat dari daun menuju akar.'
+    ],
+    answer: 1,
+    hint: 'Xilem membawa air (water) ke atas dari akar; Floem membawa hasil fotosintesis (food/sukrosa) ke seluruh tubuh tumbuhan.',
+    explanation: 'Xilem (sel mati berlignin) mengangkut air dan ion mineral satu arah ke atas lewat aliran transpirasi. Floem (sel hidup berpori tapis) menyalurkan sukrosa hasil fotosintesis secara dua arah (translokasi).',
+    examinerTip: 'Jembatan keledai Cambridge: Phloem = Food (Ph-F); Xylem = Water (naik satu arah).'
+  },
+  {
+    id: 'q16-ch1',
+    unitId: 'bio-plants',
+    unitLabel: 'Bab 12 · Fotosintesis (Biologi)',
+    tier: 'challenge',
+    syllabusRef: '9Bp.02',
+    marks: '3 marks',
+    question: 'Pada grafik laju fotosintesis terhadap intensitas cahaya (pada suhu 25 °C dan CO₂ 0,04%), kurva awalnya naik tajam lalu mendatar (plateau) meskipun intensitas cahaya terus dinaikkan. Penjelasan ilmiah terbaik untuk bagian yang mendatar adalah...',
+    context: 'Pada intensitas cahaya tinggi, penambahan lampu lagi tidak menaikkan jumlah gelembung O₂ per menit.',
+    options: [
+      'Klorofil daun telah habis terpakai sepenuhnya.',
+      'Cahaya bukan lagi faktor pembatas; faktor lain seperti konsentrasi CO₂ atau suhu menjadi faktor pembatas.',
+      'Tumbuhan berhenti menyerap air dari dalam gelas ukur.',
+      'Fotosintesis berbalik menjadi respirasi saat cahaya terlalu terang.'
+    ],
+    answer: 1,
+    hint: 'Ketika menaikkan satu faktor tidak lagi meningkatkan laju reaksi, faktor LAIN sedang membatasi laju tersebut.',
+    explanation: 'Saat grafik mendatar (plateau), cahaya sudah melimpah sehingga bukan lagi faktor pembatas (limiting factor). Laju kini dibatasi oleh kadar CO₂ (0,04%) atau suhu lingkungan.',
+    examinerTip: 'Membaca titik plateau pada grafik faktor pembatas (limiting factor graph) adalah soal wajib Cambridge IGCSE & Checkpoint!'
+  },
+  {
+    id: 'q16-osn1',
+    unitId: 'bio-plants',
+    unitLabel: 'Bab 12 · Fotosintesis (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN-K 2025 #7',
+    marks: '4 marks (OSN)',
+    question: 'Pada penampang melintang daun dikotil, jaringan manakah yang sel-selnya berbentuk silinder rapat tegak lurus tepat di bawah epidermis atas dan mengandung konsentrasi kloroplas TERTINGGI sebagai pusat utama fotosintesis?',
+    options: [
+      'Epidermis bawah dan kutikula lilin',
+      'Jaringan mesofil palisade (jaringan tiang)',
+      'Jaringan spons (bunga karang) berongga lebar',
+      'Empulur dan korteks akar'
+    ],
+    answer: 1,
+    hint: 'Jaringan “tiang” yang tersusun rapat di sisi atas daun agar menangkap cahaya Matahari secara maksimum.',
+    explanation: 'Mesofil palisade tersusun tegak rapat di bawah epidermis atas yang transparan dan dipenuhi kloroplas sehingga menjadi lokasi utama fotosintesis. Mesofil spons di bawahnya memiliki rongga udara untuk difusi gas CO₂ dari stomata.',
+    examinerTip: 'Ingat urutan lapisan daun dari atas ke bawah: Kutikula → Epidermis Atas → Mesofil Palisade → Mesofil Spons → Epidermis Bawah (Stomata).'
+  },
+
+  /* ===================== BAB 13: BIOLOGI — SISTEM ORGAN MANUSIA ===================== */
+  {
+    id: 'q17-c1',
+    unitId: 'bio-human',
+    unitLabel: 'Bab 13 · Sistem Organ (Biologi)',
+    tier: 'core',
+    syllabusRef: '8Bs.01',
+    marks: '1 mark',
+    question: 'Pasangan enzim pencernaan, substrat, dan hasil pemecahannya yang BENAR adalah...',
+    options: [
+      'Amilase memecah protein menjadi asam amino',
+      'Lipase memecah lemak menjadi asam lemak dan gliserol',
+      'Protease memecah amilum menjadi maltosa',
+      'Amilase memecah lemak menjadi glukosa'
+    ],
+    answer: 1,
+    hint: 'Lipid = lemak → dipecah oleh enzim dengan akar kata yang sama!',
+    explanation: 'Lipase memecah lipid (lemak) menjadi asam lemak + gliserol. Amilase memecah pati/amilum menjadi maltosa/glukosa; Protease (pepsin/tripsin) memecah protein menjadi asam amino.',
+    examinerTip: 'Uji nutrisi Cambridge: Pati = Iodin (biru-hitam); Glukosa = Benedict (merah bata); Protein = Biuret (ungu); Lemak = Etanol (emulsi keruh).'
+  },
+  {
+    id: 'q17-e1',
+    unitId: 'bio-human',
+    unitLabel: 'Bab 13 · Sistem Organ (Biologi)',
+    tier: 'extended',
+    syllabusRef: '8Bs.03',
+    marks: '2 marks',
+    question: 'Mengapa dinding otot bilik kiri (left ventricle) jantung manusia jauh lebih tebal dibandingkan dinding otot bilik kanan (right ventricle)?',
+    options: [
+      'Bilik kiri menampung volume darah tiga kali lebih banyak.',
+      'Bilik kiri harus memompa darah bertekanan tinggi ke seluruh tubuh (peredaran sistemik), sedangkan bilik kanan hanya ke paru-paru yang dekat.',
+      'Bilik kiri menerima darah kotor bertekanan rendah dari vena cava.',
+      'Bilik kanan tidak berkontraksi saat jantung berdetak.'
+    ],
+    answer: 1,
+    hint: 'Bandingkan jarak tempuh darah dari bilik kanan (ke paru-paru) vs bilik kiri (dari kepala hingga ujung kaki).',
+    explanation: 'Bilik kiri memompa darah kaya O₂ melewati aorta ke seluruh tubuh (jarak jauh, resistansi besar → butuh tekanan kontraksi tinggi). Bilik kanan hanya memompa ke paru-paru yang sangat dekat dengan tekanan lebih rendah agar kapiler alveolus tidak rusak.',
+    examinerTip: 'Di diagram jantung buku teks, sisi KIRI jantung selalu digambar di sebelah KANAN pengamat!'
+  },
+  {
+    id: 'q17-ch1',
+    unitId: 'bio-human',
+    unitLabel: 'Bab 13 · Sistem Organ (Biologi)',
+    tier: 'challenge',
+    syllabusRef: '8Bs · Enzymes',
+    marks: '3 marks',
+    question: 'Enzim pepsin di lambung bekerja optimal pada pH 2 dan suhu 37 °C. Apa yang terjadi pada laju pencernaan protein oleh pepsin jika larutan dipanaskan hingga 75 °C, dan mengapa?',
+    options: [
+      'Laju reaksi naik 2 kali lipat karena energi kinetik partikel makin besar.',
+      'Laju reaksi turun hingga nol karena enzim mengalami denaturasi — bentuk sisi aktifnya berubah permanen sehingga substrat tak lagi cocok.',
+      'Enzim mati seperti bakteri karena tidak mendapat oksigen.',
+      'Pepsin berubah menjadi amilase saat suhu tinggi.'
+    ],
+    answer: 1,
+    hint: 'Enzim adalah molekul protein (bukan makhluk hidup!). Apa istilah rusaknya bentuk 3D sisi aktif enzim akibat panas ekstrem?',
+    explanation: 'Pada 75 °C, ikatan penyusun struktur 3D protein enzim putus sehingga bentuk sisi aktif (active site) berubah permanen (DENATURASI). Substrat protein tidak lagi cocok (lock-and-key gagal) dan reaksi berhenti.',
+    examinerTip: 'Jebakan Cambridge: JANGAN pernah menulis “enzim mati (dies)” — tulis “enzim terdenaturasi (denatured)”!'
+  },
+  {
+    id: 'q17-osn1',
+    unitId: 'bio-human',
+    unitLabel: 'Bab 13 · Sistem Organ (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN Bio · Ekskresi',
+    marks: '4 marks (OSN)',
+    question: 'Urine seorang pasien setelah diuji dengan reagen Benedict dan dipanaskan berubah warna menjadi merah bata. Kerusakan proses paling mungkin terjadi pada bagian nefron ginjal manakah?',
+    context: 'Pada ginjal sehat, 100% glukosa di filtrat glomerulus diserap kembali ke darah.',
+    options: [
+      'Filtrasi di glomerulus gagal menyaring sel darah merah',
+      'Reabsorpsi selektif glukosa di tubulus kontortus proksimal (TKP) terganggu',
+      'Augmentasi urea di duktus kolektivus berhenti total',
+      'Kandung kemih memproduksi glukosa berlebih'
+    ],
+    answer: 1,
+    hint: 'Uji Benedict merah bata menandakan keberadaan GLUKOSA dalam urine (glukosuria). Di bagian nefron manakah glukosa seharusnya diserap kembali?',
+    explanation: 'Reaksi Benedict merah bata menunjukkan adanya glukosa dalam urine. Secara normal glukosa lolos filtrasi di glomerulus lalu diserap kembali 100% secara reabsorpsi di Tubulus Kontortus Proksimal (TKP). Kehadiran glukosa di urine menandakan gangguan TKP atau kadar gula darah melampaui ambang batas (diabetes melitus).',
+    examinerTip: 'Ingat 3 tahap nefron: Glomerulus = Filtrasi; TKP = Reabsorpsi (glukosa/asam amino); TKD = Augmentasi!'
+  },
+
+  /* ===================== BAB 14: BIOLOGI — GENETIKA MENDEL & EKOSISTEM ===================== */
+  {
+    id: 'q18-c1',
+    unitId: 'bio-genetics',
+    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    tier: 'core',
+    syllabusRef: '9Bs.01',
+    marks: '1 mark',
+    question: 'Pada kacang kapri, alel biji bulat (B) dominan penuh terhadap alel biji keriput (b). Jika tanaman bergenotipe heterozigot (Bb) diamati, bagaimana fenotipe bijinya?',
+    options: [
+      'Biji keriput sepenuhnya',
+      'Biji bulat karena alel dominan B menutupi ekspresi alel resesif b',
+      'Setengah bulat dan setengah keriput pada satu biji',
+      'Tidak menghasilkan biji sama sekali'
+    ],
+    answer: 1,
+    hint: 'Alel dominan (huruf kapital) selalu muncul pada fenotipe baik dalam kondisi homozigot (BB) maupun heterozigot (Bb).',
+    explanation: 'Genotipe heterozigot Bb membawa satu alel dominan B dan satu resesif b. Pada dominansi penuh, fenotipe yang tampak adalah biji BULAT.',
+    examinerTip: 'Bedakan Genotipe (kode alel: BB, Bb, bb) dengan Fenotipe (sifat yang tampak: bulat, keriput).'
+  },
+  {
+    id: 'q18-e1',
+    unitId: 'bio-genetics',
+    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    tier: 'extended',
+    syllabusRef: '9Bs.02',
+    marks: '2 marks',
+    question: 'Dua tanaman kacang kapri heterozigot berbunga ungu (Uu × Uu, dengan U = ungu dominan, u = putih resesif) disilangkan. Berapakah peluang keturunan yang memiliki bunga PUTIH (uu)?',
+    context: 'Persilangan monohibrid: Uu × Uu → buat Punnett Square 2×2.',
+    options: ['0%', '25% (1 dari 4)', '50% (2 dari 4)', '75% (3 dari 4)'],
+    answer: 1,
+    hint: 'Hasil Punnett Square Uu × Uu adalah UU, Uu, Uu, uu.',
+    explanation: 'Dari 4 kombinasi sama mungkin (1 UU : 2 Uu : 1 uu), hanya 1 kombinasi (uu) yang berfenotipe putih → peluang = 1/4 = 25% (rasio fenotipe ungu : putih = 3 : 1).',
+    examinerTip: 'Hafalkan rasio klasik monohibrid heterozigot: Genotipe 1 : 2 : 1, Fenotipe 3 : 1!'
+  },
+  {
+    id: 'q18-ch1',
+    unitId: 'bio-genetics',
+    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    tier: 'challenge',
+    syllabusRef: '9Be.01 · Piramida Energi',
+    marks: '3 marks',
+    question: 'Di ekosistem padang rumput, produsen (rumput) menangkap 25.000 kJ energi cahaya per m² per tahun. Dengan aturan efisiensi trofik 10%, berapakah energi yang tersedia bagi konsumen tersier (elang) pada rantai makanan: Rumput → Belalang → Katak → Elang?',
+    context: 'Tingkat 1: Rumput (25.000 kJ) → Tingkat 2: Belalang → Tingkat 3: Katak → Tingkat 4: Elang',
+    options: ['2.500 kJ', '250 kJ', '25 kJ', '2,5 kJ'],
+    answer: 2,
+    hint: 'Setiap berpindah 1 tingkat trofik ke atas, hanya 10% (× 0,1) energi yang diteruskan; 90% hilang sebagai panas respirasi dan sisa tak tercerna.',
+    explanation: 'Rumput = 25.000 kJ → Belalang (10%) = 2.500 kJ → Katak (10%) = 250 kJ → Elang (10%) = 25 kJ!',
+    examinerTip: 'Inilah alasan rantai makanan jarang melebihi 4–5 tingkat trofik: energi tersisa terlalu sedikit untuk menopang populasi puncak!'
+  },
+  {
+    id: 'q18-osn1',
+    unitId: 'bio-genetics',
+    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN-K 2025 #1 & #5',
+    marks: '4 marks (OSN)',
+    question: 'Pada percobaan terkenal Stanley Miller & Harold Urey (1953) yang menyimulasikan atmosfer Bumi purba dengan campuran gas CH₄, NH₃, H₂, dan uap air yang diberi loncatan listrik bertegangan tinggi, senyawa organik penting apakah yang berhasil terbentuk?',
+    options: [
+      'Sel bakteri hidup utuh yang langsung membelah diri',
+      'Asam amino (monomer penyusun protein) secara abiotik',
+      'Gas oksigen bebas (O₂) dalam konsentrasi tinggi',
+      'Klorofil dan selulosa tumbuhan'
+    ],
+    answer: 1,
+    hint: 'Percobaan Urey–Miller menguji hipotesis evolusi kimia Oparin–Haldane: dari molekul anorganik sederhana menjadi blok pembangun kehidupan.',
+    explanation: 'Loncatan listrik (simulasi petir purba) pada campuran gas reduktif CH₄, NH₃, H₂, dan H₂O berhasil mensintesis asam amino secara abiotik, membuktikan molekul organik dasar kehidupan dapat terbentuk dari zat anorganik (Ref. OSN-K IPA 2025 #1).',
+    examinerTip: 'Atmosfer purba pada percobaan Urey–Miller TIDAK mengandung oksigen bebas (O₂)!'
+  },
+
+  /* ===================== BAB 15: KIMIA — MATERI, CAMPURAN & PEMISAHAN ===================== */
+  {
+    id: 'q19-c1',
+    unitId: 'chem-matter',
+    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    tier: 'core',
+    syllabusRef: '7Cm.01',
+    marks: '1 mark',
+    question: 'Manakah pengelompokan zat berikut yang secara berurutan merupakan UNSUR, SENYAWA, dan CAMPURAN?',
+    options: [
+      'Air (H₂O) — Oksigen (O₂) — Garam dapur (NaCl)',
+      'Besi (Fe) — Karbon dioksida (CO₂) — Udara',
+      'Udara — Besi (Fe) — Air laut',
+      'Gula (C₁₂H₂₂O₁₁) — Emas (Au) — Karbon dioksida (CO₂)'
+    ],
+    answer: 1,
+    hint: 'Unsur = 1 jenis atom; Senyawa = ≥2 unsur terikat kimia dengan rasio tetap; Campuran = gabungan fisik tanpa ikatan kimia.',
+    explanation: 'Besi (Fe) adalah unsur (1 jenis atom), CO₂ adalah senyawa (karbon + oksigen terikat kimia), dan udara adalah campuran berbagai gas (N₂, O₂, Ar, CO₂).',
+    examinerTip: 'Udara dan air laut adalah CAMPURAN, bukan senyawa — komposisinya dapat berubah dan bisa dipisahkan secara fisik!'
+  },
+  {
+    id: 'q19-e1',
+    unitId: 'chem-matter',
+    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    tier: 'extended',
+    syllabusRef: '8Cm · Separation',
+    marks: '2 marks',
+    question: 'Metode pemisahan campuran apakah yang paling tepat digunakan untuk memperoleh AIR MURNI (air tawar) dari larutan air laut, sekaligus memisahkan campuran etanol (titik didih 78 °C) dan air (100 °C)?',
+    options: [
+      'Filtrasi (penyaringan dengan kertas saring)',
+      'Destilasi (penyulingan sederhana & bertingkat)',
+      'Dekantasi sederhana',
+      'Pemisahan magnetik'
+    ],
+    answer: 1,
+    hint: 'Metode yang memanfaatkan perbedaan titik didih diikuti kondensasi uap kembali menjadi cairan.',
+    explanation: 'Destilasi sederhana memisahkan pelarut (air murni) dari garam terlarut; destilasi bertingkat (fractional distillation) memisahkan dua cairan bercampur dengan titik didih berbeda seperti etanol (78 °C) dan air (100 °C).',
+    examinerTip: 'Jika hanya ingin mengambil GARAM-nya saja, gunakan evaporasi/kristalisasi; jika ingin mengambil AIR-nya, wajib destilasi!'
+  },
+  {
+    id: 'q19-ch1',
+    unitId: 'chem-matter',
+    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    tier: 'challenge',
+    syllabusRef: '8Cm · Chromatography',
+    marks: '3 marks',
+    question: 'Pada percobaan kromatografi kertas tinta spidol, garis batas pelarut (solvent front) naik sejauh 8,0 cm dari garis start pensil, sementara noda pigmen biru berhenti pada ketinggian 6,0 cm. Berapakah nilai R_f pigmen biru, dan mengapa garis start harus digambar dengan PENSIL?',
+    context: 'R_f = jarak tempuh noda / jarak tempuh pelarut',
+    options: [
+      'R_f = 1,33; pensil mempercepat naiknya pelarut',
+      'R_f = 0,75; grafit pensil tidak larut dalam pelarut sehingga tidak ikut merambat mengotori kromatogram',
+      'R_f = 0,25; tinta pulpen tidak terlihat di kertas saring',
+      'R_f = 0,75; grafit pensil bereaksi kimia dengan tinta biru'
+    ],
+    answer: 1,
+    hint: 'Nilai R_f selalu antara 0 dan 1 (jarak noda ÷ jarak pelarut). Apa yang terjadi jika garis start digambar dengan tinta pulpen?',
+    explanation: 'R_f = 6,0 cm / 8,0 cm = 0,75 (tanpa satuan). Garis start wajib digambar dengan pensil karena grafit bersifat tidak larut (insoluble) dalam pelarut sehingga tidak ikut terbawa naik merusak hasil kromatografi.',
+    examinerTip: 'Pertanyaan “mengapa garis start kromatografi memakai pensil?” muncul hampir setiap tahun di ujian Cambridge!'
+  },
+  {
+    id: 'q19-osn1',
+    unitId: 'chem-matter',
+    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    tier: 'osn',
+    syllabusRef: 'OSN IPA · Perubahan Wujud',
+    marks: '4 marks (OSN)',
+    question: 'Es murni dipanaskan terus-menerus pada tekanan 1 atm sambil suhunya dicatat tiap menit. Pada menit ke-3 hingga ke-7 suhu tetap konstan di 0 °C meskipun pembakar terus menyala. Penjelasan tingkat partikel yang benar adalah...',
+    options: [
+      'Pembakar Bunsen berhenti menyalurkan energi kalor selama menit ke-3 hingga ke-7.',
+      'Energi kalor yang masuk digunakan seluruhnya untuk memutus gaya tarik antar-partikel padat menjadi cair (kalor laten), bukan menaikkan energi kinetik rata-rata partikel.',
+      'Partikel es berhenti bergetar saat mencair.',
+      'Suhu tidak naik karena kalor berubah menjadi massa tambahan air.'
+    ],
+    answer: 1,
+    hint: 'Suhu mengukur energi kinetik rata-rata partikel; peleburan mengubah energi potensial ikatan antar-partikel.',
+    explanation: 'Selama perubahan wujud pada 0 °C, seluruh energi kalor yang diserap dipakai untuk melemahkan gaya tarik antar-molekul es agar berubah menjadi cairan (energi potensial naik, energi kinetik rata-rata tetap → suhu konstan!).',
+    examinerTip: 'Zat murni selalu memiliki titik leleh dan titik didih TAJAM (kurva datar sempurna); campuran meleleh pada rentang suhu lebar!'
+  },
+
+  /* ===================== BAB 16: KIMIA — ATOM, TABEL PERIODIK & IKATAN ===================== */
+  {
+    id: 'q20-c1',
+    unitId: 'chem-atoms',
+    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    tier: 'core',
+    syllabusRef: '8Cm.01',
+    marks: '1 mark',
+    question: 'Atom natrium memiliki notasi ²³₁₁Na (nomor atom Z = 11, nomor massa A = 23). Berapakah jumlah proton, neutron, dan elektron dalam satu atom natrium netral?',
+    options: [
+      '11 proton, 23 neutron, 11 elektron',
+      '11 proton, 12 neutron, 11 elektron',
+      '12 proton, 11 neutron, 12 elektron',
+      '23 proton, 11 neutron, 11 elektron'
+    ],
+    answer: 1,
+    hint: 'Proton = Z; Elektron atom netral = Z; Neutron = A − Z.',
+    explanation: 'Z = 11 berarti 11 proton dan 11 elektron (atom netral). Jumlah neutron = A − Z = 23 − 11 = 12 neutron.',
+    examinerTip: 'Nomor massa A (angka atas) adalah jumlah PROTON + NEUTRON di dalam inti atom (nukleon).'
+  },
+  {
+    id: 'q20-e1',
+    unitId: 'chem-atoms',
+    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    tier: 'extended',
+    syllabusRef: '9Cm.01',
+    marks: '2 marks',
+    question: 'Suatu unsur X memiliki nomor atom 17 (konfigurasi elektron 2 . 8 . 7). Letak unsur X pada Tabel Periodik dan jenis ion yang cenderung dibentuknya adalah...',
+    context: 'Jumlah kulit terisi = Periode  |  Elektron valensi (kulit terluar) = Golongan',
+    options: [
+      'Periode 3, Golongan VII (17 / Halogen); menangkap 1 elektron membentuk ion X⁻',
+      'Periode 2, Golongan VII; melepas 7 elektron membentuk ion X⁷⁺',
+      'Periode 3, Golongan I (Logam Alkali); melepas 1 elektron membentuk X⁺',
+      'Periode 7, Golongan III; tidak reaktif seperti gas mulia'
+    ],
+    answer: 0,
+    hint: 'Hitung jumlah kulit (2, 8, 7 → 3 kulit) dan berapa elektron yang dibutuhkan agar kulit terluarnya stabil penuh (oktet = 8).',
+    explanation: 'Konfigurasi 2.8.7 punya 3 kulit (Periode 3) dan 7 elektron valensi (Golongan 17 / Halogen, yaitu Klorin Cl). Agar mencapai oktet (2.8.8), ia menangkap 1 elektron membentuk anion Cl⁻.',
+    examinerTip: 'Logam (valensi 1–3) cenderung MELEPAS elektron (+); Nonlogam (valensi 5–7) cenderung MENANGKAP elektron (−).'
+  },
+  {
+    id: 'q20-ch1',
+    unitId: 'chem-atoms',
+    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    tier: 'challenge',
+    syllabusRef: '9Cm.03',
+    marks: '3 marks',
+    question: 'Mengapa kristal garam dapur padat (NaCl, senyawa ionik) memiliki titik leleh sangat tinggi (801 °C) dan hanya menghantarkan listrik ketika DILARUTKAN dalam air atau DILELEHKAN, tidak saat berwujud padat?',
+    options: [
+      'Karena NaCl terbuat dari molekul kovalen kecil yang mudah menguap.',
+      'Karena ion Na⁺ dan Cl⁻ terikat gaya elektrostatis kuat di kisi kristal (tidak bebas bergerak saat padat), namun bergerak bebas membawa muatan saat leleh atau larut.',
+      'Karena air menghasilkan elektron bebas baru pada garam.',
+      'Karena natrium berubah menjadi logam murni saat terkena air.'
+    ],
+    answer: 1,
+    hint: 'Syarat arus listrik adalah partikel bermuatan (ion atau elektron) yang BEBAS BERGERAK!',
+    explanation: 'Gaya tarik elektrostatis antar ion berlawanan (Na⁺ dan Cl⁻) dalam kisi ionik raksasa membutuhkan energi besar untuk diputus (titik leleh tinggi). Saat padat, ion terkunci di tempatnya; saat leleh/larut, ion bebas bergerak menghantarkan arus listrik.',
+    examinerTip: 'Bandingkan dengan senyawa kovalen sederhana (seperti H₂O, CO₂, CH₄): gaya antar-molekul lemah → titik didih rendah & isolator listrik!'
+  },
+  {
+    id: 'q20-osn1',
+    unitId: 'chem-atoms',
+    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    tier: 'osn',
+    syllabusRef: 'OSN Kimia · Atom & Ion',
+    marks: '4 marks (OSN)',
+    question: 'Perhatikan empat spesi berikut: ¹⁶₈O²⁻, ²⁰₁₀Ne, ²³₁₁Na⁺, dan ²⁷₁₃Al³⁺. Kesamaan fundamental apakah yang dimiliki oleh KEEMPAT spesi tersebut?',
+    context: 'Muatan negatif (−) berarti menangkap elektron; muatan positif (+) berarti melepas elektron.',
+    options: [
+      'Keempatnya memiliki jumlah proton yang sama persis',
+      'Keempatnya memiliki jumlah neutron yang sama',
+      'Keempatnya memiliki konfigurasi elektron identik (10 elektron: 2 . 8) atau bersifat isoelektronik',
+      'Keempatnya termasuk isotop dari unsur yang sama'
+    ],
+    answer: 2,
+    hint: 'Hitung jumlah elektron tiap spesi: O²⁻ = 8 + 2; Ne = 10; Na⁺ = 11 − 1; Al³⁺ = 13 − 3!',
+    explanation: 'O²⁻ (8+2=10 e⁻), Ne (10 e⁻), Na⁺ (11−1=10 e⁻), dan Al³⁺ (13−3=10 e⁻) semuanya tepat memiliki 10 elektron dengan konfigurasi kulit stabil gas mulia Neon (2.8) — disebut spesi ISOELEKTRONIK!',
+    examinerTip: 'Isotop = proton sama, neutron beda; Isobar = nomor massa sama; Isoelektronik = jumlah elektron sama!'
+  },
+
+  /* ===================== BAB 17: KIMIA — ASAM, BASA & SKALA pH ===================== */
+  {
+    id: 'q21-c1',
+    unitId: 'chem-acids',
+    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    tier: 'core',
+    syllabusRef: '7Cc.02',
+    marks: '1 mark',
+    question: 'Sebuah larutan pembersih kaca diuji dengan Indikator Universal menghasilkan warna ungu tua (pH 12) dan mengubah kertas lakmus merah menjadi biru. Larutan tersebut bersifat...',
+    options: [
+      'Asam kuat (Strong acid)',
+      'Netral (Neutral)',
+      'Basa / Alkali kuat (Strong alkali)',
+      'Asam lemah (Weak acid)'
+    ],
+    answer: 2,
+    hint: 'Ingat skala pH: < 7 Asam (merah-kuning), 7 Netral (hijau), > 7 Basa/Alkali (biru-ungu).',
+    explanation: 'Nilai pH 12 (jauh di atas 7), warna indikator universal ungu, dan lakmus merah → biru menandakan sifat basa/alkali kuat.',
+    examinerTip: 'Jembatan keledai lakmus: Asam → MerAh; Basa → Biru (A-M, B-B).'
+  },
+  {
+    id: 'q21-e1',
+    unitId: 'chem-acids',
+    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    tier: 'extended',
+    syllabusRef: '8Cc · Neutralisation',
+    marks: '2 marks',
+    question: 'Ketika larutan asam sulfat (H₂SO₄) dinetralkan dengan basa magnesium oksida (MgO), garam dan hasil samping apakah yang terbentuk?',
+    context: 'Asam + Basa → Garam + Air',
+    options: [
+      'Magnesium klorida (MgCl₂) + Air',
+      'Magnesium sulfat (MgSO₄) + Air (H₂O)',
+      'Magnesium nitrat + Gas hidrogen',
+      'Natrium sulfat + Karbon dioksida'
+    ],
+    answer: 1,
+    hint: 'Asam klorida → garam klorida; Asam sulfat → garam sulfat; Asam nitrat → garam nitrat!',
+    explanation: 'H₂SO₄ + MgO → MgSO₄ (magnesium sulfat) + H₂O (air). Nama depan garam berasal dari logam pada basa (magnesium) dan nama belakang dari asamnya (sulfat).',
+    examinerTip: 'Kuasai aturan penamaan garam Cambridge: HCl → Chloride, H₂SO₄ → Sulfate, HNO₃ → Nitrate!'
+  },
+  {
+    id: 'q21-ch1',
+    unitId: 'chem-acids',
+    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    tier: 'challenge',
+    syllabusRef: '9Cc · Gas Tests',
+    marks: '3 marks',
+    question: 'Siswa mereaksikan dua tabung berbeda dengan HCl encer. Tabung A (berisi pita magnesium) menghasilkan gas yang menimbulkan bunyi letupan kecil (“pop”) saat didekati lidi menyala. Tabung B (berisi bubuk kapur CaCO₃) menghasilkan gas yang mengeruhkan air kapur (limewater). Gas di Tabung A dan B secara berturut-turut adalah...',
+    options: [
+      'Tabung A: Oksigen (O₂) | Tabung B: Hidrogen (H₂)',
+      'Tabung A: Hidrogen (H₂) | Tabung B: Karbon dioksida (CO₂)',
+      'Tabung A: Karbon dioksida (CO₂) | Tabung B: Oksigen (O₂)',
+      'Tabung A: Nitrogen (N₂) | Tabung B: Klorin (Cl₂)'
+    ],
+    answer: 1,
+    hint: 'Asam + Logam → Garam + H₂; Asam + Karbonat → Garam + Air + CO₂.',
+    explanation: 'Logam Mg + HCl menghasilkan gas Hidrogen (H₂) yang teridentifikasi lewat “squeaky pop test”. Karbonat CaCO₃ + HCl melepaskan gas Karbon dioksida (CO₂) yang membuat air kapur Ca(OH)₂ menjadi keruh putih (endapan CaCO₃).',
+    examinerTip: 'Tiga uji gas klasik Cambridge: H₂ = lidi menyala bunyi pop; O₂ = bara api menyala kembali; CO₂ = mengeruhkan air kapur!'
+  },
+  {
+    id: 'q21-osn1',
+    unitId: 'chem-acids',
+    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    tier: 'osn',
+    syllabusRef: 'OSN Kimia · pH & Netralisasi',
+    marks: '4 marks (OSN)',
+    question: 'Skala pH bersifat logaritmik berbasis 10. Jika Larutan P memiliki pH = 2 dan Larutan Q memiliki pH = 5, bagaimanakah perbandingan konsentrasi ion hidrogen [H⁺] di Larutan P dibandingkan dengan Larutan Q?',
+    context: 'Setiap penurunan 1 satuan pH berarti konsentrasi ion [H⁺] meningkat 10 kali lipat.',
+    options: [
+      '3 kali lebih pekat',
+      '30 kali lebih pekat',
+      '100 kali lebih pekat',
+      '1.000 kali lebih pekat (10³×)'
+    ],
+    answer: 3,
+    hint: 'Selisih pH = 5 − 2 = 3 satuan → kalikan faktor 10 sebanyak 3 kali (10³)!',
+    explanation: 'Karena pH = −log₁₀[H⁺], perbedaan ΔpH = 3 berarti konsentrasi [H⁺] di Larutan P (pH 2) adalah 10³ = 1.000 kali lebih tinggi daripada Larutan Q (pH 5)!',
+    examinerTip: 'Bukan 3×, melainkan 10³ = 1.000×! Ini adalah jebakan logaritmik paling klasik di soal OSN & IGCSE!'
+  },
+
+  /* ===================== BAB 18: KIMIA — REAKSI KIMIA & LAJU REAKSI ===================== */
+  {
+    id: 'q22-c1',
+    unitId: 'chem-reactions',
+    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    tier: 'core',
+    syllabusRef: '8Cc.03',
+    marks: '1 mark',
+    question: 'Ketika serbuk amonium nitrat dilarutkan dalam air di gelas kimia, suhu termometer turun drastis dari 26 °C menjadi 14 °C dan dinding gelas terasa dingin. Reaksi ini tergolong...',
+    options: [
+      'Eksotermik, karena melepaskan kalor ke lingkungan',
+      'Endotermik, karena menyerap energi kalor dari air & lingkungan sekitarnya',
+      'Pembakaran sempurna',
+      'Perubahan fisika tanpa perpindahan energi'
+    ],
+    answer: 1,
+    hint: 'Mengapa termometer dan tangan kita terasa DINGIN? Karena kalor dari larutan diserap masuk ke dalam reaksi!',
+    explanation: 'Reaksi ENDOTERMIK menyerap kalor dari lingkungan sekitarnya, menyebabkan suhu larutan pada termometer turun (prinsip kantong kompres dingin instan / instant cold pack).',
+    examinerTip: 'EXothermic = heat EXits (suhu naik); ENdothermic = heat ENters (suhu turun)!'
+  },
+  {
+    id: 'q22-e1',
+    unitId: 'chem-reactions',
+    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    tier: 'extended',
+    syllabusRef: '9Cc.01',
+    marks: '2 marks',
+    question: 'Seorang siswa mereaksikan 5,0 g pualam (CaCO₃) dengan 50,0 g larutan HCl di dalam labu Erlenmeyer TERBUKA di atas neraca digital. Di akhir reaksi, neraca membaca 52,8 g (berkurang 2,2 g). Apakah Hukum Kekekalan Massa Lavoisier dilanggar?',
+    context: 'CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)',
+    options: [
+      'Ya, sebagian atom kalsium musnah menjadi energi.',
+      'Tidak; massa total tetap 55,0 g karena selisih 2,2 g adalah gas CO₂ yang lepas ke udara dari labu terbuka.',
+      'Ya, Hukum Lavoisier hanya berlaku untuk zat padat.',
+      'Tidak; neraca digital mengalami kerusakan kalibrasi.'
+    ],
+    answer: 1,
+    hint: 'Lihat wujud produk di sisi kanan persamaan reaksi — adakah produk berwujud GAS (g)?',
+    explanation: 'Hukum Kekekalan Massa tetap berlaku 100%! Massa berkurang 2,2 g pada timbangan semata karena gas CO₂ yang terbentuk lolos keluar dari labu terbuka. Jika labu ditutup balon rapat, timbangan akan tetap tepat 55,0 g.',
+    examinerTip: 'Sebaliknya, saat pita magnesium dibakar terbuka menjadi MgO, massa di timbangan NAIK karena menangkap gas O₂ dari udara!'
+  },
+  {
+    id: 'q22-ch1',
+    unitId: 'chem-reactions',
+    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    tier: 'challenge',
+    syllabusRef: '9Cc.04',
+    marks: '3 marks',
+    question: 'Berapakah koefisien stoikiometri (a, b, c) yang menyetarakan persamaan reaksi pengkaratan besi berikut:  a Fe  +  b O₂  →  c Fe₂O₃ ?',
+    context: 'Jumlah atom setiap unsur di ruas kiri (reaktan) wajib tepat sama dengan di ruas kanan (produk).',
+    options: [
+      'a = 2, b = 3, c = 1',
+      'a = 4, b = 3, c = 2',
+      'a = 2, b = 2, c = 1',
+      'a = 3, b = 2, c = 2'
+    ],
+    answer: 1,
+    hint: 'Samakan jumlah atom O lebih dulu (KPK dari 2 dan 3 adalah 6), lalu hitung jumlah Fe yang dibutuhkan!',
+    explanation: 'Agar O di kanan genap dan sama dengan kiri: pilih c = 2 (6 atom O) → butuh b = 3 O₂ (3×2 = 6 atom O). Di kanan kini ada 2×2 = 4 atom Fe → a = 4. Persamaan setara: 4Fe + 3O₂ → 2Fe₂O₃.',
+    examinerTip: 'Aturan emas penyetaraan: HANYA ubah koefisien besar di depan rumus; JANGAN PERNAH mengubah angka indeks kecil (subscript)!'
+  },
+  {
+    id: 'q22-osn1',
+    unitId: 'chem-reactions',
+    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    tier: 'osn',
+    syllabusRef: 'OSN Kimia · Teori Tumbukan',
+    marks: '4 marks (OSN)',
+    question: 'Dua percobaan mereaksikan massa CaCO₃ yang SAMA (2,0 g) dengan larutan HCl berlebih dengan volume dan konsentrasi identik pada 25 °C. Percobaan I memakai bongkahan besar; Percobaan II memakai serbuk halus. Bagaimanakah perbandingan kurva volume gas CO₂ terhadap waktu pada keduanya?',
+    options: [
+      'Percobaan II memiliki kemiringan awal lebih curam (lebih cepat) DAN menghasilkan volume total CO₂ dua kali lebih banyak.',
+      'Percobaan II memiliki kemiringan awal lebih curam (lebih cepat selesai), tetapi volume total CO₂ akhir SAMA PERSIS dengan Percobaan I.',
+      'Percobaan I lebih cepat karena bongkahan lebih berat.',
+      'Keduanya memiliki kemiringan awal dan waktu selesai yang identik.'
+    ],
+    answer: 1,
+    hint: 'Luas permukaan besar mempercepat frekuensi tumbukan efektif, tetapi apakah jumlah mol reaktan pembatas (2,0 g CaCO₃) berubah?',
+    explanation: 'Serbuk halus memiliki luas permukaan sentuh jauh lebih besar → frekuensi tumbukan efektif lebih tinggi → kurva awal lebih curam dan reaksi selesai lebih cepat. Namun karena massa reaktan pembatas (2,0 g CaCO₃) identik, total gas CO₂ akhir yang dihasilkan SAMA PERSIS!',
+    examinerTip: 'Suhu, luas permukaan, dan katalis mengubah KECEPATAN (gradien awal), sedangkan jumlah reaktan pembatas menentukan TOTAL PRODUK akhir!'
   }
 ];

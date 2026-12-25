@@ -3,6 +3,7 @@ import { OSN_DOMAINS_EN, OSN_FORMULAS_EN, OSN_MCQ_EN, OSN_ESSAYS_EN } from './da
 import { initSharedChrome, store, saveStore, getUnitHref, isEn } from './shared.js';
 
 let activeLevel = 'all';
+let activeSubject = 'all';
 let activeDomain = 'all';
 let curIdx = 0;
 let showHint = false;
@@ -36,7 +37,7 @@ function populateDomainSelect() {
   const en = isEn();
   const domSelect = document.getElementById('osnDomainSelect');
   if (!domSelect) return;
-  domSelect.innerHTML = `<option value="all">${en ? 'All 7 Physics Domains' : 'Semua 7 Bidang Fisika'}</option>`;
+  domSelect.innerHTML = `<option value="all">${en ? 'All 10 Science Domains (Physics · Biology · Chemistry)' : 'Semua 10 Bidang IPA (Fisika · Biologi · Kimia)'}</option>`;
   OSN_DOMAINS.forEach((raw) => {
     const d = locDomain(raw);
     const opt = document.createElement('option');
@@ -49,13 +50,22 @@ function populateDomainSelect() {
 
 function renderDomains() {
   const en = isEn();
+  const subjLabels = {
+    physics: { id: 'Fisika', en: 'Physics', cls: 'subject-physics' },
+    biology: { id: 'Biologi', en: 'Biology', cls: 'subject-biology' },
+    chemistry: { id: 'Kimia', en: 'Chemistry', cls: 'subject-chemistry' }
+  };
   const grid = document.getElementById('osnDomainGrid');
   grid.innerHTML = OSN_DOMAINS.map((raw) => {
     const d = locDomain(raw);
+    const s = subjLabels[raw.subject || 'physics'] || subjLabels.physics;
     return `
       <article class="osn-domain-card ${activeDomain === d.id ? 'active' : ''}" data-pick-domain="${d.id}">
         <div class="osn-domain-top">
-          <span class="mono-tag">${en ? `WEIGHT ~${d.weight}` : `BOBOT ~${d.weight}`}</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="subject-badge ${s.cls}">${en ? s.en : s.id}</span>
+            <span class="mono-tag">${en ? `WEIGHT ~${d.weight}` : `BOBOT ~${d.weight}`}</span>
+          </div>
           <a href="${getUnitHref(d.unitId)}" class="osn-unit-link" onclick="event.stopPropagation()">${en ? 'Study Chapter →' : 'Pelajari Bab →'}</a>
         </div>
         <h3>${d.name}</h3>
@@ -79,10 +89,12 @@ function renderDomains() {
 }
 
 function getFilteredOsn() {
+  const domainSubjMap = new Map(OSN_DOMAINS.map((d) => [d.id, d.subject || 'physics']));
   return OSN_MCQ_BANK.filter((q) => {
     const matchL = activeLevel === 'all' || q.level === activeLevel;
+    const matchS = activeSubject === 'all' || (domainSubjMap.get(q.domain) || 'physics') === activeSubject;
     const matchD = activeDomain === 'all' || q.domain === activeDomain;
-    return matchL && matchD;
+    return matchL && matchS && matchD;
   });
 }
 
@@ -342,6 +354,20 @@ document.addEventListener('DOMContentLoaded', () => {
     showHint = false;
     renderDomains();
     renderOsnArena();
+  });
+
+  document.querySelectorAll('#osnSubjectPills [data-subject]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#osnSubjectPills [data-subject]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSubject = btn.dataset.subject;
+      activeDomain = 'all';
+      domSelect.value = 'all';
+      curIdx = 0;
+      showHint = false;
+      renderDomains();
+      renderOsnArena();
+    });
   });
 
   document.querySelectorAll('#osnLevelPills [data-level]').forEach((btn) => {

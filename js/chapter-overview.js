@@ -39,9 +39,15 @@ function renderBab() {
   const prevUnit = rawPrev ? getLocalizedUnit(rawPrev) : null;
   const nextUnit = rawNext ? getLocalizedUnit(rawNext) : null;
 
-  document.title = `${unit.number}: ${unit.title} — Physica SMP Cambridge`;
+  document.title = `${unit.number}: ${unit.title} — Scientia SMP Cambridge`;
   const bcEl = document.getElementById('babBreadcrumb');
   if (bcEl) bcEl.textContent = `${unit.number} · ${unit.shortTitle}`;
+
+  const subjMeta = {
+    physics: { id: 'Fisika', en: 'Physics', cls: 'subject-physics' },
+    biology: { id: 'Biologi', en: 'Biology', cls: 'subject-biology' },
+    chemistry: { id: 'Kimia', en: 'Chemistry', cls: 'subject-chemistry' }
+  }[rawUnit.subject || 'physics'] || { id: 'IPA', en: 'Science', cls: 'subject-physics' };
 
   const mount = document.getElementById('babMount');
   const objectivesHtml = unit.objectives
@@ -88,6 +94,7 @@ function renderBab() {
       <div class="container chapter-opener-grid" style="position:relative">
         <div>
           <div class="chapter-meta-row">
+            <span class="subject-badge ${subjMeta.cls}">${en ? subjMeta.en : subjMeta.id}</span>
             <span class="mono-tag">${unit.number} · ${en ? 'CONCISE EDITION + LAB & VIDEOS' : 'EDISI RINGKAS + LAB & VIDEO'}</span>
             <span class="mono-tag">SYLLABUS ${rawUnit.syllabusCode}</span>
           </div>
@@ -99,19 +106,19 @@ function renderBab() {
             <p style="font-size:0.86rem">
               ${
                 en
-                  ? 'This chapter includes structured Cambridge notes, an interactive physics simulator, and curated English YouTube lectures below. Full monograph editions are available for <a href="besaran-dan-satuan.html" style="color:var(--accent-gold);text-decoration:underline">Ch. 01: Quantities &amp; Units</a> and <a href="gaya-dan-gravitasi.html" style="color:var(--accent-gold);text-decoration:underline">Ch. 02: Forces &amp; Gravity</a>.'
+                  ? 'This chapter includes structured Cambridge notes, an interactive science simulator, and curated English YouTube lectures below. Full monograph editions are available for <a href="besaran-dan-satuan.html" style="color:var(--accent-gold);text-decoration:underline">Ch. 01: Quantities &amp; Units</a> and <a href="gaya-dan-gravitasi.html" style="color:var(--accent-gold);text-decoration:underline">Ch. 02: Forces &amp; Gravity</a>.'
                   : 'Bab ini memuat ringkasan konsep Cambridge, simulator laboratorium interaktif, serta salon video YouTube berbahasa Inggris di bawah. Edisi <em>Deep-Dive Monograph</em> telah tersedia pada <a href="besaran-dan-satuan.html" style="color:var(--accent-gold);text-decoration:underline">Bab 01: Besaran &amp; Satuan</a> dan <a href="gaya-dan-gravitasi.html" style="color:var(--accent-gold);text-decoration:underline">Bab 02: Gaya &amp; Gravitasi</a>.'
               }
             </p>
           </div>
         </div>
         <figure class="plate-frame" style="margin:0">
+          <div class="plate-image-wrap">
+            <img src="../${rawUnit.image}" alt="${en ? 'Illustration' : 'Ilustrasi'} ${unit.title}" />
+          </div>
           <div class="plate-meta-top">
             <span>PLATE ${plateNum} · ${rawUnit.strand.toUpperCase()}</span>
             <span>CAMBRIDGE 0893</span>
-          </div>
-          <div class="plate-image-wrap">
-            <img src="../${rawUnit.image}" alt="${en ? 'Illustration' : 'Ilustrasi'} ${unit.title}" />
           </div>
           <figcaption class="plate-caption">
             <span class="caption-index">Plate ${plateNum}</span>

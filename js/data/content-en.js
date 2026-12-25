@@ -114,6 +114,48 @@ export const FACTS_EN = {
     body: 'When the Moon enters Earth’s full umbra shadow, it glows copper-red instead of turning pitch black. Earth’s atmosphere scatters blue wavelengths and refracts red-orange light into the umbra — projecting all of Earth’s sunrises and sunsets onto the Moon at once!',
     stat: 'OSN Final IPA 2025 · Rayleigh Scattering',
     figure: 'Observational Astronomy'
+  },
+  f17: {
+    category: 'Cell Biology',
+    title: 'An Ostrich Egg Yolk Is a Single 1.4-Kilogram Giant Cell!',
+    body: 'Although typical human cells measure just 10–30 micrometres across and require a microscope, a single unfertilised ostrich egg yolk is one enormous cell roughly 15 cm wide — 5,000 times wider than a human cheek cell!',
+    stat: 'Largest single cell: ~15 cm (1.4 kg)',
+    figure: 'Comparative Cytology'
+  },
+  f18: {
+    category: 'Plant Biology',
+    title: 'Over 50% of Earth’s Oxygen Comes From the Oceans!',
+    body: 'Tropical rainforests are vital “lungs of the land,” yet microscopic marine phytoplankton (single-celled algae and cyanobacteria like Prochlorococcus) photosynthesising across sunlit ocean surfaces generate 50% to 80% of all atmospheric oxygen!',
+    stat: '50–80% of Earth’s O₂ from Ocean Phytoplankton',
+    figure: 'Marine Ecology & Photosynthesis'
+  },
+  f19: {
+    category: 'Genetics',
+    title: 'Your Body’s DNA Could Stretch to Pluto and Back!',
+    body: 'Every single human cell coils roughly 2 metres of DNA inside its microscopic nucleus. Stretched end-to-end, the DNA across your ~37 trillion cells would span more than 70 billion kilometres — multiple round trips to Pluto!',
+    stat: 'Total human body DNA ≈ 70 billion km',
+    figure: 'Molecular Biology'
+  },
+  f20: {
+    category: 'Atomic Chemistry',
+    title: '99.999999999999% of Every Atom Is Empty Space!',
+    body: 'If an atomic nucleus were scaled up to a marble at the centre of a football stadium, its outer electrons would orbit around the top-tier seats! Solids feel hard not because they are packed solid, but because of electrostatic repulsion between electron clouds.',
+    stat: 'Atom : nucleus diameter ratio ≈ 100,000 : 1',
+    figure: 'Ernest Rutherford · 1911'
+  },
+  f21: {
+    category: 'Acids & pH',
+    title: 'Hydrangea Blossoms Act as Living Soil pH Indicators!',
+    body: 'Hydrangea shrubs shift flower colour according to soil acidity: in acidic soil (pH < 5.5) dissolved aluminium ions turn petals vivid blue, whereas in neutral-to-alkaline soil (pH > 6.5) aluminium stays locked up and blossoms turn bright pink!',
+    stat: 'Acidic Soil → Blue · Alkaline Soil → Pink',
+    figure: 'Natural Acid–Base Chemistry'
+  },
+  f22: {
+    category: 'Reaction Rate',
+    title: 'Catalase Enzymes in Your Liver Break 40 Million Molecules Per Second!',
+    body: 'Hydrogen peroxide (H₂O₂) is a toxic cellular by-product. Without a catalyst it decomposes slowly — yet a single catalase enzyme molecule lowers activation energy and breaks down up to 40 million H₂O₂ molecules every second into harmless water and oxygen!',
+    stat: 'Biological catalyst: 40,000,000 reactions / sec',
+    figure: 'Chemical Kinetics & Biocatalysis'
   }
 };
 
@@ -133,7 +175,15 @@ export const FORMULAS_EN = [
   { title: 'Hydrostatic Pressure & Archimedes', unit: 'Ch. 06 · Static Fluids (Stage 8 · OSN)', desc: 'Fluid pressure with depth and upward buoyant force (upthrust)' },
   { title: 'Mirror, Lens & Magnifier Equations', unit: 'Ch. 08 · Optics (Stage 8 · OSN)', desc: 'Focal length, object/image distances, and lens optical power in dioptres' },
   { title: 'Ohm’s Law, Power & Coulomb', unit: 'Ch. 09 · Electricity (Stage 9 · OSN)', desc: 'Voltage–current–resistance, electrical power, and electrostatic force' },
-  { title: 'Faraday EMF & Transformer Efficiency', unit: 'Ch. 10 · Electromagnetism (Stage 9 · OSN)', desc: 'Induced EMF from magnetic flux change and AC transformer efficiency' }
+  { title: 'Faraday EMF & Transformer Efficiency', unit: 'Ch. 10 · Electromagnetism (Stage 9 · OSN)', desc: 'Induced EMF from magnetic flux change and AC transformer efficiency' },
+  { title: 'Microscope Magnification & Cell Size', unit: 'Ch. 11 · Cell Biology (Stage 7)', desc: 'I = image size, A = actual cell size, M = total magnification (1 mm = 1,000 μm)' },
+  { title: 'Photosynthesis & Aerobic Respiration', unit: 'Ch. 12 · Plant Physiology (Stage 8–9)', desc: 'Photosynthesis absorbs light (endothermic); respiration releases ATP energy (exothermic)' },
+  { title: 'Cardiac Output Equation', unit: 'Ch. 13 · Human Organ Systems (Stage 8)', desc: 'Blood volume pumped per minute = heart rate (bpm) × stroke volume (mL)' },
+  { title: '10% Energy Pyramid & Mendel Ratios', unit: 'Ch. 14 · Genetics & Ecosystems (Stage 9 · OSN)', desc: '10% trophic energy transfer per level; classic F₂ monohybrid & dihybrid phenotype ratios' },
+  { title: 'Chromatography Retention Factor (R_f)', unit: 'Ch. 15 · Matter & Separation (Chemistry)', desc: 'Ratio of pigment spot distance to solvent front distance (always 0 < R_f < 1)' },
+  { title: 'Subatomic Particles & Mass Number', unit: 'Ch. 16 · Atomic Structure (Chemistry · Stage 8–9)', desc: 'Z = proton count (= neutral electrons); A = protons + neutrons in nucleus' },
+  { title: 'Neutralisation & Logarithmic pH Scale', unit: 'Ch. 17 · Acids, Bases & pH (Chemistry)', desc: 'Acid + Base forms Salt + Water; each 1-unit pH drop raises [H⁺] tenfold' },
+  { title: 'Conservation of Mass & Mean Rate', unit: 'Ch. 18 · Chemical Reactions (Chemistry · Stage 9)', desc: 'Total mass of reactants equals products; mean rate = product change divided by time' }
 ];
 
 export const GLOSSARY_DEF_EN = {
@@ -184,7 +234,31 @@ export const GLOSSARY_DEF_EN = {
   'Ohm’s Law': 'Current through an ohmic conductor is directly proportional to potential difference and inversely proportional to resistance (V = I·R).',
   'Refractive Index': 'Ratio of the speed of light in vacuum to its speed inside a transparent medium (n = c/v).',
   'Specific Heat Capacity': 'Thermal energy required to raise the temperature of 1 kg of a substance by 1 °C or 1 K (water = 4,200 J/kg°C).',
-  'Transformer': 'An electromagnetic device that steps alternating voltage up or down via mutual induction between primary and secondary coils.'
+  'Transformer': 'An electromagnetic device that steps alternating voltage up or down via mutual induction between primary and secondary coils.',
+  'Chloroplast': 'Plant-cell organelle containing green chlorophyll pigment where photosynthesis occurs.',
+  'Mitochondria': 'Powerhouse organelles found in animal and plant cells where aerobic respiration releases ATP energy.',
+  'Osmosis': 'Net movement of water molecules from a dilute (higher water potential) to a concentrated solution across a partially permeable membrane.',
+  'Prokaryote': 'A simple cell lacking a membrane-bound nucleus (DNA floats freely in cytoplasm), e.g. Eubacteria and Archaebacteria.',
+  'Photosynthesis': 'Endothermic process in chloroplasts converting CO₂ and water using light energy into glucose and oxygen.',
+  'Limiting Factor': 'An environmental variable (light, CO₂, or temperature) in shortest supply that caps the rate of photosynthesis.',
+  'Xylem & Phloem': 'Xylem conducts water and minerals one-way upward (transpiration); phloem transports sucrose both ways (translocation).',
+  'Enzyme Denaturation': 'Permanent alteration of an enzyme’s 3D active site caused by high temperature or extreme pH so substrates no longer fit.',
+  'Double Circulation': 'Mammalian circulatory plan where blood passes through the heart twice per full circuit (pulmonary loop & systemic loop).',
+  'Alveoli': 'Millions of microscopic one-cell-thick air sacs in the lungs maximising rapid diffusion of O₂ and CO₂.',
+  'Allele & Genotype': 'Alleles are variant forms of a gene (e.g. B or b); genotype is an organism’s genetic allele pair (BB, Bb, bb).',
+  'Eutrophication': 'Algal bloom triggered by excess nitrate/phosphate runoff that depletes dissolved oxygen as dead algae decompose.',
+  'Element & Compound': 'An element contains one type of atom only (Fe, O₂); a compound chemically bonds two or more elements in fixed proportions (H₂O, NaCl).',
+  'Distillation': 'Separation of liquids by boiling-point difference via vaporisation followed by condensation.',
+  'Chromatography': 'Separation of dissolved pigments based on differing solubility in a moving solvent and affinity for stationary paper.',
+  'Atomic Number (Z)': 'Number of protons in an atom’s nucleus, uniquely identifying each element on the Periodic Table.',
+  'Isotope': 'Atoms of the same element (identical proton number) having different neutron counts and mass numbers (e.g. ¹²C & ¹⁴C).',
+  'Ionic Bonding': 'Strong electrostatic attraction between positive metal cations and negative non-metal anions formed by electron transfer.',
+  'Covalent Bonding': 'Chemical bond between non-metal atoms formed by sharing one or more pairs of outer-shell electrons (e.g. H₂O, CO₂, CH₄).',
+  'Universal Indicator': 'Indicator blend displaying a full colour spectrum from red (pH 1, strong acid) through green (pH 7, neutral) to purple (pH 14, strong alkali).',
+  'Neutralisation': 'Reaction between an acid and a base cancelling each other to produce a salt and water (H⁺ + OH⁻ → H₂O).',
+  'Conservation of Mass': 'Lavoisier’s law: atoms are neither created nor destroyed in chemical reactions, so total reactant mass equals total product mass.',
+  'Exothermic / Endothermic': 'Exothermic reactions release thermal energy to surroundings (temp rises); endothermic reactions absorb thermal energy (temp drops).',
+  'Catalyst': 'A substance (or biological enzyme) that speeds up a reaction by providing a lower activation-energy pathway without being consumed.'
 };
 
 export const OSN_DOMAINS_EN = {
@@ -194,7 +268,10 @@ export const OSN_DOMAINS_EN = {
   sound: { name: 'Oscillations, Waves & Sound', topics: 'SHM pendulums/springs, phase differences, decibel intensity levels, Doppler effect' },
   optics: { name: 'Light & Geometrical Optics', topics: 'Angled plane mirrors, lens–mirror combos, eye defects, magnifiers, dispersion' },
   electricity: { name: 'Electrostatics & Circuits', topics: 'Coulomb’s law, zero-field point, series-parallel networks, parallel cells, kWh, capacitors' },
-  em_space: { name: 'Electromagnetism & Astronomy', topics: 'Faraday’s law, generators, transformer efficiency, Lorentz force, megathrust, Blood Moon' }
+  em_space: { name: 'Electromagnetism & Astronomy', topics: 'Faraday’s law, generators, transformer efficiency, Lorentz force, megathrust, Blood Moon' },
+  bio_cell_eco: { name: 'Cell Biology, Evolution & Ecology', topics: 'Urey–Miller, Archaea/prokaryotes, biodiversity levels, natural selection, osmosis, ecosystems' },
+  bio_physio_gen: { name: 'Plant & Human Physiology + Genetics', topics: 'Leaf palisade anatomy, photosynthesis, digestive enzymes, heart, nephron, Mendelian crosses' },
+  chem_matter_rxn: { name: 'Chemistry: Matter, Atoms, pH & Rates', topics: 'Separation & chromatography Rf, electron shells/ions, logarithmic pH scale, Lavoisier & collisions' }
 };
 
 export const OSN_FORMULAS_EN = [
@@ -209,7 +286,11 @@ export const OSN_FORMULAS_EN = [
   { domain: 'Electrostatics', name: 'Coulomb, Zero-Field & Capacitor Energy' },
   { domain: 'Circuits', name: 'Parallel Cells & Lamp Power Scaling' },
   { domain: 'Electromagnetism', name: 'Faraday EMF & Transformer Efficiency' },
-  { domain: 'Gravitation', name: 'Inverse-Square Gravity Law' }
+  { domain: 'Gravitation', name: 'Inverse-Square Gravity Law' },
+  { domain: 'Cell Biology', name: 'Microscope Magnification & Actual Size' },
+  { domain: 'Ecology & Genetics', name: '10% Energy Pyramid & Mendel F₂ Ratios' },
+  { domain: 'Atomic Chemistry', name: 'Atomic Notation & Chromatography R_f' },
+  { domain: 'pH & Kinetics', name: 'Logarithmic pH Scale & Reaction Rate' }
 ];
 
 export const OSN_MCQ_EN = {
@@ -400,6 +481,87 @@ export const OSN_MCQ_EN = {
     ],
     hint: 'Short-wavelength blue light undergoes Rayleigh scattering in Earth’s atmosphere, while longer red-orange wavelengths refract into the umbra.',
     solution: 'Earth’s atmosphere scatters away shorter blue wavelengths and bends longer red-orange sunlight into Earth’s umbra cone, bathing the eclipsed Moon in copper-red light.'
+  },
+  'osn-k7': {
+    levelLabel: 'OSN-K · Regency (Biology)',
+    question: 'In the Urey–Miller simulation of early Earth’s atmosphere, electric sparks through CH₄, NH₃, H₂, and water vapour formed amino acids. Meanwhile, distinct coat colours among domestic cat breeds (Felis catus) illustrate biodiversity at the...',
+    options: [
+      'Amino acids (abiotic); GENETIC diversity level',
+      'Living whole cells; SPECIES diversity level',
+      'Free oxygen gas; ECOSYSTEM diversity level',
+      'Amino acids; BIOME diversity level'
+    ],
+    hint: 'All domestic cat breeds belong to ONE single species (Felis catus) — variation within one species is what diversity level?',
+    solution: 'Urey–Miller demonstrated abiotic synthesis of amino acids from early reducing gases. Coat variations within one single species (Felis catus) represent GENETIC biodiversity (Ref. OSN-K IPA 2025 #1 & #3).'
+  },
+  'osn-k8': {
+    levelLabel: 'OSN-K · Regency (Chemistry)',
+    question: 'A student must separate a solid mixture of iron filings, silica sand, table salt (NaCl), and camphor crystals in the lab. Which separation sequence is most effective?',
+    options: [
+      'Direct distillation → filtration → chromatography',
+      'Magnetic separation (iron) → sublimation (camphor) → water dissolution & filtration (sand) → evaporation/crystallisation (salt)',
+      'Dry filtration → centrifugation → electrolysis',
+      'Sublimation → magnetic separation → dry sieving'
+    ],
+    hint: 'Exploit each component’s unique physical property: iron is magnetic, camphor sublimes, sand is insoluble, salt is water-soluble!',
+    solution: 'Step 1: Magnet removes iron filings. Step 2: Gentle heating sublimes pure camphor. Step 3: Warm water + filtration removes insoluble sand residue. Step 4: Evaporation/crystallisation recovers NaCl crystals.'
+  },
+  'osn-p7': {
+    levelLabel: 'OSN-P · Provincial (Biology)',
+    question: 'Surveys of two lakes show Lake A is clear (DO = 8.2 mg/L, pH 7.1, low nitrate) whereas Lake B is bright green with dense algal bloom (nighttime DO drops to 1.8 mg/L, high nitrates & phosphates). What ecological process is underway in Lake B, and why do fish die at night?',
+    options: [
+      'Primary succession; fish lack light to navigate',
+      'Eutrophication; aerobic bacterial decomposition of dead algae plus nighttime respiration exhausts dissolved oxygen (hypoxia)',
+      'Heavy-metal bioaccumulation; CO₂ drops to zero',
+      'Natural nitrification; water pH rises to 14'
+    ],
+    hint: 'Fertiliser runoff (nitrates/phosphates) triggers algal bloom — when dead algae rot under aerobic bacteria, which dissolved gas gets depleted?',
+    solution: 'Excess nitrates and phosphates cause eutrophication (algal bloom). Thick surface algae block light below; as algae die, aerobic decomposers consume dissolved oxygen (DO) massively, causing fatal fish hypoxia (Ref. OSN-P IPA 2025 #2).'
+  },
+  'osn-p8': {
+    levelLabel: 'OSN-P · Provincial (Chemistry)',
+    question: '10 mL of strong hydrochloric acid (HCl) at pH = 2 is diluted with pure water to a final total volume of exactly 1,000 mL (a 100× dilution). What is the resulting pH of the HCl solution?',
+    options: ['pH = 0', 'pH = 3', 'pH = 4', 'pH = 7'],
+    hint: 'Diluting 100× (= 10²×) cuts [H⁺] concentration to 1/100 of its initial value → strong-acid pH rises by log₁₀(100)!',
+    solution: 'Initially pH = 2 → [H⁺] = 10⁻² M. After 100× dilution (10 mL → 1,000 mL), new [H⁺] = 10⁻² / 100 = 10⁻⁴ M → pH = −log(10⁻⁴) = 4!'
+  },
+  'osn-sf7': {
+    levelLabel: 'OSN Semi Final (Biology)',
+    question: 'In Ingenhousz’s aquatic pondweed (Hydrilla) funnel experiment under bright light, oxygen bubble output spikes sharply after adding sodium hydrogen carbonate (NaHCO₃) to the water. What chemical role does NaHCO₃ play?',
+    options: [
+      'It absorbs oxygen gas to create a vacuum in water',
+      'It increases dissolved carbon dioxide (CO₂) concentration, lifting CO₂ as the limiting factor of photosynthesis',
+      'It cools water to 0 °C to activate enzymes',
+      'It acts as instant liquid chlorophyll'
+    ],
+    hint: 'NaHCO₃ dissolves in water to supply extra CO₂ — a key raw material of photosynthesis!',
+    solution: 'Dissolved NaHCO₃ releases extra aqueous CO₂. When light is already abundant, extra CO₂ removes the limiting factor, sharply accelerating photosynthesis and O₂ bubble emission.'
+  },
+  'osn-sf8': {
+    levelLabel: 'OSN Semi Final (Chemistry)',
+    question: 'Element M (atomic number 12) reacts completely with element X (atomic number 17) to form a stable compound. What are the chemical formula and bond type?',
+    options: [
+      'MX — single covalent bond',
+      'MX₂ — ionic bond (transfer of 2 electrons from one M atom to two X atoms)',
+      'M₂X — ionic bond',
+      'MX₂ — double covalent bond'
+    ],
+    hint: 'Write electron configurations for M (Z=12 → 2.8.2) and X (Z=17 → 2.8.7) to find their ion charges!',
+    solution: 'M (2.8.2, Magnesium) loses 2 electrons to form M²⁺. X (2.8.7, Chlorine) gains 1 electron to form X⁻. Charge neutrality requires one M²⁺ with two X⁻ → ionic compound MX₂ (MgCl₂)!'
+  },
+  'osn-f7': {
+    levelLabel: 'OSN Final · National (Biology)',
+    question: 'In a dihybrid cross between double-heterozygous pea plants BbKk (round yellow) × BbKk (round yellow), out of 320 F₂ offspring seeds, how many are expected to show the ROUND GREEN (B_kk) phenotype?',
+    options: ['20 seeds', '60 seeds', '180 seeds', '240 seeds'],
+    hint: 'The F₂ dihybrid phenotype ratio is 9 (round yellow) : 3 (round green) : 3 (wrinkled yellow) : 1 (wrinkled green) out of 16 parts!',
+    solution: 'Round Green (B_kk) accounts for 3/16 of F₂ offspring. Out of 320 seeds: (3/16) × 320 = 3 × 20 = 60 seeds!'
+  },
+  'osn-f8': {
+    levelLabel: 'OSN Final · National (Chemistry)',
+    question: 'In complete methane combustion: CH₄ + 2O₂ → CO₂ + 2H₂O, exactly 16 g of CH₄ reacts fully with 64 g of O₂ to yield 44 g of CO₂ and water. Given 8 g of CH₄ and 64 g of O₂, what is the maximum mass of CO₂ formed?',
+    options: ['11 g', '22 g', '44 g', '66 g'],
+    hint: 'Identify the limiting reactant: 8 g of CH₄ is HALF of 16 g, while 64 g of O₂ is in excess!',
+    solution: 'Fixed mass proportion (Proust’s Law): 16 g CH₄ : 64 g O₂ → 44 g CO₂. With only 8 g CH₄ (limiting reactant, using 32 g O₂ and leaving 32 g O₂ excess), maximum CO₂ produced = ½ × 44 g = 22 g!'
   }
 };
 
@@ -446,6 +608,28 @@ export const OSN_ESSAYS_EN = {
       '<strong>Step 2 — Apply Uniform Acceleration (v₀ = 0):</strong> L = ½ · a · t² = ½ · (g · h / L) · t² → multiply both sides by L: <strong>L² = ½ · g · h · t²</strong>.',
       '<strong>Step 3 — Substitute Values:</strong> L² = ½ × 10 × 1.8 × 1² = <strong>9 m²</strong> → L = <strong>3.0 metres</strong>!',
       '<strong>Final Answer (Pythagoras ΔPRQ):</strong> RQ = √(L² − h²) = √(9 − 3.24) = √5.76 = <strong>2.4 metres</strong>!'
+    ]
+  },
+  'osn-e5': {
+    num: 'OSN Final Biology Essay #1',
+    tag: 'Dihybrid Genetics & 10% Ecosystem Energy Flow',
+    problem: 'A researcher crosses pure-breeding tall round-seeded peas (TTBB) with dwarf wrinkled peas (ttbb) to obtain all TtBb F₁ plants, then self-pollinates F₁ (TtBb × TtBb) to produce 480 F₂ plants. (1) Determine the F₂ phenotype ratio and expected count of TALL WRINKLED (T_bb) plants! (2) If these plants store 80,000 kJ as producers in Grass/Peas → Caterpillar → Songbird → Eagle, calculate energy reaching the Eagles (10% rule)!',
+    steps: [
+      '<strong>Step 1 — F₁ Gametes (TtBb):</strong> Each double heterozygote produces four equally likely gametes: <strong>TB, Tb, tB, tb</strong>.',
+      '<strong>Step 2 — Dihybrid F₂ Phenotype Ratio (16 squares):</strong> 9 Tall Round (T_B_) : <strong>3 Tall Wrinkled (T_bb)</strong> : 3 Dwarf Round (ttB_) : 1 Dwarf Wrinkled (ttbb).',
+      '<strong>Step 3 — Expected Tall Wrinkled Count out of 480 F₂:</strong> (3 / 16) × 480 = 3 × 30 = <strong>90 plants</strong>!',
+      '<strong>Final Answer (10% Trophic Rule):</strong> Producers = 80,000 kJ → Caterpillars (×0.1) = 8,000 kJ → Songbirds (×0.1) = 800 kJ → Eagles (×0.1) = <strong>80 kJ</strong>!'
+    ]
+  },
+  'osn-e6': {
+    num: 'OSN Final Chemistry Essay #2',
+    tag: 'Conservation of Mass, Reaction Rate & Collision Theory',
+    problem: 'Marble chips (CaCO₃) react with dilute HCl in an open conical flask on a digital balance: CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g). Initial total mass is 120.00 g. After 60 seconds the reaction stops at 117.80 g. Find: (1) total mass of CO₂ gas released, (2) mean reaction rate in g CO₂ per second over the first 60 s, and (3) how the curve changes if the exact same mass of CaCO₃ is ground into fine powder!',
+    steps: [
+      '<strong>Step 1 — Conservation of Mass (Lavoisier):</strong> Mass lost from the open flask equals escaped CO₂ gas: m_CO₂ = 120.00 g − 117.80 g = <strong>2.20 g CO₂</strong>.',
+      '<strong>Step 2 — Mean Reaction Rate:</strong> Rate = Δm_gas / Δt = 2.20 g / 60 s ≈ <strong>0.0367 g/s</strong> (2.20 g/min).',
+      '<strong>Step 3 — Collision Theory (Fine Powder):</strong> Grinding increases exposed surface area → far higher frequency of successful collisions per second → <strong>steeper initial slope</strong> finishing in less than 60 s.',
+      '<strong>Final Answer:</strong> (1) <strong>2.20 g CO₂</strong>; (2) <strong>0.0367 g/s</strong>; (3) The powder curve rises steeper and levels off earlier, yet plateaus at the <strong>exact same 2.20 g total CO₂</strong> (final balance reading 117.80 g) because limiting reactant mass is unchanged!'
     ]
   }
 };

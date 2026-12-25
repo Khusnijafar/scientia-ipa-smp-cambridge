@@ -772,5 +772,415 @@ export const QUIZZES_EN = {
     hint: 'KE = mg(3.5 − 2.0). Divide directly by GPE = mg(2.0)!',
     explanation: 'KE / GPE = (3.5 − 2.0) / 2.0 = 1.5 / 2.0 = 3/4. The 240 g mass cancels out cleanly!',
     examinerTip: 'In Olympiad physics, always simplify ratios algebraically before plugging in numbers!'
+  },
+
+  /* ===================== CH. 11: BIOLOGY — CELLS & CLASSIFICATION ===================== */
+  'q15-c1': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Which three structures are found in plant cells but ABSENT from animal cells?',
+    options: [
+      'Cell membrane, cytoplasm, and nucleus',
+      'Cellulose cell wall, chloroplasts, and a large permanent vacuole',
+      'Mitochondria, ribosomes, and cell membrane',
+      'Nucleus, cell wall, and mitochondria'
+    ],
+    hint: 'Think of the structures unique to plants for rigidity, photosynthesis, and cell turgor.',
+    explanation: 'Plant cells possess a cellulose cell wall, chloroplasts, and a large permanent central vacuole not present in animal cells.',
+    examinerTip: 'Both animal and plant cells share cell membrane, cytoplasm, nucleus, ribosomes, and mitochondria!'
+  },
+  'q15-e1': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'An onion cell is viewed under a microscope with a 10× eyepiece and 40× objective lens. If its photomicrograph image measures 48 mm long, what is the actual cell length in micrometres (μm)?',
+    context: 'Cambridge equation: I = A × M  |  1 mm = 1,000 μm',
+    options: ['12 μm', '120 μm', '480 μm', '1,200 μm'],
+    hint: 'Total magnification M = 10 × 40 = 400×. Convert 48 mm to 48,000 μm before dividing by 400.',
+    explanation: 'M_total = 10 × 40 = 400×. Image size I = 48 mm = 48,000 μm. Actual size A = I / M = 48,000 / 400 = 120 μm (0.12 mm).',
+    examinerTip: 'On Cambridge papers, convert mm to μm (× 1,000) upfront to prevent decimal-place slips!'
+  },
+  'q15-ch1': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'A 4.00 g potato cylinder is soaked in a concentrated (hypertonic) sucrose solution for 1 hour and re-weighed. What happens to its mass and cellular state?',
+    context: 'Water concentration inside potato vacuoles is higher than in the surrounding concentrated sucrose solution.',
+    options: [
+      'Mass increases and cells become turgid as water enters by osmosis.',
+      'Mass decreases and cells become flaccid/plasmolysed as water leaves the cells by osmosis.',
+      'Mass stays 4.00 g because sucrose crosses the membrane freely.',
+      'Mass decreases because potato cells photosynthesise in sugar water.'
+    ],
+    hint: 'Osmosis always moves WATER molecules from higher water potential (dilute) to lower water potential (concentrated).',
+    explanation: 'Water leaves the potato vacuoles into the hypertonic sucrose solution across partially permeable membranes by osmosis. Mass drops and membranes pull away from cell walls (plasmolysis).',
+    examinerTip: 'Explicitly state “water molecules move across a partially permeable membrane” for full Cambridge marks!'
+  },
+  'q15-osn1': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'A unicellular prokaryotic microorganism thrives in 95 °C hot springs and hypersaline volcanic lakes. Under modern taxonomy, this extremophile belongs to...',
+    options: ['Photosynthetic Protista', 'Saprophytic Fungi', 'Archaebacteria (Archaea)', 'Non-vascular Bryophyta'],
+    hint: 'Ancient prokaryotes lacking peptidoglycan cell walls adapted to extreme environments.',
+    explanation: 'Archaebacteria (Archaea) are unicellular prokaryotes adapted to extreme heat (thermoacidophiles), high salt (halophiles), or anaerobic methane habitats (methanogens).',
+    examinerTip: 'Distinguish Eubacteria (peptidoglycan wall, common habitats) from Archaebacteria (no peptidoglycan, extremophiles).'
+  },
+
+  /* ===================== CH. 12: BIOLOGY — PHOTOSYNTHESIS & TRANSPORT ===================== */
+  'q16-c1': {
+    unitLabel: 'Ch. 12 · Photosynthesis (Biology)',
+    question: 'Which balanced chemical equation correctly represents photosynthesis in green plants?',
+    options: [
+      'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O',
+      '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (with light & chlorophyll)',
+      '6CO₂ + 6O₂ → C₆H₁₂O₆ + 6H₂O',
+      'C₆H₁₂O₆ + 6H₂O → 6CO₂ + 6O₂'
+    ],
+    hint: 'Plants absorb carbon dioxide and water using light energy to synthesise glucose and release oxygen.',
+    explanation: 'Photosynthesis: 6CO₂ + 6H₂O —(light & chlorophyll)→ C₆H₁₂O₆ + 6O₂. Option A is aerobic respiration!',
+    examinerTip: 'Photosynthesis is ENDOTHERMIC because it absorbs light energy into glucose chemical bonds.'
+  },
+  'q16-e1': {
+    unitLabel: 'Ch. 12 · Photosynthesis (Biology)',
+    question: 'Which comparison between Xylem and Phloem vessels in a dicot stem is CORRECT?',
+    options: [
+      'Xylem carries sucrose two ways; Phloem carries water one way upward.',
+      'Xylem carries water and minerals one way from roots to leaves (transpiration); Phloem carries sucrose both ways (translocation).',
+      'Both consist of dead lignified hollow tubes.',
+      'Both only transport substances downward from leaves to roots.'
+    ],
+    hint: 'Xylem carries water upward from roots; Phloem carries food (sucrose) throughout the plant.',
+    explanation: 'Dead lignified xylem transports water and mineral ions upward in the transpiration stream. Living phloem sieve tubes transport sucrose in both directions (translocation).',
+    examinerTip: 'Cambridge mnemonic: Phloem = Food (Ph-F); Xylem = Water (one-way up).'
+  },
+  'q16-ch1': {
+    unitLabel: 'Ch. 12 · Photosynthesis (Biology)',
+    question: 'On a photosynthesis rate vs light intensity graph (at 25 °C and 0.04% CO₂), the curve rises steeply at first then levels off into a flat plateau even as light increases further. What best explains the plateau?',
+    context: 'At high light intensity, adding stronger lamps produces no extra oxygen bubbles per minute.',
+    options: [
+      'Leaf chlorophyll has been completely used up.',
+      'Light is no longer the limiting factor; another factor such as CO₂ concentration or temperature is now limiting the rate.',
+      'The plant has stopped absorbing water from the beaker.',
+      'Photosynthesis reverses into respiration under bright light.'
+    ],
+    hint: 'When increasing one factor stops raising the rate, a DIFFERENT factor is holding the process back.',
+    explanation: 'Once the graph levels off, light is abundant and no longer limiting. The rate is now capped by another limiting factor such as low CO₂ concentration (0.04%) or temperature.',
+    examinerTip: 'Interpreting plateau sections of limiting-factor curves is a core Cambridge Checkpoint & IGCSE skill!'
+  },
+  'q16-osn1': {
+    unitLabel: 'Ch. 12 · Photosynthesis (Biology)',
+    question: 'In a dicot leaf cross-section, which tissue consists of tightly packed columnar cells directly beneath the upper epidermis containing the HIGHEST chloroplast density for maximum photosynthesis?',
+    options: [
+      'Lower epidermis and waxy cuticle',
+      'Palisade mesophyll tissue',
+      'Spongy mesophyll with wide air spaces',
+      'Root pith and cortex'
+    ],
+    hint: 'Tall column-shaped cells positioned at the sunlit top of the leaf.',
+    explanation: 'Palisade mesophyll cells sit tightly packed beneath the transparent upper epidermis and are packed with chloroplasts as the main site of photosynthesis. Spongy mesophyll below aids CO₂ gas diffusion from stomata.',
+    examinerTip: 'Leaf layers top to bottom: Cuticle → Upper Epidermis → Palisade Mesophyll → Spongy Mesophyll → Lower Epidermis (Stomata).'
+  },
+
+  /* ===================== CH. 13: BIOLOGY — HUMAN ORGAN SYSTEMS ===================== */
+  'q17-c1': {
+    unitLabel: 'Ch. 13 · Human Systems (Biology)',
+    question: 'Which pairing of digestive enzyme, substrate, and end products is CORRECT?',
+    options: [
+      'Amylase breaks down protein into amino acids',
+      'Lipase breaks down fats (lipids) into fatty acids and glycerol',
+      'Protease breaks down starch into maltose',
+      'Amylase breaks down lipids into glucose'
+    ],
+    hint: 'Lipid = fat → digested by the enzyme sharing the same root word!',
+    explanation: 'Lipase digests lipids into fatty acids + glycerol. Amylase digests starch into maltose/glucose; Protease digests proteins into amino acids.',
+    examinerTip: 'Cambridge food tests: Starch = Iodine (blue-black); Glucose = Benedict’s (brick-red); Protein = Biuret (purple); Lipid = Ethanol (cloudy emulsion).'
+  },
+  'q17-e1': {
+    unitLabel: 'Ch. 13 · Human Systems (Biology)',
+    question: 'Why is the muscular wall of the human heart’s LEFT ventricle much thicker than that of the RIGHT ventricle?',
+    options: [
+      'The left ventricle holds three times more blood.',
+      'The left ventricle must pump blood at high pressure to the entire body (systemic circuit), while the right ventricle pumps only to the nearby lungs.',
+      'The left ventricle receives low-pressure deoxygenated blood from the vena cava.',
+      'The right ventricle does not contract during a heartbeat.'
+    ],
+    hint: 'Compare the distance pumped from the right ventricle (nearby lungs) vs the left ventricle (whole body).',
+    explanation: 'The left ventricle generates high pressure to drive oxygenated blood through the aorta around the entire body. The right ventricle pumps only to the nearby lungs at gentler pressure to protect delicate alveolar capillaries.',
+    examinerTip: 'On textbook heart diagrams, the heart’s LEFT side always appears on the viewer’s RIGHT!'
+  },
+  'q17-ch1': {
+    unitLabel: 'Ch. 13 · Human Systems (Biology)',
+    question: 'Stomach pepsin works optimally at pH 2 and 37 °C. What happens to its rate of protein digestion if the solution is heated to 75 °C, and why?',
+    options: [
+      'The rate doubles because particle kinetic energy rises.',
+      'The rate drops to zero because the enzyme denatures — its active site permanently changes shape so the substrate no longer fits.',
+      'The enzyme dies like a bacterium from lack of oxygen.',
+      'Pepsin transforms into amylase at high temperatures.'
+    ],
+    hint: 'Enzymes are protein catalysts (not living cells!). What term describes irreversible active-site deformation from excessive heat?',
+    explanation: 'At 75 °C, bonds maintaining the enzyme’s 3D structure break, permanently altering the active site (DENATURATION). The substrate no longer fits the lock-and-key site and catalysis stops.',
+    examinerTip: 'Cambridge trap: NEVER write that an enzyme “dies” — always write “the enzyme is denatured”!'
+  },
+  'q17-osn1': {
+    unitLabel: 'Ch. 13 · Human Systems (Biology)',
+    question: 'When a patient’s urine sample is heated with Benedict’s reagent, it turns brick-red. Which kidney nephron process is most likely impaired?',
+    context: 'In a healthy kidney, 100% of filtered glucose is reabsorbed back into the bloodstream.',
+    options: [
+      'Glomerular filtration failed to filter red blood cells',
+      'Selective reabsorption of glucose in the proximal convoluted tubule (PCT) is compromised',
+      'Urea secretion in the collecting duct has stopped',
+      'The urinary bladder is synthesising excess glucose'
+    ],
+    hint: 'Brick-red Benedict’s result detects GLUCOSE in urine (glucosuria). Where in the nephron should glucose be reabsorbed?',
+    explanation: 'Brick-red Benedict’s test confirms glucose in urine. Normally glucose enters glomerular filtrate and is 100% selectively reabsorbed at the Proximal Convoluted Tubule (PCT); its presence signals PCT dysfunction or hyperglycaemia (diabetes).',
+    examinerTip: 'Three nephron stages: Glomerulus = Filtration; PCT = Selective Reabsorption; DCT = Secretion/Augmentation!'
+  },
+
+  /* ===================== CH. 14: BIOLOGY — GENETICS & ECOSYSTEMS ===================== */
+  'q18-c1': {
+    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    question: 'In pea plants, round seed allele (B) is completely dominant over wrinkled seed allele (b). What phenotype does a heterozygous (Bb) plant express?',
+    options: [
+      'Completely wrinkled seeds',
+      'Round seeds because dominant allele B masks recessive allele b',
+      'Half-round, half-wrinkled on each single seed',
+      'No seeds are produced at all'
+    ],
+    hint: 'A dominant allele (capital letter) is expressed in both homozygous dominant (BB) and heterozygous (Bb) genotypes.',
+    explanation: 'A heterozygous Bb plant carries one dominant B allele and one recessive b allele; under complete dominance its expressed phenotype is ROUND seeds.',
+    examinerTip: 'Distinguish Genotype (allele code: BB, Bb, bb) from Phenotype (observable trait: round, wrinkled).'
+  },
+  'q18-e1': {
+    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    question: 'Two heterozygous purple-flowered pea plants (Uu × Uu, where U = purple dominant, u = white recessive) are crossed. What is the probability of an offspring having WHITE flowers (uu)?',
+    context: 'Monohybrid cross: Uu × Uu → draw a 2×2 Punnett square.',
+    options: ['0%', '25% (1 in 4)', '50% (2 in 4)', '75% (3 in 4)'],
+    hint: 'The 2×2 Punnett square for Uu × Uu produces UU, Uu, Uu, uu.',
+    explanation: 'Out of 4 equally likely outcomes (1 UU : 2 Uu : 1 uu), only 1 (uu) gives white flowers → probability = 1/4 = 25% (3 : 1 phenotype ratio).',
+    examinerTip: 'Memorise the classic heterozygous monohybrid ratios: 1 : 2 : 1 genotype, 3 : 1 phenotype!'
+  },
+  'q18-ch1': {
+    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    question: 'In a grassland ecosystem, producers (grass) capture 25,000 kJ/m²/yr of light energy. Applying the 10% trophic transfer rule, how much energy reaches the tertiary consumer (eagle) in: Grass → Grasshopper → Frog → Eagle?',
+    context: 'Level 1: Grass (25,000 kJ) → Level 2: Grasshopper → Level 3: Frog → Level 4: Eagle',
+    options: ['2,500 kJ', '250 kJ', '25 kJ', '2.5 kJ'],
+    hint: 'Each step up a trophic level passes roughly 10% (× 0.1) onward; 90% is lost via respiration heat and undigested waste.',
+    explanation: 'Grass = 25,000 kJ → Grasshopper (10%) = 2,500 kJ → Frog (10%) = 250 kJ → Eagle (10%) = 25 kJ!',
+    examinerTip: 'This steep energy loss explains why food chains rarely exceed 4–5 trophic levels!'
+  },
+  'q18-osn1': {
+    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    question: 'In Stanley Miller & Harold Urey’s classic 1953 experiment simulating early Earth’s atmosphere with CH₄, NH₃, H₂, and water vapour subjected to electric sparks, what crucial organic compounds were synthesised?',
+    options: [
+      'Living bacterial cells dividing immediately',
+      'Amino acids (protein building blocks) formed abiotically',
+      'High concentrations of free oxygen gas (O₂)',
+      'Chlorophyll and plant cellulose'
+    ],
+    hint: 'The Urey–Miller experiment tested the Oparin–Haldane chemical evolution hypothesis.',
+    explanation: 'Electrical discharges (simulating early lightning) through reducing gases CH₄, NH₃, H₂, and H₂O abiotically produced amino acids, demonstrating organic monomers could arise from inorganic precursors (Ref. OSN-K IPA 2025 #1).',
+    examinerTip: 'Early Earth’s simulated atmosphere in Urey–Miller contained NO free oxygen (O₂)!'
+  },
+
+  /* ===================== CH. 15: CHEMISTRY — MATTER & SEPARATION ===================== */
+  'q19-c1': {
+    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    question: 'Which sequence lists an ELEMENT, a COMPOUND, and a MIXTURE in that exact order?',
+    options: [
+      'Water (H₂O) — Oxygen (O₂) — Table salt (NaCl)',
+      'Iron (Fe) — Carbon dioxide (CO₂) — Air',
+      'Air — Iron (Fe) — Seawater',
+      'Sugar (C₁₂H₂₂O₁₁) — Gold (Au) — Carbon dioxide (CO₂)'
+    ],
+    hint: 'Element = 1 atom type; Compound = ≥2 elements chemically bonded in fixed ratio; Mixture = physically combined.',
+    explanation: 'Iron (Fe) is an element, CO₂ is a chemically bonded compound, and air is a physical mixture of gases (N₂, O₂, Ar, CO₂).',
+    examinerTip: 'Air and seawater are MIXTURES, not compounds — their composition can vary and they separate physically!'
+  },
+  'q19-e1': {
+    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    question: 'Which separation technique recovers PURE WATER from seawater, and in fractional form separates ethanol (b.p. 78 °C) from water (100 °C)?',
+    options: [
+      'Filtration through filter paper',
+      'Distillation (simple & fractional distillation)',
+      'Simple decanting',
+      'Magnetic separation'
+    ],
+    hint: 'Relies on boiling-point differences followed by condensing vapour back into liquid.',
+    explanation: 'Simple distillation collects pure solvent (water) from dissolved salt; fractional distillation separates miscible liquids with different boiling points such as ethanol (78 °C) and water (100 °C).',
+    examinerTip: 'To collect only the SALT, use evaporation/crystallisation; to collect the WATER, you need distillation!'
+  },
+  'q19-ch1': {
+    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    question: 'In paper chromatography of marker ink, the solvent front climbs 8.0 cm from the pencil baseline while a blue pigment spot travels 6.0 cm. What is its R_f value, and why MUST the baseline be drawn in PENCIL?',
+    context: 'R_f = distance travelled by spot / distance travelled by solvent front',
+    options: [
+      'R_f = 1.33; pencil speeds up solvent climb',
+      'R_f = 0.75; graphite pencil is insoluble in the solvent so it will not dissolve and smear the chromatogram',
+      'R_f = 0.25; pen ink is invisible on filter paper',
+      'R_f = 0.75; graphite reacts chemically with blue ink'
+    ],
+    hint: 'R_f always lies between 0 and 1. What would happen if the baseline were drawn with ink pen?',
+    explanation: 'R_f = 6.0 cm / 8.0 cm = 0.75 (dimensionless). A pencil baseline is used because graphite is insoluble in the solvent and stays put instead of running up the paper.',
+    examinerTip: '“Why draw the chromatography baseline in pencil?” is one of the most frequent Cambridge chemistry exam questions!'
+  },
+  'q19-osn1': {
+    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    question: 'Pure ice is heated steadily at 1 atm while its temperature is logged every minute. From minute 3 to minute 7 the temperature stays flat at 0 °C despite continuous flame heating. What is the particle-level explanation?',
+    options: [
+      'The Bunsen burner stopped transferring thermal energy between minutes 3 and 7.',
+      'Incoming heat energy is used entirely to overcome intermolecular attractions (latent heat) rather than raising average particle kinetic energy.',
+      'Ice particles stop vibrating while melting.',
+      'Heat energy converts into extra water mass instead of temperature.'
+    ],
+    hint: 'Temperature measures average kinetic energy; melting increases potential energy by loosening intermolecular bonds.',
+    explanation: 'During a phase change at 0 °C, absorbed thermal energy breaks down the rigid lattice forces between water molecules (raising internal potential energy while average kinetic energy—and thus temperature—remains constant).',
+    examinerTip: 'Pure substances show sharp flat melting/boiling plateaus; mixtures melt across a broad temperature range!'
+  },
+
+  /* ===================== CH. 16: CHEMISTRY — ATOMS, PERIODIC TABLE & BONDING ===================== */
+  'q20-c1': {
+    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    question: 'A neutral sodium atom is written ²³₁₁Na (atomic number Z = 11, mass number A = 23). How many protons, neutrons, and electrons does it contain?',
+    options: [
+      '11 protons, 23 neutrons, 11 electrons',
+      '11 protons, 12 neutrons, 11 electrons',
+      '12 protons, 11 neutrons, 12 electrons',
+      '23 protons, 11 neutrons, 11 electrons'
+    ],
+    hint: 'Protons = Z; Electrons (neutral) = Z; Neutrons = A − Z.',
+    explanation: 'Z = 11 gives 11 protons and 11 electrons. Neutrons = A − Z = 23 − 11 = 12.',
+    examinerTip: 'Mass number A (top) equals total PROTONS + NEUTRONS inside the nucleus (nucleons).'
+  },
+  'q20-e1': {
+    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    question: 'Element X has atomic number 17 (electron configuration 2 . 8 . 7). Where does X sit in the Periodic Table, and what ion does it readily form?',
+    context: 'Occupied shells = Period  |  Outer valence electrons = Group',
+    options: [
+      'Period 3, Group VII (17 / Halogens); gains 1 electron to form X⁻',
+      'Period 2, Group VII; loses 7 electrons to form X⁷⁺',
+      'Period 3, Group I (Alkali Metals); loses 1 electron to form X⁺',
+      'Period 7, Group III; unreactive like noble gases'
+    ],
+    hint: 'Count occupied shells (2, 8, 7 → 3 shells) and check how many electrons complete the outer octet (8).',
+    explanation: '2.8.7 has 3 shells (Period 3) and 7 valence electrons (Group 17 / Halogens — Chlorine, Cl). Gaining 1 electron achieves a full 2.8.8 octet, forming Cl⁻.',
+    examinerTip: 'Metals (1–3 valence e⁻) tend to LOSE electrons (+); Non-metals (5–7 valence e⁻) tend to GAIN electrons (−).'
+  },
+  'q20-ch1': {
+    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    question: 'Why does solid table salt (NaCl, an ionic crystal) have a very high melting point (801 °C) and conduct electricity ONLY when molten or dissolved in water, never as a solid?',
+    options: [
+      'Because NaCl consists of tiny volatile covalent molecules.',
+      'Because strong electrostatic forces lock Na⁺ and Cl⁻ ions in a rigid giant lattice when solid, but ions become free to move and carry charge when molten or aqueous.',
+      'Because water creates brand-new free electrons inside salt.',
+      'Because sodium reverts into pure metal in water.'
+    ],
+    hint: 'Electrical conduction requires mobile charged particles (free ions or electrons)!',
+    explanation: 'Strong electrostatic attraction between oppositely charged Na⁺ and Cl⁻ ions requires huge energy to break (high m.p.). Solid ions are fixed in place; molten or dissolved ions move freely to conduct current.',
+    examinerTip: 'Contrast with simple covalent molecules (H₂O, CO₂, CH₄): weak intermolecular forces → low boiling points & non-conductors!'
+  },
+  'q20-osn1': {
+    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    question: 'Consider four species: ¹⁶₈O²⁻, ²⁰₁₀Ne, ²³₁₁Na⁺, and ²⁷₁₃Al³⁺. What fundamental property do ALL FOUR share?',
+    context: 'Negative charge (−) means gained electrons; positive charge (+) means lost electrons.',
+    options: [
+      'All four have the exact same number of protons',
+      'All four have identical neutron counts',
+      'All four have the exact same electron configuration (10 electrons: 2 . 8) — they are isoelectronic',
+      'All four are isotopes of the same element'
+    ],
+    hint: 'Count electrons for each: O²⁻ = 8 + 2; Ne = 10; Na⁺ = 11 − 1; Al³⁺ = 13 − 3!',
+    explanation: 'O²⁻ (10 e⁻), Ne (10 e⁻), Na⁺ (10 e⁻), and Al³⁺ (10 e⁻) all share the stable 2.8 neon electron shell — they are ISOELECTRONIC species!',
+    examinerTip: 'Isotopes = same protons, different neutrons; Isobars = same mass number; Isoelectronic = same electron count!'
+  },
+
+  /* ===================== CH. 17: CHEMISTRY — ACIDS, BASES & pH ===================== */
+  'q21-c1': {
+    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    question: 'A glass-cleaner solution turns Universal Indicator deep purple (pH 12) and turns red litmus paper blue. This solution is...',
+    options: ['A strong acid', 'Neutral', 'A strong alkali (base)', 'A weak acid'],
+    hint: 'pH scale: < 7 Acidic (red–yellow), 7 Neutral (green), > 7 Alkaline (blue–purple).',
+    explanation: 'pH 12 (far above 7), purple universal indicator, and red → blue litmus all identify a strong alkali.',
+    examinerTip: 'Litmus check: Acids turn blue litmus RED; Alkalis turn red litmus BLUE.'
+  },
+  'q21-e1': {
+    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    question: 'When sulfuric acid (H₂SO₄) is neutralised by magnesium oxide (MgO), which salt and by-product are formed?',
+    context: 'Acid + Base → Salt + Water',
+    options: [
+      'Magnesium chloride (MgCl₂) + Water',
+      'Magnesium sulfate (MgSO₄) + Water (H₂O)',
+      'Magnesium nitrate + Hydrogen gas',
+      'Sodium sulfate + Carbon dioxide'
+    ],
+    hint: 'Hydrochloric → chloride; Sulfuric → sulfate; Nitric → nitrate!',
+    explanation: 'H₂SO₄ + MgO → MgSO₄ (magnesium sulfate) + H₂O (water). The salt’s first name comes from the metal (magnesium) and second name from the acid (sulfate).',
+    examinerTip: 'Cambridge salt-naming rule: HCl → Chloride, H₂SO₄ → Sulfate, HNO₃ → Nitrate!'
+  },
+  'q21-ch1': {
+    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    question: 'Two tubes react with dilute HCl. Tube A (magnesium ribbon) releases a gas giving a “squeaky pop” with a lit splint. Tube B (chalk CaCO₃) releases a gas turning limewater milky. Identify gases A and B:',
+    options: [
+      'Tube A: Oxygen (O₂) | Tube B: Hydrogen (H₂)',
+      'Tube A: Hydrogen (H₂) | Tube B: Carbon dioxide (CO₂)',
+      'Tube A: Carbon dioxide (CO₂) | Tube B: Oxygen (O₂)',
+      'Tube A: Nitrogen (N₂) | Tube B: Chlorine (Cl₂)'
+    ],
+    hint: 'Acid + Metal → Salt + H₂; Acid + Carbonate → Salt + Water + CO₂.',
+    explanation: 'Mg + HCl liberates Hydrogen (H₂, squeaky pop test). CaCO₃ + HCl liberates Carbon dioxide (CO₂, turns limewater Ca(OH)₂ cloudy white).',
+    examinerTip: 'Three classic Cambridge gas tests: H₂ = lit splint squeaky pop; O₂ = relights glowing splint; CO₂ = milky limewater!'
+  },
+  'q21-osn1': {
+    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    question: 'The pH scale is base-10 logarithmic. If Solution P has pH = 2 and Solution Q has pH = 5, how does the hydrogen ion concentration [H⁺] in P compare with Q?',
+    context: 'Each 1-unit drop in pH increases [H⁺] concentration by a factor of 10.',
+    options: ['3 times higher', '30 times higher', '100 times higher', '1,000 times higher (10³×)'],
+    hint: 'Difference ΔpH = 5 − 2 = 3 units → multiply by 10 three times (10³)!',
+    explanation: 'Since pH = −log₁₀[H⁺], a 3-unit pH difference means Solution P (pH 2) has 10³ = 1,000 times greater [H⁺] concentration than Solution Q (pH 5)!',
+    examinerTip: 'Never fall for 3× — pH steps are powers of 10 (10³ = 1,000×)!'
+  },
+
+  /* ===================== CH. 18: CHEMISTRY — REACTIONS & RATE ===================== */
+  'q22-c1': {
+    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    question: 'When ammonium nitrate powder dissolves in water inside a beaker, the thermometer drops sharply from 26 °C to 14 °C and the glass feels cold. This process is...',
+    options: [
+      'Exothermic, releasing heat to the surroundings',
+      'Endothermic, absorbing thermal energy from the water and surroundings',
+      'Complete combustion',
+      'A physical change involving zero energy transfer'
+    ],
+    hint: 'Why does the thermometer drop and the beaker feel COLD? Heat is drawn OUT of the water INTO the process!',
+    explanation: 'An ENDOTHERMIC process absorbs thermal energy from the surroundings, lowering thermometer temperature (the principle behind instant sports cold packs).',
+    examinerTip: 'EXothermic = heat EXits (temp rises); ENdothermic = heat ENters (temp falls)!'
+  },
+  'q22-e1': {
+    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    question: 'A student reacts 5.0 g marble chips (CaCO₃) with 50.0 g HCl in an OPEN conical flask on a digital balance. At the end the balance reads 52.8 g (down by 2.2 g). Was Lavoisier’s Law of Conservation of Mass broken?',
+    context: 'CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)',
+    options: [
+      'Yes, some calcium atoms were destroyed into energy.',
+      'No; total mass stays 55.0 g because the missing 2.2 g escaped as CO₂ gas from the open flask.',
+      'Yes, Conservation of Mass only applies to solids.',
+      'No; the digital balance must have lost calibration.'
+    ],
+    hint: 'Check the state symbols of the products — is one product a GAS (g)?',
+    explanation: 'Conservation of Mass holds strictly! The scale dropped by 2.2 g purely because gaseous CO₂ escaped into the room. Sealing the flask with a balloon keeps the total reading at exactly 55.0 g.',
+    examinerTip: 'Conversely, burning magnesium ribbon in an open crucible GAINS mass on the scale because it bonds with O₂ from air!'
+  },
+  'q22-ch1': {
+    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    question: 'Which stoichiometric coefficients (a, b, c) balance the iron rusting equation:  a Fe  +  b O₂  →  c Fe₂O₃ ?',
+    context: 'Every element must have identical atom counts on left (reactants) and right (products).',
+    options: ['a = 2, b = 3, c = 1', 'a = 4, b = 3, c = 2', 'a = 2, b = 2, c = 1', 'a = 3, b = 2, c = 2'],
+    hint: 'Balance oxygen first (LCM of 2 and 3 is 6), then count iron atoms!',
+    explanation: 'Choose c = 2 (6 O atoms) → b = 3 O₂ (3×2 = 6 O atoms). Right side now has 2×2 = 4 Fe atoms → a = 4. Balanced: 4Fe + 3O₂ → 2Fe₂O₃.',
+    examinerTip: 'Golden balancing rule: ONLY adjust front coefficients — NEVER alter chemical subscripts!'
+  },
+  'q22-osn1': {
+    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    question: 'Two trials react the SAME mass (2.0 g) of CaCO₃ with excess HCl of identical volume, concentration, and temperature (25 °C). Trial I uses large lumps; Trial II uses fine powder. How do their CO₂ volume-vs-time graphs compare?',
+    options: [
+      'Trial II has a steeper initial gradient (faster) AND produces twice the total CO₂ volume.',
+      'Trial II has a steeper initial gradient (finishes sooner), yet reaches the EXACT SAME final CO₂ volume as Trial I.',
+      'Trial I is faster because large lumps are heavier.',
+      'Both graphs have identical gradients and finishing times.'
+    ],
+    hint: 'Larger surface area boosts successful collision frequency, but did the limiting reactant mass (2.0 g CaCO₃) change?',
+    explanation: 'Fine powder exposes far greater surface area → higher frequency of successful collisions → steeper initial slope and shorter completion time. Since both trials start with the same 2.0 g limiting CaCO₃, both plateau at the EXACT SAME total CO₂ volume!',
+    examinerTip: 'Surface area, temperature, and catalysts change RATE (initial slope); limiting reactant mass governs TOTAL PRODUCT yield!'
   }
 };
