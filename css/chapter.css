@@ -1465,12 +1465,25 @@ html[data-lang="id"] .lang-en { display: none !important; }
 
 /* Speech-Bubble Theatrical Callout (Inspired by Stage Dialogue Bubbles in Reference) */
 .hero-floating-card {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  margin-top: 18px;
+  max-width: 100%;
   z-index: 2;
   background: #FFFDF7;
   color: #1E1713;
   border: 2px solid var(--bg-terracotta);
   border-radius: 14px;
   box-shadow: 6px 6px 0 var(--bg-ochre);
+}
+
+.main-nav {
+  gap: 18px;
+}
+
+.main-nav .nav-link {
+  white-space: nowrap;
 }
 
 [data-theme="dark"] .hero-floating-card {
