@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "rm -rf _dist && mkdir -p _dist && cp -R index.html latihan.html osn.html referensi.html assets css js materi _dist/"
+  publish = "_dist"
 
 [[headers]]
   for = "/*"

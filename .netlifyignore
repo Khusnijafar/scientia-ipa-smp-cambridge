@@ -1,0 +1,7 @@
+.git/
+.netlify/
+node_modules/
+book references/
+_dist/
+.DS_Store
+*.log
