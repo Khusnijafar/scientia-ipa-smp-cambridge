@@ -1,7 +1,7 @@
 /* ==========================================================================
    Scientia SMP — Global Quick Search Palette (⌘K / Ctrl+K / Header Trigger)
-   Searches across 18 Chapters (ID+EN), 40 Formulas (Cambridge + OSN),
-   Bilingual Glossary, and 10 OSN Science Domains across every page.
+   Searches across all Chapters (ID+EN), Formulas (Cambridge + OSN),
+   Bilingual Glossary, and OSN Science Domains across every page.
    ========================================================================== */
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { CURRICULUM_EN } from './data/curriculum-en.js';
@@ -248,8 +248,8 @@ export function initQuickSearch() {
   let activeIdx = 0;
   let currentMatches = [];
 
-  const SUGGESTIONS_ID = ['Besaran Pokok', 'Gravitasi', 'Osmosis', 'Fotosintesis', 'Hukum Ohm', 'pH', 'Archimedes', 'OSN'];
-  const SUGGESTIONS_EN = ['SI Units', 'Gravity', 'Osmosis', 'Photosynthesis', 'Ohm’s Law', 'pH', 'Archimedes', 'OSN'];
+  const SUGGESTIONS_ID = ['Besaran Pokok', 'Gravitasi', 'Refleks', 'Reaktivitas', 'Osmosis', 'Hukum Ohm', 'pH', 'OSN'];
+  const SUGGESTIONS_EN = ['SI Units', 'Gravity', 'Reflex Arc', 'Reactivity', 'Osmosis', 'Ohm’s Law', 'pH', 'OSN'];
 
   function syncChromeLabels() {
     const en = isEn();
@@ -270,7 +270,8 @@ export function initQuickSearch() {
       mobSearchBtn.textContent = en ? '🔍 Quick Search (Chapters · Formulas · Glossary)' : '🔍 Cari Cepat (Bab · Rumus · Kamus)';
     }
 
-    input.setAttribute('placeholder', en ? 'Search 18 chapters, formulas, glossary, OSN…' : 'Cari 18 bab, rumus, kamus istilah, atau OSN…');
+    const chCount = CURRICULUM_UNITS.length;
+    input.setAttribute('placeholder', en ? `Search ${chCount} chapters, formulas, glossary, OSN…` : `Cari ${chCount} bab, rumus, kamus istilah, atau OSN…`);
     input.setAttribute('aria-label', en ? 'Search across chapters, formulas, and glossary' : 'Cari lintas bab, rumus, dan kamus');
     closeBtn.setAttribute('aria-label', en ? 'Close search' : 'Tutup pencarian');
     hintsEl.innerHTML = en
@@ -283,11 +284,14 @@ export function initQuickSearch() {
 
   function renderFilters() {
     const en = isEn();
+    const chCount = CURRICULUM_UNITS.length;
+    const fCount = FORMULA_SHEET.length + OSN_FORMULAS.length;
+    const gCount = BILINGUAL_GLOSSARY.length;
     const tabs = [
       { id: 'all', label: en ? 'All' : 'Semua' },
-      { id: 'chapter', label: en ? 'Chapters (18)' : 'Bab (18)' },
-      { id: 'formula', label: en ? 'Formulas (40)' : 'Rumus (40)' },
-      { id: 'glossary', label: en ? 'Glossary' : 'Kamus' },
+      { id: 'chapter', label: en ? `Chapters (${chCount})` : `Bab (${chCount})` },
+      { id: 'formula', label: en ? `Formulas (${fCount})` : `Rumus (${fCount})` },
+      { id: 'glossary', label: en ? `Glossary (${gCount})` : `Kamus (${gCount})` },
       { id: 'osn', label: en ? 'OSN Domains' : 'Bidang OSN' }
     ];
     filtersEl.innerHTML = tabs

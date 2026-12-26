@@ -9,6 +9,7 @@ import {
 } from './chapter-kit.js';
 import { initSharedChrome, renderVideoSalon, isEn, onLangChange } from './shared.js';
 import { mountLab } from './labs.js';
+import { mountLabMissions } from './lab-missions.js';
 
 /* ==========================================================================
    DATA: BAB 02 — GAYA, GRAVITASI, BERAT & MASSA (100% BILINGUAL ID / EN)
@@ -760,17 +761,20 @@ document.addEventListener('DOMContentLoaded', () => {
     freeFallCleanup();
     freeFallCleanup = mountLab('gravity', document.getElementById('mountFreeFallLab'));
   };
+  const mountMissions = () => mountLabMissions('gravity', document.getElementById('ch2MissionsMount'), { onChange: updateProgress });
 
   initSharedChrome({
     onProgressReset: () => {
       renderObjectives('gravity', updateProgress);
       initInlineChecks(INLINE_CHECKS, updateProgress);
+      mountMissions();
       rerenderQuiz();
       updateProgress();
     },
     onLangSwitch: () => {
       renderObjectives('gravity', updateProgress);
       mountFreeFall();
+      mountMissions();
       mountVideos();
       updateProgress();
     }
@@ -784,6 +788,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlanetWeightCalc();
   initGravityFactors();
   mountFreeFall();
+  mountMissions();
   initSkydiverStages();
   initResultantBuilder();
   initInlineChecks(INLINE_CHECKS, updateProgress);

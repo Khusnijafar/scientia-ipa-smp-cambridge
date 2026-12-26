@@ -312,6 +312,32 @@ export const CHAPTER_VIDEOS = {
       focusEn: 'Anatomy of the breathing system and how millions of thin-walled alveoli maximise oxygen and carbon dioxide diffusion.'
     }
   ],
+  'bio-nervous': [
+    {
+      id: 'GxSdyxp7uAg',
+      title: 'Antagonistic Muscle Pairs — Biceps, Triceps & Joints',
+      channel: 'Biology Video Lab',
+      syllabusTag: 'Cambridge 0893 · 7Bs.06 / 8Bs.04',
+      focusId: 'Bagaimana pasangan otot antagonis bisep dan trisep bekerja bergantian menarik tulang lengan pada sendi engsel siku.',
+      focusEn: 'How antagonistic biceps and triceps muscles contract and relax in opposing pairs to flex and extend the hinge elbow joint.'
+    },
+    {
+      id: 'BnsZo4j1YvU',
+      title: 'GCSE Biology — The Nervous System & Reflex Arcs',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Bp–9Bs / GCSE Bio',
+      focusId: 'Alur impuls listrik pada neuron sensorik, interneuron sumsum tulang belakang, dan neuron motorik pada lengkung refleks.',
+      focusEn: 'Tracing electrical impulses through receptors, sensory neurons, spinal relay neurons, motor neurons, and effectors in a reflex arc.'
+    },
+    {
+      id: 'XMsJ-3qRVJM',
+      title: 'GCSE Biology — The Menstrual Cycle & Puberty Hormones',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Bp / GCSE Bio',
+      focusId: 'Peran keempat hormon reproduksi (FSH, Estrogen, LH, dan Progesteron) dalam ovulasi dan penebalan dinding rahim.',
+      focusEn: 'How FSH, oestrogen, LH, and progesterone coordinate follicle maturation, ovulation, and uterus lining thickness.'
+    }
+  ],
   'bio-genetics': [
     {
       id: 'fy2F8yFxqOI',
@@ -408,6 +434,32 @@ export const CHAPTER_VIDEOS = {
       syllabusTag: 'Cambridge 0893 · 7Cc–9Cc / IGCSE 0620',
       focusId: 'Persamaan umum reaksi asam dengan basa, oksida logam, dan karbonat beserta cara menamai garam yang dihasilkan.',
       focusEn: 'General equations for acid neutralisation with alkalis, metal oxides, and carbonates, plus naming the resulting salts.'
+    }
+  ],
+  'chem-reactivity': [
+    {
+      id: '2i5Lm7BMtpo',
+      title: 'GCSE Chemistry — The Reactivity Series & Displacement Reactions',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Cc / IGCSE 0620',
+      focusId: 'Urutan Deret Reaktivitas Logam (K hingga Au), reaksi logam dengan air/asam, dan cara memprediksi reaksi pemindahan.',
+      focusEn: 'Ordering the Metal Reactivity Series (K to Au), reactions with water/acids, and predicting displacement outcomes.'
+    },
+    {
+      id: 'lvEJiiUkrWg',
+      title: 'GCSE Chemistry — Separating Metals from Metal Ores (Extraction & Reduction)',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 9Cc / IGCSE 0620',
+      focusId: 'Mengapa logam di atas Karbon diekstraksi lewat elektrolisis sementara logam di bawah Karbon direduksi dengan karbon.',
+      focusEn: 'Why metals above Carbon require electrolysis while metals below Carbon are extracted via carbon reduction in furnaces.'
+    },
+    {
+      id: 'q0CAfXV-YdY',
+      title: 'GCSE Chemistry — What Is Corrosion (Rusting) & How to Stop It',
+      channel: 'Cognito',
+      syllabusTag: 'Cambridge 0893 · 8Cc–9Cc',
+      focusId: 'Syarat perkaratan besi (air + oksigen) serta cara kerja penghalang cat, galvanisasi seng, dan perlindungan korban.',
+      focusEn: 'Essential conditions for iron rusting (water + oxygen) and how barrier coatings, galvanising, and sacrificial protection prevent corrosion.'
     }
   ],
   'chem-reactions': [

@@ -1,6 +1,7 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
 import { CHAPTER_VIDEOS } from './data/videos.js';
+import { LAB_MISSIONS } from './lab-missions.js';
 import { initSharedChrome, store, getUnitHref, DEEP_PAGES, isEn, getLocalizedUnit } from './shared.js';
 
 let activeSubject = 'all';
@@ -47,6 +48,8 @@ function renderHomeGrid() {
         const isFull = raw.id in DEEP_PAGES;
         const href = getUnitHref(raw.id);
         const doneObj = raw.objectives.filter((_, i) => store.checkedObjectives[`${raw.id}-${i}`]).length;
+        const unitMissions = LAB_MISSIONS[raw.labId] || [];
+        const doneMissions = unitMissions.filter((m) => Boolean(store.completedMissions?.[m.id])).length;
         const vidCount = (CHAPTER_VIDEOS[raw.id] || []).length;
         return `
           <a href="${href}" class="syllabus-card" aria-label="${en ? 'Open' : 'Buka'} ${u.title}">
@@ -70,7 +73,7 @@ function renderHomeGrid() {
               <div class="syllabus-en-title">${en ? raw.shortTitle : raw.enTitle}</div>
               <p>${u.summary}</p>
               <div class="syllabus-card-footer">
-                <span class="syllabus-mastery-mini">${doneObj}/${raw.objectives.length} ${en ? 'Goals' : 'Capaian'}</span>
+                <span class="syllabus-mastery-mini">${doneObj}/${raw.objectives.length} ${en ? 'Goals' : 'Capaian'} · ${doneMissions}/${unitMissions.length} ${en ? 'Missions' : 'Misi'}</span>
                 <span class="syllabus-open-link">${isFull ? (en ? 'Open Full Chapter →' : 'Buka Bab Lengkap →') : (en ? 'Open Chapter →' : 'Buka Halaman Bab →')}</span>
               </div>
             </div>
@@ -81,7 +84,7 @@ function renderHomeGrid() {
   }
 
   // Representative footer links across Physics, Biology, and Chemistry
-  const featuredIds = ['measurement', 'gravity', 'bio-cells', 'bio-plants', 'chem-atoms', 'chem-acids'];
+  const featuredIds = ['measurement', 'gravity', 'bio-cells', 'bio-nervous', 'chem-atoms', 'chem-reactivity'];
   const footerUnits = featuredIds
     .map((id) => CURRICULUM_UNITS.find((u) => u.id === id))
     .filter(Boolean);

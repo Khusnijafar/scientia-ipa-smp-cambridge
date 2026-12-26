@@ -218,5 +218,25 @@ export const CURIOSITY_FACTS = [
     body: 'Hidrogen peroksida (H₂O₂) adalah racun sampingan metabolisme sel. Tanpa katalis, penguraiannya berjalan sangat lambat — tetapi satu molekul enzim katalase di sel hatimu mampu menurunkan energi aktivasi dan menguraikan hingga 40 juta molekul H₂O₂ per detik menjadi air dan oksigen aman!',
     stat: 'Katalis biologis: 40.000.000 reaksi / detik',
     figure: 'Kinetika Kimia & Biokatalis'
+  },
+  {
+    id: 'f23',
+    unitId: 'bio-nervous',
+    category: 'Sistem Saraf',
+    number: 'No. 23',
+    title: 'Impuls Sarafmu Melesat 432 km/jam — Lebih Cepat dari Mobil F1!',
+    body: 'Akson saraf bermielin tebal di tubuh manusia menghantarkan sinyal listrik dengan mekanisme loncatan (saltatory conduction) hingga 120 meter per detik (~432 km/jam). Berkat lengkung refleks sumsum tulang belakang, tanganmu langsung menarik diri dari benda panas bahkan sebelum otak sadar merasakan nyeri!',
+    stat: 'Laju impuls bermielin: hingga 120 m/s (~432 km/jam)',
+    figure: 'Neurofisiologi Manusia'
+  },
+  {
+    id: 'f24',
+    unitId: 'chem-reactivity',
+    category: 'Reaktivitas Logam',
+    number: 'No. 24',
+    title: 'Mengapa Koin Emas Kapal Karam Berkilau Ribuan Tahun, tapi Kalium Menyala di Air?',
+    body: 'Emas (Au) berada di dasar Deret Reaktivitas sehingga elektronnya terikat sangat erat dan menolak bereaksi dengan air laut maupun oksigen selama ribuan tahun. Sebaliknya, Kalium (K) di puncak deret melepas elektron begitu cepat hingga langsung mendesis dan menyala api ungu saat menyentuh air dingin!',
+    stat: 'Puncak Deret: K (reaktif ekstrem) vs Dasar: Au (inert)',
+    figure: 'Kimia Logam & Elektrokimia'
   }
 ];

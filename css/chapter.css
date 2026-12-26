@@ -2613,3 +2613,270 @@ html[data-lang="id"] .lang-en { display: none !important; }
     display: none;
   }
 }
+
+/* ==================== MISI LAB VIRTUAL (GUIDED INQUIRY MISSIONS) ==================== */
+.lab-missions-panel {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--accent-gold-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--bg-ochre);
+}
+
+[data-theme="dark"] .lab-missions-panel {
+  border-color: var(--accent-gold);
+  box-shadow: 6px 6px 0 var(--bg-terracotta);
+}
+
+.lab-missions-panel.all-complete {
+  border-color: var(--accent-emerald);
+}
+
+.lab-missions-head {
+  padding: 18px 22px;
+  background: var(--bg-tinted);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lab-missions-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--bg-terracotta);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+[data-theme="dark"] .lab-missions-kicker {
+  color: var(--accent-gold);
+}
+
+.lab-missions-head h4 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.lab-missions-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lab-missions-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  color: var(--accent-gold);
+}
+
+.lab-missions-count.done {
+  background: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+.mission-reset-btn {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.mission-reset-btn:hover {
+  border-color: var(--bg-terracotta);
+  color: var(--ink-primary);
+}
+
+.mission-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.mission-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.mission-tab:hover {
+  border-color: var(--accent-gold);
+  color: var(--ink-primary);
+}
+
+.mission-tab.active {
+  background: var(--bg-terracotta);
+  border-color: var(--bg-terracotta);
+  color: #FFFBF2;
+}
+
+[data-theme="dark"] .mission-tab.active {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #17100D;
+}
+
+.mission-tab.solved:not(.active) {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+
+.mission-tab-status {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.mission-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mission-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mission-title-row h5 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.mission-prompt {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.mission-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mission-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.mission-opt:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+}
+
+.mission-opt.correct {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+  font-weight: 600;
+}
+
+.mission-opt.wrong {
+  border-color: var(--accent-crimson);
+  background: var(--accent-crimson-soft);
+}
+
+.mission-opt-letter {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-tinted);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+}
+
+.mission-feedback {
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.mission-feedback.success {
+  background: var(--accent-emerald-soft);
+  border: 1px solid var(--accent-emerald);
+  color: var(--ink-primary);
+}
+
+.mission-feedback.retry {
+  background: var(--accent-crimson-soft);
+  border: 1px solid var(--accent-crimson);
+  color: var(--ink-primary);
+}
+
+.mission-feedback p {
+  margin: 4px 0 0;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 680px) {
+  .lab-missions-head,
+  .mission-tabs,
+  .mission-body {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .mission-opts {
+    grid-template-columns: 1fr;
+  }
+}

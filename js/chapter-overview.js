@@ -1,5 +1,6 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { mountLab } from './labs.js';
+import { mountLabMissions } from './lab-missions.js';
 import {
   initSharedChrome,
   store,
@@ -159,6 +160,8 @@ function renderBab() {
 
         <div id="babLabMount"></div>
 
+        <div id="babMissionsMount"></div>
+
         <div id="babVideoMount"></div>
 
         <div class="editorial-callouts">
@@ -219,6 +222,7 @@ function renderBab() {
   });
 
   labCleanup = mountLab(rawUnit.labId, mount.querySelector('#babLabMount'));
+  mountLabMissions(rawUnit.labId, mount.querySelector('#babMissionsMount'), { onChange: updateHeaderMastery });
   renderVideoSalon(rawUnit.id, mount.querySelector('#babVideoMount'));
 }
 

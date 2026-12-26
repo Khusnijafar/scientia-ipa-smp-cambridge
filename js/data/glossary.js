@@ -114,32 +114,44 @@ export const FORMULA_SHEET = [
     equation: 'CO = HR × SV'
   },
   {
+    title: 'Kecepatan Impuls Saraf & Kromosom Gamet',
+    unit: 'Bab 14 · Gerak, Saraf & Reproduksi (Stage 8–9)',
+    desc: 'Akson bermielin ~80–120 m/s; peleburan sperma (n=23) + ovum (n=23) → zigot (2n=46)',
+    equation: 'v_impuls = d / t  |  n(23) + n(23) → 2n(46)'
+  },
+  {
     title: 'Piramida Energi 10% & Rasio Mendel',
-    unit: 'Bab 14 · Genetika & Ekosistem (Stage 9 · OSN)',
+    unit: 'Bab 15 · Genetika & Ekosistem (Stage 9 · OSN)',
     desc: 'Energi berpindah 10% per tingkat trofik; rasio fenotipe F₂ monohibrid & dihibrid',
     equation: 'E_n = E₁·(0,1)^(n−1)  |  3:1 & 9:3:3:1'
   },
   {
     title: 'Faktor Retensi Kromatografi (R_f)',
-    unit: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    unit: 'Bab 16 · Materi & Pemisahan (Kimia)',
     desc: 'Perbandingan jarak tempuh noda pigmen terhadap jarak batas pelarut (0 < R_f < 1)',
     equation: 'R_f = d_noda / d_pelarut'
   },
   {
     title: 'Partikel Subatomik & Nomor Massa',
-    unit: 'Bab 16 · Struktur Atom (Kimia · Stage 8–9)',
+    unit: 'Bab 17 · Struktur Atom (Kimia · Stage 8–9)',
     desc: 'Z = jumlah proton (= elektron atom netral); A = proton + neutron di inti atom',
     equation: 'p⁺ = Z  |  n⁰ = A − Z'
   },
   {
     title: 'Reaksi Netralisasi & Skala pH',
-    unit: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    unit: 'Bab 18 · Asam, Basa & pH (Kimia)',
     desc: 'Asam + Basa menghasilkan Garam + Air; tiap 1 satuan pH = faktor 10× konsentrasi [H⁺]',
     equation: 'H⁺ + OH⁻ → H₂O  |  Δ[H⁺] = 10^ΔpH'
   },
   {
+    title: 'Reaksi Pemindahan Logam & Korosi Besi',
+    unit: 'Bab 19 · Deret Reaktivitas Logam (Kimia · Stage 9)',
+    desc: 'Logam A mendesak B dari garamnya jika A lebih reaktif (A > B); karat butuh air + O₂',
+    equation: 'A + BX → AX + B (A > B)  |  4Fe + 3O₂ + xH₂O → 2Fe₂O₃·xH₂O'
+  },
+  {
     title: 'Kekekalan Massa & Laju Reaksi Rata-Rata',
-    unit: 'Bab 18 · Reaksi Kimia (Kimia · Stage 9)',
+    unit: 'Bab 20 · Reaksi Kimia (Kimia · Stage 9)',
     desc: 'Total massa reaktan = total massa produk; laju = perubahan produk dibagi waktu',
     equation: 'Σm_reaktan = Σm_produk  |  v = Δproduk / Δt'
   }
@@ -217,5 +229,13 @@ export const BILINGUAL_GLOSSARY = [
   { en: 'Neutralisation', id: 'Reaksi Netralisasi', def: 'Reaksi kimia antara asam dan basa yang saling meniadakan membentuk garam dan air (H⁺ + OH⁻ → H₂O).' },
   { en: 'Conservation of Mass', id: 'Hukum Kekekalan Massa', def: 'Hukum Lavoisier: dalam reaksi kimia, tidak ada atom yang diciptakan atau dimusnahkan sehingga massa total reaktan sama dengan produk.' },
   { en: 'Exothermic / Endothermic', id: 'Eksotermik / Endotermik', def: 'Eksotermik melepaskan energi kalor ke lingkungan (suhu naik); Endotermik menyerap energi kalor dari lingkungan (suhu turun).' },
-  { en: 'Catalyst', id: 'Katalis', def: 'Zat (atau enzim biologis) yang mempercepat laju reaksi dengan menyediakan jalur berenergi aktivasi lebih rendah tanpa ikut habis bereaksi.' }
+  { en: 'Catalyst', id: 'Katalis', def: 'Zat (atau enzim biologis) yang mempercepat laju reaksi dengan menyediakan jalur berenergi aktivasi lebih rendah tanpa ikut habis bereaksi.' },
+  { en: 'Antagonistic Muscles', id: 'Otot Antagonis', def: 'Pasangan otot rangka (seperti bisep & trisep) yang bekerja berlawanan: satu berkontraksi menarik tulang sementara pasangannya relaksasi.' },
+  { en: 'Reflex Arc', id: 'Lengkung Refleks', def: 'Lintasan saraf otomatis super cepat (Reseptor → Sensorik → Interneuron Sumsum Tulang Belakang → Motorik → Efektor) tanpa menunggu keputusan sadar otak.' },
+  { en: 'Synapse', id: 'Sinapsis', def: 'Celah mikroskopis antara ujung akson satu neuron dengan dendrit neuron berikutnya tempat sinyal menyeberang lewat neurotransmitter kimia.' },
+  { en: 'Fertilisation', id: 'Fertilisasi / Pembuahan', def: 'Peleburan inti sel sperma haploid (n = 23) dengan sel telur/ovum (n = 23) di tuba falopi membentuk zigot diploid (2n = 46).' },
+  { en: 'Reactivity Series', id: 'Deret Reaktivitas Logam', def: 'Urutan logam dari paling reaktif hingga paling stabil (K > Na > Ca > Mg > Al > [C] > Zn > Fe > [H] > Cu > Ag > Au) berdasarkan kemudahan melepas elektron.' },
+  { en: 'Displacement Reaction', id: 'Reaksi Pemindahan Logam', def: 'Reaksi saat logam yang lebih reaktif mendesak dan menggantikan logam yang kurang reaktif dari larutan garam atau oksidanya.' },
+  { en: 'Galvanising', id: 'Galvanisasi (Lapis Seng)', def: 'Teknik pelapisan besi/baja dengan lapisan Seng (Zn) untuk mencegah karat secara penghalang fisik sekaligus perlindungan korban.' },
+  { en: 'Sacrificial Protection', id: 'Perlindungan Korban (Katodik)', def: 'Pemasangan logam lebih reaktif (Mg atau Zn) pada struktur besi agar logam tersebut berkorban teroksidasi lebih dulu melindungi besi dari karat.' }
 ];

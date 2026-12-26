@@ -49,19 +49,19 @@ function populateUnitSelect() {
   const allLabel =
     quizSubject === 'all'
       ? en
-        ? 'All 18 Science Chapters (Physics · Biology · Chemistry)'
-        : 'Semua 18 Bab IPA (Fisika · Biologi · Kimia)'
+        ? `All ${CURRICULUM_UNITS.length} Science Chapters (Physics · Biology · Chemistry)`
+        : `Semua ${CURRICULUM_UNITS.length} Bab IPA (Fisika · Biologi · Kimia)`
       : quizSubject === 'physics'
       ? en
-        ? 'All 10 Physics Chapters'
-        : 'Semua 10 Bab Fisika'
+        ? `All ${visibleUnits.length} Physics Chapters`
+        : `Semua ${visibleUnits.length} Bab Fisika`
       : quizSubject === 'biology'
       ? en
-        ? 'All 4 Biology Chapters'
-        : 'Semua 4 Bab Biologi'
+        ? `All ${visibleUnits.length} Biology Chapters`
+        : `Semua ${visibleUnits.length} Bab Biologi`
       : en
-      ? 'All 4 Chemistry Chapters'
-      : 'Semua 4 Bab Kimia';
+      ? `All ${visibleUnits.length} Chemistry Chapters`
+      : `Semua ${visibleUnits.length} Bab Kimia`;
 
   select.innerHTML = `<option value="all">${allLabel}</option>`;
   visibleUnits.forEach((raw) => {

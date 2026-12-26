@@ -1498,11 +1498,109 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Ingat 3 tahap nefron: Glomerulus = Filtrasi; TKP = Reabsorpsi (glukosa/asam amino); TKD = Augmentasi!'
   },
 
-  /* ===================== BAB 14: BIOLOGI — GENETIKA MENDEL & EKOSISTEM ===================== */
+  /* ===================== BAB 14: BIOLOGI — SISTEM GERAK, SARAF & REPRODUKSI ===================== */
+  {
+    id: 'q23-c1',
+    unitId: 'bio-nervous',
+    unitLabel: 'Bab 14 · Gerak, Saraf & Reproduksi (Biologi)',
+    tier: 'core',
+    syllabusRef: '7Bs.06 · 8Bs.04',
+    marks: '1 mark',
+    question: 'Ketika kamu menekuk lengan bawah ke atas (gerak fleksi siku), bagaimanakah kerja pasangan otot antagonis bisep dan trisep?',
+    options: [
+      'Otot bisep berkontraksi (memendek) dan otot trisep relaksasi (memanjang)',
+      'Otot bisep relaksasi dan otot trisep berkontraksi',
+      'Kedua otot bisep dan trisep mendorong tulang lengan ke atas bersama-sama',
+      'Kedua otot sama-sama relaksasi total'
+    ],
+    answer: 0,
+    hint: 'Otot hanya mampu menarik (berkontraksi), tidak pernah mendorong. Otot di sisi depan lengan ataslah yang menarik lengan bawah naik!',
+    explanation: 'Saat fleksi (menekuk siku), otot bisep di depan lengan atas berkontraksi menarik tulang pengumpil naik sementara otot trisep di belakang berelaksasi memanjang. Saat meluruskan siku (ekstensi), terjadi kebalikannya.',
+    examinerTip: 'Di ujian Cambridge, selalu sebutkan KEDUA otot pasangan antagonis: satu berkontraksi, satu relaksasi!'
+  },
+  {
+    id: 'q23-c2',
+    unitId: 'bio-nervous',
+    unitLabel: 'Bab 14 · Gerak, Saraf & Reproduksi (Biologi)',
+    tier: 'core',
+    syllabusRef: '8Bs · Joints',
+    marks: '1 mark',
+    question: 'Sendi yang memungkinkan gerakan satu arah seperti membuka–menutup pintu (ditemukan pada siku dan lutut) disebut...',
+    options: [
+      'Sendi peluru (Ball-and-socket joint)',
+      'Sendi engsel (Hinge joint)',
+      'Sendi putar (Pivot joint)',
+      'Sendi mati (Fixed joint)'
+    ],
+    answer: 1,
+    hint: 'Bandingkan gerakan siku/lutut (1 bidang arah) dengan sendi bahu/pinggul (memutar ke segala arah).',
+    explanation: 'Siku dan lutut menggunakan sendi engsel (hinge joint) yang hanya bergerak menekuk–melurus dalam satu bidang, sedangkan bahu dan pinggul memakai sendi peluru (ball-and-socket).',
+    examinerTip: 'Kenali 3 sendi gerak utama: Engsel (siku/lutut), Peluru (bahu/pinggul), Putar (tulang leher/atlas).'
+  },
+  {
+    id: 'q23-e1',
+    unitId: 'bio-nervous',
+    unitLabel: 'Bab 14 · Gerak, Saraf & Reproduksi (Biologi)',
+    tier: 'extended',
+    syllabusRef: '9Bs · Reflex Arc',
+    marks: '2 marks',
+    question: 'Urutan lintasan impuls listrik yang BENAR pada lengkung refleks (reflex arc) ketika jari tidak sengaja menyentuh panci panas adalah...',
+    options: [
+      'Reseptor → Neuron Motorik → Otak → Neuron Sensorik → Efektor',
+      'Reseptor → Neuron Sensorik → Interneuron (Sumsum Tulang Belakang) → Neuron Motorik → Efektor',
+      'Efektor → Neuron Sensorik → Sumsum Tulang Belakang → Reseptor',
+      'Reseptor → Kelenjar Endokrin → Pembuluh Darah → Otot'
+    ],
+    answer: 1,
+    hint: 'Sinyal dari reseptor kulit dibawa masuk oleh neuron SENSORIK, dipotong jalur di sumsum tulang belakang, lalu keluar lewat neuron MOTORIK ke otot.',
+    explanation: 'Lengkung refleks spinal mengikuti urutan: Rangsang → Reseptor (kulit) → Neuron Sensorik → Interneuron di Sumsum Tulang Belakang → Neuron Motorik → Efektor (otot lengan menarik tangan).',
+    examinerTip: 'Ingat singkatan cepat: R – S – I – M – E (Reseptor, Sensorik, Interneuron/Relay, Motorik, Efektor)!'
+  },
+  {
+    id: 'q23-ch1',
+    unitId: 'bio-nervous',
+    unitLabel: 'Bab 14 · Gerak, Saraf & Reproduksi (Biologi)',
+    tier: 'challenge',
+    syllabusRef: '9Bp · Human Reproduction',
+    marks: '3 marks',
+    question: 'Di manakah proses fertilisasi (peleburan inti sperma haploid n = 23 dan ovum n = 23 menjadi zigot diploid 2n = 46) lazimnya terjadi, dan apakah fungsi utama plasenta bagi janin?',
+    options: [
+      'Di rahim (uterus); plasenta mencampurkan langsung darah ibu dan darah janin',
+      'Di tuba falopi (oviduk); plasenta menukar O₂, glukosa, dan sisa CO₂/urea secara difusi tanpa mencampur darah ibu dan janin',
+      'Di ovarium; plasenta hanya menghasilkan sperma',
+      'Di serviks; plasenta memompa udara langsung ke paru-paru janin'
+    ],
+    answer: 1,
+    hint: 'Sel telur yang dilepas saat ovulasi bertemu sperma di saluran telur sebelum zigot menempel (implantasi) di dinding rahim.',
+    explanation: 'Fertilisasi normal berlangsung di tuba falopi (oviduk), lalu embrio berimplantasi di endometrium rahim. Plasenta menukar oksigen, nutrien, dan zat sisa secara difusi melintasi membran tipis tanpa mencampur langsung aliran darah ibu dan janin (mencegah perbedaan golongan darah & tekanan tinggi merusak janin).',
+    examinerTip: 'Jebakan klasik: darah ibu dan janin TIDAK PERNAH bercampur langsung di plasenta!'
+  },
+  {
+    id: 'q23-osn1',
+    unitId: 'bio-nervous',
+    unitLabel: 'Bab 14 · Gerak, Saraf & Reproduksi (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN Bio · Koordinasi & Endokrin',
+    marks: '4 marks (OSN)',
+    question: 'Jika panjang lintasan saraf refleks dari reseptor jari → sumsum tulang belakang → otot bisep adalah 1,6 m dengan laju konduksi akson bermielin 80 m/s dan tunda sinapsis total 0,015 s, berapakah waktu tanggap refleks totalnya? Bandingkan mengapa sinyal saraf lebih unggul daripada hormon adrenalin untuk menarik tangan dari api!',
+    context: 't_total = (d / v_impuls) + t_sinapsis',
+    options: [
+      '0,035 s; impuls saraf listrik jauh lebih cepat & terarah lokal ke otot lengan dibanding hormon yang lambat melalui aliran darah',
+      '0,200 s; hormon selalu lebih cepat daripada impuls listrik saraf',
+      '0,020 s; sinapsis tidak menimbulkan penundaan waktu sama sekali',
+      '0,500 s; refleks harus menunggu hormon insulin dari pankreas'
+    ],
+    answer: 0,
+    hint: 'Hitung dulu t_konduksi = 1,6 / 80 s lalu tambahkan t_sinapsis = 0,015 s!',
+    explanation: 't_konduksi = 1,6 / 80 = 0,020 s; t_total = 0,020 + 0,015 = 0,035 s (35 milidetik!). Sistem saraf menyalurkan impuls listrik super cepat ke otot spesifik, sedangkan hormon bergerak lewat darah lebih lambat dengan efek jangka panjang & menyeluruh.',
+    examinerTip: 'Bandingkan 3 ciri Saraf vs Hormon: Kecepatan (Cepat vs Lambat), Media (Impuls listrik/neuron vs Zat kimia/darah), Durasi efek (Singkat vs Tahan lama)!'
+  },
+
+  /* ===================== BAB 15: BIOLOGI — GENETIKA MENDEL & EKOSISTEM ===================== */
   {
     id: 'q18-c1',
     unitId: 'bio-genetics',
-    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    unitLabel: 'Bab 15 · Genetika & Ekosistem (Biologi)',
     tier: 'core',
     syllabusRef: '9Bs.01',
     marks: '1 mark',
@@ -1521,7 +1619,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q18-e1',
     unitId: 'bio-genetics',
-    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    unitLabel: 'Bab 15 · Genetika & Ekosistem (Biologi)',
     tier: 'extended',
     syllabusRef: '9Bs.02',
     marks: '2 marks',
@@ -1536,7 +1634,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q18-ch1',
     unitId: 'bio-genetics',
-    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    unitLabel: 'Bab 15 · Genetika & Ekosistem (Biologi)',
     tier: 'challenge',
     syllabusRef: '9Be.01 · Piramida Energi',
     marks: '3 marks',
@@ -1551,7 +1649,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q18-osn1',
     unitId: 'bio-genetics',
-    unitLabel: 'Bab 14 · Genetika & Ekosistem (Biologi)',
+    unitLabel: 'Bab 15 · Genetika & Ekosistem (Biologi)',
     tier: 'osn',
     syllabusRef: 'OSN-K 2025 #1 & #5',
     marks: '4 marks (OSN)',
@@ -1568,11 +1666,11 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Atmosfer purba pada percobaan Urey–Miller TIDAK mengandung oksigen bebas (O₂)!'
   },
 
-  /* ===================== BAB 15: KIMIA — MATERI, CAMPURAN & PEMISAHAN ===================== */
+  /* ===================== BAB 16: KIMIA — MATERI, CAMPURAN & PEMISAHAN ===================== */
   {
     id: 'q19-c1',
     unitId: 'chem-matter',
-    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    unitLabel: 'Bab 16 · Materi & Pemisahan (Kimia)',
     tier: 'core',
     syllabusRef: '7Cm.01',
     marks: '1 mark',
@@ -1591,7 +1689,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q19-e1',
     unitId: 'chem-matter',
-    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    unitLabel: 'Bab 16 · Materi & Pemisahan (Kimia)',
     tier: 'extended',
     syllabusRef: '8Cm · Separation',
     marks: '2 marks',
@@ -1610,7 +1708,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q19-ch1',
     unitId: 'chem-matter',
-    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    unitLabel: 'Bab 16 · Materi & Pemisahan (Kimia)',
     tier: 'challenge',
     syllabusRef: '8Cm · Chromatography',
     marks: '3 marks',
@@ -1630,7 +1728,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q19-osn1',
     unitId: 'chem-matter',
-    unitLabel: 'Bab 15 · Materi & Pemisahan (Kimia)',
+    unitLabel: 'Bab 16 · Materi & Pemisahan (Kimia)',
     tier: 'osn',
     syllabusRef: 'OSN IPA · Perubahan Wujud',
     marks: '4 marks (OSN)',
@@ -1647,11 +1745,11 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Zat murni selalu memiliki titik leleh dan titik didih TAJAM (kurva datar sempurna); campuran meleleh pada rentang suhu lebar!'
   },
 
-  /* ===================== BAB 16: KIMIA — ATOM, TABEL PERIODIK & IKATAN ===================== */
+  /* ===================== BAB 17: KIMIA — ATOM, TABEL PERIODIK & IKATAN ===================== */
   {
     id: 'q20-c1',
     unitId: 'chem-atoms',
-    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    unitLabel: 'Bab 17 · Struktur Atom (Kimia)',
     tier: 'core',
     syllabusRef: '8Cm.01',
     marks: '1 mark',
@@ -1670,7 +1768,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q20-e1',
     unitId: 'chem-atoms',
-    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    unitLabel: 'Bab 17 · Struktur Atom (Kimia)',
     tier: 'extended',
     syllabusRef: '9Cm.01',
     marks: '2 marks',
@@ -1690,7 +1788,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q20-ch1',
     unitId: 'chem-atoms',
-    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    unitLabel: 'Bab 17 · Struktur Atom (Kimia)',
     tier: 'challenge',
     syllabusRef: '9Cm.03',
     marks: '3 marks',
@@ -1709,7 +1807,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q20-osn1',
     unitId: 'chem-atoms',
-    unitLabel: 'Bab 16 · Struktur Atom (Kimia)',
+    unitLabel: 'Bab 17 · Struktur Atom (Kimia)',
     tier: 'osn',
     syllabusRef: 'OSN Kimia · Atom & Ion',
     marks: '4 marks (OSN)',
@@ -1727,11 +1825,11 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Isotop = proton sama, neutron beda; Isobar = nomor massa sama; Isoelektronik = jumlah elektron sama!'
   },
 
-  /* ===================== BAB 17: KIMIA — ASAM, BASA & SKALA pH ===================== */
+  /* ===================== BAB 18: KIMIA — ASAM, BASA & SKALA pH ===================== */
   {
     id: 'q21-c1',
     unitId: 'chem-acids',
-    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    unitLabel: 'Bab 18 · Asam, Basa & pH (Kimia)',
     tier: 'core',
     syllabusRef: '7Cc.02',
     marks: '1 mark',
@@ -1750,7 +1848,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q21-e1',
     unitId: 'chem-acids',
-    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    unitLabel: 'Bab 18 · Asam, Basa & pH (Kimia)',
     tier: 'extended',
     syllabusRef: '8Cc · Neutralisation',
     marks: '2 marks',
@@ -1770,7 +1868,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q21-ch1',
     unitId: 'chem-acids',
-    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    unitLabel: 'Bab 18 · Asam, Basa & pH (Kimia)',
     tier: 'challenge',
     syllabusRef: '9Cc · Gas Tests',
     marks: '3 marks',
@@ -1789,7 +1887,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q21-osn1',
     unitId: 'chem-acids',
-    unitLabel: 'Bab 17 · Asam, Basa & pH (Kimia)',
+    unitLabel: 'Bab 18 · Asam, Basa & pH (Kimia)',
     tier: 'osn',
     syllabusRef: 'OSN Kimia · pH & Netralisasi',
     marks: '4 marks (OSN)',
@@ -1807,11 +1905,110 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Bukan 3×, melainkan 10³ = 1.000×! Ini adalah jebakan logaritmik paling klasik di soal OSN & IGCSE!'
   },
 
-  /* ===================== BAB 18: KIMIA — REAKSI KIMIA & LAJU REAKSI ===================== */
+  /* ===================== BAB 19: KIMIA — DERET REAKTIVITAS LOGAM & KOROSI ===================== */
+  {
+    id: 'q24-c1',
+    unitId: 'chem-reactivity',
+    unitLabel: 'Bab 19 · Deret Reaktivitas Logam (Kimia)',
+    tier: 'core',
+    syllabusRef: '9Cc.01',
+    marks: '1 mark',
+    question: 'Manakah urutan logam berikut yang tersusun benar dari yang PALING REAKTIF menuju yang PALING KURANG REAKTIF dalam Deret Reaktivitas?',
+    options: [
+      'Emas (Au) > Tembaga (Cu) > Besi (Fe) > Magnesium (Mg)',
+      'Kalium (K) > Magnesium (Mg) > Seng (Zn) > Besi (Fe) > Tembaga (Cu)',
+      'Tembaga (Cu) > Seng (Zn) > Kalium (K) > Emas (Au)',
+      'Besi (Fe) > Kalium (K) > Tembaga (Cu) > Magnesium (Mg)'
+    ],
+    answer: 1,
+    hint: 'Logam alkali seperti Kalium (K) bereaksi dahsyat dengan air dingin, sedangkan Tembaga (Cu) dan Emas (Au) berada di dasar deret.',
+    explanation: 'Urutan baku Deret Reaktivitas Cambridge: K > Na > Ca > Mg > Al > [C] > Zn > Fe > [H] > Cu > Ag > Au.',
+    examinerTip: 'Hafalkan posisi dua nonlogam pembanding kunci: Karbon [C] di antara Al dan Zn, serta Hidrogen [H] di antara Fe dan Cu!'
+  },
+  {
+    id: 'q24-c2',
+    unitId: 'chem-reactivity',
+    unitLabel: 'Bab 19 · Deret Reaktivitas Logam (Kimia)',
+    tier: 'core',
+    syllabusRef: '8Cc.03 · Rusting',
+    marks: '1 mark',
+    question: 'Dua syarat zat yang MUTLAK harus hadir secara bersamaan agar paku besi (Fe) dapat berkarat adalah...',
+    options: [
+      'Air saja (meski tanpa oksigen)',
+      'Gas oksigen saja (di ruangan kering total)',
+      'Air (H₂O) DAN Oksigen (O₂) secara bersamaan',
+      'Gas nitrogen dan karbon dioksida'
+    ],
+    answer: 2,
+    hint: 'Mengapa paku besi dalam air mendidih yang ditutup lapisan minyak (tanpa O₂ terlarut) TIDAK berkarat?',
+    explanation: 'Karat besi adalah oksida besi(III) terhidrasi (Fe₂O₃·xH₂O), sehingga reaksi korosi hanya berlangsung bila AIR dan OKSIGEN hadir bersamaan (garam NaCl mempercepatnya!).',
+    examinerTip: 'Dalam percobaan 3 tabung karat Cambridge: Tabung Kering (CaCl₂) = tak berkarat; Air Mendidih + Minyak = tak berkarat; Air + Udara = BERKARAT!'
+  },
+  {
+    id: 'q24-e1',
+    unitId: 'chem-reactivity',
+    unitLabel: 'Bab 19 · Deret Reaktivitas Logam (Kimia)',
+    tier: 'extended',
+    syllabusRef: '9Cc.02 · Displacement',
+    marks: '2 marks',
+    question: 'Sepotong paku besi bersih (Fe) dicelupkan ke dalam larutan tembaga(II) sulfat biru (CuSO₄). Perubahan apa yang teramati dan mengapa?',
+    context: 'Deret Reaktivitas: Mg > Zn > Fe > Cu > Ag',
+    options: [
+      'Tidak terjadi perubahan apa pun karena tembaga lebih reaktif dari besi.',
+      'Larutan biru memudar menjadi hijau pucat (FeSO₄) dan paku besi terlapisi endapan Tembaga (Cu) berwarna merah bata.',
+      'Larutan berubah ungu dan terbentuk gas oksigen murni.',
+      'Paku besi menghilang menjadi gas karbon dioksida.'
+    ],
+    answer: 1,
+    hint: 'Cek posisi Fe vs Cu pada deret: logam yang lebih tinggi akan mendesak ion logam di bawahnya!',
+    explanation: 'Karena Besi (Fe) lebih reaktif daripada Tembaga (Cu), Fe mendesak ion Cu²⁺: Fe(s) + CuSO₄(aq) → FeSO₄(aq, hijau pucat) + Cu(s, merah bata) + kalor!',
+    examinerTip: 'Sebaliknya, mencelupkan kawat Tembaga ke dalam larutan FeSO₄ tidak menimbulkan reaksi apa pun!'
+  },
+  {
+    id: 'q24-ch1',
+    unitId: 'chem-reactivity',
+    unitLabel: 'Bab 19 · Deret Reaktivitas Logam (Kimia)',
+    tier: 'challenge',
+    syllabusRef: '9Cc.03 · Extraction',
+    marks: '3 marks',
+    question: 'Aluminium (Al) jauh lebih melimpah di kerak Bumi daripada Besi (Fe), namun biaya ekstraksi Aluminium dari bijih bauksit (Al₂O₃) jauh lebih mahal daripada ekstraksi Besi dari hematit (Fe₂O₃). Alasan kimia utamanya adalah...',
+    options: [
+      'Aluminium berada DI ATAS Karbon dalam Deret Reaktivitas sehingga oksidanya tidak dapat direduksi oleh karbon dan wajib diekstraksi memakai Elektrolisis berdaya listrik besar.',
+      'Besi tidak perlu dipanaskan sama sekali untuk keluar dari bijihnya.',
+      'Aluminium ditemukan murni sebagai bongkahan di dasar laut.',
+      'Karbon hanya dapat bereaksi dengan logam mulia seperti Emas.'
+    ],
+    answer: 0,
+    hint: 'Bandingkan posisi Aluminium (Al) dan Besi (Fe) terhadap posisi Karbon [C] di Deret Reaktivitas!',
+    explanation: 'Besi berada di BAWAH Karbon sehingga cukup direduksi murah dengan kokas/karbon dalam tanur tinggi (2Fe₂O₃ + 3C → 4Fe + 3CO₂). Aluminium berada di ATAS Karbon sehingga ikatan Al–O terlalu kuat untuk karbon dan wajib menggunakan elektrolisis lelehan yang sangat boros listrik!',
+    examinerTip: 'Aturan cepat ekstraksi Cambridge: Di atas C → Elektrolisis; Di bawah C → Reduksi Karbon; Paling bawah (Au/Pt) → Logam murni di alam!'
+  },
+  {
+    id: 'q24-osn1',
+    unitId: 'chem-reactivity',
+    unitLabel: 'Bab 19 · Deret Reaktivitas Logam (Kimia)',
+    tier: 'osn',
+    syllabusRef: 'OSN Kimia · Galvanisasi & Proteksi',
+    marks: '4 marks (OSN)',
+    question: 'Atap baja bergalvanis (besi berlapis Seng/Zn) tetap terlindungi dari karat meskipun sebagian permukaannya tergores dalam hingga besi (Fe) terlihat terbuka. Mengapa hal yang SAMA TIDAK terjadi pada kaleng besi berlapis Timah (Sn, di bawah Fe) yang tergores?',
+    context: 'Urutan reaktivitas: Mg > Zn > Fe > Sn > Cu',
+    options: [
+      'Seng (Zn) lebih reaktif daripada Besi sehingga Seng berkorban teroksidasi lebih dulu (sacrificial protection), sedangkan Timah (Sn) kurang reaktif sehingga justru Besi yang teroksidasi makin cepat!',
+      'Timah langsung mencair pada suhu kamar.',
+      'Seng bereaksi dengan besi membentuk emas tahan karat.',
+      'Goresan pada kaleng timah menutup otomatis oleh oksigen.'
+    ],
+    answer: 0,
+    hint: 'Bandingkan urutan Zn > Fe > Sn: logam mana yang lebih mudah melepas elektron (teroksidasi) saat keduanya bersentuhan dengan air lembap?',
+    explanation: 'Karena Zn > Fe, ketika lapisan galvanis tergores, atom Seng lebih mudah melepas elektron dan terkorosi menggantikan Besi (perlindungan katodik / sacrificial protection). Sebaliknya karena Fe > Sn, goresan pada kaleng timah membuat Besi menjadi logam lebih reaktif yang berkorban berkarat jauh lebih cepat!',
+    examinerTip: 'Konsep ini juga menjelaskan mengapa lambung kapal laut baja dipasangi balok Magnesium (Mg) atau Seng (Zn) sebagai anoda korban!'
+  },
+
+  /* ===================== BAB 20: KIMIA — REAKSI KIMIA & LAJU REAKSI ===================== */
   {
     id: 'q22-c1',
     unitId: 'chem-reactions',
-    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    unitLabel: 'Bab 20 · Reaksi & Laju Reaksi (Kimia)',
     tier: 'core',
     syllabusRef: '8Cc.03',
     marks: '1 mark',
@@ -1830,7 +2027,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q22-e1',
     unitId: 'chem-reactions',
-    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    unitLabel: 'Bab 20 · Reaksi & Laju Reaksi (Kimia)',
     tier: 'extended',
     syllabusRef: '9Cc.01',
     marks: '2 marks',
@@ -1850,7 +2047,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q22-ch1',
     unitId: 'chem-reactions',
-    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    unitLabel: 'Bab 20 · Reaksi & Laju Reaksi (Kimia)',
     tier: 'challenge',
     syllabusRef: '9Cc.04',
     marks: '3 marks',
@@ -1870,7 +2067,7 @@ export const TIERED_QUIZZES = [
   {
     id: 'q22-osn1',
     unitId: 'chem-reactions',
-    unitLabel: 'Bab 18 · Reaksi & Laju Reaksi (Kimia)',
+    unitLabel: 'Bab 20 · Reaksi & Laju Reaksi (Kimia)',
     tier: 'osn',
     syllabusRef: 'OSN Kimia · Teori Tumbukan',
     marks: '4 marks (OSN)',

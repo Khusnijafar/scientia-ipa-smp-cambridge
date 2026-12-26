@@ -156,6 +156,20 @@ export const FACTS_EN = {
     body: 'Hydrogen peroxide (H₂O₂) is a toxic cellular by-product. Without a catalyst it decomposes slowly — yet a single catalase enzyme molecule lowers activation energy and breaks down up to 40 million H₂O₂ molecules every second into harmless water and oxygen!',
     stat: 'Biological catalyst: 40,000,000 reactions / sec',
     figure: 'Chemical Kinetics & Biocatalysis'
+  },
+  f23: {
+    category: 'Nervous System',
+    title: 'Your Nerve Impulses Race at 432 km/h — Faster Than a Formula 1 Car!',
+    body: 'Thick myelinated motor axons transmit electrical signals via saltatory conduction at speeds up to 120 metres per second (~432 km/h). Paired with the spinal cord reflex arc, your hand pulls back from a hot surface before your conscious brain even registers pain!',
+    stat: 'Myelinated impulse speed: up to 120 m/s (~432 km/h)',
+    figure: 'Human Neurophysiology'
+  },
+  f24: {
+    category: 'Metal Reactivity',
+    title: 'Why Do Shipwreck Gold Coins Shine for Millennia While Potassium Ignites on Water?',
+    body: 'Gold (Au) sits at the very bottom of the Reactivity Series and refuses to lose electrons to seawater or oxygen even after thousands of years. In sharp contrast, Potassium (K) at the top loses its outer electron so explosively that it fizzes across cold water in a lilac flame!',
+    stat: 'Top of Series: K (extreme) vs Bottom: Au (unreactive)',
+    figure: 'Metal Chemistry & Electrochemistry'
   }
 };
 
@@ -179,11 +193,13 @@ export const FORMULAS_EN = [
   { title: 'Microscope Magnification & Cell Size', unit: 'Ch. 11 · Cell Biology (Stage 7)', equation: 'M = M_eye × M_obj  |  I = A × M', desc: 'I = image size, A = actual cell size, M = total magnification (1 mm = 1,000 μm)' },
   { title: 'Photosynthesis & Aerobic Respiration', unit: 'Ch. 12 · Plant Physiology (Stage 8–9)', desc: 'Photosynthesis absorbs light (endothermic); respiration releases ATP energy (exothermic)' },
   { title: 'Cardiac Output Equation', unit: 'Ch. 13 · Human Organ Systems (Stage 8)', desc: 'Blood volume pumped per minute = heart rate (bpm) × stroke volume (mL)' },
-  { title: '10% Energy Pyramid & Mendel Ratios', unit: 'Ch. 14 · Genetics & Ecosystems (Stage 9 · OSN)', equation: 'E_n = E₁·(0.1)^(n−1)  |  3:1 & 9:3:3:1', desc: '10% trophic energy transfer per level; classic F₂ monohybrid & dihybrid phenotype ratios' },
-  { title: 'Chromatography Retention Factor (R_f)', unit: 'Ch. 15 · Matter & Separation (Chemistry)', equation: 'R_f = d_spot / d_solvent', desc: 'Ratio of pigment spot distance to solvent front distance (always 0 < R_f < 1)' },
-  { title: 'Subatomic Particles & Mass Number', unit: 'Ch. 16 · Atomic Structure (Chemistry · Stage 8–9)', desc: 'Z = proton count (= neutral electrons); A = protons + neutrons in nucleus' },
-  { title: 'Neutralisation & Logarithmic pH Scale', unit: 'Ch. 17 · Acids, Bases & pH (Chemistry)', desc: 'Acid + Base forms Salt + Water; each 1-unit pH drop raises [H⁺] tenfold' },
-  { title: 'Conservation of Mass & Mean Rate', unit: 'Ch. 18 · Chemical Reactions (Chemistry · Stage 9)', equation: 'Σm_reactants = Σm_products  |  v = Δproduct / Δt', desc: 'Total mass of reactants equals products; mean rate = product change divided by time' }
+  { title: 'Nerve Impulse Speed & Gamete Chromosomes', unit: 'Ch. 14 · Movement, Nervous & Reproduction (Stage 8–9)', equation: 'v_impulse = d / t  |  n(23) + n(23) → 2n(46)', desc: 'Myelinated axon conduction ~80–120 m/s; haploid sperm + ovum fuse into diploid zygote' },
+  { title: '10% Energy Pyramid & Mendel Ratios', unit: 'Ch. 15 · Genetics & Ecosystems (Stage 9 · OSN)', equation: 'E_n = E₁·(0.1)^(n−1)  |  3:1 & 9:3:3:1', desc: '10% trophic energy transfer per level; classic F₂ monohybrid & dihybrid phenotype ratios' },
+  { title: 'Chromatography Retention Factor (R_f)', unit: 'Ch. 16 · Matter & Separation (Chemistry)', equation: 'R_f = d_spot / d_solvent', desc: 'Ratio of pigment spot distance to solvent front distance (always 0 < R_f < 1)' },
+  { title: 'Subatomic Particles & Mass Number', unit: 'Ch. 17 · Atomic Structure (Chemistry · Stage 8–9)', desc: 'Z = proton count (= neutral electrons); A = protons + neutrons in nucleus' },
+  { title: 'Neutralisation & Logarithmic pH Scale', unit: 'Ch. 18 · Acids, Bases & pH (Chemistry)', desc: 'Acid + Base forms Salt + Water; each 1-unit pH drop raises [H⁺] tenfold' },
+  { title: 'Metal Displacement & Iron Rusting', unit: 'Ch. 19 · Reactivity Series (Chemistry · Stage 9)', equation: 'A + BX → AX + B (A > B)  |  4Fe + 3O₂ + xH₂O → 2Fe₂O₃·xH₂O', desc: 'More reactive metal A displaces B from its salt; rusting requires both water and O₂' },
+  { title: 'Conservation of Mass & Mean Rate', unit: 'Ch. 20 · Chemical Reactions (Chemistry · Stage 9)', equation: 'Σm_reactants = Σm_products  |  v = Δproduct / Δt', desc: 'Total mass of reactants equals products; mean rate = product change divided by time' }
 ];
 
 export const GLOSSARY_DEF_EN = {
@@ -258,7 +274,15 @@ export const GLOSSARY_DEF_EN = {
   'Neutralisation': 'Reaction between an acid and a base cancelling each other to produce a salt and water (H⁺ + OH⁻ → H₂O).',
   'Conservation of Mass': 'Lavoisier’s law: atoms are neither created nor destroyed in chemical reactions, so total reactant mass equals total product mass.',
   'Exothermic / Endothermic': 'Exothermic reactions release thermal energy to surroundings (temp rises); endothermic reactions absorb thermal energy (temp drops).',
-  'Catalyst': 'A substance (or biological enzyme) that speeds up a reaction by providing a lower activation-energy pathway without being consumed.'
+  'Catalyst': 'A substance (or biological enzyme) that speeds up a reaction by providing a lower activation-energy pathway without being consumed.',
+  'Antagonistic Muscles': 'Opposing pairs of skeletal muscles (such as biceps and triceps) where one contracts to pull a bone while its partner relaxes.',
+  'Reflex Arc': 'Rapid automatic neural pathway (Receptor → Sensory → Spinal Cord Relay → Motor → Effector) bypassing conscious brain decisions.',
+  'Synapse': 'Microscopic gap between two neurons across which signals pass chemically via neurotransmitters.',
+  'Fertilisation': 'Fusion of a haploid sperm nucleus (n = 23) with an ovum nucleus (n = 23) in the oviduct to form a diploid zygote (2n = 46).',
+  'Reactivity Series': 'Ranking of metals from most reactive to least reactive (K > Na > Ca > Mg > Al > [C] > Zn > Fe > [H] > Cu > Ag > Au) by ease of losing electrons.',
+  'Displacement Reaction': 'Chemical reaction in which a more reactive metal displaces a less reactive metal from its aqueous salt or oxide.',
+  'Galvanising': 'Coating iron or steel with a protective layer of Zinc (Zn), preventing rust by both physical barrier and sacrificial protection.',
+  'Sacrificial Protection': 'Attaching a more reactive metal (Mg or Zn) to iron structures so the more reactive metal oxidises preferentially, sparing the iron.'
 };
 
 export const OSN_DOMAINS_EN = {

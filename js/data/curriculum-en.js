@@ -894,8 +894,82 @@ export const CURRICULUM_EN = {
     }
   },
 
-  'bio-genetics': {
+  'bio-nervous': {
     number: 'Ch. 14',
+    gradeLabel: 'Grade 8–9 · Stage 8–9',
+    osnDomain: 'Movement, Nervous & Reproduction',
+    shortTitle: 'Movement, Nervous System & Reproduction',
+    title: 'Skeleton, Antagonistic Muscles, Nervous System, Reflex Arc & Human Reproduction',
+    plateCaption: 'Hinge elbow joint with antagonistic biceps–triceps pair, spinal reflex arc pathway, and human reproductive cycle.',
+    summary: 'Master joints & antagonistic muscles (biceps–triceps), neurons & the spinal reflex arc, endocrine hormones, and human reproduction, fertilisation & the menstrual cycle.',
+    overview: 'How does your hand yank back from a hot pan in a split second before you even feel pain, then flex your arm with precision? Unite skeletal antagonistic mechanics, rapid nervous vs hormonal coordination, and human reproduction.',
+    objectives: [
+      'Compare joint types (hinge, ball-and-socket, pivot) and explain antagonistic biceps–triceps action during elbow flexion and extension.',
+      'Trace neuron structure and contrast voluntary brain pathways with rapid involuntary spinal reflex arcs.',
+      'Compare nervous coordination (fast, short-lived electrical impulses) with endocrine hormonal control (chemical blood signals, longer-lasting).',
+      'Describe human reproductive organs, fertilisation in the oviduct, placenta transport, and menstrual cycle hormones.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 14.1',
+        title: 'Skeleton, Joints & Antagonistic Muscles (Biceps–Triceps)',
+        body: 'Skeletal muscles attach to bones via <em>tendons</em> and always work in <strong>antagonistic pairs</strong> because muscles can only pull (contract) — never push!',
+        bullets: [
+          '<strong>Flexion (bending elbow):</strong> <strong>biceps contracts</strong> (shortens & bulges) while <strong>triceps relaxes</strong> (lengthens). <strong>Extension (straightening arm):</strong> triceps contracts while biceps relaxes!',
+          '<strong>Synovial Joints:</strong> <em>Hinge</em> (elbow, knee — 1 plane), <em>Ball-and-Socket</em> (shoulder, hip — all directions), <em>Pivot</em> (neck rotation).'
+        ]
+      },
+      {
+        index: 'Concept 14.2',
+        title: 'Neurons, Synapses & The Reflex Arc',
+        body: 'Electrical impulses travel one way along <em>dendrites → cell body → axon</em> (myelin sheath accelerates conduction) and cross <em>synaptic gaps</em> via chemical neurotransmitters.',
+        bullets: [
+          '<strong>Voluntary Action:</strong> Stimulus → Receptor → Sensory Neuron → <strong>Brain</strong> → Motor Neuron → Effector (muscle/gland).',
+          '<strong>Reflex Arc (Involuntary):</strong> Stimulus → Receptor → Sensory Neuron → <strong>Relay Neuron in Spinal Cord</strong> → Motor Neuron → Effector (instant self-protection!).'
+        ]
+      },
+      {
+        index: 'Concept 14.3',
+        title: 'Endocrine Hormones vs The Nervous System',
+        body: 'Alongside fast nerve impulses, endocrine glands secrete chemical <strong>hormones</strong> directly into the bloodstream to reach target organs.',
+        bullets: [
+          '<strong>Nerves vs Hormones:</strong> Nervous signals are <em>very rapid, localised & brief</em>; hormonal signals travel <em>more slowly</em> in blood with <em>widespread, longer-lasting</em> effects.',
+          '<strong>Key Hormones:</strong> <em>Insulin</em> (pancreas — lowers blood glucose), <em>Adrenaline</em> (adrenal — fight-or-flight heart surge), <em>Growth Hormone</em> (pituitary).'
+        ]
+      },
+      {
+        index: 'Concept 14.4',
+        title: 'Human Reproduction, Fertilisation & Menstrual Cycle',
+        body: 'Sexual reproduction fuses a haploid sperm cell (n = 23) and ovum (n = 23) during <strong>fertilisation in the oviduct (Fallopian tube)</strong> to form a diploid zygote (2n = 46).',
+        bullets: [
+          '<strong>Placenta & Umbilical Cord:</strong> transfers O₂, glucose, and antibodies from mother to foetus and removes CO₂ and urea — maternal and foetal blood <em>never mix directly</em>.',
+          '<strong>Menstrual Cycle (~28 days):</strong> FSH matures an egg follicle; <em>Oestrogen</em> thickens the uterus lining; an <strong>LH surge triggers ovulation (~day 14)</strong>; <em>Progesterone</em> maintains the lining.'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Nerve Impulse Speed & Gamete Chromosomes',
+      equation: 'v_impulse = d / t   |   Gamete (n = 23) + Gamete (n = 23) → Zygote (2n = 46)',
+      variables: [
+        { symbol: 'v_impulse', desc: 'Conduction speed along myelinated axons (≈ 80–120 m/s)' },
+        { symbol: 't_reflex', desc: 'Spinal reflex latency (≈ 0.03–0.05 s) vs conscious reaction (≈ 0.25 s)' },
+        { symbol: '2n = 46', desc: 'Human diploid chromosome number (23 pairs) in body cells & zygote' }
+      ],
+      example: 'OSN Example: Across a 1.6 m reflex arc at 80 m/s conduction speed, electrical travel time is just 1.6 / 80 = 0.02 seconds!'
+    },
+    diagramTitle: 'Fig. 14.1 — Spinal Reflex Arc Pathway',
+    misconception: {
+      myth: '“The biceps pushes the forearm down to straighten the arm, and reflexes still wait for a conscious brain decision.”',
+      truth: 'Muscles can <strong>only pull (contract)</strong>, never push — your arm straightens because the <strong>triceps contracts</strong>! And spinal reflexes route straight through a <strong>relay neuron in the spinal cord</strong> before conscious pain reaches the brain.'
+    },
+    curiosity: {
+      title: 'Your Nerve Impulses Outrun a Formula 1 Car!',
+      body: 'Thick myelinated motor axons fire electrical signals at up to 120 metres per second (~432 km/h) — yanking your fingers off a hot pan before you even realise it hurts!'
+    }
+  },
+
+  'bio-genetics': {
+    number: 'Ch. 15',
     gradeLabel: 'Grade 9 · Stage 9',
     osnDomain: 'Genetics & Ecology',
     shortTitle: 'Mendelian Genetics & Ecology',
@@ -911,7 +985,7 @@ export const CURRICULUM_EN = {
     ],
     concepts: [
       {
-        index: 'Concept 14.1',
+        index: 'Concept 15.1',
         title: 'Genes, Alleles & Mendelian Punnett Squares',
         body: 'Each gene carries two alleles: homozygous dominant (AA), heterozygous (Aa), or homozygous recessive (aa).',
         bullets: [
@@ -920,7 +994,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 14.2',
+        index: 'Concept 15.2',
         title: 'Natural Selection & Biodiversity (OSN-K 2025)',
         body: 'Individuals carrying traits better suited to their habitat survive and pass those advantageous alleles to offspring.',
         bullets: [
@@ -929,7 +1003,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 14.3',
+        index: 'Concept 15.3',
         title: 'Ecosystem Energy Flow & The 10% Rule',
         body: 'Energy flows one way from Sun → Producers → Primary Consumers → Secondary Consumers → Apex Predators.',
         bullets: [
@@ -938,7 +1012,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 14.4',
+        index: 'Concept 15.4',
         title: 'Conventional vs Modern Biotechnology',
         body: 'Harnessing living organisms and biological processes to manufacture useful products.',
         bullets: [
@@ -957,7 +1031,7 @@ export const CURRICULUM_EN = {
       ],
       example: 'Ecology Example: If producers capture 10,000 kJ, secondary consumers receive only 10,000 × 10% × 10% = 100 kJ!'
     },
-    diagramTitle: 'Fig. 14.1 — Trophic Energy Pyramid (10% Rule)',
+    diagramTitle: 'Fig. 15.1 — Trophic Energy Pyramid (10% Rule)',
     misconception: {
       myth: '“A dominant allele is always the most common and healthiest trait in a population.”',
       truth: 'Dominant strictly means the allele <strong>masks the recessive allele</strong> in a heterozygote (Aa) — polydactyly (6 fingers) is dominant yet very rare!'
@@ -968,9 +1042,9 @@ export const CURRICULUM_EN = {
     }
   },
 
-  /* ===================== CHEMISTRY (4 CHAPTERS) ===================== */
+  /* ===================== CHEMISTRY (5 CHAPTERS) ===================== */
   'chem-matter': {
-    number: 'Ch. 15',
+    number: 'Ch. 16',
     gradeLabel: 'Grade 7 · Stage 7',
     osnDomain: 'Matter & Separation',
     shortTitle: 'States of Matter & Separation',
@@ -986,7 +1060,7 @@ export const CURRICULUM_EN = {
     ],
     concepts: [
       {
-        index: 'Concept 15.1',
+        index: 'Concept 16.1',
         title: 'Kinetic Particle Theory (Solid · Liquid · Gas)',
         body: 'All matter consists of tiny moving particles whose kinetic energy rises with temperature.',
         bullets: [
@@ -996,7 +1070,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 15.2',
+        index: 'Concept 16.2',
         title: 'Elements, Compounds & Mixtures',
         body: 'Classifying matter by atom types and chemical bonding.',
         bullets: [
@@ -1005,7 +1079,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 15.3',
+        index: 'Concept 16.3',
         title: 'Laboratory Separation Techniques (Cambridge)',
         body: 'Choose the right apparatus based on physical property differences (particle size, boiling point, solubility).',
         bullets: [
@@ -1014,7 +1088,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 15.4',
+        index: 'Concept 16.4',
         title: 'Paper Chromatography & R_f Value',
         body: 'Separates dissolved inks/dyes based on differing solubilities in the mobile solvent phase vs paper stationary phase.',
         bullets: [
@@ -1033,7 +1107,7 @@ export const CURRICULUM_EN = {
       ],
       example: 'Cambridge Example: A blue spot travels 4.5 cm while the solvent front reaches 9.0 cm → R_f = 4.5 / 9.0 = 0.50!'
     },
-    diagramTitle: 'Fig. 15.1 — Solid, Liquid & Gas Particle Arrangement',
+    diagramTitle: 'Fig. 16.1 — Solid, Liquid & Gas Particle Arrangement',
     misconception: {
       myth: '“When ice melts into liquid water, the individual water particles themselves melt and grow larger.”',
       truth: 'Water molecules (H₂O) themselves <strong>never melt or change size</strong> — heating simply supplies kinetic energy to overcome rigid attractions so molecules slide past each other!'
@@ -1045,7 +1119,7 @@ export const CURRICULUM_EN = {
   },
 
   'chem-atoms': {
-    number: 'Ch. 16',
+    number: 'Ch. 17',
     gradeLabel: 'Grade 8–9 · Stage 8–9',
     osnDomain: 'Atomic Structure & Bonding',
     shortTitle: 'Atoms, Periodic Table & Bonding',
@@ -1061,7 +1135,7 @@ export const CURRICULUM_EN = {
     ],
     concepts: [
       {
-        index: 'Concept 16.1',
+        index: 'Concept 17.1',
         title: 'Protons, Neutrons & Electrons (Nuclear Notation)',
         body: 'The tiny central nucleus holds positive protons (+) and neutral neutrons (0), orbited by negative electrons (−).',
         bullets: [
@@ -1071,7 +1145,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 16.2',
+        index: 'Concept 17.2',
         title: 'Electron Shells & The Periodic Table',
         body: 'For elements Z = 1 to 20, electron shells fill sequentially up to <strong>2, 8, 8, 2</strong>.',
         bullets: [
@@ -1080,7 +1154,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 16.3',
+        index: 'Concept 17.3',
         title: 'Ionic Bonding (Metal + Non-Metal)',
         body: 'Atoms react to achieve full, Noble-Gas-like outer electron shells (octet 8 / duplet 2).',
         bullets: [
@@ -1089,7 +1163,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 16.4',
+        index: 'Concept 17.4',
         title: 'Covalent Bonding (Non-Metal + Non-Metal)',
         body: 'Two non-metal atoms achieve full outer shells by <strong>sharing pairs of electrons</strong>.',
         bullets: [
@@ -1107,7 +1181,7 @@ export const CURRICULUM_EN = {
       ],
       example: 'Cambridge Example: Chlorine-35 (Z = 17, A = 35) has 17 protons, 18 neutrons (35−17), shells 2, 8, 7 → Group 7, Period 3!'
     },
-    diagramTitle: 'Fig. 16.1 — Bohr Electron Shells of Sodium (₁₁Na: 2, 8, 1)',
+    diagramTitle: 'Fig. 17.1 — Bohr Electron Shells of Sodium (₁₁Na: 2, 8, 1)',
     misconception: {
       myth: '“When an atom forms a positive ion (e.g. Na⁺), it gains an extra proton.”',
       truth: 'Protons inside the nucleus NEVER change during chemical reactions! Na⁺ forms when Sodium <strong>loses 1 negative electron (−)</strong>, leaving a +1 net charge.'
@@ -1119,7 +1193,7 @@ export const CURRICULUM_EN = {
   },
 
   'chem-acids': {
-    number: 'Ch. 17',
+    number: 'Ch. 18',
     gradeLabel: 'Grade 7–8 · Stage 7–8',
     osnDomain: 'Acids, Alkalis & Salts',
     shortTitle: 'Acids, Alkalis & pH Scale',
@@ -1135,7 +1209,7 @@ export const CURRICULUM_EN = {
     ],
     concepts: [
       {
-        index: 'Concept 17.1',
+        index: 'Concept 18.1',
         title: 'The pH Scale (0–14) & Universal Indicator',
         body: 'The pH scale measures acidity or alkalinity based on hydrogen ion (H⁺) concentration.',
         bullets: [
@@ -1145,7 +1219,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 17.2',
+        index: 'Concept 18.2',
         title: 'Litmus Paper & Natural Indicators',
         body: 'Litmus tells acid vs alkali, whereas Universal Indicator reveals exact <em>strength</em> along pH 0–14.',
         bullets: [
@@ -1154,7 +1228,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 17.3',
+        index: 'Concept 18.3',
         title: 'Neutralisation & Naming Salts (Cambridge)',
         body: 'Mixing exact amounts of acid and alkali combines H⁺ and OH⁻ ions into neutral water (H₂O)!',
         bullets: [
@@ -1163,7 +1237,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 17.4',
+        index: 'Concept 18.4',
         title: 'Acid + Metal & Acid + Carbonate Gas Tests',
         body: 'Two signature Cambridge practical reactions producing distinct gases:',
         bullets: [
@@ -1181,7 +1255,7 @@ export const CURRICULUM_EN = {
       ],
       example: 'Cambridge Example: Excess stomach acid (HCl) neutralised by milk of magnesia: 2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O!'
     },
-    diagramTitle: 'Fig. 17.1 — Universal Indicator Colour Spectrum (pH 1–14)',
+    diagramTitle: 'Fig. 18.1 — Universal Indicator Colour Spectrum (pH 1–14)',
     misconception: {
       myth: '“Only strong acids are corrosive and hazardous, whereas strong alkalis like NaOH are harmless.”',
       truth: 'Strong alkalis (pH 13–14 such as sodium hydroxide) are <strong>just as corrosive and dangerous</strong> to skin and eyes as strong acids!'
@@ -1192,8 +1266,82 @@ export const CURRICULUM_EN = {
     }
   },
 
+  'chem-reactivity': {
+    number: 'Ch. 19',
+    gradeLabel: 'Grade 8–9 · Stage 8–9',
+    osnDomain: 'Reactivity Series & Corrosion',
+    shortTitle: 'Reactivity Series & Corrosion',
+    title: 'Metal Reactivity Series, Displacement Reactions, Ore Extraction & Rust Prevention',
+    plateCaption: 'Metal reactivity ladder from Potassium to Gold, copper(II) sulfate displacement, and corrosion protection.',
+    summary: 'Master the Metal Reactivity Series (K to Au), displacement reactions, ore extraction (electrolysis vs carbon reduction), and iron rusting & sacrificial protection.',
+    overview: 'Why do sunken gold coins gleam for centuries while iron nails rust away and potassium ignites on cold water? Cambridge Stage 8–9 unveils the Metal Reactivity Series, displacement predictions, ore extraction, and rust prevention.',
+    objectives: [
+      'Order the Metal Reactivity Series (K–Na–Ca–Mg–Al–[C]–Zn–Fe–[H]–Cu–Ag–Au) from reactions with cold water, steam, and dilute acid.',
+      'Predict whether a displacement reaction will occur between a solid metal and an aqueous metal salt solution.',
+      'Select ore extraction methods: electrolysis (above Carbon) vs carbon reduction in a blast furnace (below Carbon).',
+      'State the two essential conditions for iron rusting (water + oxygen) and explain barrier methods, galvanising, and sacrificial protection.'
+    ],
+    concepts: [
+      {
+        index: 'Concept 19.1',
+        title: 'The Metal Reactivity Series',
+        body: 'Metals are ranked by how readily they lose electrons to form positive ions — higher metals react far more vigorously!',
+        bullets: [
+          '<strong>Cambridge Order:</strong> <strong>K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; [Carbon] &gt; Zn &gt; Fe &gt; [Hydrogen] &gt; Cu &gt; Ag &gt; Au</strong>.',
+          '<strong>Reaction Patterns:</strong> K, Na, Ca react rapidly with <em>cold water</em>; Mg–Fe fizz with <em>dilute acid</em> producing H₂ gas; Cu, Ag, Au (below H) show <strong>no reaction</strong> with dilute acid!'
+        ]
+      },
+      {
+        index: 'Concept 19.2',
+        title: 'Displacement Reactions',
+        body: 'A <strong>more reactive metal</strong> always displaces a <strong>less reactive metal</strong> from its aqueous salt solution or metal oxide.',
+        bullets: [
+          '<strong>Reaction Occurs:</strong> <strong>Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)</strong> — blue solution fades to pale green as reddish-brown copper deposits on the iron!',
+          '<strong>No Reaction:</strong> Cu + ZnSO₄ → <em>No reaction</em> because Copper sits below Zinc in the reactivity series.'
+        ]
+      },
+      {
+        index: 'Concept 19.3',
+        title: 'Extracting Metals From Ores (Electrolysis vs Carbon)',
+        body: '<strong>Carbon [C]</strong> sits between Aluminium and Zinc, dividing industrial extraction into two main routes.',
+        bullets: [
+          '<strong>Above Carbon (K, Na, Ca, Mg, Al):</strong> oxide bonds are too strong → extracted via energy-intensive molten <strong>Electrolysis</strong>.',
+          '<strong>Below Carbon (Zn, Fe, Cu):</strong> heated with coke/carbon in a blast furnace (<em>2Fe₂O₃ + 3C → 4Fe + 3CO₂</em>). Gold (Au) occurs <em>native (uncombined)</em> in nature!'
+        ]
+      },
+      {
+        index: 'Concept 19.4',
+        title: 'Rusting of Iron (Corrosion) & Galvanising',
+        body: 'Rust is flaky brown hydrated iron(III) oxide that forms <strong>only when BOTH Water (H₂O) AND Oxygen (O₂) are present</strong> (accelerated by salt & acid rain).',
+        bullets: [
+          '<strong>Barrier Methods:</strong> painting, oiling/greasing, plastic coating, or alloying into <em>stainless steel</em>.',
+          '<strong>Galvanising & Sacrificial Protection:</strong> coating iron with <strong>Zinc (Zn)</strong> or bolting Magnesium blocks onto ship hulls — because Zn/Mg is more reactive, it <em>corrodes preferentially</em> even if scratched!'
+        ]
+      }
+    ],
+    formula: {
+      title: 'Displacement Rule & Rusting Equation',
+      equation: 'A + BX → AX + B  (if A > B)   |   4Fe + 3O₂ + xH₂O → 2Fe₂O₃·xH₂O',
+      variables: [
+        { symbol: 'A > B', desc: 'Metal A ranks higher than Metal B in the Reactivity Series' },
+        { symbol: 'CuSO₄(aq)', desc: 'Blue copper(II) sulfate solution — fades as Cu²⁺ ions are displaced' },
+        { symbol: 'Galvanising', desc: 'Zinc (Zn) coating provides both barrier and sacrificial protection' }
+      ],
+      example: 'Cambridge Example: Dipping Magnesium ribbon into blue CuSO₄ → Mg > Cu, so Mg + CuSO₄ → MgSO₄ (colourless) + Cu (red-brown solid) + heat!'
+    },
+    diagramTitle: 'Fig. 19.1 — Metal Reactivity Ladder & Extraction Methods',
+    misconception: {
+      myth: '“Iron can still rust underwater without dissolved oxygen, and a scratch in galvanised zinc makes the iron underneath rust immediately.”',
+      truth: 'Rusting strictly requires <strong>both water AND oxygen</strong> (boiled water sealed under oil prevents rusting!). And if galvanised steel is scratched, <strong>Zinc (Zn) is more reactive than Iron (Fe)</strong> so Zn oxidises sacrificially first, protecting the exposed iron!'
+    },
+    curiosity: {
+      title: 'Why Do Shipwreck Gold Coins Stay Shiny for Millennia?',
+      body: 'Gold (Au) sits at the bottom of the Reactivity Series and refuses to react with seawater or oxygen — the polar opposite of Potassium (K), which erupts in a lilac flame the instant it touches cold water!'
+    }
+  },
+
   'chem-reactions': {
-    number: 'Ch. 18',
+    number: 'Ch. 20',
     gradeLabel: 'Grade 9 · Stage 8–9',
     osnDomain: 'Reactions & Kinetics',
     shortTitle: 'Chemical Reactions & Rates',
@@ -1209,7 +1357,7 @@ export const CURRICULUM_EN = {
     ],
     concepts: [
       {
-        index: 'Concept 18.1',
+        index: 'Concept 20.1',
         title: 'Law of Conservation of Mass (Lavoisier)',
         body: 'Total mass of reactants entering a reaction always equals total mass of products formed.',
         bullets: [
@@ -1218,7 +1366,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 18.2',
+        index: 'Concept 20.2',
         title: 'Balancing Symbol Equations',
         body: 'Every element must have the exact same atom count on both sides of the reaction arrow.',
         bullets: [
@@ -1227,7 +1375,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 18.3',
+        index: 'Concept 20.3',
         title: 'Exothermic vs Endothermic Reactions',
         body: 'Breaking bonds absorbs energy; forming new bonds releases energy.',
         bullets: [
@@ -1236,7 +1384,7 @@ export const CURRICULUM_EN = {
         ]
       },
       {
-        index: 'Concept 18.4',
+        index: 'Concept 20.4',
         title: 'Collision Theory & 4 Factors Affecting Rate',
         body: 'Particles react only when they collide with at least the minimum Activation Energy (E_a).',
         bullets: [
@@ -1256,7 +1404,7 @@ export const CURRICULUM_EN = {
       ],
       example: 'Cambridge Example: If 60 cm³ of H₂ gas forms in 30 s, mean reaction rate = 60 / 30 = 2.0 cm³/s!'
     },
-    diagramTitle: 'Fig. 18.1 — Rate Curve: Fine Powder (Fast) vs Large Lumps (Slow)',
+    diagramTitle: 'Fig. 20.1 — Rate Curve: Fine Powder (Fast) vs Large Lumps (Slow)',
     misconception: {
       myth: '“Adding a catalyst or heating a reaction creates a larger total volume of product gas.”',
       truth: 'Catalysts and higher temperatures only <strong>reach the finish line faster</strong> — the final total product yield stays identical unless you add more limiting reactant!'

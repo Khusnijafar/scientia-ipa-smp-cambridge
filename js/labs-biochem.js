@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Scientia SMP — 8 Interactive Biology & Chemistry Virtual Laboratories
+   Scientia SMP — 10 Interactive Biology & Chemistry Virtual Laboratories
    Bilingual (ID / EN) interactive SVG & calculation simulators.
    ========================================================================== */
 import { isEn } from './shared.js';
@@ -9,10 +9,12 @@ export function mountBioChemLab(labId, container) {
     case 'bio-cells': return mountCellOsmosisLab(container);
     case 'bio-plants': return mountPhotosynthesisLab(container);
     case 'bio-human': return mountHumanEnzymeHeartLab(container);
+    case 'bio-nervous': return mountNervousMuscleLab(container);
     case 'bio-genetics': return mountGeneticsLab(container);
     case 'chem-matter': return mountMatterLab(container);
     case 'chem-atoms': return mountBohrAtomLab(container);
     case 'chem-acids': return mountPhLab(container);
+    case 'chem-reactivity': return mountReactivityLab(container);
     case 'chem-reactions': return mountReactionRateLab(container);
     default: return () => {};
   }
@@ -704,6 +706,513 @@ function mountReactionRateLab(container) {
   container.querySelector('#rrC').addEventListener('input', (e) => { conc = Number(e.target.value); draw(); });
   container.querySelector('#rrPowder').addEventListener('click', (e) => { powder = !powder; e.target.classList.toggle('active', powder); draw(); });
   container.querySelector('#rrCat').addEventListener('click', (e) => { catalyst = !catalyst; e.target.classList.toggle('active', catalyst); draw(); });
+  draw();
+  return () => {};
+}
+
+/* 9. BIOLOGY LAB: ANTAGONISTIC MUSCLES & SPINAL REFLEX ARC STUDIO */
+function mountNervousMuscleLab(container) {
+  const en = isEn();
+  let mode = 'muscle'; // 'muscle' | 'reflex'
+  let angle = 55; // elbow angle in degrees (35 = flexed, 165 = extended)
+  let pathway = 'reflex'; // 'reflex' | 'voluntary'
+  let myelinated = true;
+  let pulseProgress = 1; // 0..1 animation
+  let rafId = null;
+
+  container.innerHTML = `
+    <div class="lab-card">
+      <div class="lab-header">
+        <div>
+          <span class="lab-kicker">BIOLOGY VIRTUAL LAB · 8Bs / 9Bp · COORDINATION</span>
+          <h4>${en ? 'Antagonistic Muscles & Spinal Reflex Arc Simulator' : 'Simulator Otot Antagonis (Bisep–Trisep) & Lengkung Refleks'}</h4>
+        </div>
+        <div class="lab-chip-group">
+          <button type="button" class="lab-chip active" data-nm-mode="muscle">${en ? 'Arm Muscles' : 'Otot Antagonis'}</button>
+          <button type="button" class="lab-chip" data-nm-mode="reflex">${en ? 'Reflex Arc' : 'Lengkung Refleks'}</button>
+        </div>
+      </div>
+      <div class="lab-body">
+        <div class="lab-controls">
+          <div id="nmMuscleCtrl">
+            <div class="control-group">
+              <label>${en ? 'Elbow Joint Angle' : 'Sudut Sendi Engsel Siku'}: <strong id="nmAngVal">55°</strong></label>
+              <input type="range" id="nmAng" min="35" max="165" step="5" value="55" />
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--ink-muted)">
+                <span>35° (${en ? 'Full Flexion' : 'Fleksi Penuh'})</span>
+                <span>100° (${en ? 'Neutral' : 'Netral'})</span>
+                <span>165° (${en ? 'Full Extension' : 'Ekstensi Penuh'})</span>
+              </div>
+            </div>
+            <div class="lab-readouts">
+              <div class="readout-box"><span>${en ? 'Movement' : 'Gerakan'}</span><strong id="nmMove">-</strong></div>
+              <div class="readout-box"><span>${en ? 'Biceps' : 'Otot Bisep'}</span><strong id="nmBi">-</strong></div>
+              <div class="readout-box"><span>${en ? 'Triceps' : 'Otot Trisep'}</span><strong id="nmTri">-</strong></div>
+            </div>
+          </div>
+
+          <div id="nmReflexCtrl" hidden>
+            <div class="control-group">
+              <label>${en ? 'Neural Pathway' : 'Jalur Saraf'}</label>
+              <div class="lab-chip-group" style="margin-top:6px">
+                <button type="button" class="lab-chip active" data-nm-path="reflex">${en ? 'Spinal Reflex (Hot Pan)' : 'Refleks Spinal (Panas)'}</button>
+                <button type="button" class="lab-chip" data-nm-path="voluntary">${en ? 'Voluntary (Via Brain)' : 'Gerak Sadar (Otak)'}</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label>${en ? 'Axon Insulation' : 'Selubung Akson'}</label>
+              <div class="lab-chip-group" style="margin-top:6px">
+                <button type="button" class="lab-chip active" data-nm-myelin="1">${en ? 'Myelinated (100 m/s)' : 'Bermielin (100 m/s)'}</button>
+                <button type="button" class="lab-chip" data-nm-myelin="0">${en ? 'Unmyelinated (10 m/s)' : 'Tanpa Mielin (10 m/s)'}</button>
+              </div>
+            </div>
+            <div class="lab-readouts">
+              <div class="readout-box"><span>${en ? 'Coordinator' : 'Pusat Koordinasi'}</span><strong id="nmCenter">-</strong></div>
+              <div class="readout-box"><span>${en ? 'Path Distance' : 'Jarak Lintasan'}</span><strong id="nmDist">-</strong></div>
+              <div class="readout-box"><span>${en ? 'Response Time' : 'Waktu Tanggap'}</span><strong id="nmTime">-</strong></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="nmFireBtn" style="margin-top:4px;align-self:flex-start">${en ? '⚡ Trigger Stimulus Impulse' : '⚡ Beri Rangsang Impuls'}</button>
+          </div>
+
+          <div class="lab-insight" id="nmInsight"></div>
+        </div>
+
+        <div class="lab-visual">
+          <div class="lab-canvas-wrap"><svg id="nmSvg" viewBox="0 0 420 215"></svg></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function drawMuscle() {
+    container.querySelector('#nmAngVal').textContent = `${angle}°`;
+    const isFlex = angle < 95;
+    const isExt = angle > 115;
+    const moveLbl = isFlex
+      ? (en ? 'Flexion (Bending)' : 'Fleksi (Menekuk)')
+      : isExt
+      ? (en ? 'Extension (Straightening)' : 'Ekstensi (Meluruskan)')
+      : (en ? 'Mid-Angle Hold' : 'Posisi Tengah');
+    const biLbl = isFlex
+      ? (en ? 'Contracting' : 'Berkontraksi')
+      : isExt
+      ? (en ? 'Relaxing' : 'Relaksasi')
+      : (en ? 'Partial Tone' : 'Tonus Sedang');
+    const triLbl = isFlex
+      ? (en ? 'Relaxing' : 'Relaksasi')
+      : isExt
+      ? (en ? 'Contracting' : 'Berkontraksi')
+      : (en ? 'Partial Tone' : 'Tonus Sedang');
+
+    container.querySelector('#nmMove').textContent = moveLbl;
+    container.querySelector('#nmBi').textContent = biLbl;
+    container.querySelector('#nmTri').textContent = triLbl;
+    container.querySelector('#nmInsight').innerHTML = isFlex
+      ? (en
+          ? '<strong>Antagonistic Pair (Flexion):</strong> The <strong>biceps contracts</strong> (shortens &amp; thickens) to pull the radius bone upward, while the <strong>triceps relaxes</strong> and stretches. Muscles can ONLY pull!'
+          : '<strong>Otot Antagonis (Fleksi):</strong> <strong>Bisep berkontraksi</strong> (memendek &amp; membesar) menarik tulang pengumpil naik, sementara <strong>trisep relaksasi</strong> memanjang. Otot hanya bisa menarik!')
+      : isExt
+      ? (en
+          ? '<strong>Antagonistic Pair (Extension):</strong> To straighten your arm, the <strong>triceps contracts</strong> and pulls the ulna downward while the <strong>biceps relaxes</strong> — the biceps never pushes!'
+          : '<strong>Otot Antagonis (Ekstensi):</strong> Untuk meluruskan lengan, <strong>trisep berkontraksi</strong> menarik tulang hasta turun sementara <strong>bisep relaksasi</strong> — bisep tidak pernah mendorong!')
+      : (en
+          ? '<strong>Balanced Joint Tension:</strong> At ~100°, both antagonistic muscles maintain light tension around the hinge elbow joint.'
+          : '<strong>Tegangan Seimbang:</strong> Di sekitar 100°, kedua otot antagonis menjaga stabilitas sendi engsel siku.');
+
+    // Arm geometry: shoulder (105, 42), elbow (105, 148), forearm length 118
+    const sx = 112, sy = 38, ex = 112, ey = 148;
+    const rad = ((180 - angle) * Math.PI) / 180;
+    const wx = ex + Math.sin(rad) * 116;
+    const wy = ey + Math.cos(rad) * 116;
+    const flexFactor = Math.max(0, Math.min(1, (165 - angle) / 130)); // 1 = full flexion, 0 = full extension
+    const biBulge = 12 + flexFactor * 16;
+    const triBulge = 10 + (1 - flexFactor) * 15;
+    // Attachment points on forearm
+    const biAttachX = ex + Math.sin(rad) * 32;
+    const biAttachY = ey + Math.cos(rad) * 32;
+
+    container.querySelector('#nmSvg').innerHTML = `
+      <rect width="420" height="215" fill="var(--bg-primary)"/>
+      <!-- Humerus bone -->
+      <line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--ink-secondary)" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+      <line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--ink-primary)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Forearm radius/ulna -->
+      <line x1="${ex}" y1="${ey}" x2="${wx.toFixed(1)}" y2="${wy.toFixed(1)}" stroke="var(--ink-secondary)" stroke-width="11" stroke-linecap="round" opacity="0.35"/>
+      <line x1="${ex}" y1="${ey}" x2="${wx.toFixed(1)}" y2="${wy.toFixed(1)}" stroke="var(--ink-primary)" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Triceps (posterior / left side of humerus) -->
+      <path d="M${sx - 8} ${sy + 14} Q${sx - 12 - triBulge} ${(sy + ey) / 2} ${ex - 10} ${ey + 4}" fill="var(--accent-cerulean)" fill-opacity="${0.22 + (1 - flexFactor) * 0.48}" stroke="var(--accent-cerulean)" stroke-width="2.2"/>
+      <!-- Biceps (anterior / right side of humerus) -->
+      <path d="M${sx + 8} ${sy + 10} Q${sx + 14 + biBulge} ${(sy + ey) / 2 - 4} ${biAttachX.toFixed(1)} ${biAttachY.toFixed(1)}" fill="var(--accent-crimson)" fill-opacity="${0.22 + flexFactor * 0.52}" stroke="var(--accent-crimson)" stroke-width="2.4"/>
+      <!-- Shoulder & Hinge Elbow Joint -->
+      <circle cx="${sx}" cy="${sy}" r="10" fill="var(--accent-gold)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+      <circle cx="${ex}" cy="${ey}" r="11" fill="var(--accent-gold)" stroke="var(--ink-primary)" stroke-width="2"/>
+      <circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="8" fill="var(--accent-emerald)" stroke="var(--ink-primary)" stroke-width="1.6"/>
+      <!-- Labels -->
+      <text x="58" y="96" fill="var(--accent-cerulean)" font-size="10.5" font-weight="700" text-anchor="end">${en ? 'TRICEPS' : 'TRISEP'}</text>
+      <text x="58" y="110" fill="var(--ink-secondary)" font-size="9" text-anchor="end">${triLbl}</text>
+      <text x="174" y="82" fill="var(--accent-crimson)" font-size="10.5" font-weight="700">${en ? 'BICEPS' : 'BISEP'}</text>
+      <text x="174" y="96" fill="var(--ink-secondary)" font-size="9">${biLbl}</text>
+      <text x="275" y="34" fill="var(--ink-primary)" font-size="10.5" font-weight="700">${en ? 'Hinge Joint (Elbow)' : 'Sendi Engsel (Siku)'}</text>
+      <text x="275" y="50" fill="var(--accent-gold)" font-size="11" font-family="monospace" font-weight="700">θ = ${angle}°</text>
+      <text x="210" y="202" fill="var(--ink-muted)" font-size="9.5" font-family="monospace" text-anchor="middle">${en ? 'TENDONS LINK MUSCLE → BONE' : 'TENDON HUBUNGKAN OTOT → TULANG'}</text>
+    `;
+  }
+
+  function drawReflex() {
+    const isRef = pathway === 'reflex';
+    const speed = myelinated ? 100 : 10; // m/s
+    const dist = isRef ? 1.5 : 2.4; // m (spinal short-cut vs brain loop)
+    const synapticMs = isRef ? 15 : 185; // spinal 1 relay vs conscious cortical processing
+    const totalMs = Math.round((dist / speed) * 1000 + synapticMs);
+
+    container.querySelector('#nmCenter').textContent = isRef
+      ? (en ? 'Spinal Cord' : 'Sumsum T. Belakang')
+      : (en ? 'Brain (Cortex)' : 'Otak (Sadar)');
+    container.querySelector('#nmDist').textContent = `${dist.toFixed(1)} m`;
+    container.querySelector('#nmTime').textContent = `${totalMs} ms`;
+    container.querySelector('#nmInsight').innerHTML = isRef
+      ? (en
+          ? `<strong>Spinal Reflex Arc (${totalMs} ms):</strong> Impulse bypasses conscious brain decisions via a <strong>relay neuron</strong> in the spinal cord (${myelinated ? 'fast myelinated saltatory conduction at 100 m/s' : 'slow unmyelinated axon at 10 m/s'}), protecting your hand instantly!`
+          : `<strong>Lengkung Refleks Spinal (${totalMs} ms):</strong> Impuls memotong jalur melalui <strong>interneuron sumsum tulang belakang</strong> tanpa menunggu otak sadar (${myelinated ? 'akson bermielin cepat 100 m/s' : 'akson tanpa mielin lambat 10 m/s'})!`)
+      : (en
+          ? `<strong>Voluntary Pathway (${totalMs} ms):</strong> Sensory signals ascend to the <strong>cerebral cortex</strong> for conscious evaluation before descending to motor neurons — flexible yet noticeably slower than a reflex!`
+          : `<strong>Gerak Sadar (${totalMs} ms):</strong> Sinyal naik ke <strong>otak besar</strong> untuk dipertimbangkan secara sadar sebelum turun ke otot — lebih presisi tetapi jauh lebih lambat daripada refleks!`);
+
+    // Points along path for signal dot
+    const pts = isRef
+      ? [[54, 148], [134, 108], [210, 118], [290, 152], [362, 148]]
+      : [[54, 148], [134, 88], [210, 42], [290, 88], [362, 148]];
+
+    const segCount = pts.length - 1;
+    const rawPos = Math.min(0.999, Math.max(0, pulseProgress)) * segCount;
+    const segIdx = Math.floor(rawPos);
+    const segT = rawPos - segIdx;
+    const px = pts[segIdx][0] + (pts[segIdx + 1][0] - pts[segIdx][0]) * segT;
+    const py = pts[segIdx][1] + (pts[segIdx + 1][1] - pts[segIdx][1]) * segT;
+
+    const polyStr = pts.map((p) => p.join(',')).join(' ');
+
+    container.querySelector('#nmSvg').innerHTML = `
+      <rect width="420" height="215" fill="var(--bg-primary)"/>
+      <!-- Brain node -->
+      <rect x="158" y="16" width="104" height="44" rx="14" fill="${isRef ? 'var(--bg-elevated)' : 'var(--accent-crimson-soft)'}" stroke="${isRef ? 'var(--border-strong)' : 'var(--accent-crimson)'}" stroke-width="2"/>
+      <text x="210" y="37" fill="var(--ink-primary)" font-size="10" font-weight="700" text-anchor="middle">${en ? 'BRAIN' : 'OTAK BESAR'}</text>
+      <text x="210" y="50" fill="var(--ink-muted)" font-size="8.5" text-anchor="middle">${en ? 'Conscious' : 'Gerak Sadar'}</text>
+      <!-- Spinal Cord node -->
+      <rect x="158" y="96" width="104" height="44" rx="12" fill="${isRef ? 'var(--accent-gold-soft)' : 'var(--bg-elevated)'}" stroke="${isRef ? 'var(--accent-gold)' : 'var(--border-strong)'}" stroke-width="2"/>
+      <text x="210" y="116" fill="var(--ink-primary)" font-size="9.5" font-weight="700" text-anchor="middle">${en ? 'SPINAL CORD' : 'SUMSUM T.B.'}</text>
+      <text x="210" y="130" fill="var(--ink-muted)" font-size="8.5" text-anchor="middle">${en ? 'Relay Neuron' : 'Interneuron'}</text>
+      <!-- Receptor & Effector -->
+      <rect x="18" y="128" width="72" height="42" rx="8" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="1.8"/>
+      <text x="54" y="147" fill="var(--accent-crimson)" font-size="9.5" font-weight="700" text-anchor="middle">${en ? 'RECEPTOR' : 'RESEPTOR'}</text>
+      <text x="54" y="160" fill="var(--ink-secondary)" font-size="8" text-anchor="middle">${isRef ? (en ? 'Hot Pan' : 'Panci Panas') : (en ? 'Eye / Skin' : 'Mata / Kulit')}</text>
+      <rect x="328" y="128" width="74" height="42" rx="8" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="1.8"/>
+      <text x="365" y="147" fill="var(--accent-emerald)" font-size="9.5" font-weight="700" text-anchor="middle">${en ? 'EFFECTOR' : 'EFEKTOR'}</text>
+      <text x="365" y="160" fill="var(--ink-secondary)" font-size="8" text-anchor="middle">${en ? 'Arm Muscle' : 'Otot Lengan'}</text>
+      <!-- Active Pathway -->
+      <polyline points="${polyStr}" fill="none" stroke="${isRef ? 'var(--accent-gold)' : 'var(--accent-cerulean)'}" stroke-width="3" stroke-dasharray="${myelinated ? '8 4' : ''}"/>
+      <!-- Impulse Dot -->
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="var(--accent-crimson)" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="210" y="196" fill="var(--ink-secondary)" font-size="9.5" font-family="monospace" text-anchor="middle">${en ? 'RESPONSE LATENCY' : 'WAKTU TANGGAP'}: ${totalMs} ms · ${speed} m/s</text>
+    `;
+  }
+
+  function render() {
+    container.querySelector('#nmMuscleCtrl').hidden = mode !== 'muscle';
+    container.querySelector('#nmReflexCtrl').hidden = mode !== 'reflex';
+    if (mode === 'muscle') drawMuscle();
+    else drawReflex();
+  }
+
+  function triggerPulse() {
+    if (rafId) cancelAnimationFrame(rafId);
+    pulseProgress = 0;
+    const duration = (pathway === 'reflex' ? 520 : 1250) * (myelinated ? 1 : 2.1);
+    const start = performance.now();
+    function step(now) {
+      pulseProgress = Math.min(1, (now - start) / duration);
+      if (mode === 'reflex') drawReflex();
+      if (pulseProgress < 1) rafId = requestAnimationFrame(step);
+      else rafId = null;
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  container.querySelectorAll('[data-nm-mode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      mode = b.dataset.nmMode;
+      container.querySelectorAll('[data-nm-mode]').forEach((x) => x.classList.toggle('active', x === b));
+      render();
+    });
+  });
+  container.querySelector('#nmAng').addEventListener('input', (e) => { angle = Number(e.target.value); drawMuscle(); });
+  container.querySelectorAll('[data-nm-path]').forEach((b) => {
+    b.addEventListener('click', () => {
+      pathway = b.dataset.nmPath;
+      container.querySelectorAll('[data-nm-path]').forEach((x) => x.classList.toggle('active', x === b));
+      triggerPulse();
+    });
+  });
+  container.querySelectorAll('[data-nm-myelin]').forEach((b) => {
+    b.addEventListener('click', () => {
+      myelinated = b.dataset.nmMyelin === '1';
+      container.querySelectorAll('[data-nm-myelin]').forEach((x) => x.classList.toggle('active', x === b));
+      triggerPulse();
+    });
+  });
+  container.querySelector('#nmFireBtn').addEventListener('click', triggerPulse);
+
+  render();
+  return () => { if (rafId) cancelAnimationFrame(rafId); };
+}
+
+/* 10. CHEMISTRY LAB: METAL REACTIVITY SERIES & DISPLACEMENT TEST-TUBE BENCH */
+function mountReactivityLab(container) {
+  const en = isEn();
+  const METALS = [
+    { id: 'K',  rank: 6, color: '#D8DCE3', nameId: 'Kalium (K)',     nameEn: 'Potassium (K)' },
+    { id: 'Mg', rank: 5, color: '#C5CCD6', nameId: 'Magnesium (Mg)', nameEn: 'Magnesium (Mg)' },
+    { id: 'Zn', rank: 4, color: '#9BA8B8', nameId: 'Seng (Zn)',      nameEn: 'Zinc (Zn)' },
+    { id: 'Fe', rank: 3, color: '#707B88', nameId: 'Besi (Fe)',      nameEn: 'Iron (Fe)' },
+    { id: 'Cu', rank: 2, color: '#C66B3D', nameId: 'Tembaga (Cu)',   nameEn: 'Copper (Cu)' },
+    { id: 'Ag', rank: 1, color: '#E2E6EC', nameId: 'Perak (Ag)',     nameEn: 'Silver (Ag)' }
+  ];
+  const SOLUTIONS = [
+    { id: 'H2O',   targetRank: 5.5, baseColor: '#74C0FC', labelId: 'Air Dingin (H₂O)',  labelEn: 'Cold Water (H₂O)' },
+    { id: 'HCl',   targetRank: 2.5, baseColor: '#AED9E0', labelId: 'Asam HCl Encer',    labelEn: 'Dilute HCl Acid' },
+    { id: 'CuSO4', targetRank: 2,   baseColor: '#228BE6', labelId: 'CuSO₄ (Biru)',      labelEn: 'CuSO₄ (Blue)' },
+    { id: 'ZnSO4', targetRank: 4,   baseColor: '#CBD5E1', labelId: 'ZnSO₄ (Bening)',    labelEn: 'ZnSO₄ (Clear)' },
+    { id: 'AgNO3', targetRank: 1,   baseColor: '#D8E2EC', labelId: 'AgNO₃ (Bening)',    labelEn: 'AgNO₃ (Clear)' }
+  ];
+
+  let selMetal = 'Fe';
+  let selSol = 'CuSO4';
+
+  container.innerHTML = `
+    <div class="lab-card">
+      <div class="lab-header">
+        <div>
+          <span class="lab-kicker">CHEMISTRY VIRTUAL LAB · 9Cc / REACTIVITY SERIES</span>
+          <h4>${en ? 'Metal Reactivity & Displacement Test-Tube Bench' : 'Meja Uji Deret Reaktivitas & Reaksi Pemindahan Logam'}</h4>
+        </div>
+        <span class="mono-tag">K &gt; Mg &gt; Zn &gt; Fe &gt; [H] &gt; Cu &gt; Ag</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-controls">
+          <div class="control-group">
+            <label>${en ? '1. Choose Metal Strip' : '1. Pilih Batang Logam'}</label>
+            <div class="lab-chip-group" style="margin-top:6px">
+              ${METALS.map((m) => `<button type="button" class="lab-chip ${m.id === selMetal ? 'active' : ''}" data-rx-m="${m.id}">${m.id}</button>`).join('')}
+            </div>
+          </div>
+          <div class="control-group">
+            <label>${en ? '2. Choose Test-Tube Solution' : '2. Pilih Larutan Tabung Uji'}</label>
+            <div class="lab-chip-group" style="margin-top:6px">
+              ${SOLUTIONS.map((s) => `<button type="button" class="lab-chip ${s.id === selSol ? 'active' : ''}" data-rx-s="${s.id}">${en ? s.labelEn : s.labelId}</button>`).join('')}
+            </div>
+          </div>
+          <div class="lab-readouts">
+            <div class="readout-box"><span>${en ? 'Outcome' : 'Hasil Uji'}</span><strong id="rxOut">-</strong></div>
+            <div class="readout-box"><span>${en ? 'Temp. Change' : 'Kenaikan Suhu'}</span><strong id="rxTemp">-</strong></div>
+            <div class="readout-box"><span>${en ? 'Visible Sign' : 'Tanda Visual'}</span><strong id="rxSign">-</strong></div>
+          </div>
+          <div class="lab-insight" id="rxInsight"></div>
+        </div>
+        <div class="lab-visual">
+          <div class="lab-canvas-wrap"><svg id="rxSvg" viewBox="0 0 380 215"></svg></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function evaluate(mId, sId) {
+    const m = METALS.find((x) => x.id === mId);
+    const s = SOLUTIONS.find((x) => x.id === sId);
+    const reacts = m.rank > s.targetRank;
+    const gap = Math.max(0, m.rank - s.targetRank);
+
+    if (!reacts) {
+      return {
+        reacts: false,
+        eq: `${mId}(s) + ${sId} → ${en ? 'No reaction' : 'Tidak bereaksi'}`,
+        dT: 0,
+        finalSolColor: s.baseColor,
+        depositColor: null,
+        bubbles: 0,
+        flame: false,
+        sign: en ? 'No change' : 'Tidak berubah',
+        note: en
+          ? `<strong>No Displacement:</strong> ${m.nameEn} is <em>not more reactive</em> than the metal/hydrogen ion in ${s.labelEn}, so it cannot displace it from solution.`
+          : `<strong>Tidak Terjadi Pemindahan:</strong> ${m.nameId} <em>tidak lebih reaktif</em> daripada ion logam/hidrogen dalam ${s.labelId}, sehingga tidak sanggup mendesaknya.`
+      };
+    }
+
+    if (sId === 'H2O') {
+      return {
+        reacts: true,
+        eq: '2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)↑',
+        dT: 38,
+        finalSolColor: '#C0EB75',
+        depositColor: null,
+        bubbles: 14,
+        flame: true,
+        sign: en ? 'Lilac flame + H₂ fizz!' : 'Nyala ungu + gas H₂!',
+        note: en
+          ? '<strong>Vigorous Alkali Reaction:</strong> Potassium (top of Reactivity Series) fizzes violently on cold water, releasing flammable H₂ gas that ignites with a characteristic <strong>lilac flame</strong> and alkaline KOH!'
+          : '<strong>Reaksi Dahsyat Logam Alkali:</strong> Kalium (puncak Deret Reaktivitas) bereaksi hebat dengan air dingin melepas gas H₂ yang menyala <strong>ungu (lilac)</strong> serta membentuk larutan basa KOH!'
+      };
+    }
+
+    if (sId === 'HCl') {
+      const saltMap = { K: '2KCl', Mg: 'MgCl₂', Zn: 'ZnCl₂', Fe: 'FeCl₂' };
+      const eq = mId === 'K'
+        ? '2K(s) + 2HCl(aq) → 2KCl(aq) + H₂(g)↑ (Explosive!)'
+        : `${mId}(s) + 2HCl(aq) → ${saltMap[mId]}(aq) + H₂(g)↑`;
+      const dT = Math.round(6 + gap * 8);
+      return {
+        reacts: true,
+        eq,
+        dT,
+        finalSolColor: mId === 'Fe' ? '#A9E34B' : '#CBD5E1',
+        depositColor: null,
+        bubbles: Math.round(4 + gap * 3),
+        flame: mId === 'K',
+        sign: en ? 'H₂ bubbles (squeaky pop)' : 'Gelembung H₂ (letupan pop)',
+        note: en
+          ? `<strong>Acid + Metal (${m.nameEn}):</strong> Because ${mId} sits <em>above Hydrogen</em> in the Reactivity Series, it displaces H⁺ ions to form ${saltMap[mId]} and hydrogen gas (tested by a lighted splint → <em>squeaky pop</em>!).`
+          : `<strong>Asam + Logam (${m.nameId}):</strong> Karena ${mId} berada <em>di atas Hidrogen</em> pada Deret Reaktivitas, ${mId} mendesak ion H⁺ membentuk garam ${saltMap[mId]} dan gas H₂ (uji bara → <em>letupan pop</em>!).`
+      };
+    }
+
+    if (sId === 'CuSO4') {
+      const saltMap = { K: 'K₂SO₄', Mg: 'MgSO₄', Zn: 'ZnSO₄', Fe: 'FeSO₄' };
+      const eq = mId === 'K'
+        ? '2K + CuSO₄ → K₂SO₄ + Cu↓ (+ water fizz)'
+        : `${mId}(s) + CuSO₄(aq) → ${saltMap[mId]}(aq) + Cu(s)↓`;
+      const dT = Math.round(5 + gap * 6);
+      return {
+        reacts: true,
+        eq,
+        dT,
+        finalSolColor: mId === 'Fe' ? '#8CE99A' : '#D0EBFF',
+        depositColor: '#C65D2E',
+        bubbles: mId === 'K' ? 8 : 0,
+        flame: false,
+        sign: en ? 'Blue fades + Cu coating' : 'Biru pudar + endapan Cu',
+        note: en
+          ? `<strong>Classic Displacement!</strong> ${m.nameEn} is higher than Copper, so it displaces Cu²⁺ ions: the blue CuSO₄ fades (${mId === 'Fe' ? 'pale green FeSO₄' : 'colourless solution'}) and reddish-brown <strong>solid Copper</strong> coats the strip!`
+          : `<strong>Pemindahan Klasik!</strong> ${m.nameId} lebih reaktif daripada Tembaga sehingga mendesak ion Cu²⁺: warna biru CuSO₄ memudar (${mId === 'Fe' ? 'hijau pucat FeSO₄' : 'bening'}) dan muncul lapisan <strong>Tembaga merah bata</strong>!`
+      };
+    }
+
+    if (sId === 'ZnSO4') {
+      const saltMap = { K: 'K₂SO₄', Mg: 'MgSO₄' };
+      const eq = mId === 'K' ? '2K + ZnSO₄ → K₂SO₄ + Zn↓' : 'Mg(s) + ZnSO₄(aq) → MgSO₄(aq) + Zn(s)↓';
+      const dT = Math.round(4 + gap * 7);
+      return {
+        reacts: true,
+        eq,
+        dT,
+        finalSolColor: '#DCE4EC',
+        depositColor: '#7C8A99',
+        bubbles: mId === 'K' ? 6 : 0,
+        flame: false,
+        sign: en ? 'Grey Zinc deposit' : 'Endapan Seng abu-abu',
+        note: en
+          ? `<strong>Metal Displacement:</strong> ${m.nameEn} outranks Zinc, displacing Zn²⁺ ions to deposit dull grey <strong>solid Zinc</strong> on the strip (exothermic +${dT} °C).`
+          : `<strong>Pemindahan Logam:</strong> ${m.nameId} lebih tinggi dari Seng sehingga mendesak ion Zn²⁺ menghasilkan endapan abu-abu <strong>logam Seng</strong> (eksoterm +${dT} °C).`
+      };
+    }
+
+    // AgNO3
+    const eq = mId === 'K'
+      ? 'K + AgNO₃ → KNO₃ + Ag↓'
+      : `${mId}(s) + 2AgNO₃(aq) → ${mId}(NO₃)₂(aq) + 2Ag(s)↓`;
+    const dT = Math.round(4 + gap * 5);
+    return {
+      reacts: true,
+      eq,
+      dT,
+      finalSolColor: mId === 'Cu' ? '#4DABF7' : '#DCE4EC',
+      depositColor: '#F1F5F9',
+      bubbles: mId === 'K' ? 6 : 0,
+      flame: false,
+      sign: mId === 'Cu'
+        ? (en ? 'Blue Cu(NO₃)₂ + Ag crystals' : 'Biru Cu(NO₃)₂ + kristal Ag')
+        : (en ? 'Shiny Silver crystals' : 'Kristal Perak berkilau'),
+      note: en
+        ? `<strong>Silver Tree Displacement:</strong> ${m.nameEn} sits above Silver, displacing Ag⁺ ions into shimmering <strong>metallic Silver crystals</strong>${mId === 'Cu' ? ' while turning the clear solution bright blue due to Cu²⁺ ions' : ''}!`
+        : `<strong>Pemindahan Perak:</strong> ${m.nameId} lebih reaktif daripada Perak sehingga mengendapkan <strong>kristal Perak berkilau</strong>${mId === 'Cu' ? ' sambil mengubah larutan bening menjadi biru cerah karena ion Cu²⁺' : ''}!`
+    };
+  }
+
+  function draw() {
+    const m = METALS.find((x) => x.id === selMetal);
+    const res = evaluate(selMetal, selSol);
+    const tempNow = 24 + res.dT;
+
+    container.querySelector('#rxOut').textContent = res.reacts
+      ? (en ? 'Reacts (Displaced)' : 'Bereaksi (Terdesak)')
+      : (en ? 'No Reaction' : 'Tidak Bereaksi');
+    container.querySelector('#rxTemp').textContent = res.dT > 0 ? `+${res.dT} °C (${tempNow} °C)` : `0 °C (24 °C)`;
+    container.querySelector('#rxSign').textContent = res.sign;
+    container.querySelector('#rxInsight').innerHTML = `<div style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:var(--accent-gold);margin-bottom:4px">${res.eq}</div>${res.note}`;
+
+    const bubbleSvg = Array.from({ length: res.bubbles }, (_, i) => {
+      const bx = 136 + ((i * 19) % 44);
+      const by = 166 - ((i * 13) % 72);
+      const br = 2.5 + (i % 3);
+      return `<circle cx="${bx}" cy="${by}" r="${br}" fill="#FFFFFF" fill-opacity="0.78" stroke="var(--accent-cerulean)" stroke-width="0.8"/>`;
+    }).join('');
+
+    const depositSvg = res.depositColor
+      ? `<rect x="147" y="102" width="22" height="68" rx="4" fill="${res.depositColor}" opacity="0.92" stroke="var(--ink-primary)" stroke-width="1"/>`
+      : '';
+
+    const flameSvg = res.flame
+      ? `<path d="M158 72 Q146 54 158 34 Q170 54 158 72 Z" fill="#AE3EC9" opacity="0.85"/><path d="M158 70 Q152 58 158 44 Q164 58 158 70 Z" fill="#F8F0FC"/>`
+      : '';
+
+    const thermH = Math.min(115, 26 + res.dT * 2.1);
+
+    container.querySelector('#rxSvg').innerHTML = `
+      <rect width="380" height="215" fill="var(--bg-primary)"/>
+      <!-- Test Tube -->
+      <path d="M122 32 L122 158 A36 36 0 0 0 194 158 L194 32" fill="var(--bg-elevated)" stroke="var(--ink-primary)" stroke-width="2.4"/>
+      <!-- Liquid -->
+      <path d="M124 92 L124 158 A34 34 0 0 0 192 158 L192 92 Z" fill="${res.finalSolColor}" fill-opacity="0.62"/>
+      <!-- Metal Strip -->
+      <rect x="149" y="54" width="18" height="114" rx="3" fill="${m.color}" stroke="var(--ink-primary)" stroke-width="1.5"/>
+      ${depositSvg}
+      ${bubbleSvg}
+      ${flameSvg}
+      <text x="158" y="47" fill="var(--ink-primary)" font-size="10.5" font-weight="700" font-family="monospace" text-anchor="middle">${selMetal}</text>
+      <!-- Thermometer -->
+      <rect x="266" y="34" width="16" height="128" rx="8" fill="var(--bg-elevated)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+      <rect x="270" y="${(158 - thermH).toFixed(1)}" width="8" height="${thermH.toFixed(1)}" rx="4" fill="var(--accent-crimson)"/>
+      <circle cx="274" cy="166" r="14" fill="var(--accent-crimson)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+      <text x="302" y="102" fill="var(--ink-primary)" font-size="11.5" font-family="monospace" font-weight="700">${tempNow} °C</text>
+      <text x="302" y="118" fill="${res.dT > 0 ? 'var(--accent-crimson)' : 'var(--ink-muted)'}" font-size="9.5" font-weight="700">${res.dT > 0 ? `+${res.dT}°C (Exo)` : 'ΔT = 0°C'}</text>
+      <!-- Label Footer -->
+      <text x="158" y="206" fill="var(--ink-secondary)" font-size="9.5" font-family="monospace" text-anchor="middle">${selMetal}(s) + ${selSol}</text>
+    `;
+  }
+
+  container.querySelectorAll('[data-rx-m]').forEach((b) => {
+    b.addEventListener('click', () => {
+      selMetal = b.dataset.rxM;
+      container.querySelectorAll('[data-rx-m]').forEach((x) => x.classList.toggle('active', x === b));
+      draw();
+    });
+  });
+  container.querySelectorAll('[data-rx-s]').forEach((b) => {
+    b.addEventListener('click', () => {
+      selSol = b.dataset.rxS;
+      container.querySelectorAll('[data-rx-s]').forEach((x) => x.classList.toggle('active', x === b));
+      draw();
+    });
+  });
+
   draw();
   return () => {};
 }

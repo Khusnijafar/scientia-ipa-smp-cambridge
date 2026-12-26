@@ -1,5 +1,6 @@
 import { CURRICULUM_UNITS } from './data/curriculum.js';
 import { TIERED_QUIZZES } from './data/quizzes.js';
+import { mountLabMissions } from './lab-missions.js';
 import {
   initSharedChrome,
   store,
@@ -1558,16 +1559,19 @@ function initChapterQuiz() {
 document.addEventListener('DOMContentLoaded', () => {
   let rerenderQuiz = () => {};
   const mountVideos = () => renderVideoSalon('measurement', document.getElementById('ch1VideoSalonMount'));
+  const mountMissions = () => mountLabMissions('measurement', document.getElementById('ch1MissionsMount'), { onChange: updateChapterProgress });
 
   initSharedChrome({
     onProgressReset: () => {
       renderObjectives();
       initInlineChecks();
+      mountMissions();
       rerenderQuiz();
       updateChapterProgress();
     },
     onLangSwitch: () => {
       renderObjectives();
+      mountMissions();
       mountVideos();
       updateChapterProgress();
     }
@@ -1584,6 +1588,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initVernierCaliper();
   initAccuracyTargets();
   initParallaxLab();
+  mountMissions();
   initInlineChecks();
   initWorkedExamples();
   mountVideos();

@@ -12,6 +12,7 @@ export const store = {
   checkedObjectives: {},
   completedSections: {},
   inlineChecks: {},
+  completedMissions: {},
   quizAnswers: {},
   osnAnswers: {},
   theme: 'light',
@@ -58,6 +59,7 @@ export function loadStore() {
     if (saved.checkedObjectives) store.checkedObjectives = saved.checkedObjectives;
     if (saved.completedSections) store.completedSections = saved.completedSections;
     if (saved.inlineChecks) store.inlineChecks = saved.inlineChecks;
+    if (saved.completedMissions) store.completedMissions = saved.completedMissions;
     if (saved.quizAnswers) store.quizAnswers = saved.quizAnswers;
     if (saved.osnAnswers) store.osnAnswers = saved.osnAnswers;
     if (saved.theme === 'dark' || saved.theme === 'light') store.theme = saved.theme;
@@ -76,6 +78,7 @@ export function saveStore() {
         checkedObjectives: store.checkedObjectives,
         completedSections: store.completedSections,
         inlineChecks: store.inlineChecks,
+        completedMissions: store.completedMissions,
         quizAnswers: store.quizAnswers,
         osnAnswers: store.osnAnswers,
         theme: store.theme,
@@ -136,7 +139,23 @@ const DIAGRAM_SVG_EN_MAP = [
   ['BASA / ALKALI (pH &gt; 7) →', 'ALKALINE / BASE (pH &gt; 7) →'],
   ['Serbuk / Suhu Tinggi (Cepat)', 'Powder / High Temp (Fast)'],
   ['Bongkahan (Lebih Lambat)', 'Lumps (Slower)'],
-  ['WAKTU REAKSI (t, sekon) →', 'REACTION TIME (t, seconds) →']
+  ['WAKTU REAKSI (t, sekon) →', 'REACTION TIME (t, seconds) →'],
+  ['RESEPTOR', 'RECEPTOR'],
+  ['(Kulit / Panas)', '(Skin / Heat)'],
+  ['Neuron Sensorik', 'Sensory Neuron'],
+  ['SUMSUM', 'SPINAL'],
+  ['T. BELAKANG', 'CORD'],
+  ['(Interneuron)', '(Relay Neuron)'],
+  ['Neuron Motorik', 'Motor Neuron'],
+  ['EFEKTOR', 'EFFECTOR'],
+  ['(Otot Menarik)', '(Muscle Pulls)'],
+  ['JALUR REFLEKS CEPAT — TANPA MENUNGGU OTAK SADAR', 'FAST REFLEX PATHWAY — BYPASSES CONSCIOUS BRAIN'],
+  ['Ekstraksi: ELEKTROLISIS', 'Extraction: ELECTROLYSIS'],
+  ['[ KARBON (C) ] — Batas Reduksi', '[ CARBON (C) ] — Reduction Line'],
+  ['Ekstraksi: REDUKSI KARBON', 'Extraction: CARBON REDUCTION'],
+  ['[ HIDROGEN (H) ] — Batas Asam', '[ HYDROGEN (H) ] — Acid Line'],
+  ['Cu · Ag · Au (Logam Mulia)', 'Cu · Ag · Au (Noble Metals)'],
+  ['Tidak Bereaksi dgn Asam', 'No Reaction With Acids']
 ];
 
 export function localizeDiagramSvg(svgHtml, en = isEn()) {
@@ -226,9 +245,13 @@ export function computeMastery() {
   const correctQuestions = Object.values(store.quizAnswers).filter((a) => a.correct).length;
   const attemptedQuestions = Object.keys(store.quizAnswers).length;
 
+  const totalMissions = CURRICULUM_UNITS.length * 3;
+  const doneMissions = Object.values(store.completedMissions || {}).filter(Boolean).length;
+
   const objRatio = totalObjectives ? doneObjectives / totalObjectives : 0;
   const quizRatio = totalQuestions ? correctQuestions / totalQuestions : 0;
-  const overallPct = Math.round((objRatio * 0.45 + quizRatio * 0.55) * 100);
+  const missionRatio = totalMissions ? doneMissions / totalMissions : 0;
+  const overallPct = Math.round((objRatio * 0.35 + quizRatio * 0.50 + missionRatio * 0.15) * 100);
 
   let rank = 'Junior Apprentice';
   if (overallPct >= 85) rank = 'Royal Society Laureate';
@@ -241,6 +264,8 @@ export function computeMastery() {
     totalQuestions,
     correctQuestions,
     attemptedQuestions,
+    totalMissions,
+    doneMissions,
     overallPct,
     rank
   };
@@ -432,8 +457,8 @@ function mountChapterQuickSwitcher() {
   select.setAttribute('aria-label', en ? 'Jump to another chapter' : 'Lompat ke bab lain');
   const groups = [
     { key: 'physics', label: en ? 'Physics (Ch. 01–10)' : 'Fisika (Bab 01–10)' },
-    { key: 'biology', label: en ? 'Biology (Ch. 11–14)' : 'Biologi (Bab 11–14)' },
-    { key: 'chemistry', label: en ? 'Chemistry (Ch. 15–18)' : 'Kimia (Bab 15–18)' }
+    { key: 'biology', label: en ? 'Biology (Ch. 11–15)' : 'Biologi (Bab 11–15)' },
+    { key: 'chemistry', label: en ? 'Chemistry (Ch. 16–20)' : 'Kimia (Bab 16–20)' }
   ];
 
   select.innerHTML = groups
@@ -524,8 +549,8 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
 
     const groups = [
       { key: 'physics', label: en ? 'Physics (10 Ch.)' : 'Fisika (10 Bab)', cls: 'subject-physics' },
-      { key: 'biology', label: en ? 'Biology (4 Ch.)' : 'Biologi (4 Bab)', cls: 'subject-biology' },
-      { key: 'chemistry', label: en ? 'Chemistry (4 Ch.)' : 'Kimia (4 Bab)', cls: 'subject-chemistry' }
+      { key: 'biology', label: en ? 'Biology (5 Ch.)' : 'Biologi (5 Bab)', cls: 'subject-biology' },
+      { key: 'chemistry', label: en ? 'Chemistry (5 Ch.)' : 'Kimia (5 Bab)', cls: 'subject-chemistry' }
     ];
 
     const groupedHtml = groups
@@ -572,7 +597,7 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
           <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;color:#F6CC63;text-transform:uppercase">${en ? 'Academic Standing' : 'Peringkat Akademik'}</div>
           <div class="scholar-rank-title">${m.rank}</div>
           <div style="font-size:0.8rem;color:rgba(255,251,242,0.82);margin-top:4px">
-            ${m.doneObjectives}/${m.totalObjectives} ${en ? 'Learning Objectives' : 'Tujuan Belajar'} · ${m.correctQuestions}/${m.totalQuestions} ${en ? 'Questions Correct' : 'Soal Benar'}
+            ${m.doneObjectives}/${m.totalObjectives} ${en ? 'Objectives' : 'Tujuan'} · ${m.doneMissions}/${m.totalMissions} ${en ? 'Lab Missions' : 'Misi Lab'} · ${m.correctQuestions}/${m.totalQuestions} ${en ? 'Quiz Correct' : 'Soal Benar'}
           </div>
         </div>
         <div class="scholar-pct">${m.overallPct}%</div>
@@ -600,6 +625,7 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
         store.checkedObjectives = {};
         store.completedSections = {};
         store.inlineChecks = {};
+        store.completedMissions = {};
         store.quizAnswers = {};
         store.osnAnswers = {};
         saveStore();

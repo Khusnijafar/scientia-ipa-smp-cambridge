@@ -930,9 +930,77 @@ export const QUIZZES_EN = {
     examinerTip: 'Three nephron stages: Glomerulus = Filtration; PCT = Selective Reabsorption; DCT = Secretion/Augmentation!'
   },
 
-  /* ===================== CH. 14: BIOLOGY — GENETICS & ECOSYSTEMS ===================== */
+  /* ===================== CH. 14: BIOLOGY — MOVEMENT, NERVOUS & REPRODUCTION ===================== */
+  'q23-c1': {
+    unitLabel: 'Ch. 14 · Movement, Nervous & Reproduction (Biology)',
+    question: 'When you bend your forearm upward (elbow flexion), how do the antagonistic biceps and triceps muscles act?',
+    options: [
+      'Biceps contracts (shortens) while triceps relaxes (lengthens)',
+      'Biceps relaxes while triceps contracts',
+      'Both biceps and triceps push the forearm bone upward together',
+      'Both muscles completely relax'
+    ],
+    hint: 'Muscles can only pull (contract), never push. Which muscle on the front of the upper arm pulls the forearm up?',
+    explanation: 'During flexion, the biceps contracts to pull the radius bone upward while the triceps on the back relaxes and stretches. During extension (straightening), the triceps contracts and the biceps relaxes.',
+    examinerTip: 'In Cambridge exams, always state the action of BOTH muscles in an antagonistic pair: one contracts, the other relaxes!'
+  },
+  'q23-c2': {
+    unitLabel: 'Ch. 14 · Movement, Nervous & Reproduction (Biology)',
+    question: 'A joint that permits back-and-forth movement in a single plane like a door (found at the elbow and knee) is called a...',
+    options: [
+      'Ball-and-socket joint',
+      'Hinge joint',
+      'Pivot joint',
+      'Fixed (immovable) joint'
+    ],
+    hint: 'Contrast one-plane elbow/knee movement with all-direction shoulder/hip rotation.',
+    explanation: 'Elbows and knees use hinge joints allowing flexion and extension in one plane, whereas shoulders and hips use ball-and-socket joints for 360° movement.',
+    examinerTip: 'Know the 3 key movable joints: Hinge (elbow/knee), Ball-and-socket (shoulder/hip), Pivot (neck).'
+  },
+  'q23-e1': {
+    unitLabel: 'Ch. 14 · Movement, Nervous & Reproduction (Biology)',
+    question: 'What is the CORRECT sequence of an electrical impulse along a spinal reflex arc when a finger accidentally touches a hot pan?',
+    options: [
+      'Receptor → Motor neuron → Brain → Sensory neuron → Effector',
+      'Receptor → Sensory neuron → Relay neuron (Spinal cord) → Motor neuron → Effector',
+      'Effector → Sensory neuron → Spinal cord → Receptor',
+      'Receptor → Endocrine gland → Bloodstream → Muscle'
+    ],
+    hint: 'Signals enter from the skin receptor via a SENSORY neuron, cross a spinal cord RELAY neuron, and exit via a MOTOR neuron.',
+    explanation: 'A spinal reflex arc follows: Stimulus → Receptor (skin) → Sensory neuron → Relay neuron in Spinal Cord → Motor neuron → Effector (arm muscle pulling back).',
+    examinerTip: 'Quick mnemonic: R – S – R – M – E (Receptor, Sensory, Relay, Motor, Effector)!'
+  },
+  'q23-ch1': {
+    unitLabel: 'Ch. 14 · Movement, Nervous & Reproduction (Biology)',
+    question: 'Where does fertilisation (fusion of haploid sperm n = 23 and ovum n = 23 into a diploid zygote 2n = 46) normally occur, and what is the primary role of the placenta?',
+    options: [
+      'In the uterus; the placenta directly mixes maternal and foetal blood',
+      'In the oviduct (Fallopian tube); the placenta exchanges O₂, glucose, and CO₂/urea by diffusion without mixing maternal and foetal blood',
+      'In the ovary; the placenta produces sperm cells',
+      'In the cervix; the placenta pumps air directly into foetal lungs'
+    ],
+    hint: 'After ovulation, the egg meets sperm in the tube leading from the ovary before implanting in the uterus lining.',
+    explanation: 'Fertilisation occurs in the oviduct (Fallopian tube), and the embryo implants into the uterus lining. The placenta transfers oxygen, nutrients, and wastes across thin membranes by diffusion without directly mixing maternal and foetal blood.',
+    examinerTip: 'Classic Cambridge trap: mother’s blood and foetal blood NEVER mix directly inside the placenta!'
+  },
+  'q23-osn1': {
+    unitLabel: 'Ch. 14 · Movement, Nervous & Reproduction (Biology)',
+    question: 'A spinal reflex pathway from finger receptor → spinal cord → biceps measures 1.6 m with myelinated conduction speed 80 m/s and total synaptic delay 0.015 s. What is the total reflex response time, and why do nerves outperform adrenaline for pulling away from fire?',
+    context: 't_total = (d / v_impulse) + t_synapse',
+    options: [
+      '0.035 s; electrical nerve impulses are far faster and locally targeted compared with slower blood-borne hormones',
+      '0.200 s; hormones always travel faster than electrical nerve signals',
+      '0.020 s; synapses cause zero time delay',
+      '0.500 s; reflexes must wait for insulin from the pancreas'
+    ],
+    hint: 'Calculate t_conduction = 1.6 / 80 s first, then add t_synapse = 0.015 s!',
+    explanation: 't_conduction = 1.6 / 80 = 0.020 s; t_total = 0.020 + 0.015 = 0.035 s (35 ms!). Nervous control sends ultra-rapid electrical impulses to exact muscles, whereas hormones travel more slowly in blood with broad, longer-lasting effects.',
+    examinerTip: 'Compare Nerves vs Hormones on 3 axes: Speed (Fast vs Slower), Medium (Electrical/neurons vs Chemical/blood), Duration (Short vs Long-lasting)!'
+  },
+
+  /* ===================== CH. 15: BIOLOGY — GENETICS & ECOSYSTEMS ===================== */
   'q18-c1': {
-    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    unitLabel: 'Ch. 15 · Genetics & Ecosystems (Biology)',
     question: 'In pea plants, round seed allele (B) is completely dominant over wrinkled seed allele (b). What phenotype does a heterozygous (Bb) plant express?',
     options: [
       'Completely wrinkled seeds',
@@ -945,7 +1013,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Distinguish Genotype (allele code: BB, Bb, bb) from Phenotype (observable trait: round, wrinkled).'
   },
   'q18-e1': {
-    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    unitLabel: 'Ch. 15 · Genetics & Ecosystems (Biology)',
     question: 'Two heterozygous purple-flowered pea plants (Uu × Uu, where U = purple dominant, u = white recessive) are crossed. What is the probability of an offspring having WHITE flowers (uu)?',
     context: 'Monohybrid cross: Uu × Uu → draw a 2×2 Punnett square.',
     options: ['0%', '25% (1 in 4)', '50% (2 in 4)', '75% (3 in 4)'],
@@ -954,7 +1022,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Memorise the classic heterozygous monohybrid ratios: 1 : 2 : 1 genotype, 3 : 1 phenotype!'
   },
   'q18-ch1': {
-    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    unitLabel: 'Ch. 15 · Genetics & Ecosystems (Biology)',
     question: 'In a grassland ecosystem, producers (grass) capture 25,000 kJ/m²/yr of light energy. Applying the 10% trophic transfer rule, how much energy reaches the tertiary consumer (eagle) in: Grass → Grasshopper → Frog → Eagle?',
     context: 'Level 1: Grass (25,000 kJ) → Level 2: Grasshopper → Level 3: Frog → Level 4: Eagle',
     options: ['2,500 kJ', '250 kJ', '25 kJ', '2.5 kJ'],
@@ -963,7 +1031,7 @@ export const QUIZZES_EN = {
     examinerTip: 'This steep energy loss explains why food chains rarely exceed 4–5 trophic levels!'
   },
   'q18-osn1': {
-    unitLabel: 'Ch. 14 · Genetics & Ecosystems (Biology)',
+    unitLabel: 'Ch. 15 · Genetics & Ecosystems (Biology)',
     question: 'In Stanley Miller & Harold Urey’s classic 1953 experiment simulating early Earth’s atmosphere with CH₄, NH₃, H₂, and water vapour subjected to electric sparks, what crucial organic compounds were synthesised?',
     options: [
       'Living bacterial cells dividing immediately',
@@ -976,9 +1044,9 @@ export const QUIZZES_EN = {
     examinerTip: 'Early Earth’s simulated atmosphere in Urey–Miller contained NO free oxygen (O₂)!'
   },
 
-  /* ===================== CH. 15: CHEMISTRY — MATTER & SEPARATION ===================== */
+  /* ===================== CH. 16: CHEMISTRY — MATTER & SEPARATION ===================== */
   'q19-c1': {
-    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    unitLabel: 'Ch. 16 · Matter & Separation (Chemistry)',
     question: 'Which sequence lists an ELEMENT, a COMPOUND, and a MIXTURE in that exact order?',
     options: [
       'Water (H₂O) — Oxygen (O₂) — Table salt (NaCl)',
@@ -991,7 +1059,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Air and seawater are MIXTURES, not compounds — their composition can vary and they separate physically!'
   },
   'q19-e1': {
-    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    unitLabel: 'Ch. 16 · Matter & Separation (Chemistry)',
     question: 'Which separation technique recovers PURE WATER from seawater, and in fractional form separates ethanol (b.p. 78 °C) from water (100 °C)?',
     options: [
       'Filtration through filter paper',
@@ -1004,7 +1072,7 @@ export const QUIZZES_EN = {
     examinerTip: 'To collect only the SALT, use evaporation/crystallisation; to collect the WATER, you need distillation!'
   },
   'q19-ch1': {
-    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    unitLabel: 'Ch. 16 · Matter & Separation (Chemistry)',
     question: 'In paper chromatography of marker ink, the solvent front climbs 8.0 cm from the pencil baseline while a blue pigment spot travels 6.0 cm. What is its R_f value, and why MUST the baseline be drawn in PENCIL?',
     context: 'R_f = distance travelled by spot / distance travelled by solvent front',
     options: [
@@ -1018,7 +1086,7 @@ export const QUIZZES_EN = {
     examinerTip: '“Why draw the chromatography baseline in pencil?” is one of the most frequent Cambridge chemistry exam questions!'
   },
   'q19-osn1': {
-    unitLabel: 'Ch. 15 · Matter & Separation (Chemistry)',
+    unitLabel: 'Ch. 16 · Matter & Separation (Chemistry)',
     question: 'Pure ice is heated steadily at 1 atm while its temperature is logged every minute. From minute 3 to minute 7 the temperature stays flat at 0 °C despite continuous flame heating. What is the particle-level explanation?',
     options: [
       'The Bunsen burner stopped transferring thermal energy between minutes 3 and 7.',
@@ -1031,9 +1099,9 @@ export const QUIZZES_EN = {
     examinerTip: 'Pure substances show sharp flat melting/boiling plateaus; mixtures melt across a broad temperature range!'
   },
 
-  /* ===================== CH. 16: CHEMISTRY — ATOMS, PERIODIC TABLE & BONDING ===================== */
+  /* ===================== CH. 17: CHEMISTRY — ATOMS, PERIODIC TABLE & BONDING ===================== */
   'q20-c1': {
-    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    unitLabel: 'Ch. 17 · Atomic Structure (Chemistry)',
     question: 'A neutral sodium atom is written ²³₁₁Na (atomic number Z = 11, mass number A = 23). How many protons, neutrons, and electrons does it contain?',
     options: [
       '11 protons, 23 neutrons, 11 electrons',
@@ -1046,7 +1114,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Mass number A (top) equals total PROTONS + NEUTRONS inside the nucleus (nucleons).'
   },
   'q20-e1': {
-    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    unitLabel: 'Ch. 17 · Atomic Structure (Chemistry)',
     question: 'Element X has atomic number 17 (electron configuration 2 . 8 . 7). Where does X sit in the Periodic Table, and what ion does it readily form?',
     context: 'Occupied shells = Period  |  Outer valence electrons = Group',
     options: [
@@ -1060,7 +1128,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Metals (1–3 valence e⁻) tend to LOSE electrons (+); Non-metals (5–7 valence e⁻) tend to GAIN electrons (−).'
   },
   'q20-ch1': {
-    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    unitLabel: 'Ch. 17 · Atomic Structure (Chemistry)',
     question: 'Why does solid table salt (NaCl, an ionic crystal) have a very high melting point (801 °C) and conduct electricity ONLY when molten or dissolved in water, never as a solid?',
     options: [
       'Because NaCl consists of tiny volatile covalent molecules.',
@@ -1073,7 +1141,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Contrast with simple covalent molecules (H₂O, CO₂, CH₄): weak intermolecular forces → low boiling points & non-conductors!'
   },
   'q20-osn1': {
-    unitLabel: 'Ch. 16 · Atomic Structure (Chemistry)',
+    unitLabel: 'Ch. 17 · Atomic Structure (Chemistry)',
     question: 'Consider four species: ¹⁶₈O²⁻, ²⁰₁₀Ne, ²³₁₁Na⁺, and ²⁷₁₃Al³⁺. What fundamental property do ALL FOUR share?',
     context: 'Negative charge (−) means gained electrons; positive charge (+) means lost electrons.',
     options: [
@@ -1087,9 +1155,9 @@ export const QUIZZES_EN = {
     examinerTip: 'Isotopes = same protons, different neutrons; Isobars = same mass number; Isoelectronic = same electron count!'
   },
 
-  /* ===================== CH. 17: CHEMISTRY — ACIDS, BASES & pH ===================== */
+  /* ===================== CH. 18: CHEMISTRY — ACIDS, BASES & pH ===================== */
   'q21-c1': {
-    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    unitLabel: 'Ch. 18 · Acids, Bases & pH (Chemistry)',
     question: 'A glass-cleaner solution turns Universal Indicator deep purple (pH 12) and turns red litmus paper blue. This solution is...',
     options: ['A strong acid', 'Neutral', 'A strong alkali (base)', 'A weak acid'],
     hint: 'pH scale: < 7 Acidic (red–yellow), 7 Neutral (green), > 7 Alkaline (blue–purple).',
@@ -1097,7 +1165,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Litmus check: Acids turn blue litmus RED; Alkalis turn red litmus BLUE.'
   },
   'q21-e1': {
-    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    unitLabel: 'Ch. 18 · Acids, Bases & pH (Chemistry)',
     question: 'When sulfuric acid (H₂SO₄) is neutralised by magnesium oxide (MgO), which salt and by-product are formed?',
     context: 'Acid + Base → Salt + Water',
     options: [
@@ -1111,7 +1179,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Cambridge salt-naming rule: HCl → Chloride, H₂SO₄ → Sulfate, HNO₃ → Nitrate!'
   },
   'q21-ch1': {
-    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    unitLabel: 'Ch. 18 · Acids, Bases & pH (Chemistry)',
     question: 'Two tubes react with dilute HCl. Tube A (magnesium ribbon) releases a gas giving a “squeaky pop” with a lit splint. Tube B (chalk CaCO₃) releases a gas turning limewater milky. Identify gases A and B:',
     options: [
       'Tube A: Oxygen (O₂) | Tube B: Hydrogen (H₂)',
@@ -1124,7 +1192,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Three classic Cambridge gas tests: H₂ = lit splint squeaky pop; O₂ = relights glowing splint; CO₂ = milky limewater!'
   },
   'q21-osn1': {
-    unitLabel: 'Ch. 17 · Acids, Bases & pH (Chemistry)',
+    unitLabel: 'Ch. 18 · Acids, Bases & pH (Chemistry)',
     question: 'The pH scale is base-10 logarithmic. If Solution P has pH = 2 and Solution Q has pH = 5, how does the hydrogen ion concentration [H⁺] in P compare with Q?',
     context: 'Each 1-unit drop in pH increases [H⁺] concentration by a factor of 10.',
     options: ['3 times higher', '30 times higher', '100 times higher', '1,000 times higher (10³×)'],
@@ -1133,9 +1201,78 @@ export const QUIZZES_EN = {
     examinerTip: 'Never fall for 3× — pH steps are powers of 10 (10³ = 1,000×)!'
   },
 
-  /* ===================== CH. 18: CHEMISTRY — REACTIONS & RATE ===================== */
+  /* ===================== CH. 19: CHEMISTRY — REACTIVITY SERIES & CORROSION ===================== */
+  'q24-c1': {
+    unitLabel: 'Ch. 19 · Reactivity Series (Chemistry)',
+    question: 'Which list correctly orders metals from MOST REACTIVE down to LEAST REACTIVE in the Reactivity Series?',
+    options: [
+      'Gold (Au) > Copper (Cu) > Iron (Fe) > Magnesium (Mg)',
+      'Potassium (K) > Magnesium (Mg) > Zinc (Zn) > Iron (Fe) > Copper (Cu)',
+      'Copper (Cu) > Zinc (Zn) > Potassium (K) > Gold (Au)',
+      'Iron (Fe) > Potassium (K) > Copper (Cu) > Magnesium (Mg)'
+    ],
+    hint: 'Group 1 alkali metals like Potassium (K) react vigorously with cold water, whereas Copper (Cu) and Gold (Au) sit at the bottom.',
+    explanation: 'Standard Cambridge Reactivity Series: K > Na > Ca > Mg > Al > [C] > Zn > Fe > [H] > Cu > Ag > Au.',
+    examinerTip: 'Memorise both non-metal benchmarks: Carbon [C] sits between Al and Zn; Hydrogen [H] sits between Fe and Cu!'
+  },
+  'q24-c2': {
+    unitLabel: 'Ch. 19 · Reactivity Series (Chemistry)',
+    question: 'Which two substances MUST BOTH be present simultaneously for an iron (Fe) nail to rust?',
+    options: [
+      'Water alone (even with zero oxygen)',
+      'Oxygen gas alone (in completely dry air)',
+      'Water (H₂O) AND Oxygen (O₂) together',
+      'Nitrogen gas and carbon dioxide'
+    ],
+    hint: 'Why does an iron nail sealed in boiled oxygen-free water under a layer of oil NOT rust?',
+    explanation: 'Rust is hydrated iron(III) oxide (Fe₂O₃·xH₂O), requiring BOTH water and oxygen simultaneously (salt NaCl speeds up rusting!).',
+    examinerTip: 'Classic 3-tube rusting test: Dry air (CaCl₂) = no rust; Boiled water + oil = no rust; Water + air = RUSTS!'
+  },
+  'q24-e1': {
+    unitLabel: 'Ch. 19 · Reactivity Series (Chemistry)',
+    question: 'A clean iron nail (Fe) is placed into blue copper(II) sulfate solution (CuSO₄). What changes occur and why?',
+    context: 'Reactivity Series: Mg > Zn > Fe > Cu > Ag',
+    options: [
+      'No change at all because copper is more reactive than iron.',
+      'The blue solution fades to pale green (FeSO₄) and reddish-brown solid Copper (Cu) coats the iron nail.',
+      'The solution turns purple and pure oxygen gas bubbles out.',
+      'The iron nail vanishes into carbon dioxide gas.'
+    ],
+    hint: 'Check Fe vs Cu on the series: the higher metal displaces the lower metal’s ions from solution!',
+    explanation: 'Because Iron (Fe) outranks Copper (Cu), Fe displaces Cu²⁺ ions: Fe(s) + CuSO₄(aq) → FeSO₄(aq, pale green) + Cu(s, red-brown) + heat!',
+    examinerTip: 'Conversely, dipping a Copper wire into FeSO₄ solution produces zero reaction!'
+  },
+  'q24-ch1': {
+    unitLabel: 'Ch. 19 · Reactivity Series (Chemistry)',
+    question: 'Aluminium (Al) is far more abundant in Earth’s crust than Iron (Fe), yet extracting Aluminium from bauxite ore (Al₂O₃) costs far more than extracting Iron from haematite (Fe₂O₃). What is the key chemical reason?',
+    options: [
+      'Aluminium sits ABOVE Carbon in the Reactivity Series, so carbon cannot reduce its oxide and expensive molten Electrolysis is required.',
+      'Iron requires no heating at all to extract from ore.',
+      'Aluminium is found uncombined as nuggets on the seabed.',
+      'Carbon can only react with noble metals like Gold.'
+    ],
+    hint: 'Compare Aluminium (Al) and Iron (Fe) against the position of Carbon [C] in the Reactivity Series!',
+    explanation: 'Iron sits BELOW Carbon and can be cheaply reduced by coke/carbon in a blast furnace (2Fe₂O₃ + 3C → 4Fe + 3CO₂). Aluminium sits ABOVE Carbon, so its Al–O bonds are too strong and require electricity-intensive molten electrolysis!',
+    examinerTip: 'Cambridge extraction rule: Above C → Electrolysis; Below C → Carbon reduction; Bottom (Au/Pt) → Found native!'
+  },
+  'q24-osn1': {
+    unitLabel: 'Ch. 19 · Reactivity Series (Chemistry)',
+    question: 'Galvanised steel (iron coated with Zinc, Zn) remains protected from rust even when deeply scratched to expose iron (Fe). Why does the SAME NOT happen to a scratched tin-plated food can (Sn, below Fe)?',
+    context: 'Reactivity order: Mg > Zn > Fe > Sn > Cu',
+    options: [
+      'Zinc (Zn) is more reactive than Iron so Zinc corrodes sacrificially first, whereas Tin (Sn) is less reactive so the exposed Iron corrodes even faster!',
+      'Tin melts at room temperature.',
+      'Zinc fuses with iron to form stainless gold.',
+      'Scratches on tin cans self-seal with oxygen.'
+    ],
+    hint: 'Compare Zn > Fe > Sn: which metal loses electrons (oxidises) more readily when both contact moist air?',
+    explanation: 'Because Zn > Fe, when galvanised steel is scratched, Zinc preferentially oxidises to protect the exposed iron (sacrificial protection). Because Fe > Sn, scratching tin plate makes Iron the more reactive metal so iron rusts rapidly!',
+    examinerTip: 'This exact principle explains why steel ship hulls bolt on Magnesium (Mg) or Zinc (Zn) sacrificial anode blocks!'
+  },
+
+  /* ===================== CH. 20: CHEMISTRY — REACTIONS & RATE ===================== */
   'q22-c1': {
-    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    unitLabel: 'Ch. 20 · Reactions & Rate (Chemistry)',
     question: 'When ammonium nitrate powder dissolves in water inside a beaker, the thermometer drops sharply from 26 °C to 14 °C and the glass feels cold. This process is...',
     options: [
       'Exothermic, releasing heat to the surroundings',
@@ -1148,7 +1285,7 @@ export const QUIZZES_EN = {
     examinerTip: 'EXothermic = heat EXits (temp rises); ENdothermic = heat ENters (temp falls)!'
   },
   'q22-e1': {
-    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    unitLabel: 'Ch. 20 · Reactions & Rate (Chemistry)',
     question: 'A student reacts 5.0 g marble chips (CaCO₃) with 50.0 g HCl in an OPEN conical flask on a digital balance. At the end the balance reads 52.8 g (down by 2.2 g). Was Lavoisier’s Law of Conservation of Mass broken?',
     context: 'CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)',
     options: [
@@ -1162,7 +1299,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Conversely, burning magnesium ribbon in an open crucible GAINS mass on the scale because it bonds with O₂ from air!'
   },
   'q22-ch1': {
-    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    unitLabel: 'Ch. 20 · Reactions & Rate (Chemistry)',
     question: 'Which stoichiometric coefficients (a, b, c) balance the iron rusting equation:  a Fe  +  b O₂  →  c Fe₂O₃ ?',
     context: 'Every element must have identical atom counts on left (reactants) and right (products).',
     options: ['a = 2, b = 3, c = 1', 'a = 4, b = 3, c = 2', 'a = 2, b = 2, c = 1', 'a = 3, b = 2, c = 2'],
@@ -1171,7 +1308,7 @@ export const QUIZZES_EN = {
     examinerTip: 'Golden balancing rule: ONLY adjust front coefficients — NEVER alter chemical subscripts!'
   },
   'q22-osn1': {
-    unitLabel: 'Ch. 18 · Reactions & Rate (Chemistry)',
+    unitLabel: 'Ch. 20 · Reactions & Rate (Chemistry)',
     question: 'Two trials react the SAME mass (2.0 g) of CaCO₃ with excess HCl of identical volume, concentration, and temperature (25 °C). Trial I uses large lumps; Trial II uses fine powder. How do their CO₂ volume-vs-time graphs compare?',
     options: [
       'Trial II has a steeper initial gradient (faster) AND produces twice the total CO₂ volume.',
