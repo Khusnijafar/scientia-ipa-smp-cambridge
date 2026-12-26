@@ -788,6 +788,32 @@ export const QUIZZES_EN = {
     explanation: 'Plant cells possess a cellulose cell wall, chloroplasts, and a large permanent central vacuole not present in animal cells.',
     examinerTip: 'Both animal and plant cells share cell membrane, cytoplasm, nucleus, ribosomes, and mitochondria!'
   },
+  'q15-c2': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Which organelle is the site of aerobic respiration releasing energy (ATP), and why are cardiac heart muscle cells packed with so many of them?',
+    options: [
+      'Vacuole; because muscle cells store large volumes of water',
+      'Mitochondria; because heart muscle cells contract nonstop and demand huge amounts of energy',
+      'Chloroplasts; because heart cells photosynthesise inside the chest',
+      'Cell wall; because muscles must stay rigid like wood'
+    ],
+    hint: 'Known as the “powerhouse of the cell” — where glucose and oxygen release ATP energy!',
+    explanation: 'Mitochondria carry out aerobic respiration to release ATP energy from glucose. Metabolically active cells such as heart muscle, nerve, and sperm cells contain hundreds to thousands of mitochondria.',
+    examinerTip: 'In Cambridge mark schemes, write “releases energy”, NEVER “creates/makes energy”!'
+  },
+  'q15-c3': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Which scientific name for the tiger is formatted CORRECTLY under Carl Linnaeus’s Binomial Nomenclature?',
+    options: [
+      'panthera Tigris',
+      'Panthera tigris (italicised or underlined separately)',
+      'PANTHERA TIGRIS',
+      'Panthera Tigris (upright without underlining)'
+    ],
+    hint: 'First word = Genus (Capitalised); second word = species epithet (all lowercase); italicised or underlined separately.',
+    explanation: 'Binomial Nomenclature capitalises the Genus (Panthera), uses lowercase for the species epithet (tigris), and formats both in italics (or underlined separately when handwritten).',
+    examinerTip: 'When handwriting on exams, underline Genus and species with TWO SEPARATE lines!'
+  },
   'q15-e1': {
     unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
     question: 'An onion cell is viewed under a microscope with a 10× eyepiece and 40× objective lens. If its photomicrograph image measures 48 mm long, what is the actual cell length in micrometres (μm)?',
@@ -796,6 +822,32 @@ export const QUIZZES_EN = {
     hint: 'Total magnification M = 10 × 40 = 400×. Convert 48 mm to 48,000 μm before dividing by 400.',
     explanation: 'M_total = 10 × 40 = 400×. Image size I = 48 mm = 48,000 μm. Actual size A = I / M = 48,000 / 400 = 120 μm (0.12 mm).',
     examinerTip: 'On Cambridge papers, convert mm to μm (× 1,000) upfront to prevent decimal-place slips!'
+  },
+  'q15-e2': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Which specialised cell structure-to-function adaptation is MOST ACCURATE?',
+    options: [
+      'Root hair cells contain packed chloroplasts to photosynthesise underground.',
+      'Mature red blood cells lack a nucleus and have a biconcave disc shape to pack more haemoglobin and maximise surface area for O₂ diffusion.',
+      'Nerve cells (neurons) are short spheres without axons to slow down impulses.',
+      'Leaf palisade cells lack chloroplasts altogether.'
+    ],
+    hint: 'Remember the core Cambridge rule: “Structure matches Function” — underground root hair cells receive no sunlight!',
+    explanation: 'Mature red blood cells (erythrocytes) lack a nucleus to maximise haemoglobin space and adopt a biconcave disc shape for a huge surface-area-to-volume ratio for rapid oxygen diffusion.',
+    examinerTip: 'Root hair cells have NO chloroplasts (they live in dark soil) and feature a long projection to maximise water & mineral absorption!'
+  },
+  'q15-e3': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Levels of organisation progress from Cell → Tissue → Organ → Organ System → Organism. Which pair correctly gives a Plant Tissue followed by a Plant Organ?',
+    options: [
+      'Tissue: Leaf | Organ: Chloroplast',
+      'Tissue: Palisade mesophyll (group of similar cells) | Organ: Leaf (multiple tissues working together)',
+      'Tissue: Whole mango tree | Organ: Cell membrane',
+      'Tissue: Root | Organ: Root hair cell'
+    ],
+    hint: 'Tissue = group of similar cells with one function; Organ = several different tissues working together.',
+    explanation: 'Palisade mesophyll is a tissue (similar photosynthetic cells), whereas a Leaf is an organ composed of multiple distinct tissues (epidermis, palisade, spongy mesophyll, xylem, and phloem).',
+    examinerTip: 'Never confuse an Organelle (a tiny structure inside a cell, like a chloroplast) with an Organ (like a leaf or heart)!'
   },
   'q15-ch1': {
     unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
@@ -811,6 +863,28 @@ export const QUIZZES_EN = {
     explanation: 'Water leaves the potato vacuoles into the hypertonic sucrose solution across partially permeable membranes by osmosis. Mass drops and membranes pull away from cell walls (plasmolysis).',
     examinerTip: 'Explicitly state “water molecules move across a partially permeable membrane” for full Cambridge marks!'
   },
+  'q15-ch2': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'A student places pure distilled water (0% salt, hypotonic) onto human red blood cells and onion epidermal cells. Why do the red blood cells burst (lysis) while the onion cells stay firm and intact (turgid)?',
+    options: [
+      'Water can only enter animal cells, not plant cells.',
+      'Plant cells have a strong cellulose cell wall resisting inward turgor pressure, whereas animal cells only have a flexible cell membrane.',
+      'Red blood cells lack cytoplasm so they tear easily.',
+      'Onion chloroplasts evaporate the excess water out.'
+    ],
+    hint: 'Compare the outermost protective layer of a plant cell vs an animal cell during inward osmosis!',
+    explanation: 'In hypotonic pure water, osmosis drives water into both cells. Plant cells are braced by a rigid cellulose cell wall (becoming turgid without bursting), while animal cells lack a wall and swell until their membrane bursts (lysis).',
+    examinerTip: 'This is why hospital IV saline drips use isotonic 0.9% NaCl rather than pure water!'
+  },
+  'q15-ch3': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'In a potato osmosis practical, mass changes are: 0.0 M (+14%), 0.2 M (+5%), 0.4 M (−3%), and 0.6 M (−12%). What is the estimated ISOTONIC sucrose concentration matching potato cell sap?',
+    context: 'Isotonic point occurs where percentage mass change (Δm) = 0% (zero net osmosis).',
+    options: ['0.0 M (pure water)', 'Around 0.32 M (between 0.2 M and 0.4 M)', '0.60 M', 'Greater than 1.0 M'],
+    hint: 'Identify between which two concentrations the mass change crosses from positive (+5%) to negative (−3%)!',
+    explanation: 'Since mass change switches from +5% (at 0.2 M) to −3% (at 0.4 M), the curve crosses 0% change near 0.32–0.33 M — the exact isotonic point where inward and outward water rates balance.',
+    examinerTip: 'Reading the X-axis intercept (0% mass change) on a potato osmosis graph is a signature Cambridge Checkpoint & IGCSE question!'
+  },
   'q15-osn1': {
     unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
     question: 'A unicellular prokaryotic microorganism thrives in 95 °C hot springs and hypersaline volcanic lakes. Under modern taxonomy, this extremophile belongs to...',
@@ -818,6 +892,32 @@ export const QUIZZES_EN = {
     hint: 'Ancient prokaryotes lacking peptidoglycan cell walls adapted to extreme environments.',
     explanation: 'Archaebacteria (Archaea) are unicellular prokaryotes adapted to extreme heat (thermoacidophiles), high salt (halophiles), or anaerobic methane habitats (methanogens).',
     examinerTip: 'Distinguish Eubacteria (peptidoglycan wall, common habitats) from Archaebacteria (no peptidoglycan, extremophiles).'
+  },
+  'q15-osn2': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Why are mushrooms and moulds placed in Kingdom Fungi rather than Kingdom Plantae even though both have cell walls and stay rooted in soil?',
+    options: [
+      'Because fungi are prokaryotic cells without a nucleus.',
+      'Because fungi lack chlorophyll (heterotrophic saprotrophs) and have cell walls made of CHITIN rather than cellulose.',
+      'Because fungi cannot reproduce with spores.',
+      'Because fungi only grow underwater.'
+    ],
+    hint: 'Compare cell wall composition (cellulose vs chitin) and nutrition mode (autotrophic vs heterotrophic)!',
+    explanation: 'Fungi are eukaryotic yet lack chlorophyll (feeding heterotrophically via extracellular digestion and absorption), grow as hyphae/mycelium, and build cell walls from CHITIN rather than cellulose.',
+    examinerTip: 'Memorise cell walls across kingdoms: Plantae = Cellulose; Fungi = Chitin; Eubacteria = Peptidoglycan; Animalia = None!'
+  },
+  'q15-osn3': {
+    unitLabel: 'Ch. 11 · Cells & Classification (Biology)',
+    question: 'Consider three feline species: (1) Felis catus, (2) Felis silvestris, and (3) Panthera leo (lion). Which taxonomic conclusion is GUARANTEED to be true?',
+    options: [
+      'Felis catus is more closely related to Panthera leo than to Felis silvestris.',
+      'Felis catus and Felis silvestris share the same Genus (Felis), so they automatically belong to the same Family, Order, Class, Phylum, and Kingdom.',
+      'All three species belong to different Kingdoms.',
+      'Felis catus and Felis silvestris must be the exact same species.'
+    ],
+    hint: 'The first word in a binomial name is the GENUS. If two organisms share a Genus, what about every higher rank above Genus?',
+    explanation: 'Felis catus and Felis silvestris both belong to Genus Felis, making them closer relatives than Panthera leo — and sharing a Genus guarantees sharing every higher taxonomic rank above it (Family Felidae → Order Carnivora → Class Mammalia → Phylum Chordata → Kingdom Animalia).',
+    examinerTip: 'Taxonomic hierarchy mnemonic: K – P – C – O – F – G – S (“King Philip Came Over For Good Soup”)!'
   },
 
   /* ===================== CH. 12: BIOLOGY — PHOTOSYNTHESIS & TRANSPORT ===================== */

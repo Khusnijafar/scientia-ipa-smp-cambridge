@@ -317,6 +317,7 @@ function autoTranslateCommonChrome() {
     ['Bab 01 · Besaran & Satuan (Lengkap)', 'Ch. 01 · Quantities & Units (Full)'],
     ['Bab 02 · Gaya & Gravitasi (Lengkap)', 'Ch. 02 · Forces & Gravity (Full)'],
     ['Bab 02 · Gaya, Gravitasi & Berat (Lengkap)', 'Ch. 02 · Forces, Gravity & Weight (Full)'],
+    ['Bab 11 · Biologi Sel & Klasifikasi (Lengkap)', 'Ch. 11 · Cell Biology & Classification (Full)'],
     ['Akademi Persiapan OSN IPA SMP', 'OSN Science Prep Academy'],
     ['Akademi Persiapan OSN IPA Fisika', 'OSN Science Prep Academy'],
     ['Akademi OSN IPA Fisika 2025', 'OSN Science Academy 2025'],
@@ -424,6 +425,7 @@ function detectChapterContext() {
   if (!path.includes('/materi/')) return null;
   if (path.includes('besaran-dan-satuan')) return 'measurement';
   if (path.includes('gaya-dan-gravitasi')) return 'gravity';
+  if (path.includes('biologi-sel-dan-klasifikasi')) return 'bio-cells';
   const params = new URLSearchParams(window.location.search);
   return params.get('unit') || 'energy';
 }
@@ -639,7 +641,8 @@ export function initSharedChrome({ onProgressReset, onLangSwitch } = {}) {
 
 export const DEEP_PAGES = {
   measurement: 'besaran-dan-satuan.html',
-  gravity: 'gaya-dan-gravitasi.html'
+  gravity: 'gaya-dan-gravitasi.html',
+  'bio-cells': 'biologi-sel-dan-klasifikasi.html'
 };
 
 export function getUnitHref(unitId, prefix = '') {

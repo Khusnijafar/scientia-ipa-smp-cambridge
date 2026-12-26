@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Khusni Ja'far" />
+  <meta name="description" content="Bab 11 Biologi SMP Kurikulum Cambridge (0893) & OSN IPA: Monograf lengkap Sel Hewan & Tumbuhan, Organel, Sel Terspesialisasi, Prokariotik vs Eukariotik, Mikroskop Cahaya (I = A × M), Difusi & Osmosis, serta Klasifikasi 5 Kingdom & Binomial Nomenklatur." />
+  <title>Bab 11: Sel Hewan–Tumbuhan, Mikroskop, Osmosis &amp; Klasifikasi — Scientia SMP Cambridge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1D33'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23B68938' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(-30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' transform='rotate(30 32 32)' fill='none' stroke='%23FAF8F4' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23B68938'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/chapter.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==================== GLOBAL HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Scientia SMP Beranda">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-32 20 20)" stroke="var(--accent-gold)" stroke-width="1.4"/>
+            <ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(32 20 20)" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+            <circle cx="20" cy="20" r="3" fill="var(--accent-gold)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Scientia <em>SMP</em></span>
+          <span class="brand-subtitle">Cambridge 0893 · Fisika · Biologi · Kimia</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="../index.html" class="nav-link">Beranda</a>
+        <a href="../index.html#kurikulum" class="nav-link active">Kurikulum IPA</a>
+        <a href="../osn.html" class="nav-link">OSN IPA</a>
+        <a href="../latihan.html" class="nav-link">Latsol Berjenjang</a>
+        <a href="../referensi.html" class="nav-link">Kamus &amp; Rumus</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-stat" id="openProgressBtn" type="button" title="Lihat Progres Belajar Anda">
+          <span class="pill-dot"></span>
+          <span id="headerMasteryText">0% Dikuasai</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Ubah mode pencahayaan" title="Mode Siang / Malam">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M20.3 14.7A8.5 8.5 0 0 1 9.3 3.7a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="../index.html" class="mobile-nav-link">Beranda &amp; Peta Kurikulum IPA VII–IX</a>
+      <a href="besaran-dan-satuan.html" class="mobile-nav-link">Bab 01 · Besaran &amp; Satuan (Lengkap)</a>
+      <a href="gaya-dan-gravitasi.html" class="mobile-nav-link">Bab 02 · Gaya, Gravitasi &amp; Berat (Lengkap)</a>
+      <a href="biologi-sel-dan-klasifikasi.html" class="mobile-nav-link">Bab 11 · Biologi Sel &amp; Klasifikasi (Lengkap)</a>
+      <a href="../osn.html" class="mobile-nav-link">Akademi Persiapan OSN IPA SMP</a>
+      <a href="../latihan.html" class="mobile-nav-link">Arena Latihan Soal Berjenjang</a>
+      <a href="../referensi.html" class="mobile-nav-link">Kamus Bilingual, Rumus &amp; Fakta</a>
+    </div>
+  </header>
+
+  <!-- ==================== BREADCRUMB & READING TOOLS ==================== -->
+  <div class="breadcrumb-bar">
+    <div class="container breadcrumb-inner">
+      <div class="breadcrumb-trail">
+        <a href="../index.html" data-i18n-id="Beranda" data-i18n-en="Home">Beranda</a>
+        <span>›</span>
+        <a href="../index.html#kurikulum" data-i18n-id="Kurikulum Biologi" data-i18n-en="Biology Curriculum">Kurikulum Biologi</a>
+        <span>›</span>
+        <span class="breadcrumb-current" data-i18n-id="Bab 11 · Sel, Organel, Osmosis & Klasifikasi" data-i18n-en="Ch. 11 · Cells, Organelles, Osmosis & Classification">Bab 11 · Sel, Organel, Osmosis &amp; Klasifikasi</span>
+      </div>
+
+      <div class="reading-tools" aria-label="Pengaturan ukuran huruf baca">
+        <span style="font-family:var(--font-mono);font-size:0.7rem" data-i18n-id="UKURAN TEKS:" data-i18n-en="TEXT SIZE:">UKURAN TEKS:</span>
+        <button type="button" class="font-step-btn" id="fontDownBtn" title="Perkecil huruf">A−</button>
+        <button type="button" class="font-step-btn" id="fontResetBtn" title="Reset ukuran huruf">100%</button>
+        <button type="button" class="font-step-btn" id="fontUpBtn" title="Perbesar huruf">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER OPENER SPREAD ==================== -->
+  <section class="chapter-opener">
+    <div class="hero-blueprint-bg" aria-hidden="true"></div>
+    <div class="container chapter-opener-grid" style="position:relative">
+      <div>
+        <div class="chapter-meta-row">
+          <span class="subject-badge subject-biology" data-i18n-id="Biologi" data-i18n-en="Biology">Biologi</span>
+          <span class="ribbon-badge"><span class="ribbon-dot"></span> <span data-i18n-id="Edisi Deep-Dive Lengkap" data-i18n-en="Full Monograph Edition">Edisi Deep-Dive Lengkap</span></span>
+          <span class="mono-tag">CH. 11 · 7Bs.01 – 7Bp.04 · OSN BIO</span>
+        </div>
+
+        <h1 class="chapter-display-title" data-i18n-html-id="Sel, Organel, Mikroskop &amp; <em>Klasifikasi Kehidupan</em>" data-i18n-html-en="Cells, Organelles, Microscopy &amp; <em>Classification of Life</em>">
+          Sel, Organel, Mikroskop &amp; <em>Klasifikasi Kehidupan</em>
+        </h1>
+        <div class="chapter-display-en" data-i18n-id="Animal & Plant Cells, Specialised Cells, Light Microscopy (I = A × M), Osmosis & Five Kingdoms" data-i18n-en="Sel Hewan–Tumbuhan, Sel Terspesialisasi, Mikroskop Cahaya, Difusi–Osmosis & 5 Kingdom">
+          Animal &amp; Plant Cells, Specialised Cells, Light Microscopy (I = A × M), Osmosis &amp; Five Kingdoms
+        </div>
+
+        <p class="chapter-lead" data-i18n-html-id="Bagaimana satu sel telur dapat berkembang menjadi 37 triliun sel dengan bentuk dan tugas berbeda-beda? Mengapa sayuran layu kembali segar setelah direndam air dingin, sementara sel darah merah pecah di air suling? Di monograf lengkap Biologi pertama ini, kamu akan membedah arsitektur <strong>sel hewan &amp; tumbuhan</strong>, mengoperasikan <strong>mikroskop cahaya (I = A × M)</strong>, menguji <strong>osmosis</strong>, dan memetakan <strong>5 Kingdom &amp; Archaebacteria (OSN 2025)</strong>." data-i18n-html-en="How does a single fertilised cell build 37 trillion specialised cells? Why do wilted lettuce leaves crisp up in cold water while red blood cells burst in pure distilled water? In this full Biology monograph, inspect <strong>animal &amp; plant organelles</strong>, focus a <strong>compound microscope (I = A × M)</strong>, experiment with <strong>osmosis</strong>, and master the <strong>Five Kingdoms &amp; Archaebacteria (OSN 2025)</strong>.">
+          Bagaimana satu sel telur dapat berkembang menjadi 37 triliun sel dengan bentuk dan tugas berbeda-beda? Mengapa sayuran layu kembali segar setelah direndam air dingin, sementara sel darah merah pecah di air suling? Di monograf lengkap Biologi pertama ini, kamu akan membedah arsitektur <strong>sel hewan &amp; tumbuhan</strong>, mengoperasikan <strong>mikroskop cahaya (I = A × M)</strong>, menguji <strong>osmosis</strong>, dan memetakan <strong>5 Kingdom &amp; Archaebacteria (OSN 2025)</strong>.
+        </p>
+
+        <div class="chapter-stats-strip">
+          <span data-i18n-html-id="<strong>8</strong> Sub-Bab Mendalam" data-i18n-html-en="<strong>8</strong> Core Sections"><strong>8</strong> Sub-Bab Mendalam</span>
+          <span data-i18n-html-id="<strong>6</strong> Studio Interaktif" data-i18n-html-en="<strong>6</strong> Interactive Studios"><strong>6</strong> Studio Interaktif</span>
+          <span data-i18n-html-id="<strong>3</strong> Video Cambridge (EN)" data-i18n-html-en="<strong>3</strong> Cambridge Videos (EN)"><strong>3</strong> Video Cambridge (EN)</span>
+          <span data-i18n-html-id="<strong>12</strong> Soal 4-Tier &amp; OSN" data-i18n-html-en="<strong>12</strong> 4-Tier &amp; OSN Qs"><strong>12</strong> Soal 4-Tier &amp; OSN</span>
+        </div>
+      </div>
+
+      <figure class="plate-frame" style="margin:0">
+        <div class="plate-image-wrap">
+          <img src="../assets/images/unit-bio-cells.jpg" alt="Ilustrasi ilmiah mikroskop kuningan klasik, penampang sel tumbuhan berkloroplas, dan sel hewan bermitokondria" />
+        </div>
+        <div class="plate-meta-top">
+          <span>MONOGRAPH PLATE 11.0</span>
+          <span>STAGE 7 · CAMBRIDGE 0893</span>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="caption-index">Plate 11.0</span>
+          <span data-i18n-id="Mikroskop majemuk kuningan beserta perbandingan penampang sel tumbuhan berkloroplas dan sel hewan bermitokondria." data-i18n-en="Brass compound light microscope alongside cross-sections of a chloroplast-rich plant cell and a mitochondrion-rich animal cell.">Mikroskop majemuk kuningan beserta perbandingan penampang sel tumbuhan berkloroplas dan sel hewan bermitokondria.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN READING SHELL ==================== -->
+  <main class="chapter-shell">
+    <div class="container chapter-layout">
+      <!-- STICKY SIDEBAR TOC -->
+      <aside class="chapter-sidebar" aria-label="Daftar Isi Bab 11">
+        <div class="toc-card">
+          <div class="toc-heading">
+            <span data-i18n-id="Daftar Isi Bab 11" data-i18n-en="Chapter 11 Contents">Daftar Isi Bab 11</span>
+            <span id="tocReadPct">0%</span>
+          </div>
+          <ul class="toc-list" id="tocList">
+            <li><a href="#sec-11-1" class="toc-link active" data-sec="sec-11-1"><span class="toc-sec-num">11.1</span><span data-i18n-id="Teori Sel & Organel" data-i18n-en="Cell Theory & Organelles">Teori Sel &amp; Organel</span><span class="toc-done-mark" data-done="sec-11-1"></span></a></li>
+            <li><a href="#sec-11-2" class="toc-link" data-sec="sec-11-2"><span class="toc-sec-num">11.2</span><span data-i18n-id="Sel Terspesialisasi & Organisasi" data-i18n-en="Specialised Cells & Levels">Sel Terspesialisasi &amp; Organisasi</span><span class="toc-done-mark" data-done="sec-11-2"></span></a></li>
+            <li><a href="#sec-11-3" class="toc-link" data-sec="sec-11-3"><span class="toc-sec-num">11.3</span><span data-i18n-id="Prokariotik vs Eukariotik" data-i18n-en="Prokaryotes vs Eukaryotes">Prokariotik vs Eukariotik</span><span class="toc-done-mark" data-done="sec-11-3"></span></a></li>
+            <li><a href="#sec-11-4" class="toc-link" data-sec="sec-11-4"><span class="toc-sec-num">11.4</span><span data-i18n-id="Mikroskop & Rumus I = A × M" data-i18n-en="Microscopy & I = A × M">Mikroskop &amp; Rumus I = A × M</span><span class="toc-done-mark" data-done="sec-11-4"></span></a></li>
+            <li><a href="#sec-11-5" class="toc-link" data-sec="sec-11-5"><span class="toc-sec-num">11.5</span><span data-i18n-id="Difusi, Osmosis & Lab Virtual" data-i18n-en="Diffusion, Osmosis & Lab">Difusi, Osmosis &amp; Lab Virtual</span><span class="toc-done-mark" data-done="sec-11-5"></span></a></li>
+            <li><a href="#sec-11-6" class="toc-link" data-sec="sec-11-6"><span class="toc-sec-num">11.6</span><span data-i18n-id="5 Kingdom, Archaea & Taksonomi" data-i18n-en="5 Kingdoms, Archaea & Taxonomy">5 Kingdom, Archaea &amp; Taksonomi</span><span class="toc-done-mark" data-done="sec-11-6"></span></a></li>
+            <li><a href="#sec-11-video" class="toc-link" data-sec="sec-11-video"><span class="toc-sec-num">▶</span><span data-i18n-id="Video Cambridge (EN)" data-i18n-en="Cambridge English Videos">Video Cambridge (EN)</span><span class="toc-done-mark"></span></a></li>
+            <li><a href="#sec-11-7" class="toc-link" data-sec="sec-11-7"><span class="toc-sec-num">11.7</span><span data-i18n-id="Contoh Soal Bertahap" data-i18n-en="Worked Examples">Contoh Soal Bertahap</span><span class="toc-done-mark" data-done="sec-11-7"></span></a></li>
+            <li><a href="#sec-11-8" class="toc-link" data-sec="sec-11-8"><span class="toc-sec-num">11.8</span><span data-i18n-id="Latsol 4-Tier Bab 11 (12)" data-i18n-en="Ch. 11 Tiered Quiz (12)">Latsol 4-Tier Bab 11 (12)</span><span class="toc-done-mark" data-done="sec-11-8"></span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-progress-card">
+          <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.13em;color:#D4AE66;text-transform:uppercase" data-i18n-id="Penguasaan Bab 11" data-i18n-en="Chapter 11 Mastery">
+            Penguasaan Bab 11
+          </div>
+          <div style="font-family:var(--font-serif);font-size:1.45rem;margin-top:3px" id="chMasteryHeading">0% Selesai</div>
+          <div class="pb-bar"><div class="pb-fill" id="chMasteryFill" style="width:0%"></div></div>
+          <div style="font-size:0.78rem;color:rgba(247,244,237,0.75)" id="chMasteryDetail">
+            0/4 Tujuan · 0/12 Soal Benar
+          </div>
+        </div>
+      </aside>
+
+      <!-- DEEP EDITORIAL ARTICLE COLUMN -->
+      <article class="chapter-article" id="chapterArticle">
+
+        <!-- OPENING HOOK STORY -->
+        <div class="story-callout" style="margin-top:0">
+          <span class="mono-tag" data-i18n-id="SEJARAH PENEMUAN SEL · LONDON 1665 & DELFT 1674" data-i18n-en="DISCOVERY OF THE CELL · LONDON 1665 & DELFT 1674">SEJARAH PENEMUAN SEL · LONDON 1665 &amp; DELFT 1674</span>
+          <h3 data-i18n-id="Dari “Bilik Biarawan” di Irisan Gabus Hingga Semesta di Setetes Air Hujan" data-i18n-en="From “Monk Rooms” in Cork Slices to a Hidden Universe in One Drop of Rainwater">Dari “Bilik Biarawan” di Irisan Gabus Hingga Semesta di Setetes Air Hujan</h3>
+          <p data-i18n-html-id="Pada tahun <strong>1665</strong>, ilmuwan Inggris <strong>Robert Hooke</strong> mengiris gabus kulit pohon ek setipis mungkin dan mengamatinya lewat mikroskop majemuk buatannya. Ia tertegun melihat ratusan kotak mungil berderet rapi seperti kamar kecil biarawan (bahasa Latin: <em>cellulae</em>) — dari sinilah lahir kata <strong>“Sel” (<em>Cell</em>)</strong> dalam buku monumentalnya <em>Micrographia</em>!" data-i18n-html-en="In <strong>1665</strong>, English scientist <strong>Robert Hooke</strong> sliced a razor-thin sliver of oak cork under his brass compound microscope. Stunned by hundreds of neat little boxes resembling monastery rooms (Latin: <em>cellulae</em>), he coined the word <strong>“Cell”</strong> in his landmark book <em>Micrographia</em>!">
+            Pada tahun <strong>1665</strong>, ilmuwan Inggris <strong>Robert Hooke</strong> mengiris gabus kulit pohon ek setipis mungkin dan mengamatinya lewat mikroskop majemuk buatannya. Ia tertegun melihat ratusan kotak mungil berderet rapi seperti kamar kecil biarawan (bahasa Latin: <em>cellulae</em>) — dari sinilah lahir kata <strong>“Sel” (<em>Cell</em>)</strong> dalam buku monumentalnya <em>Micrographia</em>!
+          </p>
+          <p data-i18n-html-id="Sembilan tahun kemudian (<strong>1674</strong>), pedagang kain Belanda <strong>Antonie van Leeuwenhoek</strong> mengasah lensa kaca tunggal berdiameter 2 mm yang mampu memperbesar hingga 270×. Saat ia mengamati setetes air kolam dan air hujan, ia menjadi manusia pertama yang melihat <strong>sel hidup yang berenang lincah</strong> (bakteri &amp; protozoa), yang ia juluki <em>animalcules</em>. Penemuan ganda inilah yang melahirkan fondasi seluruh Biologi Modern: <strong>Teori Sel</strong>!" data-i18n-html-en="Nine years later (<strong>1674</strong>), Dutch draper <strong>Antonie van Leeuwenhoek</strong> ground tiny 2 mm glass lenses magnifying up to 270×. Examining a drop of pond water and rainwater, he became the first human ever to witness <strong>living swimming cells</strong> (bacteria &amp; protists), which he called <em>animalcules</em>. Together, these breakthroughs launched Modern Biology’s cornerstone: <strong>Cell Theory</strong>!">
+            Sembilan tahun kemudian (<strong>1674</strong>), pedagang kain Belanda <strong>Antonie van Leeuwenhoek</strong> mengasah lensa kaca tunggal berdiameter 2 mm yang mampu memperbesar hingga 270×. Saat ia mengamati setetes air kolam dan air hujan, ia menjadi manusia pertama yang melihat <strong>sel hidup yang berenang lincah</strong> (bakteri &amp; protozoa), yang ia juluki <em>animalcules</em>. Penemuan ganda inilah yang melahirkan fondasi seluruh Biologi Modern: <strong>Teori Sel</strong>!
+          </p>
+        </div>
+
+        <!-- CAMBRIDGE LEARNING OBJECTIVES CHECKLIST -->
+        <div class="objectives-box" style="margin-bottom:46px">
+          <div class="objectives-title" data-i18n-id="Cambridge Learning Objectives (Bab 11) — Centang Setelah Kamu Menguasainya" data-i18n-en="Cambridge Learning Objectives (Ch. 11) — Tick Once Mastered">Cambridge Learning Objectives (Bab 11) — Centang Setelah Kamu Menguasainya</div>
+          <ul class="objectives-list" id="chObjectivesList"></ul>
+        </div>
+
+        <!-- ================================================================
+             SECTION 11.1: TEORI SEL, SEL HEWAN VS TUMBUHAN & ORGANEL
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-1">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.1</span><span>·</span><span>CELL THEORY &amp; ORGANELLES</span></div>
+            <h2 data-i18n-html-id="Teori Sel, Sel Hewan vs Tumbuhan &amp; Fungsi Organel" data-i18n-html-en="Cell Theory, Animal vs Plant Cells &amp; Organelle Functions">Teori Sel, Sel Hewan vs Tumbuhan &amp; Fungsi Organel</h2>
+            <div class="sec-en" data-i18n-id="Schleiden–Schwann–Virchow Postulates & Sub-Cellular Architecture" data-i18n-en="Postulat Schleiden–Schwann–Virchow & Arsitektur Organel Sel">Schleiden–Schwann–Virchow Postulates &amp; Sub-Cellular Architecture</div>
+          </div>
+
+          <p class="prose-p drop-cap" data-i18n-html-id="Setiap makhluk hidup di Bumi — mulai dari bakteri satu sel di dasar palung samudra hingga pohon sequoia raksasa dan tubuhmu sendiri — dibangun oleh unit dasar yang sama: <strong>sel</strong>. Pada abad ke-19, Matthias Schleiden, Theodor Schwann, dan Rudolf Virchow merumuskan tiga prinsip agung <strong>Teori Sel (<em>Cell Theory</em>)</strong>: (1) semua organisme tersusun atas satu atau lebih sel, (2) sel adalah unit struktural dan fungsional terkecil kehidupan, serta (3) setiap sel baru hanya berasal dari pembelahan sel yang telah ada sebelumnya (<em>omnis cellula e cellula</em>)." data-i18n-html-en="Every living organism on Earth — from a single-celled bacterium on the ocean floor to a giant redwood tree and your own body — is constructed from the same fundamental unit: the <strong>cell</strong>. In the 19th century, Matthias Schleiden, Theodor Schwann, and Rudolf Virchow formulated the three pillars of <strong>Cell Theory</strong>: (1) all organisms are made of one or more cells, (2) the cell is the smallest structural and functional unit of life, and (3) every new cell arises only from the division of a pre-existing cell.">
+            Setiap makhluk hidup di Bumi — mulai dari bakteri satu sel di dasar palung samudra hingga pohon sequoia raksasa dan tubuhmu sendiri — dibangun oleh unit dasar yang sama: <strong>sel</strong>. Pada abad ke-19, Matthias Schleiden, Theodor Schwann, dan Rudolf Virchow merumuskan tiga prinsip agung <strong>Teori Sel (<em>Cell Theory</em>)</strong>: (1) semua organisme tersusun atas satu atau lebih sel, (2) sel adalah unit struktural dan fungsional terkecil kehidupan, serta (3) setiap sel baru hanya berasal dari pembelahan sel yang telah ada sebelumnya (<em>omnis cellula e cellula</em>).
+          </p>
+
+          <p class="prose-p" data-i18n-html-id="Di dalam setiap sel eukariotik (hewan dan tumbuhan) terdapat komponen-komponen fungsional khusus bernama <strong>organel</strong>. Sel hewan dan sel tumbuhan berbagi <strong>5 struktur inti</strong> (membran sel, sitoplasma, nukleus, mitokondria, dan ribosom), namun sel tumbuhan memiliki <strong>3 struktur khas tambahan</strong>: <em>dinding sel selulosa</em>, <em>kloroplas</em>, dan <em>vakuola sentral permanen yang besar</em>." data-i18n-html-en="Inside every eukaryotic cell (animal or plant) lie specialised sub-cellular compartments called <strong>organelles</strong>. Animal and plant cells share <strong>5 core structures</strong> (cell membrane, cytoplasm, nucleus, mitochondria, and ribosomes), while plant cells possess <strong>3 signature extras</strong>: a <em>cellulose cell wall</em>, <em>chloroplasts</em>, and a <em>large permanent central vacuole</em>.">
+            Di dalam setiap sel eukariotik (hewan dan tumbuhan) terdapat komponen-komponen fungsional khusus bernama <strong>organel</strong>. Sel hewan dan sel tumbuhan berbagi <strong>5 struktur inti</strong> (membran sel, sitoplasma, nukleus, mitokondria, dan ribosom), namun sel tumbuhan memiliki <strong>3 struktur khas tambahan</strong>: <em>dinding sel selulosa</em>, <em>kloroplas</em>, dan <em>vakuola sentral permanen yang besar</em>.
+          </p>
+
+          <!-- STUDIO 11.1: INTERACTIVE ORGANELLE INSPECTOR -->
+          <div class="interactive-widget" id="cellInspectorWidget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge" data-i18n-id="STUDIO INTERAKTIF 11.1 · INSPEKTOR ORGANEL SEL" data-i18n-en="INTERACTIVE STUDIO 11.1 · CELL ORGANELLE INSPECTOR">STUDIO INTERAKTIF 11.1 · INSPEKTOR ORGANEL SEL</span>
+                <h4 data-i18n-id="Jelajahi Struktur Sel Tumbuhan vs Sel Hewan" data-i18n-en="Explore Plant Cell vs Animal Cell Architecture">Jelajahi Struktur Sel Tumbuhan vs Sel Hewan</h4>
+              </div>
+              <div class="lab-chip-group" id="ciModeBtns">
+                <button type="button" class="lab-chip active" data-ci-mode="plant" data-i18n-id="Sel Tumbuhan" data-i18n-en="Plant Cell">Sel Tumbuhan</button>
+                <button type="button" class="lab-chip" data-ci-mode="animal" data-i18n-id="Sel Hewan" data-i18n-en="Animal Cell">Sel Hewan</button>
+              </div>
+            </div>
+            <div class="widget-body" id="ciMount"></div>
+          </div>
+
+          <!-- COMPARATIVE TABLE 11.1 -->
+          <div class="ref-table-card" style="margin-top:26px">
+            <div class="ref-table-head">
+              <div>
+                <span class="section-eyebrow" data-i18n-id="Ringkasan Ujian Cambridge 0893" data-i18n-en="Cambridge 0893 Exam Reference">Ringkasan Ujian Cambridge 0893</span>
+                <h4 data-i18n-id="Tabel 11.1 — Perbandingan Organel Sel Hewan, Tumbuhan & Bakteri" data-i18n-en="Table 11.1 — Organelles Across Animal, Plant & Bacterial Cells">Tabel 11.1 — Perbandingan Organel Sel Hewan, Tumbuhan &amp; Bakteri</h4>
+              </div>
+              <span class="mono-tag">7Bs.01 · 7Bs.02</span>
+            </div>
+            <div class="editorial-table-wrap">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th data-i18n-id="Struktur / Organel" data-i18n-en="Structure / Organelle">Struktur / Organel</th>
+                    <th data-i18n-id="Fungsi Utama (Mark Scheme)" data-i18n-en="Key Function (Mark Scheme)">Fungsi Utama (Mark Scheme)</th>
+                    <th data-i18n-id="Hewan" data-i18n-en="Animal">Hewan</th>
+                    <th data-i18n-id="Tumbuhan" data-i18n-en="Plant">Tumbuhan</th>
+                    <th data-i18n-id="Bakteri" data-i18n-en="Bacteria">Bakteri</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Membran Sel" data-i18n-en="Cell Membrane">Membran Sel</td>
+                    <td data-i18n-id="Mengatur keluar-masuknya zat secara selektif (semipermeabel)" data-i18n-en="Partially permeable barrier controlling entry and exit of substances">Mengatur keluar-masuknya zat secara selektif (semipermeabel)</td>
+                    <td>✓</td><td>✓</td><td>✓</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Sitoplasma" data-i18n-en="Cytoplasm">Sitoplasma</td>
+                    <td data-i18n-id="Cairan gel tempat berlangsungnya sebagian besar reaksi kimia metabolisme sel" data-i18n-en="Jelly-like fluid where most cellular chemical reactions occur">Cairan gel tempat berlangsungnya sebagian besar reaksi kimia metabolisme sel</td>
+                    <td>✓</td><td>✓</td><td>✓</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Nukleus (Inti Sel)" data-i18n-en="Nucleus">Nukleus (Inti Sel)</td>
+                    <td data-i18n-id="Menyimpan DNA/kromosom & mengendalikan seluruh aktivitas sel" data-i18n-en="Contains DNA/chromosomes & controls all cellular activities">Menyimpan DNA/kromosom &amp; mengendalikan seluruh aktivitas sel</td>
+                    <td>✓</td><td>✓</td><td data-i18n-id="✗ (DNA bebas)" data-i18n-en="✗ (Free DNA)">✗ (DNA bebas)</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Mitokondria" data-i18n-en="Mitochondria">Mitokondria</td>
+                    <td data-i18n-id="Pusat respirasi seluler aerob yang melepaskan energi (ATP)" data-i18n-en="Site of aerobic respiration releasing energy (ATP)">Pusat respirasi seluler aerob yang melepaskan energi (ATP)</td>
+                    <td>✓</td><td>✓</td><td>✗</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Ribosom" data-i18n-en="Ribosomes">Ribosom</td>
+                    <td data-i18n-id="Tempat sintesis (penyusunan) protein & enzim sel" data-i18n-en="Site of protein and enzyme synthesis">Tempat sintesis (penyusunan) protein &amp; enzim sel</td>
+                    <td>✓</td><td>✓</td><td>✓ (70S)</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Dinding Sel" data-i18n-en="Cell Wall">Dinding Sel</td>
+                    <td data-i18n-id="Memberi bentuk tetap & mencegah sel pecah (tumbuhan = selulosa; bakteri = peptidoglikan)" data-i18n-en="Provides structural strength & prevents bursting (plant = cellulose; bacteria = peptidoglycan)">Memberi bentuk tetap &amp; mencegah sel pecah (tumbuhan = selulosa; bakteri = peptidoglikan)</td>
+                    <td>✗</td><td data-i18n-id="✓ (Selulosa)" data-i18n-en="✓ (Cellulose)">✓ (Selulosa)</td><td data-i18n-id="✓ (Peptido.)" data-i18n-en="✓ (Peptido.)">✓ (Peptido.)</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Kloroplas" data-i18n-en="Chloroplasts">Kloroplas</td>
+                    <td data-i18n-id="Mengandung klorofil penyerap cahaya untuk fotosintesis (bagian hijau saja!)" data-i18n-en="Contains chlorophyll trapping light for photosynthesis (green parts only!)">Mengandung klorofil penyerap cahaya untuk fotosintesis (bagian hijau saja!)</td>
+                    <td>✗</td><td data-i18n-id="✓ (Daun/batang)" data-i18n-en="✓ (Green parts)">✓ (Daun/batang)</td><td>✗</td>
+                  </tr>
+                  <tr>
+                    <td class="cell-emphasis" data-i18n-id="Vakuola Besar" data-i18n-en="Large Vacuole">Vakuola Besar</td>
+                    <td data-i18n-id="Menyimpan cairan sel (air, gula, garam) dan menjaga tekanan turgor sel" data-i18n-en="Stores cell sap (water, sugars, salts) and maintains turgor pressure">Menyimpan cairan sel (air, gula, garam) dan menjaga tekanan turgor sel</td>
+                    <td data-i18n-id="Kecil/sementara" data-i18n-en="Small/temporary">Kecil/sementara</td><td data-i18n-id="✓ (Besar tetap)" data-i18n-en="✓ (Large perm.)">✓ (Besar tetap)</td><td>✗</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="editorial-note" style="margin-top:24px">
+            <div class="editorial-note-title" data-i18n-id="Jebakan Klasik Ujian Cambridge · Kloroplas & Mitokondria" data-i18n-en="Classic Cambridge Exam Traps · Chloroplasts & Mitochondria">Jebakan Klasik Ujian Cambridge · Kloroplas &amp; Mitokondria</div>
+            <p data-i18n-html-id="Dua miskonsepsi paling sering menjebak siswa: <strong>(1)</strong> Sel tumbuhan tetap punya <strong>mitokondria</strong> dan melakukan respirasi <strong>24 jam sehari</strong> (siang dan malam!), bukan hanya fotosintesis! <strong>(2)</strong> Tidak semua sel tumbuhan memiliki kloroplas — <strong>sel akar &amp; umbi bawang di bawah tanah</strong> tidak terkena cahaya sehingga <strong>tidak berkloroplas</strong>!" data-i18n-html-en="Two traps catch students every exam season: <strong>(1)</strong> Plant cells STILL have <strong>mitochondria</strong> and respire <strong>24 hours a day</strong> (day and night!), not just photosynthesise! <strong>(2)</strong> Not every plant cell contains chloroplasts — <strong>underground root hair &amp; onion bulb cells</strong> receive no sunlight and have <strong>no chloroplasts</strong>!">
+              Dua miskonsepsi paling sering menjebak siswa: <strong>(1)</strong> Sel tumbuhan tetap punya <strong>mitokondria</strong> dan melakukan respirasi <strong>24 jam sehari</strong> (siang dan malam!), bukan hanya fotosintesis! <strong>(2)</strong> Tidak semua sel tumbuhan memiliki kloroplas — <strong>sel akar &amp; umbi bawang di bawah tanah</strong> tidak terkena cahaya sehingga <strong>tidak berkloroplas</strong>!
+            </p>
+          </div>
+
+          <div class="inline-check" data-inline-check="ch11-q1"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.2: SEL TERSPESIALISASI & TINGKAT ORGANISASI
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-2">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.2</span><span>·</span><span>SPECIALISED CELLS &amp; ORGANISATION</span></div>
+            <h2 data-i18n-html-id="Sel Terspesialisasi &amp; Hierarki Organisasi Kehidupan" data-i18n-html-en="Specialised Cells &amp; Levels of Biological Organisation">Sel Terspesialisasi &amp; Hierarki Organisasi Kehidupan</h2>
+            <div class="sec-en" data-i18n-id="Structure Matches Function · Cell → Tissue → Organ → System → Organism" data-i18n-en="Bentuk Sesuai Fungsi · Sel → Jaringan → Organ → Sistem Organ → Organisme">Structure Matches Function · Cell → Tissue → Organ → System → Organism</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Pada organisme multiseluler seperti manusia dan tumbuhan berbunga, tidak semua sel berbentuk kotak atau bulatan polos seperti di diagram dasar. Selama pertumbuhan, sel mengalami <strong>spesialisasi (diferensiasi)</strong> sehingga bentuk fisik, ukuran, dan jumlah organelnya disesuaikan persis dengan satu tugas spesifik — kaidah emas Biologi Cambridge: <strong><em>Structure Matches Function</em></strong>!" data-i18n-html-en="In multicellular organisms such as humans and flowering plants, cells rarely stay simple generic shapes. During development, cells undergo <strong>differentiation</strong> so their shape, size, and organelle counts match one specialised task — Biology’s golden rule: <strong><em>Structure Matches Function</em></strong>!">
+            Pada organisme multiseluler seperti manusia dan tumbuhan berbunga, tidak semua sel berbentuk kotak atau bulatan polos seperti di diagram dasar. Selama pertumbuhan, sel mengalami <strong>spesialisasi (diferensiasi)</strong> sehingga bentuk fisik, ukuran, dan jumlah organelnya disesuaikan persis dengan satu tugas spesifik — kaidah emas Biologi Cambridge: <strong><em>Structure Matches Function</em></strong>!
+          </p>
+
+          <!-- STUDIO 11.2: SPECIALISED CELLS EXPLORER -->
+          <div class="interactive-widget" id="specCellStudio">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge" data-i18n-id="STUDIO INTERAKTIF 11.2 · SEL TERSPESIALISASI CAMBRIDGE" data-i18n-en="INTERACTIVE STUDIO 11.2 · CAMBRIDGE SPECIALISED CELLS">STUDIO INTERAKTIF 11.2 · SEL TERSPESIALISASI CAMBRIDGE</span>
+                <h4 data-i18n-id="5 Sel Terspesialisasi Ikonik: Struktur & Adaptasinya" data-i18n-en="5 Iconic Specialised Cells: Structure & Adaptations">5 Sel Terspesialisasi Ikonik: Struktur &amp; Adaptasinya</h4>
+              </div>
+              <span class="mono-tag">7Bs.03</span>
+            </div>
+            <div class="widget-body" id="specCellMount"></div>
+          </div>
+
+          <p class="prose-p" style="margin-top:24px" data-i18n-html-id="Sel-sel yang telah terspesialisasi kemudian bergabung membentuk kerja sama bertingkat — <strong>Hierarki Organisasi Kehidupan</strong>:" data-i18n-html-en="Specialised cells then assemble into cooperative tiers — the <strong>Levels of Biological Organisation</strong>:">
+            Sel-sel yang telah terspesialisasi kemudian bergabung membentuk kerja sama bertingkat — <strong>Hierarki Organisasi Kehidupan</strong>:
+          </p>
+
+          <div class="concept-grid">
+            <article class="concept-card">
+              <div class="concept-index" data-i18n-id="Tingkat 1 → 2" data-i18n-en="Level 1 → 2">Tingkat 1 → 2</div>
+              <h4 data-i18n-id="Sel (Cell) → Jaringan (Tissue)" data-i18n-en="Cell → Tissue">Sel (Cell) → Jaringan (Tissue)</h4>
+              <p data-i18n-html-id="<strong>Jaringan</strong> adalah kumpulan sel sejenis dengan struktur dan fungsi yang sama. Contoh: jaringan otot jantung, jaringan epitel bersilia, atau jaringan <em>mesofil palisade</em> daun." data-i18n-html-en="A <strong>tissue</strong> is a group of similar cells sharing the same structure and function. Examples: cardiac muscle tissue, ciliated epithelium, or leaf <em>palisade mesophyll</em>."><strong>Jaringan</strong> adalah kumpulan sel sejenis dengan struktur dan fungsi yang sama. Contoh: jaringan otot jantung, jaringan epitel bersilia, atau jaringan <em>mesofil palisade</em> daun.</p>
+            </article>
+            <article class="concept-card">
+              <div class="concept-index" data-i18n-id="Tingkat 3 → 5" data-i18n-en="Level 3 → 5">Tingkat 3 → 5</div>
+              <h4 data-i18n-id="Organ → Sistem Organ → Organisme" data-i18n-en="Organ → Organ System → Organism">Organ → Sistem Organ → Organisme</h4>
+              <p data-i18n-html-id="<strong>Organ</strong> tersusun dari beberapa jaringan berbeda yang bekerja sama (mis. <em>Daun</em> tersusun dari epidermis + palisade + xilem + floem; <em>Jantung</em> dari jaringan otot + saraf + ikat). Kumpulan organ membentuk <strong>Sistem Organ</strong> (pencernaan, sirkulasi) hingga satu <strong>Organisme</strong> utuh." data-i18n-html-en="An <strong>organ</strong> combines several different tissues working together (e.g. a <em>Leaf</em> combines epidermis + palisade + xylem + phloem; a <em>Heart</em> combines muscle + nerve + connective tissues). Organs unite into <strong>Organ Systems</strong> forming a complete <strong>Organism</strong>."><strong>Organ</strong> tersusun dari beberapa jaringan berbeda yang bekerja sama (mis. <em>Daun</em> tersusun dari epidermis + palisade + xilem + floem; <em>Jantung</em> dari jaringan otot + saraf + ikat). Kumpulan organ membentuk <strong>Sistem Organ</strong> (pencernaan, sirkulasi) hingga satu <strong>Organisme</strong> utuh.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.3: PROKARIOTIK VS EUKARIOTIK
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-3">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.3</span><span>·</span><span>PROKARYOTES VS EUKARYOTES</span></div>
+            <h2 data-i18n-html-id="Sel Prokariotik vs Sel Eukariotik (Fondasi OSN)" data-i18n-html-en="Prokaryotic vs Eukaryotic Cells (OSN Core)">Sel Prokariotik vs Sel Eukariotik (Fondasi OSN)</h2>
+            <div class="sec-en" data-i18n-id="Nuclear Membrane, Plasmids, Ribosomes & Cell Scale" data-i18n-en="Membran Inti, Plasmid, Ribosom & Skala Ukuran Sel">Nuclear Membrane, Plasmids, Ribosomes &amp; Cell Scale</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Berdasarkan ada atau tidaknya <strong>membran pembungkus inti sel</strong>, seluruh kehidupan seluler terbelah menjadi dua rancangan besar: <strong>Prokariotik</strong> (<em>pro</em> = sebelum, <em>karyon</em> = inti) dan <strong>Eukariotik</strong> (<em>eu</em> = sejati). Perbedaan ini sangat sering diujikan di soal Cambridge IGCSE maupun <strong>OSN IPA SMP</strong>!" data-i18n-html-en="Based on whether genetic DNA is enclosed inside a <strong>nuclear membrane</strong>, all cellular life divides into two grand designs: <strong>Prokaryotes</strong> (<em>pro</em> = before, <em>karyon</em> = nucleus) and <strong>Eukaryotes</strong> (<em>eu</em> = true). This distinction is a favourite in Cambridge IGCSE and <strong>OSN Science Olympiad</strong> papers!">
+            Berdasarkan ada atau tidaknya <strong>membran pembungkus inti sel</strong>, seluruh kehidupan seluler terbelah menjadi dua rancangan besar: <strong>Prokariotik</strong> (<em>pro</em> = sebelum, <em>karyon</em> = inti) dan <strong>Eukariotik</strong> (<em>eu</em> = sejati). Perbedaan ini sangat sering diujikan di soal Cambridge IGCSE maupun <strong>OSN IPA SMP</strong>!
+          </p>
+
+          <div class="compare-grid">
+            <div class="compare-card caution">
+              <span class="box-tag" style="color:var(--accent-crimson)" data-i18n-id="SEL PROKARIOTIK (1 – 5 μm)" data-i18n-en="PROKARYOTIC CELLS (1 – 5 μm)">SEL PROKARIOTIK (1 – 5 μm)</span>
+              <h4 data-i18n-id="Tanpa Membran Inti Sejati" data-i18n-en="No True Membrane-Bound Nucleus">Tanpa Membran Inti Sejati</h4>
+              <ul>
+                <li data-i18n-html-id="<strong>DNA melingkar bebas</strong> berada di daerah sitoplasma bernama <em>nukleoid</em>; sering memiliki cincin DNA kecil ekstra bernama <strong>plasmid</strong>." data-i18n-html-en="<strong>Free circular DNA</strong> sits in a cytoplasmic region called the <em>nucleoid</em>; often carries extra small DNA rings called <strong>plasmids</strong>."><strong>DNA melingkar bebas</strong> berada di daerah sitoplasma bernama <em>nukleoid</em>; sering memiliki cincin DNA kecil ekstra bernama <strong>plasmid</strong>.</li>
+                <li data-i18n-html-id="<strong>Tidak memiliki organel bermembran</strong> (tanpa mitokondria, tanpa kloroplas, tanpa retikulum endoplasma) — namun <em>memiliki ribosom 70S</em> untuk sintesis protein." data-i18n-html-en="<strong>No membrane-bound organelles</strong> (no mitochondria or chloroplasts) — yet still contains <em>70S ribosomes</em> for protein synthesis."><strong>Tidak memiliki organel bermembran</strong> (tanpa mitokondria, tanpa kloroplas, tanpa retikulum endoplasma) — namun <em>memiliki ribosom 70S</em> untuk sintesis protein.</li>
+                <li data-i18n-html-id="<strong>Anggota:</strong> Eubacteria (<em>E. coli</em>, <em>Lactobacillus</em>, <em>Cyanobacteria</em>) &amp; Archaebacteria ekstremofil." data-i18n-html-en="<strong>Members:</strong> Eubacteria (<em>E. coli</em>, <em>Lactobacillus</em>, <em>Cyanobacteria</em>) &amp; extremophile Archaebacteria."><strong>Anggota:</strong> Eubacteria (<em>E. coli</em>, <em>Lactobacillus</em>, <em>Cyanobacteria</em>) &amp; Archaebacteria ekstremofil.</li>
+              </ul>
+            </div>
+            <div class="compare-card good">
+              <span class="box-tag" style="color:var(--accent-emerald)" data-i18n-id="SEL EUKARIOTIK (10 – 100 μm)" data-i18n-en="EUKARYOTIC CELLS (10 – 100 μm)">SEL EUKARIOTIK (10 – 100 μm)</span>
+              <h4 data-i18n-id="Memiliki Nukleus Sejati & Organel Lengkap" data-i18n-en="True Nucleus & Membrane-Bound Organelles">Memiliki Nukleus Sejati &amp; Organel Lengkap</h4>
+              <ul>
+                <li data-i18n-html-id="<strong>DNA linier (kromosom)</strong> tersimpan rapi terlindungi di dalam <strong>membran nukleus</strong> sejati." data-i18n-html-en="<strong>Linear DNA chromosomes</strong> are protected inside a double-layered <strong>nuclear membrane</strong>."><strong>DNA linier (kromosom)</strong> tersimpan rapi terlindungi di dalam <strong>membran nukleus</strong> sejati.</li>
+                <li data-i18n-html-id="<strong>Kaya organel bermembran:</strong> mitokondria, badan Golgi, retikulum endoplasma, vakuola, serta kloroplas pada tumbuhan &amp; alga." data-i18n-html-en="<strong>Rich in membrane-bound organelles:</strong> mitochondria, Golgi apparatus, ER, vacuoles, plus chloroplasts in plants &amp; algae."><strong>Kaya organel bermembran:</strong> mitokondria, badan Golgi, retikulum endoplasma, vakuola, serta kloroplas pada tumbuhan &amp; alga.</li>
+                <li data-i18n-html-id="<strong>Anggota:</strong> Seluruh Kingdom <strong>Protista, Fungi, Plantae, dan Animalia</strong> (baik uniseluler seperti <em>Amoeba</em>/ragi maupun multiseluler)." data-i18n-html-en="<strong>Members:</strong> All of <strong>Protista, Fungi, Plantae, and Animalia</strong> (both single-celled like <em>Amoeba</em>/yeast and multicellular)."><strong>Anggota:</strong> Seluruh Kingdom <strong>Protista, Fungi, Plantae, dan Animalia</strong> (baik uniseluler seperti <em>Amoeba</em>/ragi maupun multiseluler).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- STUDIO 11.3: PROKARYOTE VS EUKARYOTE CLASSIFIER -->
+          <div class="interactive-widget" id="prokEukClassifier">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge" data-i18n-id="STUDIO INTERAKTIF 11.3 · KLASIFIKATOR SEL" data-i18n-en="INTERACTIVE STUDIO 11.3 · CELL CLASSIFIER">STUDIO INTERAKTIF 11.3 · KLASIFIKATOR SEL</span>
+                <h4 data-i18n-id="Uji Cepat: Prokariotik atau Eukariotik?" data-i18n-en="Rapid Check: Prokaryote or Eukaryote?">Uji Cepat: Prokariotik atau Eukariotik?</h4>
+              </div>
+              <span class="mono-tag" id="peScoreBadge">0 / 6</span>
+            </div>
+            <div class="widget-body" id="peClassifierMount"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.4: MIKROSKOP CAHAYA & RUMUS PERBESARAN I = A × M
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-4">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.4</span><span>·</span><span>LIGHT MICROSCOPY &amp; MAGNIFICATION</span></div>
+            <h2 data-i18n-html-id="Mikroskop Cahaya &amp; Rumus Perbesaran (<em>I = A × M</em>)" data-i18n-html-en="Light Microscopy &amp; The Magnification Equation (<em>I = A × M</em>)">Mikroskop Cahaya &amp; Rumus Perbesaran (<em>I = A × M</em>)</h2>
+            <div class="sec-en" data-i18n-id="Compound Lenses, Micrometre Conversion & Focusing Protocol" data-i18n-en="Lensa Majemuk, Konversi Mikrometer & Prosedur Fokus Mikroskop">Compound Lenses, Micrometre Conversion &amp; Focusing Protocol</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Karena diameter sebagian besar sel berkisar antara <strong>10 hingga 100 mikrometer (μm)</strong> — sepersepuluh ketebalan sehelai rambut — mata telanjang tak mampu membedakannya. <strong>Mikroskop cahaya majemuk</strong> menggabungkan dua lensa cembung: <strong>lensa okuler</strong> (dekat mata, umumnya 10×) dan <strong>lensa objektif</strong> (dekat preparat: 4×, 10×, 40×). Total perbesaran adalah hasil kali keduanya, sedangkan ukuran nyata sel dihitung lewat segitiga rumus Cambridge <strong>I = A × M</strong>." data-i18n-html-en="Because most living cells measure just <strong>10 to 100 micrometres (μm)</strong> — a fraction of a human hair’s width — we rely on a <strong>compound light microscope</strong> combining two convex lenses: the <strong>eyepiece lens</strong> (commonly 10×) and an <strong>objective lens</strong> (4×, 10×, 40×). Total magnification multiplies both lenses, while actual specimen size is calculated via the Cambridge triangle <strong>I = A × M</strong>.">
+            Karena diameter sebagian besar sel berkisar antara <strong>10 hingga 100 mikrometer (μm)</strong> — sepersepuluh ketebalan sehelai rambut — mata telanjang tak mampu membedakannya. <strong>Mikroskop cahaya majemuk</strong> menggabungkan dua lensa cembung: <strong>lensa okuler</strong> (dekat mata, umumnya 10×) dan <strong>lensa objektif</strong> (dekat preparat: 4×, 10×, 40×). Total perbesaran adalah hasil kali keduanya, sedangkan ukuran nyata sel dihitung lewat segitiga rumus Cambridge <strong>I = A × M</strong>.
+          </p>
+
+          <div class="formula-plaque" style="margin:24px 0">
+            <div>
+              <div class="plaque-kicker" data-i18n-id="Persamaan Inti Mikroskopi Cambridge" data-i18n-en="Core Cambridge Microscopy Equations">Persamaan Inti Mikroskopi Cambridge</div>
+              <div class="formula-equation">M<sub>total</sub> = M<sub>okuler</sub> × M<sub>objektif</sub> &nbsp;|&nbsp; I = A × M &nbsp;|&nbsp; 1 mm = 1.000 μm</div>
+              <div class="formula-vars">
+                <div><code>I</code> <span data-i18n-id="Image size — panjang bayangan di foto/gambar (ubah ke μm dulu!)" data-i18n-en="Image size — measured length on photomicrograph (convert to μm first!)">Image size — panjang bayangan di foto/gambar (ubah ke μm dulu!)</span></div>
+                <div><code>A</code> <span data-i18n-id="Actual size — ukuran sel sebenarnya (A = I ÷ M)" data-i18n-en="Actual size — real biological cell size (A = I ÷ M)">Actual size — ukuran sel sebenarnya (A = I ÷ M)</span></div>
+                <div><code>M</code> <span data-i18n-id="Magnification — perbesaran total (M = I ÷ A, tanpa satuan)" data-i18n-en="Magnification — total magnification (M = I ÷ A, no units)">Magnification — perbesaran total (M = I ÷ A, tanpa satuan)</span></div>
+              </div>
+            </div>
+            <div class="formula-example" data-i18n-id="Aturan Emas Lab: Selalu mulai mengamati dari objektif terendah (4×) memakai makrometer (coarse focus). Saat berpindah ke objektif tinggi (40×), HANYA putar mikrometer (fine focus) agar kaca preparat tidak pecah!" data-i18n-en="Golden Lab Rule: Always start focusing on the lowest objective (4×) using the coarse focus knob. Once switched to high power (40×), ONLY use the fine focus knob so the lens never smashes the slide!">
+              Aturan Emas Lab: Selalu mulai mengamati dari objektif terendah (4×) memakai makrometer (coarse focus). Saat berpindah ke objektif tinggi (40×), HANYA putar mikrometer (fine focus) agar kaca preparat tidak pecah!
+            </div>
+          </div>
+
+          <!-- STUDIO 11.4: INTERACTIVE MICROSCOPE & I = A × M SIMULATOR -->
+          <div class="interactive-widget" id="microscopeLabWidget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge" data-i18n-id="STUDIO INTERAKTIF 11.4 · MIKROSKOP CAHAYA VIRTUAL" data-i18n-en="INTERACTIVE STUDIO 11.4 · VIRTUAL LIGHT MICROSCOPE">STUDIO INTERAKTIF 11.4 · MIKROSKOP CAHAYA VIRTUAL</span>
+                <h4 data-i18n-html-id="Simulator Lensa Majemuk, Fokus &amp; Kalkulator <em>I = A × M</em>" data-i18n-html-en="Compound Lens, Focus &amp; <em>I = A × M</em> Calculator">Simulator Lensa Majemuk, Fokus &amp; Kalkulator <em>I = A × M</em></h4>
+              </div>
+              <span class="mono-tag" style="text-transform:none">1 mm = 10³ μm</span>
+            </div>
+            <div class="widget-body" id="microscopeMount"></div>
+          </div>
+
+          <div class="inline-check" data-inline-check="ch11-q2"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.5: DIFUSI, OSMOSIS & LAB VIRTUAL + 3 MISI LAB
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-5">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.5</span><span>·</span><span>MEMBRANE TRANSPORT: DIFFUSION &amp; OSMOSIS</span></div>
+            <h2 data-i18n-html-id="Difusi, Osmosis &amp; Tekanan Turgor Sel" data-i18n-html-en="Diffusion, Osmosis &amp; Cellular Turgor Pressure">Difusi, Osmosis &amp; Tekanan Turgor Sel</h2>
+            <div class="sec-en" data-i18n-id="Hypotonic · Isotonic · Hypertonic · Turgid · Plasmolysis · Lysis" data-i18n-en="Hipotonik · Isotonik · Hipertonik · Turgid · Plasmolisis · Lisis">Hypotonic · Isotonic · Hypertonic · Turgid · Plasmolysis · Lysis</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Membran sel bersifat <strong>semipermeabel (<em>partially permeable</em>)</strong> — memiliki pori-pori molekuler sangat halus yang melewatkan molekul kecil seperti air (H₂O), oksigen (O₂), dan karbon dioksida (CO₂), tetapi menahan molekul besar seperti pati (amilum) dan protein. Dua proses transpor pasif (tanpa energi ATP) berikut menjaga kehidupan sel:" data-i18n-html-en="The cell membrane is <strong>partially permeable</strong> — microscopic pores let tiny molecules such as water (H₂O), oxygen (O₂), and carbon dioxide (CO₂) pass through, while blocking large molecules like starch and proteins. Two passive processes (requiring zero ATP energy) move substances across membranes:">
+            Membran sel bersifat <strong>semipermeabel (<em>partially permeable</em>)</strong> — memiliki pori-pori molekuler sangat halus yang melewatkan molekul kecil seperti air (H₂O), oksigen (O₂), dan karbon dioksida (CO₂), tetapi menahan molekul besar seperti pati (amilum) dan protein. Dua proses transpor pasif (tanpa energi ATP) berikut menjaga kehidupan sel:
+          </p>
+
+          <div class="compare-grid" style="margin-bottom:24px">
+            <div class="compare-card good">
+              <span class="box-tag" style="color:var(--accent-emerald)" data-i18n-id="DIFUSI (DIFFUSION)" data-i18n-en="DIFFUSION">DIFUSI (DIFFUSION)</span>
+              <h4 data-i18n-id="Perpindahan Partikel Zat Terlarut / Gas" data-i18n-en="Net Movement of Solute or Gas Particles">Perpindahan Partikel Zat Terlarut / Gas</h4>
+              <ul>
+                <li data-i18n-html-id="Partikel berpindah acak dari <strong>konsentrasi tinggi → konsentrasi rendah</strong> menuruni gradien konsentrasi." data-i18n-html-en="Particles spread randomly from <strong>higher concentration → lower concentration</strong> down a concentration gradient.">Partikel berpindah acak dari <strong>konsentrasi tinggi → konsentrasi rendah</strong> menuruni gradien konsentrasi.</li>
+                <li data-i18n-html-id="<strong>Contoh Biologis:</strong> difusi O₂ dari alveolus ke darah; masuknya CO₂ melalui stomata ke dalam daun; bau parfum menyebar di ruangan." data-i18n-html-en="<strong>Biological Examples:</strong> O₂ diffusing from alveoli into blood; CO₂ entering leaves via stomata; perfume spreading across a room."><strong>Contoh Biologis:</strong> difusi O₂ dari alveolus ke darah; masuknya CO₂ melalui stomata ke dalam daun; bau parfum menyebar di ruangan.</li>
+              </ul>
+            </div>
+            <div class="compare-card caution">
+              <span class="box-tag" style="color:var(--accent-crimson)" data-i18n-id="OSMOSIS (KHUSUS MOLEKUL AIR!)" data-i18n-en="OSMOSIS (WATER MOLECULES ONLY!)">OSMOSIS (KHUSUS MOLEKUL AIR!)</span>
+              <h4 data-i18n-id="Difusi Khusus Air Menembus Membran Semipermeabel" data-i18n-en="Water Diffusion Across a Partially Permeable Membrane">Difusi Khusus Air Menembus Membran Semipermeabel</h4>
+              <ul>
+                <li data-i18n-html-id="<strong>Molekul AIR</strong> berpindah dari <strong>larutan encer (hipotonik, potensial air tinggi) → larutan pekat (hipertonik, potensial air rendah)</strong> melalui membran semipermeabel." data-i18n-html-en="<strong>WATER molecules</strong> move from a <strong>dilute solution (hypotonic, high water potential) → concentrated solution (hypertonic, low water potential)</strong> across a partially permeable membrane."><strong>Molekul AIR</strong> berpindah dari <strong>larutan encer (hipotonik, potensial air tinggi) → larutan pekat (hipertonik, potensial air rendah)</strong> melalui membran semipermeabel.</li>
+                <li data-i18n-html-id="<strong>Efek pada Sel Tumbuhan:</strong> Hipotonik → <em>Turgid</em> (segar kokoh, tidak pecah karena dinding sel!); Hipertonik → <em>Plasmolisis</em> (membran lepas dari dinding sel)." data-i18n-html-en="<strong>Plant Cell Effects:</strong> Hypotonic → <em>Turgid</em> (firm, prevented from bursting by cell wall!); Hypertonic → <em>Plasmolysis</em> (membrane pulls away from cell wall)."><strong>Efek pada Sel Tumbuhan:</strong> Hipotonik → <em>Turgid</em> (segar kokoh, tidak pecah karena dinding sel!); Hipertonik → <em>Plasmolisis</em> (membran lepas dari dinding sel).</li>
+                <li data-i18n-html-id="<strong>Efek pada Sel Hewan:</strong> Hipotonik → <em>Lisis</em> (pecah!); Isotonik → Normal; Hipertonik → <em>Krenasi</em> (mengerut)." data-i18n-html-en="<strong>Animal Cell Effects:</strong> Hypotonic → <em>Lysis</em> (bursts!); Isotonic → Normal; Hypertonic → <em>Crenation</em> (shrivels)."><strong>Efek pada Sel Hewan:</strong> Hipotonik → <em>Lisis</em> (pecah!); Isotonik → Normal; Hipertonik → <em>Krenasi</em> (mengerut).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- VIRTUAL LAB 11.5: EXISTING OSMOSIS SIMULATOR + 3 GUIDED MISSIONS -->
+          <div id="mountOsmosisLab" style="margin:24px 0"></div>
+          <div id="ch11MissionsMount" style="margin:0 0 26px"></div>
+
+          <div class="inline-check" data-inline-check="ch11-q3"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.6: KLASIFIKASI 5 KINGDOM, ARCHAEA & BINOMIAL
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-6">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.6</span><span>·</span><span>CLASSIFICATION, FIVE KINGDOMS &amp; TAXONOMY</span></div>
+            <h2 data-i18n-html-id="Klasifikasi 5 Kingdom, Archaebacteria &amp; Binomial Nomenklatur" data-i18n-html-en="Five Kingdoms, Archaebacteria &amp; Binomial Nomenclature">Klasifikasi 5 Kingdom, Archaebacteria &amp; Binomial Nomenklatur</h2>
+            <div class="sec-en" data-i18n-id="Linnaean Hierarchy, Dichotomous Keys & Extremophiles (OSN-K 2025)" data-i18n-en="Hierarki Linnaeus, Kunci Determinasi Dikotomis & Ekstremofil (OSN-K 2025)">Linnaean Hierarchy, Dichotomous Keys &amp; Extremophiles (OSN-K 2025)</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Dengan lebih dari <strong>8,7 juta spesies</strong> di Bumi, ahli biologi memerlukan sistem pengelompokan universal yang disebut <strong>Taksonomi</strong>. <strong>Carolus Linnaeus</strong> (1735) menyusun 7 tingkat hierarki takson dari paling luas ke paling spesifik — hafalkan jembatan keledai internasionalnya: <strong><em>King Philip Came Over For Good Soup</em></strong> (<strong>Kingdom → Filum/Divisi → Kelas → Ordo → Famili → Genus → Spesies</strong>). Semakin rendah tingkat takson yang sama, semakin banyak persamaan ciri dan semakin dekat hubungan kekerabatannya!" data-i18n-html-en="With an estimated <strong>8.7 million species</strong> on Earth, biologists rely on a universal naming and grouping system called <strong>Taxonomy</strong>. <strong>Carl Linnaeus</strong> (1735) arranged 7 nested ranks from broadest to most specific — remember the classic mnemonic: <strong><em>King Philip Came Over For Good Soup</em></strong> (<strong>Kingdom → Phylum → Class → Order → Family → Genus → Species</strong>). The lower the shared rank, the closer the evolutionary relationship!">
+            Dengan lebih dari <strong>8,7 juta spesies</strong> di Bumi, ahli biologi memerlukan sistem pengelompokan universal yang disebut <strong>Taksonomi</strong>. <strong>Carolus Linnaeus</strong> (1735) menyusun 7 tingkat hierarki takson dari paling luas ke paling spesifik — hafalkan jembatan keledai internasionalnya: <strong><em>King Philip Came Over For Good Soup</em></strong> (<strong>Kingdom → Filum/Divisi → Kelas → Ordo → Famili → Genus → Spesies</strong>). Semakin rendah tingkat takson yang sama, semakin banyak persamaan ciri dan semakin dekat hubungan kekerabatannya!
+          </p>
+
+          <div class="editorial-note">
+            <div class="editorial-note-title" data-i18n-id="3 Aturan Emas Binomial Nomenklatur (Nama Ilmiah 2 Kata)" data-i18n-en="3 Golden Rules of Binomial Nomenclature (Two-Word Scientific Names)">3 Aturan Emas Binomial Nomenklatur (Nama Ilmiah 2 Kata)</div>
+            <p data-i18n-html-id="Contoh standar: <strong><em>Oryza sativa</em></strong> (padi) dan <strong><em>Panthera tigris</em></strong> (harimau). <strong>(1)</strong> Kata pertama adalah <strong>Genus</strong> (huruf pertama WAJIB KAPITAL). <strong>(2)</strong> Kata kedua adalah <strong>penunjuk spesies</strong> (seluruhnya huruf kecil). <strong>(3)</strong> Dicetak <strong><em>miring</em></strong> bila diketik, atau <u>digarisbawahi</u> <u>terpisah</u> bila ditulis tangan!" data-i18n-html-en="Standard examples: <strong><em>Oryza sativa</em></strong> (rice) and <strong><em>Panthera tigris</em></strong> (tiger). <strong>(1)</strong> The first word is the <strong>Genus</strong> (initial letter CAPITALISED). <strong>(2)</strong> The second word is the <strong>species epithet</strong> (all lowercase). <strong>(3)</strong> Formatted in <strong><em>italics</em></strong> in print, or <u>underlined</u> <u>separately</u> by hand!">
+              Contoh standar: <strong><em>Oryza sativa</em></strong> (padi) dan <strong><em>Panthera tigris</em></strong> (harimau). <strong>(1)</strong> Kata pertama adalah <strong>Genus</strong> (huruf pertama WAJIB KAPITAL). <strong>(2)</strong> Kata kedua adalah <strong>penunjuk spesies</strong> (seluruhnya huruf kecil). <strong>(3)</strong> Dicetak <strong><em>miring</em></strong> bila diketik, atau <u>digarisbawahi</u> <u>terpisah</u> bila ditulis tangan!
+            </p>
+          </div>
+
+          <!-- STUDIO 11.6: 5-KINGDOM MATRIX & DICHOTOMOUS KEY TRAINER -->
+          <div class="interactive-widget" id="kingdomExplorerWidget">
+            <div class="widget-header">
+              <div>
+                <span class="lab-badge" data-i18n-id="STUDIO INTERAKTIF 11.6 · KLASIFIKASI 5 KINGDOM & KUNCI DIKOTOMIS" data-i18n-en="INTERACTIVE STUDIO 11.6 · FIVE KINGDOMS & DICHOTOMOUS KEY">STUDIO INTERAKTIF 11.6 · KLASIFIKASI 5 KINGDOM &amp; KUNCI DIKOTOMIS</span>
+                <h4 data-i18n-id="Atlas 5 Kingdom (+ Archaea OSN 2025) & Kunci Determinasi" data-i18n-en="Five-Kingdom Atlas (+ Archaea OSN 2025) & Dichotomous Key">Atlas 5 Kingdom (+ Archaea OSN 2025) &amp; Kunci Determinasi</h4>
+              </div>
+              <span class="mono-tag">WHITTAKER · WOESE</span>
+            </div>
+            <div class="widget-body" id="kingdomExplorerMount"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION VIDEO: CAMBRIDGE ENGLISH YOUTUBE SCREENING SALON
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-video">
+          <div id="ch11VideoSalonMount"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.7: CONTOH SOAL BERTAHAP (WORKED EXAMPLES)
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-7">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.7</span><span>·</span><span>CAMBRIDGE &amp; OSN WORKED EXAMPLES</span></div>
+            <h2 data-i18n-id="Contoh Soal & Pembahasan Bertahap" data-i18n-en="Worked Examples & Step-by-Step Solutions">Contoh Soal &amp; Pembahasan Bertahap</h2>
+            <div class="sec-en">Guided Step-by-Step Problem Solving Studio</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Latih analisis kuantitatif dan penalaran Biologi melalui 5 contoh soal kunci Cambridge &amp; OSN IPA berikut. Klik <strong>“Buka Langkah 1 →”</strong> bertahap untuk mengecek strategi jawabanmu:" data-i18n-html-en="Sharpen quantitative microscopy, osmosis graph reading, and taxonomic reasoning across 5 Cambridge &amp; OSN worked examples. Click <strong>“Reveal Step 1 →”</strong> step by step to verify your method:">
+            Latih analisis kuantitatif dan penalaran Biologi melalui 5 contoh soal kunci Cambridge &amp; OSN IPA berikut. Klik <strong>“Buka Langkah 1 →”</strong> bertahap untuk mengecek strategi jawabanmu:
+          </p>
+
+          <div class="worked-list" id="workedExamplesList"></div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 11.8: LATSOL BERJENJANG KHUSUS BAB 11 (12 SOAL)
+             ================================================================ -->
+        <section class="prose-section" id="sec-11-8">
+          <div class="sec-header">
+            <div class="sec-kicker"><span>§ 11.8</span><span>·</span><span>CHAPTER 11 ASSESSMENT</span></div>
+            <h2 data-i18n-id="Latihan Soal Berjenjang · Bab 11 (12 Soal)" data-i18n-en="Tiered Assessment · Chapter 11 (12 Questions)">Latihan Soal Berjenjang · Bab 11 (12 Soal)</h2>
+            <div class="sec-en">Core · Extended · Challenge · OSN IPA (Cambridge Checkpoint Style)</div>
+          </div>
+
+          <p class="prose-p" data-i18n-html-id="Uji seluruh pemahamanmu tentang <strong>Organel Sel, Sel Terspesialisasi, Mikroskop (I = A × M), Osmosis, Archaebacteria, Fungi, dan Taksonomi</strong> melalui 12 soal 4-jenjang khusus Bab 11." data-i18n-html-en="Test your mastery of <strong>Cell Organelles, Specialised Cells, Microscopy (I = A × M), Osmosis, Archaebacteria, Fungi, and Taxonomy</strong> across 12 bilingual 4-tier questions.">
+            Uji seluruh pemahamanmu tentang <strong>Organel Sel, Sel Terspesialisasi, Mikroskop (I = A × M), Osmosis, Archaebacteria, Fungi, dan Taksonomi</strong> melalui 12 soal 4-jenjang khusus Bab 11.
+          </p>
+
+          <div class="filter-pills" id="chQuizTierPills" style="margin-bottom:18px">
+            <button type="button" class="filter-pill active" data-tier="all" data-i18n-id="Semua Jenjang (12)" data-i18n-en="All Tiers (12)">Semua Jenjang (12)</button>
+            <button type="button" class="filter-pill" data-tier="core">Level I · Core (3)</button>
+            <button type="button" class="filter-pill" data-tier="extended">Level II · Extended (3)</button>
+            <button type="button" class="filter-pill" data-tier="challenge">Level III · Challenge (3)</button>
+            <button type="button" class="filter-pill" data-tier="osn">Level IV · OSN (3)</button>
+          </div>
+
+          <div class="quiz-toolbar" style="margin-bottom:18px">
+            <div class="quiz-stats-inline">
+              <div class="q-stat"><span data-i18n-id="Benar" data-i18n-en="Correct">Benar</span><strong id="chQCorrect">0</strong></div>
+              <div class="q-stat"><span data-i18n-id="Dijawab" data-i18n-en="Answered">Dijawab</span><strong id="chQAttempted">0/12</strong></div>
+              <div class="q-stat"><span data-i18n-id="Akurasi" data-i18n-en="Accuracy">Akurasi</span><strong id="chQAcc">0%</strong></div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="chResetQuizBtn" data-i18n-id="Ulangi Latihan Bab 11" data-i18n-en="Reset Chapter 11 Quiz">Ulangi Latihan Bab 11</button>
+          </div>
+
+          <div class="quiz-arena" id="chQuizArena"></div>
+        </section>
+
+        <!-- BOTTOM CHAPTER NAVIGATION -->
+        <nav class="chapter-next-bar" aria-label="Navigasi antar bab">
+          <a href="bab.html?unit=space" class="nav-card-link">
+            <span class="nav-card-dir" data-i18n-id="← Kembali ke Bab 10" data-i18n-en="← Previous: Chapter 10">← Kembali ke Bab 10</span>
+            <span class="nav-card-title" data-i18n-id="Elektromagnetisme & Antariksa" data-i18n-en="Electromagnetism & Earth in Space">Elektromagnetisme &amp; Antariksa</span>
+          </a>
+          <a href="bab.html?unit=bio-plants" class="nav-card-link align-right">
+            <span class="nav-card-dir" data-i18n-id="Lanjut ke Bab 12 →" data-i18n-en="Next: Chapter 12 →">Lanjut ke Bab 12 →</span>
+            <span class="nav-card-title" data-i18n-id="Fotosintesis & Transportasi Tumbuhan" data-i18n-en="Photosynthesis & Plant Transport">Fotosintesis &amp; Transportasi Tumbuhan</span>
+          </a>
+        </nav>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ==================== PROGRESS MODAL ==================== -->
+  <div class="modal-backdrop" id="progressModal" hidden role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Scholar's Record</span>
+          <h3 id="progressModalTitle">Laporan Penguasaan IPA SMP</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeProgressModal" aria-label="Tutup laporan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="progressModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllProgressBtn">Reset Semua Progres</button>
+        <button type="button" class="btn btn-primary btn-sm" id="closeProgressOkBtn">Lanjut Belajar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0">
+      <span data-i18n-html-id="© 2026 Scientia SMP · Bab 11: Biologi Sel, Mikroskop, Osmosis &amp; Klasifikasi · Author: Khusni Ja'far (<a href=&quot;https://khusniacademy.netlify.app&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;footer-author-link&quot;>Khusni Academy</a>)" data-i18n-html-en="© 2026 Scientia SMP · Ch. 11: Cell Biology, Microscopy, Osmosis &amp; Classification · Author: Khusni Ja'far (<a href=&quot;https://khusniacademy.netlify.app&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;footer-author-link&quot;>Khusni Academy</a>)">© 2026 Scientia SMP · Bab 11: Biologi Sel, Mikroskop, Osmosis &amp; Klasifikasi · Author: Khusni Ja'far (<a href="https://khusniacademy.netlify.app" target="_blank" rel="noopener noreferrer" class="footer-author-link">Khusni Academy</a>)</span>
+      <span class="mono-tag">SYLLABUS 0893 · 7Bs–7Bp</span>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/chapter-biologi-sel.js"></script>
+</body>
+</html>

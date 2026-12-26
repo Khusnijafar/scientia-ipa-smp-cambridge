@@ -1286,6 +1286,44 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Keduanya (hewan & tumbuhan) sama-sama memiliki membran sel, sitoplasma, nukleus, ribosom, dan mitokondria!'
   },
   {
+    id: 'q15-c2',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'core',
+    syllabusRef: '7Bs.02',
+    marks: '1 mark',
+    question: 'Organel sel manakah yang berfungsi sebagai pusat respirasi seluler aerob untuk melepaskan energi (ATP), dan mengapa sel otot jantung memiliki jumlah organel ini sangat banyak?',
+    options: [
+      'Vakuola; karena sel otot menyimpan banyak air',
+      'Mitokondria; karena sel otot jantung terus berkontraksi sehingga membutuhkan energi sangat besar',
+      'Kloroplas; karena sel otot berfotosintesis di dalam dada',
+      'Dinding sel; karena otot harus kaku seperti kayu'
+    ],
+    answer: 1,
+    hint: 'Dijuluki “powerhouse of the cell” — tempat glukosa + oksigen melepaskan energi bagi kerja sel!',
+    explanation: 'Mitokondria adalah tempat respirasi aerob yang melepaskan energi ATP dari glukosa. Sel yang aktif secara metabolik seperti sel otot jantung, sel saraf, dan sel sperma dipenuhi ratusan hingga ribuan mitokondria.',
+    examinerTip: 'Di ujian Cambridge, tulis “releases energy (melepaskan energi)”, bukan “creates/makes energy (menciptakan energi)”!'
+  },
+  {
+    id: 'q15-c3',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'core',
+    syllabusRef: '7Bp.03 · Binomial',
+    marks: '1 mark',
+    question: 'Manakah penulisan nama ilmiah harimau menurut aturan Binomial Nomenklatur Carolus Linnaeus yang BENAR?',
+    options: [
+      'panthera Tigris',
+      'Panthera tigris (dicetak miring atau digarisbawahi terpisah)',
+      'PANTHERA TIGRIS',
+      'Panthera Tigris (tegak tanpa garis bawah)'
+    ],
+    answer: 1,
+    hint: 'Kata pertama = Genus (diawali huruf kapital); kata kedua = penunjuk spesies (huruf kecil semua); seluruhnya dicetak miring atau digarisbawahi terpisah.',
+    explanation: 'Sesuai aturan Binomial Nomenclature: kata pertama Genus diawali huruf kapital (Panthera), kata kedua spesies berhuruf kecil semua (tigris), dan ditulis miring (italics) atau digarisbawahi terpisah jika ditulis tangan.',
+    examinerTip: 'Jika menulis tangan di lembar ujian, garis bawahi Genus dan spesies secara TERPISAH (bukan satu garis panjang tersambung)!'
+  },
+  {
     id: 'q15-e1',
     unitId: 'bio-cells',
     unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
@@ -1299,6 +1337,44 @@ export const TIERED_QUIZZES = [
     hint: 'Hitung perbesaran total M = 10 × 40 = 400×, lalu ubah 48 mm menjadi 48.000 μm sebelum dibagi 400.',
     explanation: 'M_total = 10 × 40 = 400×. Ukuran gambar I = 48 mm = 48.000 μm. Ukuran sebenarnya A = I / M = 48.000 / 400 = 120 μm (0,12 mm).',
     examinerTip: 'Di ujian Cambridge, selalu ubah mm ke μm (× 1.000) sejak awal agar bebas kesalahan koma desimal!'
+  },
+  {
+    id: 'q15-e2',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'extended',
+    syllabusRef: '7Bs.03 · Specialised Cells',
+    marks: '2 marks',
+    question: 'Manakah pasangan adaptasi struktur dan fungsi sel terspesialisasi (specialised cell) yang PALING TEPAT?',
+    options: [
+      'Sel rambut akar memiliki banyak kloroplas untuk berfotosintesis di dalam tanah gelap.',
+      'Sel darah merah matang tidak memiliki nukleus dan berbentuk cakram bikonkaf agar memuat lebih banyak hemoglobin & luas permukaan difusi O₂ besar.',
+      'Sel saraf (neuron) berbentuk bulat pendek tanpa akson agar impuls melambat.',
+      'Sel palisade daun tidak memiliki kloroplas sama sekali.'
+    ],
+    answer: 1,
+    hint: 'Ingat prinsip Biologi Cambridge: “Structure matches Function” — sel rambut akar di tanah gelap tidak butuh kloroplas!',
+    explanation: 'Sel darah merah (eritrosit) matang tidak berinti agar ruang bagi hemoglobin pengikat O₂ maksimal, serta berbentuk bikonkaf untuk memperbesar rasio luas permukaan terhadap volume saat difusi oksigen.',
+    examinerTip: 'Sel rambut akar (root hair cell) TIDAK punya kloroplas karena berada di bawah tanah tanpa cahaya, tetapi punya tonjolan panjang memperluas penyerapan air!'
+  },
+  {
+    id: 'q15-e3',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'extended',
+    syllabusRef: '7Bs.04 · Organisation',
+    marks: '2 marks',
+    question: 'Urutan tingkat organisasi kehidupan dari yang paling sederhana hingga paling kompleks adalah Sel → Jaringan → Organ → Sistem Organ → Organisme. Manakah contoh yang tepat secara berurutan untuk Jaringan dan Organ pada tumbuhan?',
+    options: [
+      'Jaringan: Daun | Organ: Kloroplas',
+      'Jaringan: Mesofil palisade (kumpulan sel sejenis) | Organ: Daun (gabungan beberapa jaringan bekerja bersama)',
+      'Jaringan: Organisme pohon mangga | Organ: Membran sel',
+      'Jaringan: Akar | Organ: Sel rambut akar'
+    ],
+    answer: 1,
+    hint: 'Jaringan = kumpulan sel sejenis dengan fungsi sama; Organ = gabungan beberapa jaringan berbeda yang menjalankan fungsi tertentu.',
+    explanation: 'Mesofil palisade adalah jaringan (kumpulan sel palisade serupa), sedangkan Daun adalah organ karena tersusun dari beberapa jaringan berbeda (epidermis, palisade, spons, xilem, dan floem).',
+    examinerTip: 'Jangan tertukar antara Organel (bagian dalam sel seperti kloroplas) dengan Organ (bagian tubuh seperti daun atau jantung)!'
   },
   {
     id: 'q15-ch1',
@@ -1321,6 +1397,40 @@ export const TIERED_QUIZZES = [
     examinerTip: 'Tulis secara spesifik “molekul air berpindah melalui membran semipermeabel” untuk meraih nilai penuh Cambridge!'
   },
   {
+    id: 'q15-ch2',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'challenge',
+    syllabusRef: '8Bs · Osmosis Contrast',
+    marks: '3 marks',
+    question: 'Seorang siswa meneteskan air suling murni (0% garam, hipotonik) ke dua preparat berbeda: sel darah merah manusia dan sel epidermis bawang merah. Mengapa sel darah merah pecah (lisis) sedangkan sel bawang merah tetap utuh dan kokoh (turgid)?',
+    options: [
+      'Air hanya dapat masuk ke sel hewan, tidak dapat masuk ke sel tumbuhan.',
+      'Sel tumbuhan memiliki dinding sel selulosa yang kuat menahan tekanan turgor dari air yang masuk, sedangkan sel hewan hanya dibatasi membran sel lentur.',
+      'Sel darah merah tidak memiliki sitoplasma sehingga mudah sobek.',
+      'Kloroplas bawang merah langsung menguapkan air keluar.'
+    ],
+    answer: 1,
+    hint: 'Bandingkan lapisan pelindung terluar sel tumbuhan vs sel hewan saat air mengalir masuk secara osmosis!',
+    explanation: 'Pada larutan hipotonik (air murni), air masuk ke kedua sel lewat osmosis. Sel tumbuhan terlindungi dinding sel selulosa yang kaku sehingga menjadi turgid tanpa pecah, sedangkan sel darah merah tidak punya dinding sel sehingga membengkak hingga membran pecah (hemolisis/lisis).',
+    examinerTip: 'Inilah alasan infus medis di rumah sakit memakai larutan garam isotonik 0,9% NaCl, bukan air murni!'
+  },
+  {
+    id: 'q15-ch3',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'challenge',
+    syllabusRef: 'Cambridge Practical · Osmosis',
+    marks: '3 marks',
+    question: 'Data percobaan osmosis silinder kentang dalam larutan sukrosa: pada 0,0 M massa naik +14%; pada 0,2 M naik +5%; pada 0,4 M turun −3%; pada 0,6 M turun −12%. Berapakah taksiran konsentrasi larutan ISOTONIK dengan cairan sel kentang?',
+    context: 'Titik isotonik tercapai saat perubahan massa (Δm) = 0% (tidak ada perpindahan air neto).',
+    options: ['0,0 M (air murni)', 'Sekitar 0,32 M (antara 0,2 M dan 0,4 M)', '0,60 M', 'Lebih dari 1,0 M'],
+    answer: 1,
+    hint: 'Lihat di antara dua konsentrasi manakah perubahan massa berubah tanda dari positif (+5%) menjadi negatif (−3%)!',
+    explanation: 'Karena Δm berubah dari +5% (di 0,2 M) menjadi −3% (di 0,4 M), garis kurva memotong sumbu Δm = 0% pada sekitar 0,32–0,33 M. Di titik isotonik ini, laju air masuk sama persis dengan laju air keluar.',
+    examinerTip: 'Membaca titik potong sumbu X (0% mass change) pada grafik osmosis kentang adalah keterampilan wajib Cambridge Checkpoint & IGCSE!'
+  },
+  {
     id: 'q15-osn1',
     unitId: 'bio-cells',
     unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
@@ -1338,6 +1448,44 @@ export const TIERED_QUIZZES = [
     hint: 'Kelompok prokariotik purba dengan komposisi dinding sel tanpa peptidoglikan yang tahan lingkungan ekstrem.',
     explanation: 'Archaebacteria (Archaea) adalah prokariotik uniseluler yang mampu bertahan di lingkungan ekstrem seperti suhu tinggi (termoasidofil), kadar garam tinggi (halofil), maupun lingkungan anaerob penghasil metana (metanogen).',
     examinerTip: 'Bedakan Eubacteria (berdinding peptidoglikan, lingkungan umum) dengan Archaebacteria (tanpa peptidoglikan, ekstremofil).'
+  },
+  {
+    id: 'q15-osn2',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN Bio · 5 Kingdom',
+    marks: '4 marks (OSN)',
+    question: 'Mengapa jamur (Kingdom Fungi, misalnya Rhizopus dan jamur merang) dikeluarkan dari Kingdom Plantae meskipun sama-sama memiliki dinding sel dan tumbuh menetap di tanah?',
+    options: [
+      'Karena jamur adalah sel prokariotik tanpa membran inti.',
+      'Karena jamur tidak memiliki klorofil (heterotrof penyerap/saprofit) dan dinding selnya tersusun dari KITIN, bukan selulosa.',
+      'Karena jamur tidak mampu berkembang biak dengan spora.',
+      'Karena jamur hanya hidup di dalam air laut.'
+    ],
+    answer: 1,
+    hint: 'Bandingkan bahan penyusun dinding sel (selulosa vs kitin) dan cara memperoleh makanan (autotrof vs heterotrof)!',
+    explanation: 'Fungi bersifat eukariotik namun TIDAK berklorofil (heterotrof yang mencerna bahan organik di luar sel lalu menyerapnya), tubuhnya berupa hifa/miselium, dan dinding selnya tersusun atas KITIN (bukan selulosa seperti Plantae).',
+    examinerTip: 'Hafalkan bahan dinding sel lintas kingdom: Plantae = Selulosa; Fungi = Kitin; Eubacteria = Peptidoglikan; Animalia = Tidak berdinding sel!'
+  },
+  {
+    id: 'q15-osn3',
+    unitId: 'bio-cells',
+    unitLabel: 'Bab 11 · Sel & Klasifikasi (Biologi)',
+    tier: 'osn',
+    syllabusRef: 'OSN Bio · Taksonomi',
+    marks: '4 marks (OSN)',
+    question: 'Perhatikan tiga spesies kucing berikut: (1) Felis catus, (2) Felis silvestris, dan (3) Panthera leo (singa). Kesimpulan taksonomi yang PASTI BENAR berdasarkan tata nama ilmiahnya adalah...',
+    options: [
+      'Felis catus lebih berkerabat dekat dengan Panthera leo dibandingkan dengan Felis silvestris.',
+      'Felis catus dan Felis silvestris berada dalam Genus yang sama (Felis), sehingga otomatis berada pada Famili, Ordo, Kelas, Filum, dan Kingdom yang sama.',
+      'Ketiga spesies tidak dapat dikelompokkan dalam Kingdom Animalia yang sama.',
+      'Felis catus dan Felis silvestris pasti merupakan satu spesies identik.'
+    ],
+    answer: 1,
+    hint: 'Kata pertama pada nama ilmiah menunjukkan GENUS. Jika dua spesies berbagi takson Genus yang sama, bagaimana seluruh takson di atas Genus?',
+    explanation: 'Felis catus dan Felis silvestris sama-sama termasuk Genus Felis (kata depan sama), sehingga kekerabatannya jauh lebih dekat dibanding terhadap Panthera leo — dan setiap organisme satu Genus pasti berbagi seluruh hierarki takson di atasnya (Famili Felidae → Ordo Carnivora → Kelas Mammalia → Filum Chordata → Kingdom Animalia).',
+    examinerTip: 'Urutan hierarki takson: K – P/D – C – O – F – G – S (“King Philip Came Over For Good Soup”)!'
   },
 
   /* ===================== BAB 12: BIOLOGI — FOTOSINTESIS & TRANSPORTASI ===================== */
