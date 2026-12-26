@@ -200,7 +200,11 @@ export function applyStaticI18n() {
   // Bilingual brand subtitle & button accessible labels
   document.querySelectorAll('.brand-subtitle').forEach((el) => {
     if (el.textContent.includes('0893')) {
-      el.textContent = en ? 'Cambridge 0893 · Physics · Biology · Chemistry' : 'Cambridge 0893 · Fisika · Biologi · Kimia';
+      if (el.closest('.site-header')) {
+        el.textContent = en ? 'Cambridge 0893 · Science' : 'Cambridge 0893 · IPA SMP';
+      } else {
+        el.textContent = en ? 'Cambridge 0893 · Physics · Biology · Chemistry' : 'Cambridge 0893 · Fisika · Biologi · Kimia';
+      }
     }
   });
   const progBtn = document.getElementById('openProgressBtn');

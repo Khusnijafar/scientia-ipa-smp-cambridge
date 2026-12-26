@@ -964,6 +964,56 @@ function initKingdomExplorer() {
 }
 
 /* ==========================================================================
+   3D ATLAS PLATES — INTERACTIVE PIN ↔ LEGEND HIGHLIGHTING
+   ========================================================================== */
+function initAtlasPlates() {
+  document.querySelectorAll('[data-atlas-block]').forEach((block) => {
+    const toggleBtn = block.querySelector('[data-toggle-pins]');
+    const updateToggleText = () => {
+      if (!toggleBtn) return;
+      const hidden = block.classList.contains('pins-hidden');
+      const en = isEn();
+      toggleBtn.textContent = hidden
+        ? (en ? 'Show Numbers' : 'Tampilkan Nomor')
+        : (en ? 'Hide Numbers' : 'Sembunyikan Nomor');
+    };
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        block.classList.toggle('pins-hidden');
+        updateToggleText();
+      });
+      onLangChange(updateToggleText);
+    }
+
+    block.querySelectorAll('[data-atlas-card]').forEach((card) => {
+      let pinnedId = '';
+      const setActive = (pinId) => {
+        card.querySelectorAll('.atlas-pin').forEach((p) => p.classList.toggle('active', p.dataset.pin === pinId));
+        card.querySelectorAll('.atlas-key-item').forEach((k) => k.classList.toggle('active', k.dataset.pinRef === pinId));
+      };
+      const togglePin = (id) => {
+        pinnedId = pinnedId === id ? '' : id;
+        setActive(pinnedId);
+      };
+
+      card.querySelectorAll('.atlas-pin').forEach((pin) => {
+        const id = pin.dataset.pin;
+        pin.addEventListener('mouseenter', () => setActive(id));
+        pin.addEventListener('focus', () => setActive(id));
+        pin.addEventListener('click', () => togglePin(id));
+      });
+      card.querySelectorAll('.atlas-key-item').forEach((item) => {
+        const id = item.dataset.pinRef;
+        item.addEventListener('mouseenter', () => setActive(id));
+        item.addEventListener('focus', () => setActive(id));
+        item.addEventListener('click', () => togglePin(id));
+      });
+      card.addEventListener('mouseleave', () => setActive(pinnedId));
+    });
+  });
+}
+
+/* ==========================================================================
    BOOTSTRAP
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
@@ -1001,6 +1051,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initFontControls();
   initScrollSpy();
+  initAtlasPlates();
   renderObjectives('bio-cells', updateProgress);
   initCellInspector();
   initSpecialisedCells();
