@@ -1426,9 +1426,28 @@ p {
 }
 
 .lab-header .mono-tag {
+  background: rgba(255, 251, 242, 0.16);
+  color: #FFFBF2;
+  border-color: rgba(253, 224, 141, 0.58);
+  font-weight: 600;
+}
+
+.lab-header .lab-chip {
   background: rgba(255, 251, 242, 0.14);
-  color: #FAF3E6;
-  border-color: rgba(246, 204, 99, 0.45);
+  color: #FFFBF2;
+  border-color: rgba(255, 251, 242, 0.38);
+}
+
+.lab-header .lab-chip:hover {
+  background: rgba(255, 251, 242, 0.24);
+  border-color: #FDE08D;
+}
+
+.lab-header .lab-chip.active {
+  background: #FFFBF2;
+  color: #8F2E18;
+  border-color: #FFFBF2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
 .lab-body {

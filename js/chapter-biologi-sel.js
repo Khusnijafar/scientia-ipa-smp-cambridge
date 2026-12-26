@@ -140,7 +140,9 @@ const SPECIALISED_CELLS = [
       '<strong>No nucleus when mature:</strong> frees maximum internal volume to pack oxygen-binding <em>haemoglobin</em>.',
       '<strong>Flexible & tiny (~7.5 μm):</strong> squeezes smoothly through narrow single-file capillaries.'
     ],
-    svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" fill="var(--bg-primary)"/><ellipse cx="90" cy="75" rx="54" ry="38" fill="var(--accent-crimson)" opacity="0.88" stroke="var(--ink-primary)" stroke-width="1.8"/><ellipse cx="90" cy="75" rx="28" ry="16" fill="var(--bg-primary)" opacity="0.32"/><path d="M165 62 C180 50, 210 50, 225 62 C232 68, 232 82, 225 88 C210 100, 180 100, 165 88 C158 82, 158 68, 165 62 Z" fill="var(--accent-crimson)" opacity="0.82" stroke="var(--ink-primary)" stroke-width="1.6"/><path d="M174 75 Q195 66 216 75 Q195 84 174 75 Z" fill="var(--bg-primary)" opacity="0.4"/><text x="90" y="132" fill="var(--ink-secondary)" font-size="9.5" font-family="monospace" text-anchor="middle">TOP VIEW (NO NUCLEUS)</text><text x="195" y="132" fill="var(--ink-secondary)" font-size="9.5" font-family="monospace" text-anchor="middle">BICONCAVE</text></svg>`
+    img: '../assets/images/ch11-spec-rbc-3d.jpg',
+    captionId: 'CAKRAM BIKONKAF · TANPA NUKLEUS · PENUH HEMOGLOBIN',
+    captionEn: 'BICONCAVE DISC · NO NUCLEUS · HAEMOGLOBIN-PACKED'
   },
   {
     id: 'roothair',
@@ -160,7 +162,9 @@ const SPECIALISED_CELLS = [
       '<strong>Large vacuole & thin wall:</strong> speeds up inward osmotic water flow.',
       '<strong>NO chloroplasts:</strong> located underground in darkness, so photosynthesis cannot occur!'
     ],
-    svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" fill="var(--bg-primary)"/><path d="M24 38 L108 38 L108 62 L236 62 L236 88 L108 88 L108 112 L24 112 Z" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="3"/><path d="M36 48 L98 48 L98 69 L224 69 L224 81 L98 81 L98 102 L36 102 Z" fill="var(--accent-cerulean)" fill-opacity="0.25" stroke="var(--accent-cerulean)" stroke-width="1.4"/><circle cx="62" cy="75" r="11" fill="var(--accent-crimson)" opacity="0.85"/><text x="130" y="136" fill="var(--accent-emerald)" font-size="9.5" font-family="monospace" text-anchor="middle">HIGH SURFACE AREA · NO CHLOROPLASTS</text></svg>`
+    img: '../assets/images/ch11-spec-roothair-3d.jpg',
+    captionId: 'LUAS PERMUKAAN BESAR · VAKUOLA PANJANG · 0 KLOROPLAS',
+    captionEn: 'HUGE SURFACE AREA · LONG VACUOLE · ZERO CHLOROPLASTS'
   },
   {
     id: 'palisade',
@@ -180,7 +184,9 @@ const SPECIALISED_CELLS = [
       '<strong>Packed with abundant chloroplasts:</strong> maximises sunlight absorption by chlorophyll.',
       '<strong>Large central vacuole:</strong> pushes chloroplasts toward the outer edge closest to incoming light.'
     ],
-    svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" fill="var(--bg-primary)"/><rect x="86" y="16" width="88" height="114" rx="10" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="3"/><rect x="108" y="34" width="44" height="78" rx="8" fill="var(--accent-cerulean)" fill-opacity="0.24" stroke="var(--accent-cerulean)" stroke-width="1.3"/><circle cx="130" cy="26" r="7" fill="var(--accent-crimson)"/><ellipse cx="97" cy="40" rx="6" ry="3.5" fill="var(--accent-emerald)"/><ellipse cx="97" cy="60" rx="6" ry="3.5" fill="var(--accent-emerald)"/><ellipse cx="97" cy="80" rx="6" ry="3.5" fill="var(--accent-emerald)"/><ellipse cx="97" cy="100" rx="6" ry="3.5" fill="var(--accent-emerald)"/><ellipse cx="163" cy="44" rx="6" ry="3.5" fill="var(--accent-emerald)"/><ellipse cx="163" cy="68" rx="6" ry="3.5" fill="var(--accent-emerald)"/><ellipse cx="163" cy="94" rx="6" ry="3.5" fill="var(--accent-emerald)"/><text x="130" y="144" fill="var(--accent-emerald)" font-size="9.5" font-family="monospace" text-anchor="middle">PACKED CHLOROPLASTS (UPPER LEAF)</text></svg>`
+    img: '../assets/images/ch11-spec-palisade-3d.jpg',
+    captionId: 'SILINDER RAPAT · PADAT KLOROPLAS · FOTOSINTESIS MAKSIMAL',
+    captionEn: 'COLUMNAR PACKING · CHLOROPLAST-RICH · MAX PHOTOSYNTHESIS'
   },
   {
     id: 'neuron',
@@ -200,7 +206,9 @@ const SPECIALISED_CELLS = [
       '<strong>Fatty myelin sheath insulation:</strong> accelerates electrical conduction up to 120 m/s.',
       '<strong>Branched dendrites & terminals:</strong> form rich synaptic networks with neighbouring cells.'
     ],
-    svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" fill="var(--bg-primary)"/><line x1="60" y1="74" x2="218" y2="74" stroke="var(--accent-gold)" stroke-width="3"/><circle cx="52" cy="74" r="18" fill="var(--accent-crimson-soft)" stroke="var(--accent-crimson)" stroke-width="2"/><circle cx="52" cy="74" r="6" fill="var(--accent-crimson)"/><path d="M35 66 L18 54 M34 74 L14 74 M35 82 L18 94 M46 57 L38 40 M46 91 L38 108" stroke="var(--accent-crimson)" stroke-width="1.8"/><rect x="84" y="65" width="26" height="18" rx="6" fill="var(--accent-gold-soft)" stroke="var(--accent-gold)" stroke-width="1.6"/><rect x="118" y="65" width="26" height="18" rx="6" fill="var(--accent-gold-soft)" stroke="var(--accent-gold)" stroke-width="1.6"/><rect x="152" y="65" width="26" height="18" rx="6" fill="var(--accent-gold-soft)" stroke="var(--accent-gold)" stroke-width="1.6"/><path d="M218 74 L240 58 M218 74 L244 74 M218 74 L240 90" stroke="var(--accent-emerald)" stroke-width="2"/><text x="130" y="132" fill="var(--ink-secondary)" font-size="9.5" font-family="monospace" text-anchor="middle">LONG MYELINATED AXON (FAST IMPULSE)</text></svg>`
+    img: '../assets/images/ch11-spec-neuron-3d.jpg',
+    captionId: 'AKSON PANJANG BERMIELIN · DENDRIT BERCABANG · IMPULS CEPAT',
+    captionEn: 'LONG MYELINATED AXON · BRANCHED DENDRITES · FAST IMPULSE'
   },
   {
     id: 'ciliated',
@@ -220,7 +228,9 @@ const SPECIALISED_CELLS = [
       '<strong>Pairs with goblet cells:</strong> goblet cells secrete sticky mucus; ciliated cells sweep it to the throat.',
       '<strong>Dense mitochondria beneath cilia:</strong> supply steady ATP energy for continuous sweeping motion.'
     ],
-    svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" fill="var(--bg-primary)"/><rect x="64" y="48" width="132" height="72" rx="8" fill="var(--accent-cerulean)" fill-opacity="0.18" stroke="var(--accent-cerulean)" stroke-width="2.2"/><circle cx="130" cy="88" r="14" fill="var(--accent-crimson)" opacity="0.82"/><path d="M74 48 Q78 26 82 22 M90 48 Q94 26 98 22 M106 48 Q110 26 114 22 M122 48 Q126 26 130 22 M138 48 Q142 26 146 22 M154 48 Q158 26 162 22 M170 48 Q174 26 178 22 M186 48 Q190 26 194 22" stroke="var(--accent-emerald)" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="130" y="138" fill="var(--accent-cerulean)" font-size="9.5" font-family="monospace" text-anchor="middle">RHYTHMIC CILIA SWEEP MUCUS UP</text></svg>`
+    img: '../assets/images/ch11-spec-ciliated-3d.jpg',
+    captionId: 'SILIA BERAYUN BERIRAMA · MENYAPU LENDIR & DEBU TRAKEA',
+    captionEn: 'RHYTHMIC CILIA · SWEEPS MUCUS & DUST FROM AIRWAYS'
   }
 ];
 
@@ -561,8 +571,28 @@ const WORKED_EXAMPLES = [
 ];
 
 /* ==========================================================================
-   STUDIO 11.1: INTERACTIVE PLANT & ANIMAL CELL ORGANELLE INSPECTOR
+   STUDIO 11.1: INTERACTIVE 3D PLANT & ANIMAL CELL ORGANELLE INSPECTOR
    ========================================================================== */
+const CELL_HOTSPOTS = {
+  plant: {
+    cellwall: [21, 73],
+    membrane: [79, 29],
+    vacuole: [39, 47],
+    nucleus: [60, 34],
+    chloroplast: [42, 25],
+    mitochondria: [26, 52],
+    ribosome: [59, 49],
+    cytoplasm: [74, 65]
+  },
+  animal: {
+    membrane: [22, 36],
+    nucleus: [50, 44],
+    ribosome: [40, 33],
+    mitochondria: [75, 49],
+    cytoplasm: [63, 68]
+  }
+};
+
 function initCellInspector() {
   const mount = document.getElementById('ciMount');
   const modeBtns = document.querySelectorAll('#ciModeBtns [data-ci-mode]');
@@ -578,63 +608,20 @@ function initCellInspector() {
       selectedId = visibleOrgs[0].id;
     }
     const active = visibleOrgs.find((o) => o.id === selectedId) || visibleOrgs[0];
-    const hi = (id) => (selectedId === id ? 'stroke="var(--accent-gold)" stroke-width="3.6"' : '');
+    const coords = CELL_HOTSPOTS[mode];
+    const imgSrc = mode === 'plant' ? '../assets/images/ch11-plant-cell-3d.jpg' : '../assets/images/ch11-animal-cell-3d.jpg';
+    const imgAlt = mode === 'plant'
+      ? (en ? 'Interactive 3D cutaway plant cell diagram' : 'Diagram 3D cutaway interaktif sel tumbuhan')
+      : (en ? 'Interactive 3D cutaway animal cell diagram' : 'Diagram 3D cutaway interaktif sel hewan');
 
-    const svgHtml =
-      mode === 'plant'
-        ? `
-          <svg viewBox="0 0 380 230" role="img" aria-label="${en ? 'Interactive plant cell diagram' : 'Diagram interaktif sel tumbuhan'}">
-            <rect width="380" height="230" fill="var(--bg-primary)"/>
-            <!-- Cell Wall -->
-            <rect x="34" y="22" width="312" height="186" rx="26" fill="var(--accent-emerald-soft)" stroke="${selectedId === 'cellwall' ? 'var(--accent-gold)' : 'var(--accent-emerald)'}" stroke-width="${selectedId === 'cellwall' ? 7 : 5}" data-ci-pick="cellwall" style="cursor:pointer"/>
-            <!-- Cell Membrane & Cytoplasm -->
-            <rect x="46" y="34" width="288" height="162" rx="18" fill="var(--bg-elevated)" stroke="${selectedId === 'membrane' ? 'var(--accent-gold)' : 'var(--accent-crimson)'}" stroke-width="${selectedId === 'membrane' ? 4 : 2}" stroke-dasharray="6 3" data-ci-pick="cytoplasm" style="cursor:pointer"/>
-            <rect x="46" y="34" width="288" height="162" rx="18" fill="none" stroke="transparent" stroke-width="10" data-ci-pick="membrane" style="cursor:pointer"/>
-            <!-- Large Permanent Vacuole -->
-            <ellipse cx="218" cy="118" rx="84" ry="52" fill="var(--accent-cerulean)" fill-opacity="0.24" stroke="${selectedId === 'vacuole' ? 'var(--accent-gold)' : 'var(--accent-cerulean)'}" stroke-width="${selectedId === 'vacuole' ? 3.8 : 2}" data-ci-pick="vacuole" style="cursor:pointer"/>
-            <!-- Nucleus -->
-            <circle cx="96" cy="90" r="26" fill="var(--accent-crimson)" opacity="0.86" ${hi('nucleus')} data-ci-pick="nucleus" style="cursor:pointer"/>
-            <circle cx="92" cy="86" r="8" fill="#FFFBF2" opacity="0.32" pointer-events="none"/>
-            <!-- Chloroplasts -->
-            <g data-ci-pick="chloroplast" style="cursor:pointer">
-              <ellipse cx="94" cy="158" rx="18" ry="9" fill="var(--accent-emerald)" ${hi('chloroplast')}/>
-              <ellipse cx="164" cy="54" rx="18" ry="9" fill="var(--accent-emerald)" ${hi('chloroplast')}/>
-              <ellipse cx="294" cy="60" rx="17" ry="8.5" fill="var(--accent-emerald)" ${hi('chloroplast')}/>
-            </g>
-            <!-- Mitochondria -->
-            <g data-ci-pick="mitochondria" style="cursor:pointer">
-              <ellipse cx="152" cy="172" rx="16" ry="8" fill="var(--accent-gold)" ${hi('mitochondria')}/>
-              <ellipse cx="288" cy="172" rx="16" ry="8" fill="var(--accent-gold)" ${hi('mitochondria')}/>
-            </g>
-            <!-- Ribosomes -->
-            <g data-ci-pick="ribosome" style="cursor:pointer" fill="${selectedId === 'ribosome' ? 'var(--accent-gold)' : 'var(--ink-primary)'}">
-              <circle cx="132" cy="70" r="3.4"/><circle cx="138" cy="80" r="3.4"/><circle cx="126" cy="128" r="3.4"/><circle cx="136" cy="136" r="3.4"/><circle cx="242" cy="54" r="3.4"/>
-            </g>
-            <text x="190" y="222" fill="var(--accent-emerald)" font-size="10" font-family="monospace" font-weight="700" text-anchor="middle">${en ? 'PLANT CELL · CLICK ANY ORGANELLE' : 'SEL TUMBUHAN · KLIK ORGANEL MANA SAJA'}</text>
-          </svg>
-        `
-        : `
-          <svg viewBox="0 0 380 230" role="img" aria-label="${en ? 'Interactive animal cell diagram' : 'Diagram interaktif sel hewan'}">
-            <rect width="380" height="230" fill="var(--bg-primary)"/>
-            <!-- Flexible Cell Membrane & Cytoplasm -->
-            <path d="M72 68 C108 24, 272 22, 312 68 C346 108, 336 168, 286 190 C230 212, 134 210, 82 184 C42 162, 40 104, 72 68 Z" fill="var(--bg-elevated)" stroke="${selectedId === 'membrane' ? 'var(--accent-gold)' : 'var(--accent-crimson)'}" stroke-width="${selectedId === 'membrane' ? 5 : 3}" data-ci-pick="cytoplasm" style="cursor:pointer"/>
-            <path d="M72 68 C108 24, 272 22, 312 68 C346 108, 336 168, 286 190 C230 212, 134 210, 82 184 C42 162, 40 104, 72 68 Z" fill="none" stroke="transparent" stroke-width="12" data-ci-pick="membrane" style="cursor:pointer"/>
-            <!-- Nucleus -->
-            <circle cx="186" cy="112" r="32" fill="var(--accent-crimson)" opacity="0.86" ${hi('nucleus')} data-ci-pick="nucleus" style="cursor:pointer"/>
-            <circle cx="178" cy="104" r="10" fill="#FFFBF2" opacity="0.32" pointer-events="none"/>
-            <!-- Mitochondria -->
-            <g data-ci-pick="mitochondria" style="cursor:pointer">
-              <ellipse cx="108" cy="96" rx="18" ry="9" transform="rotate(-18 108 96)" fill="var(--accent-gold)" ${hi('mitochondria')}/>
-              <ellipse cx="272" cy="92" rx="18" ry="9" transform="rotate(20 272 92)" fill="var(--accent-gold)" ${hi('mitochondria')}/>
-              <ellipse cx="256" cy="158" rx="18" ry="9" transform="rotate(-14 256 158)" fill="var(--accent-gold)" ${hi('mitochondria')}/>
-            </g>
-            <!-- Ribosomes -->
-            <g data-ci-pick="ribosome" style="cursor:pointer" fill="${selectedId === 'ribosome' ? 'var(--accent-gold)' : 'var(--ink-primary)'}">
-              <circle cx="136" cy="64" r="3.6"/><circle cx="146" cy="70" r="3.6"/><circle cx="122" cy="150" r="3.6"/><circle cx="134" cy="158" r="3.6"/><circle cx="236" cy="66" r="3.6"/><circle cx="222" cy="166" r="3.6"/>
-            </g>
-            <text x="190" y="222" fill="var(--accent-crimson)" font-size="10" font-family="monospace" font-weight="700" text-anchor="middle">${en ? 'ANIMAL CELL · NO CELL WALL OR CHLOROPLASTS' : 'SEL HEWAN · TANPA DINDING SEL & KLOROPLAS'}</text>
-          </svg>
-        `;
+    const hotspotsHtml = visibleOrgs
+      .map((o) => {
+        const pos = coords[o.id];
+        if (!pos) return '';
+        const lbl = en ? o.nameEn : o.nameId;
+        return `<button type="button" class="ci-hotspot ${o.id === active.id ? 'active' : ''}" data-ci-pick="${o.id}" style="left:${pos[0]}%;top:${pos[1]}%" title="${lbl}" aria-label="${lbl}"></button>`;
+      })
+      .join('');
 
     mount.innerHTML = `
       <div class="lab-btn-row" style="margin-bottom:16px">
@@ -646,7 +633,14 @@ function initCellInspector() {
       </div>
       <div class="lab-body" style="padding:0;align-items:center">
         <div class="lab-visual">
-          <div class="lab-canvas-wrap">${svgHtml}</div>
+          <div class="ci-3d-stage">
+            <img src="${imgSrc}" alt="${imgAlt}" loading="lazy" />
+            ${hotspotsHtml}
+            <div class="ci-stage-pill">
+              <span>${en ? active.nameEn : active.nameId}</span>
+              <span class="ci-stage-pill-tag">${en ? 'Click hotspot' : 'Klik titik organel'}</span>
+            </div>
+          </div>
         </div>
         <div class="lab-controls">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
@@ -681,7 +675,7 @@ function initCellInspector() {
 }
 
 /* ==========================================================================
-   STUDIO 11.2: SPECIALISED CELLS EXPLORER
+   STUDIO 11.2: SPECIALISED CELLS 3D EXPLORER
    ========================================================================== */
 function initSpecialisedCells() {
   const mount = document.getElementById('specCellMount');
@@ -701,7 +695,10 @@ function initSpecialisedCells() {
       </div>
       <div class="lab-body" style="padding:0;align-items:center">
         <div class="lab-visual">
-          <div class="lab-canvas-wrap">${cell.svg}</div>
+          <div class="spec-3d-frame">
+            <img src="${cell.img}" alt="${en ? cell.tabEn : cell.tabId}" loading="lazy" />
+            <div class="spec-3d-caption">${en ? cell.captionEn : cell.captionId}</div>
+          </div>
         </div>
         <div class="lab-controls">
           <span class="mono-tag">${en ? cell.originEn : cell.originId}</span>
@@ -791,36 +788,88 @@ function initMicroscopeSimulator() {
     const blurPx = Math.abs(focusVal - 50) * 0.16;
     const isSharp = Math.abs(focusVal - 50) <= 4;
 
-    // Visual cell scale inside FOV circle (diameter 156px representing FOV shrinking with M)
-    const visualPx = Math.max(8, Math.min(138, (spec.actualUm * totalM) / 520));
+    // Realistic optical magnification scale (100x => scale 0.38, 400x => 1.0, 1000x => 1.9)
+    const zoomScale = Math.max(0.24, Math.min(2.2, Math.pow(totalM / 400, 0.72)));
+    const fovUm = Math.round(180000 / totalM); // ~4500 um at 40x, 1800 at 100x, 450 at 400x, 180 at 1000x
+    const scaleBarUm = fovUm >= 1000 ? 500 : fovUm >= 400 ? 100 : 50;
+    const scaleBarPx = Math.max(22, Math.min(68, (scaleBarUm / fovUm) * 168));
 
     let specimenSvg = '';
     if (spec.kind === 'plant') {
-      const w = Math.min(140, Math.max(16, visualPx));
-      const h = w * 0.56;
-      specimenSvg = `
-        <rect x="${130 - w / 2}" y="${95 - h / 2}" width="${w}" height="${h}" rx="5" fill="var(--accent-emerald-soft)" stroke="var(--accent-emerald)" stroke-width="2.4"/>
-        <circle cx="${130 - w * 0.22}" cy="${95}" r="${Math.max(2.5, h * 0.14)}" fill="var(--accent-crimson)" opacity="0.85"/>
-        <ellipse cx="${130 + w * 0.14}" cy="${95}" rx="${w * 0.24}" ry="${h * 0.28}" fill="var(--accent-cerulean)" fill-opacity="0.28"/>
-      `;
+      // Iodine-stained tiled onion epidermal brick-wall tissue matrix
+      const cells = [];
+      const cw = 72;
+      const ch = 36;
+      for (let row = -3; row <= 3; row++) {
+        const xOff = (row % 2) * (cw * 0.5);
+        for (let col = -3; col <= 3; col++) {
+          const x = 140 + col * cw + xOff - cw / 2;
+          const y = 104 + row * ch - ch / 2;
+          const nx = x + cw * (0.28 + ((Math.abs(row * 3 + col) % 3) * 0.2));
+          const ny = y + ch * 0.52;
+          cells.push(`
+            <rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="5" fill="#F2E2B1" fill-opacity="0.62" stroke="#8C6214" stroke-width="2.1"/>
+            <rect x="${x + 3}" y="${y + 3}" width="${cw - 6}" height="${ch - 6}" rx="3" fill="#FFFDF4" fill-opacity="0.45" stroke="#B68B2D" stroke-width="0.6"/>
+            <ellipse cx="${nx}" cy="${ny}" rx="5.5" ry="4.4" fill="#9E4A16" opacity="0.88"/>
+            <circle cx="${nx - 1}" cy="${ny - 1}" r="1.6" fill="#592205"/>
+          `);
+        }
+      }
+      specimenSvg = `<g transform="translate(140 104) scale(${zoomScale.toFixed(3)}) translate(-140 -104)">${cells.join('')}</g>`;
     } else if (spec.kind === 'animal') {
-      const r = Math.min(64, Math.max(8, visualPx * 0.52));
-      specimenSvg = `
-        <circle cx="130" cy="95" r="${r}" fill="var(--accent-cerulean)" fill-opacity="0.22" stroke="var(--accent-cerulean)" stroke-width="2.2"/>
-        <circle cx="130" cy="95" r="${Math.max(2.5, r * 0.28)}" fill="var(--accent-crimson)" opacity="0.85"/>
-      `;
+      // Methylene-blue stained irregular squamous human cheek cells
+      const cheekOffsets = [
+        [0, 0, 1, 0],
+        [-64, -36, 0.88, 28],
+        [62, -30, 0.92, -22],
+        [-58, 44, 0.84, -35],
+        [64, 42, 0.9, 18]
+      ];
+      const cheeks = cheekOffsets
+        .map(
+          ([dx, dy, sc, rot]) => `
+          <g transform="translate(${140 + dx} ${104 + dy}) rotate(${rot}) scale(${sc})">
+            <path d="M-30 -12 C-24 -30, 10 -34, 28 -16 C38 -4, 34 22, 14 30 C-8 36, -32 22, -34 4 Z" fill="#8DC3EB" fill-opacity="0.46" stroke="#2D6A9E" stroke-width="1.6"/>
+            <path d="M-22 -8 C-16 -22, 8 -24, 20 -12 C26 -2, 24 14, 10 20 C-6 24, -22 14, -24 2 Z" fill="#C4E3F9" fill-opacity="0.38"/>
+            <circle cx="-2" cy="1" r="8.2" fill="#1D4E7A" opacity="0.86"/>
+            <circle cx="-4" cy="-1" r="2.6" fill="#0E2A47"/>
+            <circle cx="12" cy="-8" r="1.4" fill="#2D6A9E" opacity="0.5"/><circle cx="-14" cy="11" r="1.2" fill="#2D6A9E" opacity="0.5"/>
+          </g>`
+        )
+        .join('');
+      specimenSvg = `<g transform="translate(140 104) scale(${zoomScale.toFixed(3)}) translate(-140 -104)">${cheeks}</g>`;
     } else if (spec.kind === 'rbc') {
-      const r = Math.min(48, Math.max(6, visualPx * 0.55));
-      specimenSvg = `
-        <circle cx="130" cy="95" r="${r}" fill="var(--accent-crimson)" opacity="0.88" stroke="var(--ink-primary)" stroke-width="1.2"/>
-        <circle cx="130" cy="95" r="${r * 0.45}" fill="var(--bg-primary)" opacity="0.35"/>
-      `;
+      // Cluster of shaded biconcave red blood cells
+      const rbcs = [
+        [0, 0, 14, 14, 0], [-36, -24, 13, 13, 0], [34, -22, 13, 9, 25],
+        [-42, 22, 13, 13, 0], [38, 26, 14, 14, 0], [4, -44, 13, 13, 0],
+        [-10, 44, 13, 8, -20], [66, 2, 13, 13, 0], [-68, -2, 13, 9, 32]
+      ]
+        .map(
+          ([dx, dy, rx, ry, rot]) => `
+          <g transform="translate(${140 + dx} ${104 + dy}) rotate(${rot})">
+            <ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="url(#msRbcGrad)" stroke="#7F1818" stroke-width="1"/>
+            <ellipse cx="0" cy="0" rx="${(rx * 0.44).toFixed(1)}" ry="${(ry * 0.44).toFixed(1)}" fill="#F6B8AE" opacity="0.65"/>
+          </g>`
+        )
+        .join('');
+      specimenSvg = `<g transform="translate(140 104) scale(${zoomScale.toFixed(3)}) translate(-140 -104)">${rbcs}</g>`;
     } else {
-      const w = Math.min(44, Math.max(6, visualPx * 0.65));
-      const h = Math.max(3.5, w * 0.42);
-      specimenSvg = `
-        <rect x="${130 - w / 2}" y="${95 - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="var(--accent-gold)" stroke="var(--ink-primary)" stroke-width="1.2"/>
-      `;
+      // Gram-stained E. coli rod-shaped bacilli
+      const rods = [
+        [0, 0, -18], [-32, -20, 32], [28, -26, -42], [-24, 28, 12],
+        [34, 22, 54], [6, -46, 8], [-54, 4, -64], [58, -4, 22], [-4, 52, -30]
+      ]
+        .map(
+          ([dx, dy, rot]) => `
+          <g transform="translate(${140 + dx} ${104 + dy}) rotate(${rot})">
+            <path d="M-12 0 Q-20 -4 -26 2 M-12 2 Q-18 6 -25 5" stroke="#9B4D7A" stroke-width="0.7" fill="none" opacity="0.55"/>
+            <rect x="-12" y="-4" width="24" height="8" rx="4" fill="#B5497F" stroke="#6E1E49" stroke-width="1"/>
+            <line x1="-6" y1="-1.5" x2="6" y2="-1.5" stroke="#F8D2E5" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          </g>`
+        )
+        .join('');
+      specimenSvg = `<g transform="translate(140 104) scale(${zoomScale.toFixed(3)}) translate(-140 -104)">${rods}</g>`;
     }
 
     mount.innerHTML = `
@@ -862,19 +911,43 @@ function initMicroscopeSimulator() {
         </div>
         <div class="lab-visual">
           <div class="lab-canvas-wrap">
-            <svg viewBox="0 0 260 198" role="img" aria-label="${en ? 'Microscope field of view' : 'Bidang pandang mikroskop'}">
+            <svg viewBox="0 0 280 232" role="img" aria-label="${en ? 'Microscope optical field of view' : 'Bidang pandang optik mikroskop'}">
               <defs>
-                <clipPath id="fovClip"><circle cx="130" cy="95" r="76"/></clipPath>
+                <clipPath id="fovClip"><circle cx="140" cy="104" r="84"/></clipPath>
                 <filter id="msBlur"><feGaussianBlur stdDeviation="${blurPx.toFixed(2)}"/></filter>
+                <radialGradient id="msLight" cx="46%" cy="44%" r="60%">
+                  <stop offset="0%" stop-color="#FFFDF5"/>
+                  <stop offset="72%" stop-color="#F7EFD6"/>
+                  <stop offset="100%" stop-color="#D9CCA8"/>
+                </radialGradient>
+                <radialGradient id="msRbcGrad" cx="35%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#E56158"/>
+                  <stop offset="68%" stop-color="#C22B2B"/>
+                  <stop offset="100%" stop-color="#8A1616"/>
+                </radialGradient>
               </defs>
-              <rect width="260" height="198" fill="var(--bg-primary)"/>
-              <circle cx="130" cy="95" r="78" fill="var(--bg-elevated)" stroke="var(--ink-primary)" stroke-width="3"/>
-              <!-- Crosshair -->
-              <line x1="54" y1="95" x2="206" y2="95" stroke="var(--border-strong)" stroke-width="0.8" stroke-dasharray="3 3"/>
-              <line x1="130" y1="19" x2="130" y2="171" stroke="var(--border-strong)" stroke-width="0.8" stroke-dasharray="3 3"/>
-              <!-- Specimen inside circular FOV -->
+              <!-- Dark Optical Microscope Eyepiece Housing -->
+              <rect width="280" height="232" rx="12" fill="#1E1713"/>
+              <!-- Brass Bezel Ring -->
+              <circle cx="140" cy="104" r="90" fill="none" stroke="#C99529" stroke-width="2.5" opacity="0.72"/>
+              <circle cx="140" cy="104" r="85" fill="url(#msLight)" stroke="#3A2D25" stroke-width="3"/>
+              <!-- Specimen Matrix inside Illuminated Circular FOV -->
               <g clip-path="url(#fovClip)" filter="${blurPx > 0.4 ? 'url(#msBlur)' : ''}">${specimenSvg}</g>
-              <text x="130" y="190" fill="var(--accent-gold)" font-size="10" font-family="monospace" font-weight="700" text-anchor="middle">FOV · ${totalM}× (${eyepiece}× × ${objective}×)</text>
+              <!-- Calibrated Ocular Reticle Crosshair & Ticks -->
+              <g clip-path="url(#fovClip)" stroke="#1E1713" opacity="0.22">
+                <line x1="56" y1="104" x2="224" y2="104" stroke-width="0.7" stroke-dasharray="3 3"/>
+                <line x1="140" y1="20" x2="140" y2="188" stroke-width="0.7" stroke-dasharray="3 3"/>
+                <line x1="98" y1="100" x2="98" y2="108" stroke-width="1"/>
+                <line x1="182" y1="100" x2="182" y2="108" stroke-width="1"/>
+              </g>
+              <!-- Calibrated Scale Bar Inside Bottom Right of FOV -->
+              <g>
+                <rect x="${192 - scaleBarPx}" y="158" width="${scaleBarPx}" height="3.2" rx="1.5" fill="#1E1713"/>
+                <text x="${192 - scaleBarPx / 2}" y="154" fill="#1E1713" font-size="8.2" font-family="monospace" font-weight="700" text-anchor="middle">${scaleBarUm} μm</text>
+              </g>
+              <!-- High-Contrast Optical Telemetry Footer -->
+              <text x="140" y="210" fill="#FDE08D" font-size="10.2" font-family="monospace" font-weight="700" text-anchor="middle">${totalM}× (${eyepiece}× × ${objective}×) · FOV ≈ ${fovUm.toLocaleString()} μm</text>
+              <text x="140" y="224" fill="${isSharp ? '#7CE5BD' : '#F6B8AE'}" font-size="9" font-family="monospace" font-weight="600" text-anchor="middle">${isSharp ? (en ? 'OPTICAL FOCUS LOCKED ✓' : 'FOKUS OPTIK TAJAM ✓') : (en ? 'ADJUST FINE FOCUS KNOB' : 'PUTAR FOKUS HALUS')}</text>
             </svg>
           </div>
         </div>

@@ -57,11 +57,19 @@ function mountCellOsmosisLab(container) {
           <div class="lab-insight" id="osmInsight"></div>
         </div>
         <div class="lab-visual">
-          <div class="lab-canvas-wrap"><svg id="osmSvg" viewBox="0 0 420 205"></svg></div>
+          <div class="lab-canvas-wrap"><svg id="osmSvg" viewBox="0 0 420 232"></svg></div>
         </div>
       </div>
     </div>
   `;
+
+  // Deterministic salt ion positions around the outer beaker
+  const SALT_IONS = [
+    [32, 34], [64, 52], [44, 96], [28, 140], [58, 172], [382, 36], [358, 62], [392, 102],
+    [376, 146], [362, 178], [96, 22], [154, 18], [272, 18], [326, 24], [84, 188], [336, 188],
+    [50, 70], [368, 82], [48, 122], [386, 126], [70, 154], [350, 158], [122, 18], [298, 20],
+    [22, 66], [398, 66], [24, 166], [396, 166]
+  ];
 
   function draw() {
     container.querySelector('#osmVal').textContent = `${saltPct}%`;
@@ -92,33 +100,160 @@ function mountCellOsmosisLab(container) {
           : (en ? '<strong>Crenation:</strong> Water exits into salty surroundings, causing the animal cell to shrivel.' : '<strong>Krenasi:</strong> Air keluar menuju larutan pekat sehingga sel hewan mengerut.'));
 
     const svg = container.querySelector('#osmSvg');
-    const shrink = isHypo ? 1.12 : isIso ? 1.0 : Math.max(0.62, 1 - (saltPct - 3) * 0.055);
-    if (cellType === 'plant') {
-      const mw = 176 * Math.min(1, shrink);
-      const mh = 116 * Math.min(1, shrink);
-      const vw = 88 * shrink;
-      const vh = 56 * shrink;
-      svg.innerHTML = `
-        <rect width="420" height="205" fill="var(--bg-primary)"/>
-        <rect x="92" y="26" width="236" height="152" rx="22" fill="#26604E" fill-opacity="0.16" stroke="var(--accent-emerald)" stroke-width="6"/>
-        <rect x="${210 - mw/2}" y="${102 - mh/2}" width="${mw}" height="${mh}" rx="14" fill="var(--bg-elevated)" stroke="var(--accent-crimson)" stroke-width="2.2" stroke-dasharray="${isHypo ? '' : '5 3'}"/>
-        <ellipse cx="218" cy="106" rx="${vw/2}" ry="${vh/2}" fill="var(--accent-cerulean)" fill-opacity="0.3" stroke="var(--accent-cerulean)" stroke-width="1.6"/>
-        <circle cx="${210 - mw/2 + 28}" cy="${102 - mh/2 + 28}" r="14" fill="var(--accent-crimson)" opacity="0.88"/>
-        <ellipse cx="${210 + mw/2 - 24}" cy="${102 - mh/2 + 24}" rx="12" ry="6" fill="var(--accent-emerald)"/>
-        <ellipse cx="${210 - mw/2 + 28}" cy="${102 + mh/2 - 22}" rx="12" ry="6" fill="var(--accent-emerald)"/>
-        <text x="210" y="196" fill="var(--accent-emerald)" font-size="10.5" font-weight="700" text-anchor="middle">${state}</text>
+    const shrink = isHypo ? 1.1 : isIso ? 1.0 : Math.max(0.58, 1 - (saltPct - 3) * 0.06);
+    const ionCount = Math.round((saltPct / 10) * SALT_IONS.length);
+    const ionsMarkup = SALT_IONS.slice(0, ionCount)
+      .map(([x, y], idx) => `<circle cx="${x}" cy="${y}" r="${idx % 2 === 0 ? 3.2 : 2.4}" fill="${idx % 2 === 0 ? '#E5A93B' : '#FFFDF8'}" stroke="#8F5D06" stroke-width="0.9" opacity="0.92"/>`)
+      .join('');
+
+    const bgTint = isHypo ? '#EBF6FC' : isIso ? '#EDF6F2' : '#FAF0DC';
+    const statusAccent = isHypo
+      ? (cellType === 'plant' ? '#26604E' : '#B74126')
+      : isIso ? '#2F6F8F' : '#B74126';
+
+    // Directional H2O arrows on left & right of cell
+    let arrowsMarkup = '';
+    if (isHypo) {
+      arrowsMarkup = `
+        <g stroke="#2B84C2" stroke-width="2.6" stroke-linecap="round" fill="none">
+          <path d="M36 96 L78 96"/><path d="M70 90 L78 96 L70 102"/>
+          <path d="M384 96 L342 96"/><path d="M350 90 L342 96 L350 102"/>
+        </g>
+        <text x="54" y="84" fill="#1C6294" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">H₂O →</text>
+        <text x="366" y="84" fill="#1C6294" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">← H₂O</text>
+      `;
+    } else if (isIso) {
+      arrowsMarkup = `
+        <g stroke="#2F6F8F" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <path d="M40 94 L76 94"/><path d="M69 89 L76 94 L69 99"/><path d="M47 89 L40 94 L47 99"/>
+          <path d="M344 94 L380 94"/><path d="M373 89 L380 94 L373 99"/><path d="M351 89 L344 94 L351 99"/>
+        </g>
+        <text x="58" y="82" fill="#2F6F8F" font-size="9" font-family="monospace" font-weight="700" text-anchor="middle">H₂O ⇄</text>
+        <text x="362" y="82" fill="#2F6F8F" font-size="9" font-family="monospace" font-weight="700" text-anchor="middle">⇄ H₂O</text>
       `;
     } else {
-      const r = isHypo ? 68 : 54 * shrink;
-      svg.innerHTML = `
-        <rect width="420" height="205" fill="var(--bg-primary)"/>
-        <circle cx="210" cy="100" r="${r}" fill="#E5B241" fill-opacity="0.24" stroke="var(--accent-crimson)" stroke-width="3" stroke-dasharray="${isHypo && saltPct === 0 ? '9 5' : ''}"/>
-        <circle cx="210" cy="100" r="18" fill="var(--accent-crimson)" opacity="0.88"/>
-        <ellipse cx="${210 - r*0.48}" cy="84" rx="10" ry="5" fill="var(--accent-gold)"/>
-        <ellipse cx="${210 + r*0.45}" cy="118" rx="10" ry="5" fill="var(--accent-gold)"/>
-        <text x="210" y="194" fill="var(--accent-crimson)" font-size="10.5" font-weight="700" text-anchor="middle">${state}</text>
+      arrowsMarkup = `
+        <g stroke="#B74126" stroke-width="2.6" stroke-linecap="round" fill="none">
+          <path d="M80 96 L36 96"/><path d="M44 90 L36 96 L44 102"/>
+          <path d="M340 96 L384 96"/><path d="M376 90 L384 96 L376 102"/>
+        </g>
+        <text x="58" y="84" fill="#9E341D" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">← H₂O</text>
+        <text x="362" y="84" fill="#9E341D" font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">H₂O →</text>
       `;
     }
+
+    const commonDefs = `
+      <defs>
+        <radialGradient id="osmVacGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#D7F2FF"/>
+          <stop offset="55%" stop-color="#79C7F2"/>
+          <stop offset="100%" stop-color="#3E92CC"/>
+        </radialGradient>
+        <radialGradient id="osmNucGrad" cx="35%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#B98CE0"/>
+          <stop offset="65%" stop-color="#7E4EA8"/>
+          <stop offset="100%" stop-color="#532E78"/>
+        </radialGradient>
+        <radialGradient id="osmAnimGrad" cx="42%" cy="34%" r="68%">
+          <stop offset="0%" stop-color="#FFF2DC"/>
+          <stop offset="68%" stop-color="#F6CE9A"/>
+          <stop offset="100%" stop-color="#E29E63"/>
+        </radialGradient>
+        <linearGradient id="osmWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#69B56F"/>
+          <stop offset="100%" stop-color="#367A47"/>
+        </linearGradient>
+      </defs>
+    `;
+
+    let cellMarkup = '';
+    if (cellType === 'plant') {
+      const mw = isHypo ? 208 : isIso ? 196 : Math.round(196 * shrink);
+      const mh = isHypo ? 132 : isIso ? 122 : Math.round(122 * shrink);
+      const mx = 210 - mw / 2;
+      const my = 100 - mh / 2;
+      const vrx = Math.max(24, Math.round(54 * shrink));
+      const vry = Math.max(16, Math.round(35 * shrink));
+
+      // Wavy plasmolysed membrane path if hypertonic, tight smooth rect otherwise
+      const membranePath = !isHypo && !isIso
+        ? `<path d="M${mx + 14} ${my} Q210 ${my + 10} ${mx + mw - 14} ${my} Q${mx + mw - 4} 100 ${mx + mw - 14} ${my + mh} Q210 ${my + mh - 10} ${mx + 14} ${my + mh} Q${mx + 4} 100 ${mx + 14} ${my} Z" fill="#EAF7DE" stroke="#C98A2C" stroke-width="2.4"/>`
+        : `<rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="18" fill="#EAF7DE" stroke="#D4A64A" stroke-width="2.4"/>`;
+
+      cellMarkup = `
+        <!-- Rigid Hex-Rounded Cellulose Cell Wall -->
+        <rect x="94" y="24" width="232" height="152" rx="28" fill="url(#osmWallGrad)" stroke="#235733" stroke-width="3"/>
+        <!-- Space between wall & membrane (visible during plasmolysis!) -->
+        <rect x="106" y="34" width="208" height="132" rx="18" fill="${!isHypo && !isIso ? '#F5E7C8' : '#EAF7DE'}" opacity="0.9"/>
+        ${membranePath}
+        <!-- Glassy 3D Central Vacuole -->
+        <ellipse cx="222" cy="102" rx="${vrx}" ry="${vry}" fill="url(#osmVacGrad)" stroke="#2E7AB3" stroke-width="1.6" opacity="0.92"/>
+        <ellipse cx="${222 - vrx * 0.28}" cy="${102 - vry * 0.28}" rx="${vrx * 0.3}" ry="${vry * 0.2}" fill="#FFFFFF" opacity="0.45"/>
+        <!-- Nucleus & Nucleolus -->
+        <circle cx="${Math.max(128, mx + 30)}" cy="${Math.max(58, my + 30)}" r="15" fill="url(#osmNucGrad)" stroke="#48256B" stroke-width="1.2"/>
+        <circle cx="${Math.max(128, mx + 32)}" cy="${Math.max(58, my + 28)}" r="5" fill="#3B1A5C" opacity="0.72"/>
+        <!-- Chloroplasts with grana detail -->
+        <g transform="translate(${Math.min(286, mx + mw - 24)},${Math.max(54, my + 24)})">
+          <ellipse cx="0" cy="0" rx="13" ry="6.5" fill="#3FA152" stroke="#1E5C2C" stroke-width="1.2"/>
+          <line x1="-6" y1="-2" x2="-6" y2="2" stroke="#A6F0B3" stroke-width="2"/><line x1="0" y1="-3" x2="0" y2="3" stroke="#A6F0B3" stroke-width="2"/><line x1="6" y1="-2" x2="6" y2="2" stroke="#A6F0B3" stroke-width="2"/>
+        </g>
+        <g transform="translate(${Math.max(132, mx + 32)},${Math.min(146, my + mh - 22)})">
+          <ellipse cx="0" cy="0" rx="13" ry="6.5" fill="#3FA152" stroke="#1E5C2C" stroke-width="1.2"/>
+          <line x1="-6" y1="-2" x2="-6" y2="2" stroke="#A6F0B3" stroke-width="2"/><line x1="0" y1="-3" x2="0" y2="3" stroke="#A6F0B3" stroke-width="2"/><line x1="6" y1="-2" x2="6" y2="2" stroke="#A6F0B3" stroke-width="2"/>
+        </g>
+        <!-- Mitochondrion -->
+        <ellipse cx="${Math.min(284, mx + mw - 28)}" cy="${Math.min(144, my + mh - 22)}" rx="11" ry="5.5" fill="#E6833A" stroke="#9C4914" stroke-width="1.1"/>
+        ${!isHypo && !isIso ? `<text x="210" y="162" fill="#8F2E18" font-size="8.5" font-family="monospace" font-weight="700" text-anchor="middle">${en ? 'MEMBRANE DETACHED FROM WALL' : 'MEMBRAN LEPAS DARI DINDING'}</text>` : ''}
+      `;
+    } else {
+      const r = isHypo ? (saltPct === 0 ? 72 : 66) : Math.round(56 * shrink);
+      let bodyShape = '';
+      if (isHypo && saltPct === 0) {
+        // Bursting / Lysis cell with fracture gaps and escaping droplets
+        bodyShape = `
+          <circle cx="210" cy="100" r="${r}" fill="url(#osmAnimGrad)" stroke="#B74126" stroke-width="3.2" stroke-dasharray="28 9 18 11 22 8"/>
+          <path d="M262 56 L278 44 M276 80 L294 76 M152 58 L138 46 M268 134 L286 146" stroke="#B74126" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="284" cy="48" r="4.5" fill="#E66F54"/><circle cx="298" cy="78" r="3.5" fill="#E66F54"/><circle cx="134" cy="46" r="4" fill="#E66F54"/>
+        `;
+      } else if (!isHypo && !isIso) {
+        // Organic spiky crenated contour
+        const pts = [];
+        const spikes = 14;
+        for (let i = 0; i < spikes * 2; i++) {
+          const ang = (i * Math.PI) / spikes;
+          const rad = i % 2 === 0 ? r + 4 : r - 6;
+          pts.push(`${(210 + Math.cos(ang) * rad).toFixed(1)},${(100 + Math.sin(ang) * rad).toFixed(1)}`);
+        }
+        bodyShape = `<polygon points="${pts.join(' ')}" fill="url(#osmAnimGrad)" stroke="#B74126" stroke-width="2.6" stroke-linejoin="round"/>`;
+      } else {
+        bodyShape = `<circle cx="210" cy="100" r="${r}" fill="url(#osmAnimGrad)" stroke="#B74126" stroke-width="2.8"/>`;
+      }
+
+      cellMarkup = `
+        ${bodyShape}
+        <!-- Nucleus & Nucleolus -->
+        <circle cx="210" cy="100" r="${Math.max(12, Math.round(r * 0.3))}" fill="url(#osmNucGrad)" stroke="#48256B" stroke-width="1.3"/>
+        <circle cx="212" cy="98" r="${Math.max(4, Math.round(r * 0.1))}" fill="#3B1A5C" opacity="0.72"/>
+        <!-- Mitochondria -->
+        <ellipse cx="${210 - r * 0.52}" cy="${100 - r * 0.25}" rx="10" ry="5" transform="rotate(-24 ${210 - r * 0.52} ${100 - r * 0.25})" fill="#E6833A" stroke="#9C4914" stroke-width="1.1"/>
+        <ellipse cx="${210 + r * 0.48}" cy="${100 + r * 0.32}" rx="10" ry="5" transform="rotate(20 ${210 + r * 0.48} ${100 + r * 0.32})" fill="#E6833A" stroke="#9C4914" stroke-width="1.1"/>
+        <circle cx="${210 + r * 0.42}" cy="${100 - r * 0.38}" r="5.5" fill="#79C7F2" stroke="#2E7AB3" stroke-width="1"/>
+      `;
+    }
+
+    svg.innerHTML = `
+      ${commonDefs}
+      <!-- Lab Beaker Aqueous Solution Background -->
+      <rect x="4" y="4" width="412" height="190" rx="14" fill="${bgTint}" stroke="var(--border-strong)" stroke-width="1.4"/>
+      <text x="16" y="21" fill="#4D423A" font-size="8.5" font-family="monospace" font-weight="700">${en ? `SALINE BATH: ${saltPct}% NaCl (${solType.toUpperCase()})` : `LARUTAN GARAM: ${saltPct}% NaCl (${solType.toUpperCase()})`}</text>
+      ${ionsMarkup}
+      ${arrowsMarkup}
+      ${cellMarkup}
+      <!-- High-Contrast Status Pill Footer -->
+      <rect x="64" y="200" width="292" height="26" rx="13" fill="var(--bg-elevated)" stroke="${statusAccent}" stroke-width="1.5"/>
+      <circle cx="80" cy="213" r="4.5" fill="${statusAccent}"/>
+      <text x="216" y="217" fill="var(--ink-primary)" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="middle">${state} · ${flow}</text>
+    `;
   }
 
   container.querySelectorAll('[data-ct]').forEach((b) => {
